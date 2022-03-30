@@ -1,0 +1,22 @@
+{
+    "name": "waris",
+    "scripts": {
+        "create-config": "cp .env.example .env",
+        "format": "prettier --write \"src/**/*.{js,ts}\"",
+        "lint": "eslint \"src/**/*.{js,ts}\" --fix",
+        "build": "tsc",
+        "start": "node dist/app",
+        "dev": "nodemon --watch '**/*.ts' --exec 'ts-node' dist/app.js",
+        "watch": "npm run build && npm run dev"
+    },
+    "devDependencies": {
+        "typescript": "^4.6.2"
+    },
+    "dependencies": {
+        "@types/express": "^4.17.13",
+        "express": "^4.17.3",
+        "lib-node-server": "github:grootsinc/lib-node-server",
+        "prettier": "^2.5.1",
+        "yarn": "^1.22.17"
+    }
+}
