@@ -1,0 +1,559 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Waris APIs",
+        "version": "1.0.0",
+        "title": "Waris",
+        "contact": { "email": "info@groots.co.jp" }
+    },
+    "host": "127.0.0.1:8000",
+    "schemes": ["http"],
+    "paths": {
+        "/api/partners": {
+            "post": {
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }]
+            },
+            "get": { "responses": {} }
+        },
+        "/api/partners/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/partners/{partnerId}/accounts": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccount" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "partnerId" }] }
+        },
+        "/api/partners/{partnerId}/accounts/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccount" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccount" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agencies": {
+            "post": {
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }]
+            },
+            "get": { "responses": {} }
+        },
+        "/api/agencies/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/agencies/{agencyId}/partner_accounts": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountAgency" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+        },
+        "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountAgency" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountAgency" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "partnerAccountId" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "partnerAccountId" }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/profiles": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "partnerAccountId" }] }
+        },
+        "/api/partner_accounts/{partnerAccountId}/profiles/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agents": {
+            "post": {
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }]
+            },
+            "get": { "responses": {} }
+        },
+        "/api/agents/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/agents/{agentId}/accounts": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccount" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agentId" }] }
+        },
+        "/api/agents/{agentId}/accounts/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccount" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccount" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/agent_accounts": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountAgency" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+        },
+        "/api/agencies/{agencyId}/agent_accounts/{agentAccountId}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountAgency" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountAgency" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "agentAccountId" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "agentAccountId" }
+                ]
+            }
+        },
+        "/api/agent_accounts/{agentAccountId}/profiles": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfile" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agentAccountId" }] }
+        },
+        "/api/agent_accounts/{agentAccountId}/profiles/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfile" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfile" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency/{agencyId}/clients": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClient" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+        },
+        "/api/agency/{agencyId}/clients/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClient" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClient" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_clients/{agencyClientId}/contacts": {
+            "post": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContact" } }
+                ]
+            },
+            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyClientId" }] }
+        },
+        "/api/agency_clients/{agencyClientId}/contacts/{id}": {
+            "put": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContact" } }
+                ]
+            },
+            "patch": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContact" } }
+                ]
+            },
+            "get": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        }
+    },
+    "securityDefinitions": {
+        "petstore_auth": {
+            "type": "oauth2",
+            "authorizationUrl": "http://petstore.swagger.io/oauth/dialog",
+            "flow": "implicit",
+            "scopes": { "write:pets": "modify pets in your account", "read:pets": "read your pets" }
+        },
+        "api_key": { "type": "apiKey", "name": "api_key", "in": "header" }
+    },
+    "definitions": {
+        "Partner": {
+            "type": "object",
+            "properties": {
+                "email": { "type": "string" },
+                "isEmailVerified": { "type": "number" },
+                "isAgreedTerms": { "type": "number" },
+                "isAgreedPDSTerms": { "type": "number" }
+            }
+        },
+        "PartnerAccount": {
+            "type": "object",
+            "properties": {
+                "partnerId": { "type": "number" },
+                "password": { "type": "string" },
+                "lastLogin": { "type": "number" }
+            }
+        },
+        "Agency": { "type": "object", "properties": { "domain": { "type": "string" } } },
+        "PartnerAccountAgency": {
+            "type": "object",
+            "properties": {
+                "partnerAccountId": { "type": "number" },
+                "agencyId": { "type": "number" },
+                "lastUpdateAgentId": { "type": "number" },
+                "lastUpdateTimestamp": { "type": "number" },
+                "partnerUID": { "type": "string" },
+                "dateOfRegistration": { "type": "date" }
+            }
+        },
+        "PartnerAccountProfile": {
+            "type": "object",
+            "properties": {
+                "partnerAccountId": { "type": "number" },
+                "firstName": { "type": "string" },
+                "lastName": { "type": "string" },
+                "firstNameFurigana": { "type": "string" },
+                "lastNameFurigana": { "type": "string" },
+                "corporateName": { "type": "string" },
+                "dateOfBirth": { "type": "date" },
+                "sex": { "type": "string" },
+                "zipCode": { "type": "number" },
+                "prefecture": { "type": "string" },
+                "address": { "type": "string" },
+                "nearestStation": { "type": "string" },
+                "phone": { "type": "string" },
+                "profileImageURL": { "type": "string" }
+            }
+        },
+        "Agent": {
+            "type": "object",
+            "properties": { "email": { "type": "string" }, "isEmailVerified": { "type": "number" } }
+        },
+        "AgentAccount": {
+            "type": "object",
+            "properties": {
+                "agentId": { "type": "number" },
+                "password": { "type": "string" },
+                "isDisabled": { "type": "number" }
+            }
+        },
+        "AgentAccountAgency": {
+            "type": "object",
+            "properties": { "agentAccountId": { "type": "number" }, "agencyId": { "type": "number" } }
+        },
+        "AgentAccountProfile": {
+            "type": "object",
+            "properties": {
+                "agentAccountId": { "type": "number" },
+                "name": { "type": "string" },
+                "profileImageURL": { "type": "string" },
+                "salesforceId": { "type": "string" },
+                "agentUId": { "type": "string" }
+            }
+        },
+        "AgencyClient": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number" },
+                "name": { "type": "string" },
+                "nameFurigana": { "type": "string" },
+                "lastUpdateAgent": { "type": "date" },
+                "lastUpdateTimestamp": { "type": "date" },
+                "clientUId": { "type": "string" },
+                "salesforceId": { "type": "string" },
+                "companyName": { "type": "string" },
+                "companyOverview": { "type": "string" },
+                "companySlogan": { "type": "string" },
+                "zipCode": { "type": "string" },
+                "address": { "type": "string" },
+                "estYear": { "type": "date" },
+                "numberOfEmployees": { "type": "number" },
+                "capital": { "type": "string" },
+                "privacy": { "type": "string" },
+                "lastYearSales": { "type": "number" },
+                "industryMajor": { "type": "string" },
+                "industryMinor": { "type": "string" },
+                "corporatePhase": { "type": "string" },
+                "phone": { "type": "string" },
+                "monthlyInvoiceDeadline": { "type": "number" },
+                "paymentMethod": { "type": "string" },
+                "monthlyPaymentDate": { "type": "date" },
+                "paymentRemark": { "type": "string" },
+                "isDisabled": { "type": "boolean" },
+                "authorAgent": { "type": "string" },
+                "lastUpdateAgentId": { "type": "number" }
+            }
+        },
+        "AgencyClientContact": {
+            "type": "object",
+            "properties": {
+                "agencyClientId": { "type": "number" },
+                "contactUId": { "type": "string" },
+                "firstName": { "type": "string" },
+                "lastName": { "type": "boolean" },
+                "department": { "type": "number" },
+                "extCollabId": { "type": "number" },
+                "email": { "type": "string" },
+                "phone": { "type": "string" },
+                "salesAgent": { "type": "string" },
+                "isRetired": { "type": "boolean" },
+                "authorAgent": { "type": "string" },
+                "lastUpdateAgentId": { "type": "number" }
+            }
+        }
+    }
+}

@@ -1,0 +1,138 @@
+import { AgentAccounts } from '../../model/agentAccounts/agentAccounts';
+import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
+export const createAgentAccount = (req: any, res: any) => {
+    return new AgentAccounts()
+        .createAgentAccount(req)
+        .then((agentAccount: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccount creation succeeded.',
+                data: agentAccount
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccount creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const updateAgentAccount = (req: any, res: any) => {
+    return new AgentAccounts()
+        .updateAgentAccount(req)
+        .then((agentAccount: any) => {
+            if (agentAccount === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccount reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccount update succeeded.',
+                    data: agentAccount
+                });
+            }
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccount update failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const patchAgentAccount = (req: any, res: any) => {
+    return new AgentAccounts()
+        .patchAgentAccount(req)
+        .then((agentAccount: any) => {
+            if (agentAccount === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccount reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccount patch succeeded.',
+                    data: agentAccount
+                });
+            }
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccount patch failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgentAccounts = (req: any, res: any) => {
+    return new AgentAccounts()
+        .getAgentAccounts(req)
+        .then((agentAccounts: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccounts fetch succeeded.',
+                data: agentAccounts
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccounts fetch failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+
+export const getAgentAccount = (req: any, res: any) => {
+    return new AgentAccounts()
+        .getAgentAccount(req)
+        .then((agentAccount: any) => {
+            if (agentAccount === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccount reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccount fetch succeeded.',
+                    data: agentAccount
+                });
+            }
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccount fetch failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const deleteAgentAccount = (req: any, res: any) => {
+    return new AgentAccounts()
+        .deleteAgentAccount(req)
+        .then((deleted: boolean) => {
+            if (deleted == false) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccount reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccount delete succeeded.'
+                });
+            }
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccount delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
