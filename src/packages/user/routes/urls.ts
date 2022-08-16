@@ -84,12 +84,12 @@ export const agentAccountProfiles = {
     DELETE_AGENTACCOUNTPROFILE: '/api/agent_accounts/:agentAccountId/profiles/:id'
 };
 export const agencyClients = {
-    POST_AGENCYCLIENT: '/api/agency/:agencyId/clients',
-    PUT_AGENCYCLIENT: '/api/agency/:agencyId/clients/:id',
-    PATCH_AGENCYCLIENT: '/api/agency/:agencyId/clients/:id',
-    GET_AGENCYCLIENTS: '/api/agency/:agencyId/clients',
-    GET_AGENCYCLIENT: '/api/agency/:agencyId/clients/:id',
-    DELETE_AGENCYCLIENT: '/api/agency/:agencyId/clients/:id'
+    POST_AGENCYCLIENT: '/api/agencies/:agencyId/clients',
+    PUT_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
+    PATCH_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
+    GET_AGENCYCLIENTS: '/api/agencies/:agencyId/clients',
+    GET_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
+    DELETE_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id'
 };
 export const agencyClientContacts = {
     POST_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts',

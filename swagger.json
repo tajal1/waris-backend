@@ -336,7 +336,7 @@
                 ]
             }
         },
-        "/api/agency/{agencyId}/clients": {
+        "/api/agencies/{agencyId}/clients": {
             "post": {
                 "responses": {},
                 "parameters": [
@@ -346,7 +346,7 @@
             },
             "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
         },
-        "/api/agency/{agencyId}/clients/{id}": {
+        "/api/agencies/{agencyId}/clients/{id}": {
             "put": {
                 "responses": {},
                 "parameters": [
