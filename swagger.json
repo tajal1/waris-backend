@@ -495,7 +495,7 @@
                 "lastUpdateAgentId": { "type": "number" },
                 "lastUpdateTimestamp": { "type": "number" },
                 "partnerUID": { "type": "string" },
-                "dateOfRegistration": { "type": "date" }
+                "dateOfRegistration": { "type": "string", "format": "date-time" }
             }
         },
         "PartnerAccountProfile": {
@@ -507,7 +507,7 @@
                 "firstNameFurigana": { "type": "string" },
                 "lastNameFurigana": { "type": "string" },
                 "corporateName": { "type": "string" },
-                "dateOfBirth": { "type": "date" },
+                "dateOfBirth": { "type": "string", "format": "date-time" },
                 "sex": { "type": "string" },
                 "zipCode": { "type": "number" },
                 "prefecture": { "type": "string" },
@@ -549,8 +549,6 @@
                 "agencyId": { "type": "number" },
                 "name": { "type": "string" },
                 "nameFurigana": { "type": "string" },
-                "lastUpdateAgent": { "type": "date" },
-                "lastUpdateTimestamp": { "type": "date" },
                 "clientUId": { "type": "string" },
                 "salesforceId": { "type": "string" },
                 "companyName": { "type": "string" },
@@ -558,7 +556,7 @@
                 "companySlogan": { "type": "string" },
                 "zipCode": { "type": "string" },
                 "address": { "type": "string" },
-                "estYear": { "type": "date" },
+                "estYear": { "type": "string", "format": "date-time" },
                 "numberOfEmployees": { "type": "number" },
                 "capital": { "type": "string" },
                 "privacy": { "type": "string" },
@@ -569,10 +567,10 @@
                 "phone": { "type": "string" },
                 "monthlyInvoiceDeadline": { "type": "number" },
                 "paymentMethod": { "type": "string" },
-                "monthlyPaymentDate": { "type": "date" },
+                "monthlyPaymentDate": { "type": "string", "format": "date-time" },
                 "paymentRemark": { "type": "string" },
                 "isDisabled": { "type": "boolean" },
-                "authorAgent": { "type": "string" },
+                "authorAgentId": { "type": "number" },
                 "lastUpdateAgentId": { "type": "number" }
             }
         },
@@ -589,7 +587,7 @@
                 "phone": { "type": "string" },
                 "salesAgent": { "type": "string" },
                 "isRetired": { "type": "boolean" },
-                "authorAgent": { "type": "string" },
+                "authorAgentId": { "type": "number" },
                 "lastUpdateAgentId": { "type": "number" }
             }
         }
