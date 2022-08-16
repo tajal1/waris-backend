@@ -13,9 +13,9 @@ module.exports = (sequelize, DataTypes) => {
     }
     PartnerAccountAgency.init(
         {
-            partnerAccountId: DataTypes.STRING,
-            agencyId: DataTypes.STRING,
-            lastUpdateAgentId: DataTypes.STRING,
+            partnerAccountId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER,
+            lastUpdateAgentId: DataTypes.INTEGER,
             lastUpdateTimestamp: DataTypes.STRING,
             partnerUID: DataTypes.STRING,
             dateOfRegistration: DataTypes.DATE

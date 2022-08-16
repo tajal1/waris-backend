@@ -1,8 +1,8 @@
 import { NodeServer } from 'lib-node-server';
 const nodeServer = NodeServer.server();
 
-// import authRouter from './api/auth/auth';
-// import authPrivateRouter from './api/auth/authPrivate';
+import authRouter from './api/auth/auth';
+import authPrivateRouter from './api/auth/authPrivate';
 import partnersRouter from './api/partners/partners';
 import partnerAccountsRouter from './api/partner-accounts/partner-accounts';
 import agenciesRouter from './api/agencies/agencies';
@@ -17,9 +17,9 @@ import agencyClientContactsRouter from './api/agency-client-contacts/agency-clie
 // import { authentication } from '../controller/auth/middleware/auth.middleware';
 // add new route
 
-// nodeServer.use(authRouter);
+nodeServer.use(authRouter);
 // nodeServer.use(authentication());
-// nodeServer.use(authPrivateRouter);
+nodeServer.use(authPrivateRouter);
 nodeServer.use(partnersRouter);
 nodeServer.use(partnerAccountsRouter);
 nodeServer.use(agenciesRouter);

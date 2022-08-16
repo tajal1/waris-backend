@@ -1,10 +1,10 @@
 import { Scope } from './types';
 import { responseConstant } from './../../constants/response.constant';
-import { throwError } from '../../../../private_modules/error/customErrorThrow.service';
+import { throwError, throwVerificationErrorMsg } from '../../../../private_modules/error/customErrorThrow.service';
 import BcryptService from '../../../../private_modules/bcrypt/bcrypt';
 import TokenService from '../../../../private_modules/tokens/tokens';
 import { Artifact } from '../../../../private_modules/tokens/artifact';
-// import RedisService from '../../../../private_modules/redis/redis';
+import AuthRedis from '../../../../private_modules/redis/auth-redis';
 import { REDIS_CONSTANTS } from '../../../../private_modules/redis/redis.constants';
 import { TOKEN_CONSTANTS } from '../../../../private_modules/tokens/token.constants';
 
@@ -14,16 +14,15 @@ const queryParser = require('../../queryParser/queryParser');
 export default class Auth {
     private tokenService: TokenService;
     private artifact: Artifact;
-    // private redisService: RedisService;
+    private AuthRedis: AuthRedis;
 
     constructor() {
         this.tokenService = new TokenService();
         this.artifact = new Artifact();
-        // this.redisService = new RedisService();
+        this.AuthRedis = new AuthRedis();
     }
 
     public async login(req: any) {
-        console.log('🚀 ~ file: auth.ts ~ line 26 ~ Auth ~ login ~ req', req);
         const { username, password } = req.body;
         const query = {
             where: { email: username },
@@ -60,25 +59,25 @@ export default class Auth {
             tokenId
         };
 
-        // await this.redisService.set(
-        //     username,
-        //     JSON.stringify(authTokenPayload),
-        //     REDIS_CONSTANTS.REDIS.MODE.EX,
-        //     REDIS_CONSTANTS.REDIS.MODE.REDIS_DURATION
-        // );
+        await this.AuthRedis.set(
+            username,
+            JSON.stringify(authTokenPayload),
+            REDIS_CONSTANTS.REDIS.MODE.EX,
+            REDIS_CONSTANTS.REDIS.MODE.REDIS_DURATION
+        );
 
         const refreshToken = !!req?.body?.rememberme && (await this.artifact.generateArtifact(64));
 
         if (refreshToken) {
-            // await this.redisService.setRedisMultiKey(
-            //     refreshToken,
-            //     `${partner.email}_refresh`,
-            //     TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN,
-            //     REDIS_CONSTANTS.REDIS.MODE.EX,
-            //     String(REDIS_CONSTANTS.REDIS.MODE.REDIS_DURATION),
-            //     tokenId,
-            //     partner.id
-            // );
+            await this.AuthRedis.setRedisMultiKey(
+                refreshToken,
+                `${partner.email}_refresh`,
+                TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN,
+                REDIS_CONSTANTS.REDIS.MODE.EX,
+                String(REDIS_CONSTANTS.REDIS.MODE.REDIS_DURATION),
+                tokenId,
+                partner.id
+            );
         }
 
         if (!token) {
@@ -115,24 +114,24 @@ export default class Auth {
         }
 
         const refreshTokenKey = `${partner.email}_refresh`;
-        // const refreshToken = JSON.parse(await this.redisService.getToken(refreshTokenKey));
+        const refreshToken = JSON.parse(await this.AuthRedis.getToken(refreshTokenKey));
 
-        // if (
-        //     refreshTokenKey !== `${partnerData?.email}_refresh` ||
-        //     partnerData.subject !== TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN
-        // ) {
-        //     const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-        //     throwVerificationErrorMsg(MESSAGE, CODE);
-        // }
+        if (
+            refreshTokenKey !== `${partnerData?.email}_refresh` ||
+            partnerData.subject !== TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN
+        ) {
+            const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
+            throwVerificationErrorMsg(MESSAGE, CODE);
+        }
 
         const tokenId = await this.tokenService.tokenIdGenerator();
 
-        // const authTokenPayload = {
-        //     email: partnerData.email,
-        //     type: TOKEN_CONSTANTS.SUBJECT.LOGIN,
-        //     userId: refreshToken.userId,
-        //     tokenId
-        // };
+        const authTokenPayload = {
+            email: partnerData.email,
+            type: TOKEN_CONSTANTS.SUBJECT.LOGIN,
+            userId: refreshToken.userId,
+            tokenId
+        };
 
         const token = await this.tokenService.getJWTToken({
             email: partnerData.email,
@@ -146,12 +145,12 @@ export default class Auth {
             throwError(MESSAGE, CODE);
         }
 
-        // await this.redisService.set(
-        //     partnerData.email,
-        //     JSON.stringify(authTokenPayload),
-        //     REDIS_CONSTANTS.REDIS.MODE.EX,
-        //     REDIS_CONSTANTS.REDIS.MODE.REDIS_DURATION
-        // );
+        await this.AuthRedis.set(
+            partnerData.email,
+            JSON.stringify(authTokenPayload),
+            REDIS_CONSTANTS.REDIS.MODE.EX,
+            REDIS_CONSTANTS.REDIS.MODE.REDIS_DURATION
+        );
 
         const response = {
             token,

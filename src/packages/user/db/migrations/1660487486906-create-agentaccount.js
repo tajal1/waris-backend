@@ -8,7 +8,7 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agentId: { type: Sequelize.STRING, isRequired: true },
+            agentId: { type: Sequelize.INTEGER, isRequired: true },
             password: { type: Sequelize.STRING, isRequired: true },
             isDisabled: { type: Sequelize.STRING, isRequired: true, defaultValue: false },
             createdAt: {

@@ -21,11 +21,9 @@ module.exports = (sequelize, DataTypes) => {
     }
     AgencyClient.init(
         {
-            agencyId: DataTypes.STRING,
+            agencyId: DataTypes.INTEGER,
             name: DataTypes.STRING,
             nameFurigana: DataTypes.STRING,
-            lastUpdateAgent: DataTypes.DATE,
-            lastUpdateTimestamp: DataTypes.DATE,
             clientUId: DataTypes.STRING,
             salesforceId: DataTypes.STRING,
             companyName: DataTypes.STRING,
@@ -47,7 +45,7 @@ module.exports = (sequelize, DataTypes) => {
             monthlyPaymentDate: DataTypes.DATE,
             paymentRemark: DataTypes.STRING,
             isDisabled: DataTypes.BOOLEAN,
-            authorAgent: DataTypes.STRING,
+            authorAgentId: DataTypes.INTEGER,
             lastUpdateAgentId: DataTypes.STRING
         },
         {

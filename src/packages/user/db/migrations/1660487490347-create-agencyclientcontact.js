@@ -8,7 +8,7 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyClientId: { type: Sequelize.STRING, isRequired: true },
+            agencyClientId: { type: Sequelize.INTEGER, isRequired: true },
             contactUId: { type: Sequelize.STRING, isRequired: true },
             firstName: { type: Sequelize.STRING, isRequired: true },
             lastName: { type: Sequelize.BOOLEAN, isRequired: true },
@@ -18,8 +18,8 @@ module.exports = {
             phone: { type: Sequelize.STRING, isRequired: true },
             salesAgent: { type: Sequelize.STRING, isRequired: true },
             isRetired: { type: Sequelize.BOOLEAN, isRequired: true },
-            authorAgent: { type: Sequelize.STRING, isRequired: true },
-            lastUpdateAgentId: { type: Sequelize.STRING, isRequired: true },
+            authorAgentId: { type: Sequelize.INTEGER, isRequired: true },
+            lastUpdateAgentId: { type: Sequelize.INTEGER, isRequired: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

@@ -14,7 +14,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     AgencyClientContact.init(
         {
-            agencyClientId: DataTypes.STRING,
+            agencyClientId: DataTypes.INTEGER,
             contactUId: DataTypes.STRING,
             firstName: DataTypes.STRING,
             lastName: DataTypes.BOOLEAN,
@@ -24,7 +24,7 @@ module.exports = (sequelize, DataTypes) => {
             phone: DataTypes.STRING,
             salesAgent: DataTypes.STRING,
             isRetired: DataTypes.BOOLEAN,
-            authorAgent: DataTypes.STRING,
+            authorAgentId: DataTypes.INTEGER,
             lastUpdateAgentId: DataTypes.STRING
         },
         {

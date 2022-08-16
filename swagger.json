@@ -9,6 +9,36 @@
     "host": "127.0.0.1:8000",
     "schemes": ["http"],
     "paths": {
+        "/api/auth/partner/login": {
+            "post": {
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Auth" } }]
+            }
+        },
+        "/api/auth/partner/me": {
+            "get": { "responses": {} }
+        },
+        "/api/auth/partner/token": {
+            "get": { "responses": {} }
+        },
+        "/api/auth/partner/verify-token": {
+            "get": { "responses": {} }
+        },
+        "/api/auth/agent/login": {
+            "post": {
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Auth" } }]
+            }
+        },
+        "/api/auth/agent/me": {
+            "get": { "responses": {} }
+        },
+        "/api/auth/agent/token": {
+            "get": { "responses": {} }
+        },
+        "/api/auth/agent/verify-token": {
+            "get": { "responses": {} }
+        },
         "/api/partners": {
             "post": {
                 "responses": {},
@@ -431,6 +461,14 @@
         "api_key": { "type": "apiKey", "name": "api_key", "in": "header" }
     },
     "definitions": {
+        "Auth": {
+            "type": "object",
+            "properties": {
+                "username": { "type": "string" },
+                "password": { "type": "string" },
+                "rememberme": { "type": "boolean" }
+            }
+        },
         "Partner": {
             "type": "object",
             "properties": {

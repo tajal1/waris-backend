@@ -8,9 +8,9 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerAccountId: { type: Sequelize.STRING, isRequired: true },
-            agencyId: { type: Sequelize.STRING, isRequired: true },
-            lastUpdateAgentId: { type: Sequelize.STRING, isRequired: false },
+            partnerAccountId: { type: Sequelize.INTEGER, isRequired: true },
+            agencyId: { type: Sequelize.INTEGER, isRequired: true },
+            lastUpdateAgentId: { type: Sequelize.INTEGER, isRequired: false },
             lastUpdateTimestamp: { type: Sequelize.STRING, isRequired: false },
             partnerUID: { type: Sequelize.STRING, isRequired: true },
             dateOfRegistration: { type: Sequelize.DATE, isRequired: true },

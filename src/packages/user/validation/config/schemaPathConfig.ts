@@ -1,3 +1,4 @@
+import { auth } from '../../routes/urls';
 import { partners } from '../../routes/urls';
 import { partnerAccounts } from '../../routes/urls';
 import { agencies } from '../../routes/urls';
@@ -44,9 +45,14 @@ import { patchAgencyClientValidator } from '../schemas/agencyClient/patchAgencyC
 import { postAgencyClientContactValidator } from '../schemas/agencyClientContact/postAgencyClientContact';
 import { putAgencyClientContactValidator } from '../schemas/agencyClientContact/putAgencyClientContact';
 import { patchAgencyClientContactValidator } from '../schemas/agencyClientContact/patchAgencyClientContact';
+import { postPartnerLoginValidator } from '../schemas/auth/postPartnerLogin';
+import { postAgentLoginValidator } from '../schemas/auth/postAgentLogin';
 //import-schema
 
 export const schemaConfig = {
+    [`POST_${auth.PARTNER_LOGIN}`]: postPartnerLoginValidator,
+    [`POST_${auth.AGENCY_LOGIN}`]: postAgentLoginValidator,
+
     [`POST_${partners.POST_PARTNER}`]: postPartnerValidator,
     [`PUT_${partners.PUT_PARTNER}`]: putPartnerValidator,
     [`PATCH_${partners.PATCH_PARTNER}`]: patchPartnerValidator,

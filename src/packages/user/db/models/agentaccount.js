@@ -13,11 +13,19 @@ module.exports = (sequelize, DataTypes) => {
     }
     AgentAccount.init(
         {
-            agentId: DataTypes.STRING,
+            agentId: DataTypes.INTEGER,
             password: DataTypes.STRING,
             isDisabled: DataTypes.STRING
         },
         {
+            defaultScope: {
+                attributes: {
+                    exclude: ['password']
+                }
+            },
+            scopes: {
+                withPassword: {}
+            },
             sequelize,
             modelName: 'AgentAccount'
         }
@@ -33,16 +41,16 @@ module.exports = (sequelize, DataTypes) => {
     };
     AgentAccount.createAgentAccount = (data) => {
         var model = {};
-        if (data.agentId) model.agentId = data.agentId;
+        if (data.agentId) model.agentId = +data.agentId;
         if (data.password) model.password = data.password;
-        if (data.isDisabled) model.isDisabled = data.isDisabled;
+        if ('isDisabled' in data) model.isDisabled = data.isDisabled;
 
         return AgentAccount.create(model);
     };
     AgentAccount.updateAgentAccount = (model, data) => {
-        if (data.agentId) model.agentId = data.agentId;
+        if (data.agentId) model.agentId = +data.agentId;
         if (data.password) model.password = data.password;
-        if (data.isDisabled) model.isDisabled = data.isDisabled;
+        if ('isDisabled' in data) model.isDisabled = data.isDisabled;
 
         return model.save();
     };

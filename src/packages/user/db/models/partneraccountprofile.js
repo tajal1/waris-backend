@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     PartnerAccountProfile.init(
         {
-            partnerAccountId: DataTypes.STRING,
+            partnerAccountId: DataTypes.INTEGER,
             firstName: DataTypes.STRING,
             lastName: DataTypes.STRING,
             firstNameFurigana: DataTypes.STRING,

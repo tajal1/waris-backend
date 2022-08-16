@@ -1,14 +1,22 @@
 export const auth = {
-    LOGIN: '/api/auth/login', // login
+    // Partners auth apis
+    PARTNER_LOGIN: '/api/auth/partner/login',
+    PARTNER_GET_ME: '/api/auth/partner/me',
+    PARTNER_TOKEN: '/api/auth/partner/token',
+    PARTNER_VERIFY_TOKEN: '/api/auth/partner/verify-token',
+
+    // Agency auth apis
+    AGENCY_LOGIN: '/api/auth/agent/login',
+    AGENCY_GET_ME: '/api/auth/agent/me',
+    AGENCY_TOKEN: '/api/auth/agent/token',
+    AGENCY_VERIFY_TOKEN: '/api/auth/agent/verify-token',
+
     LOGOUT: '/api/auth/logout',
-    REGISTER: '/api/auth/register', // register
-    TOKEN: '/api/auth/token', // token
-    VERIFY_TOKEN: '/api/auth/verify-token', // verify token
-    SET_PASSWORD: '/api/auth/set-password', // set password
-    RESEND_VERIFICATION: '/api/auth/resend-verification', // send verification
+    REGISTER: '/api/auth/register',
+    SET_PASSWORD: '/api/auth/set-password',
+    RESEND_VERIFICATION: '/api/auth/resend-verification',
     FORGOT_PASSWORD: '/api/auth/forgot-password',
     RESET_PASSWORD: '/api/auth/reset-password',
-    GET_ME: '/api/auth/me', // get user
     UPDATE_ME: '/api/auth/me'
 };
 export const partners = {

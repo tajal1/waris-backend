@@ -8,11 +8,9 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyId: { type: Sequelize.STRING, isRequired: true },
+            agencyId: { type: Sequelize.INTEGER, isRequired: true },
             name: { type: Sequelize.STRING, isRequired: true },
             nameFurigana: { type: Sequelize.STRING, isRequired: true },
-            lastUpdateAgent: { type: Sequelize.DATE, isRequired: true },
-            lastUpdateTimestamp: { type: Sequelize.DATE, isRequired: true },
             clientUId: { type: Sequelize.STRING, isRequired: true },
             salesforceId: { type: Sequelize.STRING, isRequired: true },
             companyName: { type: Sequelize.STRING, isRequired: true },
@@ -34,8 +32,8 @@ module.exports = {
             monthlyPaymentDate: { type: Sequelize.DATE, isRequired: true },
             paymentRemark: { type: Sequelize.STRING, isRequired: true },
             isDisabled: { type: Sequelize.BOOLEAN, isRequired: true },
-            authorAgent: { type: Sequelize.STRING, isRequired: true },
-            lastUpdateAgentId: { type: Sequelize.STRING, isRequired: true },
+            authorAgentId: { type: Sequelize.INTEGER, isRequired: true },
+            lastUpdateAgentId: { type: Sequelize.INTEGER, isRequired: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

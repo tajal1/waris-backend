@@ -8,7 +8,7 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerAccountId: { type: Sequelize.STRING, isRequired: true },
+            partnerAccountId: { type: Sequelize.INTEGER, isRequired: true },
             firstName: { type: Sequelize.STRING, isRequired: true },
             lastName: { type: Sequelize.STRING, isRequired: true },
             firstNameFurigana: { type: Sequelize.STRING, isRequired: true },

@@ -27,14 +27,15 @@ module.exports = (sequelize, DataTypes) => {
     };
     Agent.createAgent = (data) => {
         var model = {};
+
         if (data.email) model.email = data.email;
-        if (data.isEmailVerified) model.isEmailVerified = data.isEmailVerified;
+        if ('isEmailVerified' in data) model.isEmailVerified = data.isEmailVerified;
 
         return Agent.create(model);
     };
     Agent.updateAgent = (model, data) => {
         if (data.email) model.email = data.email;
-        if (data.isEmailVerified) model.isEmailVerified = data.isEmailVerified;
+        if ('isEmailVerified' in data) model.isEmailVerified = data.isEmailVerified;
 
         return model.save();
     };

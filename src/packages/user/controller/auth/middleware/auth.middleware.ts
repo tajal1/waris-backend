@@ -11,7 +11,6 @@ import TokenService from '../../../../../private_modules/tokens/tokens';
 export class AuthMiddleware {
     async use(req: express.Request, res: express.Response, next: NextFunction) {
         let token = `${req.headers.authorization}`;
-        console.log('🚀 ~ file: auth.middleware.ts ~ line 14 ~ AuthMiddleware ~ use ~ token', token);
 
         // if (
         //     (process.env.MASTER_ACCESS === 'YES' || process.env.MASTER_ACCESS === 'true') &&

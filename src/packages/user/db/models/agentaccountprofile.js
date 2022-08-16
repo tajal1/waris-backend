@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     AgentAccountProfile.init(
         {
-            agentAccountId: DataTypes.STRING,
+            agentAccountId: DataTypes.INTEGER,
             name: DataTypes.STRING,
             profileImageURL: DataTypes.STRING,
             salesforceId: DataTypes.STRING,

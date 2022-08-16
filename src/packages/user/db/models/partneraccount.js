@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     PartnerAccount.init(
         {
-            partnerId: DataTypes.STRING,
+            partnerId: DataTypes.INTEGER,
             password: DataTypes.STRING,
             lastLogin: DataTypes.STRING
         },
