@@ -6,17 +6,17 @@ import { validate } from '../../../validation/validationMiddleware';
 
 partnerAccountAgenciesRouter.post(
     partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY,
-    validate(),
+
     controller.createPartnerAccountAgency
 );
 partnerAccountAgenciesRouter.put(
     partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY,
-    validate(),
+
     controller.updatePartnerAccountAgency
 );
 partnerAccountAgenciesRouter.patch(
     partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY,
-    validate(),
+
     controller.patchPartnerAccountAgency
 );
 partnerAccountAgenciesRouter.get(

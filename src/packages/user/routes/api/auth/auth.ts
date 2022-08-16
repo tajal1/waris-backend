@@ -8,10 +8,10 @@ const agencyController = require('./../../../controller/auth/AgencyAuthControlle
 
 // TODO: remove apply of validator middleware, we  need to find a better approach to apply middleware
 // Partner API
-authRouter.post(auth.PARTNER_LOGIN, validate(), controller.login);
+authRouter.post(auth.PARTNER_LOGIN, controller.login);
 
 // Agency API
-authRouter.post(auth.AGENCY_LOGIN, validate(), agencyController.login);
+authRouter.post(auth.AGENCY_LOGIN, agencyController.login);
 
 authRouter.post(auth.REGISTER, controller.register);
 authRouter.post(auth.RESEND_VERIFICATION, controller.resendVerificationToken);

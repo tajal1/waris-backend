@@ -6,17 +6,17 @@ import { validate } from '../../../validation/validationMiddleware';
 const controller = require('../../../controller/partnerAccountProfile/PartnerAccountProfilesController');
 partnerAccountProfilesRouter.post(
     partnerAccountProfiles.POST_PARTNERACCOUNTPROFILE,
-    validate(),
+
     controller.createPartnerAccountProfile
 );
 partnerAccountProfilesRouter.put(
     partnerAccountProfiles.PUT_PARTNERACCOUNTPROFILE,
-    validate(),
+
     controller.updatePartnerAccountProfile
 );
 partnerAccountProfilesRouter.patch(
     partnerAccountProfiles.PATCH_PARTNERACCOUNTPROFILE,
-    validate(),
+
     controller.patchPartnerAccountProfile
 );
 partnerAccountProfilesRouter.get(
