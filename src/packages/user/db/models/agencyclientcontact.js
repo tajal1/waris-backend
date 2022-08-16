@@ -53,7 +53,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.phone) model.phone = data.phone;
         if (data.salesAgent) model.salesAgent = data.salesAgent;
         if (data.isRetired) model.isRetired = data.isRetired;
-        if (data.authorAgent) model.authorAgent = data.authorAgent;
+        if (data.authorAgentId) model.authorAgentId = data.authorAgentId;
         if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
 
         return AgencyClientContact.create(model);
@@ -69,7 +69,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.phone) model.phone = data.phone;
         if (data.salesAgent) model.salesAgent = data.salesAgent;
         if (data.isRetired) model.isRetired = data.isRetired;
-        if (data.authorAgent) model.authorAgent = data.authorAgent;
+        if (data.authorAgentId) model.authorAgentId = data.authorAgentId;
         if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
 
         return model.save();

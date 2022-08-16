@@ -90,7 +90,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.monthlyPaymentDate) model.monthlyPaymentDate = data.monthlyPaymentDate;
         if (data.paymentRemark) model.paymentRemark = data.paymentRemark;
         if (data.isDisabled) model.isDisabled = data.isDisabled;
-        if (data.authorAgent) model.authorAgent = data.authorAgent;
+        if (data.authorAgentId) model.authorAgentId = data.authorAgentId;
         if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
 
         return AgencyClient.create(model);
@@ -122,7 +122,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.monthlyPaymentDate) model.monthlyPaymentDate = data.monthlyPaymentDate;
         if (data.paymentRemark) model.paymentRemark = data.paymentRemark;
         if (data.isDisabled) model.isDisabled = data.isDisabled;
-        if (data.authorAgent) model.authorAgent = data.authorAgent;
+        if (data.authorAgentId) model.authorAgentId = data.authorAgentId;
         if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
 
         return model.save();
