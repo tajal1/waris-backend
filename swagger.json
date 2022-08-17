@@ -16,13 +16,13 @@
             }
         },
         "/api/auth/partner/me": {
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/auth/partner/token": {
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/auth/partner/verify-token": {
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/auth/agent/login": {
             "post": {
@@ -31,24 +31,26 @@
             }
         },
         "/api/auth/agent/me": {
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/auth/agent/token": {
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/auth/agent/verify-token": {
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/partners": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }]
             },
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/partners/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
@@ -56,27 +58,42 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/partners/{partnerId}/accounts": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccount" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "partnerId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "partnerId" }]
+            }
         },
         "/api/partners/{partnerId}/accounts/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" },
@@ -85,6 +102,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" },
@@ -93,6 +111,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" }
@@ -100,6 +119,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" }
@@ -109,13 +129,15 @@
         "/api/agencies": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }]
             },
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agencies/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
@@ -123,27 +145,42 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/agencies/{agencyId}/partner_accounts": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountAgency" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
         },
         "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" },
@@ -152,6 +189,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" },
@@ -160,6 +198,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" }
@@ -167,6 +206,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" }
@@ -176,16 +216,22 @@
         "/api/partner_accounts/{partnerAccountId}/profiles": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "partnerAccountId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }]
+            }
         },
         "/api/partner_accounts/{partnerAccountId}/profiles/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -194,6 +240,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -202,6 +249,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -209,6 +257,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -218,13 +267,15 @@
         "/api/agents": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }]
             },
-            "get": { "responses": {} }
+            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agents/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
@@ -232,27 +283,42 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/agents/{agentId}/accounts": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccount" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agentId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agentId" }]
+            }
         },
         "/api/agents/{agentId}/accounts/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" },
@@ -261,6 +327,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" },
@@ -269,6 +336,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" }
@@ -276,6 +344,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" }
@@ -285,16 +354,22 @@
         "/api/agencies/{agencyId}/agent_accounts": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountAgency" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
         },
         "/api/agencies/{agencyId}/agent_accounts/{agentAccountId}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" },
@@ -303,6 +378,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" },
@@ -311,6 +387,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" }
@@ -318,6 +395,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" }
@@ -327,16 +405,22 @@
         "/api/agent_accounts/{agentAccountId}/profiles": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfile" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agentAccountId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agentAccountId" }]
+            }
         },
         "/api/agent_accounts/{agentAccountId}/profiles/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" },
@@ -345,6 +429,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" },
@@ -353,6 +438,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
@@ -360,6 +446,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
@@ -369,16 +456,22 @@
         "/api/agencies/{agencyId}/clients": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClient" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
         },
         "/api/agencies/{agencyId}/clients/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -387,6 +480,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -395,6 +489,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -402,6 +497,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -411,16 +507,22 @@
         "/api/agency_clients/{agencyClientId}/contacts": {
             "post": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContact" } }
                 ]
             },
-            "get": { "responses": {}, "parameters": [{ "in": "path", "name": "agencyClientId" }] }
+            "get": {
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyClientId" }]
+            }
         },
         "/api/agency_clients/{agencyClientId}/contacts/{id}": {
             "put": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -429,6 +531,7 @@
             },
             "patch": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -437,6 +540,7 @@
             },
             "get": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
@@ -444,6 +548,7 @@
             },
             "delete": {
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
@@ -452,13 +557,12 @@
         }
     },
     "securityDefinitions": {
-        "petstore_auth": {
-            "type": "oauth2",
-            "authorizationUrl": "http://petstore.swagger.io/oauth/dialog",
-            "flow": "implicit",
-            "scopes": { "write:pets": "modify pets in your account", "read:pets": "read your pets" }
-        },
-        "api_key": { "type": "apiKey", "name": "api_key", "in": "header" }
+        "bearerAuth": {
+            "name": "Authorization",
+            "in": "header",
+            "type": "apiKey",
+            "description": "JWT Authorization header"
+        }
     },
     "definitions": {
         "Auth": {
