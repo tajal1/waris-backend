@@ -14,19 +14,26 @@ import agentAccountAgenciesRouter from './api/agent-account-agencies/agent-accou
 import agentAccountProfilesRouter from './api/agent-account-profiles/agent-account-profiles';
 import agencyClientsRouter from './api/agency-clients/agency-clients';
 import agencyClientContactsRouter from './api/agency-client-contacts/agency-client-contacts';
-// import { authentication } from '../controller/auth/middleware/auth.middleware';
+import { authenticate } from '../controller/auth/middleware/auth.middleware';
 // add new route
 
-nodeServer.use(authRouter);
-// nodeServer.use(authentication());
-nodeServer.use(authPrivateRouter);
+// temporarily public
 nodeServer.use(partnersRouter);
 nodeServer.use(partnerAccountsRouter);
+nodeServer.use(agentsRouter);
+nodeServer.use(agentAccountsRouter);
+
+// public routes
+nodeServer.use(authRouter);
+
+// auth middlewares
+nodeServer.use(authenticate);
+
+// private routes
+nodeServer.use(authPrivateRouter);
 nodeServer.use(agenciesRouter);
 nodeServer.use(partnerAccountAgenciesRouter);
 nodeServer.use(partnerAccountProfilesRouter);
-nodeServer.use(agentsRouter);
-nodeServer.use(agentAccountsRouter);
 nodeServer.use(agentAccountAgenciesRouter);
 nodeServer.use(agentAccountProfilesRouter);
 nodeServer.use(agencyClientsRouter);

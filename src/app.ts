@@ -1,4 +1,4 @@
-import { SERVICES } from './microservices_config/config';
+import { USE_CONFIGURED_SERVICE_PACKAGE_ROUTES } from './microservices_config/config';
 import { APP_CONFIG } from './config/app.config';
 import { NodeServer, FrameWorks } from 'lib-node-server';
 import * as swaggerUi from 'swagger-ui-express';
@@ -15,5 +15,6 @@ nodeServer.use(bodyParser.json());
 nodeServer.use(cors());
 
 // run microservices
-SERVICES;
+USE_CONFIGURED_SERVICE_PACKAGE_ROUTES();
+
 nodeServer.use('/api/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));

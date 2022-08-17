@@ -3,7 +3,7 @@ import { NextFunction } from 'express';
 import { auth } from '../../../routes/urls';
 import { throwVerificationErrorMsg } from '../../../../../private_modules/error/customErrorThrow.service';
 import { ErrorHttpResponse } from '../../../../../private_modules/error/errorHttpResponse.service';
-// import RedisService from '../../../../../private_modules/redis/redis';
+import AuthRedis from '../../../../../private_modules/redis/auth-redis';
 import { responseConstant } from '../../../constants/response.constant';
 import { TOKEN_CONSTANTS } from '../../../../../private_modules/tokens/token.constants';
 import TokenService from '../../../../../private_modules/tokens/tokens';
@@ -48,88 +48,87 @@ export class AuthMiddleware {
                     });
                 } else {
                     // TODO : refactor when use use multiple subject of token
-                    // const tokenInfo = await new RedisService().getToken(decoded.email);
+                    const tokenInfo = await new AuthRedis().getToken(decoded.email);
 
-                    // if (!tokenInfo || JSON.parse(tokenInfo).tokenId !== decoded.tokenId) {
-                    //     const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                    //     const errors = throwVerificationErrorMsg(MESSAGE, CODE);
-                    //     return res.status(401).send({
-                    //         success: false,
-                    //         message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
-                    //         code: responseConstant.AUTH.TOKEN.ERROR.CODE,
-                    //         errors: new ErrorHttpResponse(errors).generate()
-                    //     });
-                    // } else {
-                    //     req.headers.token = decoded;
-                    //     return next();
-                    // }
-
-                    req.headers.token = decoded;
-                    return next();
+                    if (!tokenInfo || JSON.parse(tokenInfo).tokenId !== decoded.tokenId) {
+                        const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
+                        const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                        return res.status(401).send({
+                            success: false,
+                            message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
+                            code: responseConstant.AUTH.TOKEN.ERROR.CODE,
+                            errors: new ErrorHttpResponse(errors).generate()
+                        });
+                    } else {
+                        req.headers.token = decoded;
+                        return next();
+                    }
                 }
             } else {
                 token = token.replace('Bearer ', '');
-                // const redisInfo = await new RedisService().getToken(token);
-                // if (redisInfo) {
-                //     const decoded = JSON.parse(redisInfo);
-                //     if (decoded.subject !== TOKEN_CONSTANTS.SUBJECT.LOGIN) {
-                //         const addDecodedToken = (): void => {
-                //             req.headers.token = decoded;
-                //             return next();
-                //         };
-                //         switch (true) {
-                //             case req.url === auth.VERIFY_TOKEN: {
-                //                 addDecodedToken();
-                //                 break;
-                //             }
-                //             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN && req.url === auth.TOKEN: {
-                //                 addDecodedToken();
-                //                 break;
-                //             }
-                //             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.FORGOT_PASSWORD &&
-                //                 req.url === auth.RESET_PASSWORD: {
-                //                 addDecodedToken();
-                //                 break;
-                //             }
-                //             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.REGISTER_REQUEST &&
-                //                 req.url === auth.SET_PASSWORD: {
-                //                 addDecodedToken();
-                //                 break;
-                //             }
-                //             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.EMPLOYEE_REQUEST &&
-                //                 req.url === auth.SET_PASSWORD: {
-                //                 addDecodedToken();
-                //                 break;
-                //             }
-                //             default: {
-                //                 const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                //                 const errors = throwVerificationErrorMsg(MESSAGE, CODE);
-                //                 res.status(401).send({
-                //                     success: false,
-                //                     message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
-                //                     code: responseConstant.AUTH.TOKEN.ERROR.CODE,
-                //                     errors: new ErrorHttpResponse(errors).generate()
-                //                 });
-                //                 break;
-                //             }
-                //         }
-                //     }
-                // } else {
-                //     const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                //     const errors = throwVerificationErrorMsg(MESSAGE, CODE);
-                //     res.status(401).send({
-                //         success: false,
-                //         message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
-                //         code: responseConstant.AUTH.TOKEN.ERROR.CODE,
-                //         errors: new ErrorHttpResponse(errors).generate()
-                //     });
-                // }
-                const decoded = JSON.parse(token);
-                req.headers.token = decoded;
-                return next();
+                const redisInfo = await new AuthRedis().getToken(token);
+
+                if (redisInfo) {
+                    const decoded = JSON.parse(redisInfo);
+
+                    if (decoded.subject !== TOKEN_CONSTANTS.SUBJECT.LOGIN) {
+                        const addDecodedToken = (): void => {
+                            req.headers.token = decoded;
+                            return next();
+                        };
+                        switch (true) {
+                            case req.url === auth.PARTNER_VERIFY_TOKEN || req.url === auth.AGENCY_VERIFY_TOKEN: {
+                                addDecodedToken();
+                                break;
+                            }
+                            case (decoded.subject === TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN &&
+                                req.url === auth.PARTNER_TOKEN) ||
+                                (decoded.subject === TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN &&
+                                    req.url === auth.AGENCY_TOKEN): {
+                                addDecodedToken();
+                                break;
+                            }
+                            case decoded.subject === TOKEN_CONSTANTS.SUBJECT.FORGOT_PASSWORD &&
+                                req.url === auth.RESET_PASSWORD: {
+                                addDecodedToken();
+                                break;
+                            }
+                            case decoded.subject === TOKEN_CONSTANTS.SUBJECT.REGISTER_REQUEST &&
+                                req.url === auth.SET_PASSWORD: {
+                                addDecodedToken();
+                                break;
+                            }
+                            case decoded.subject === TOKEN_CONSTANTS.SUBJECT.EMPLOYEE_REQUEST &&
+                                req.url === auth.SET_PASSWORD: {
+                                addDecodedToken();
+                                break;
+                            }
+                            default: {
+                                const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
+                                const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                                res.status(401).send({
+                                    success: false,
+                                    message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
+                                    code: responseConstant.AUTH.TOKEN.ERROR.CODE,
+                                    errors: new ErrorHttpResponse(errors).generate()
+                                });
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
+                    const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                    res.status(401).send({
+                        success: false,
+                        message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
+                        code: responseConstant.AUTH.TOKEN.ERROR.CODE,
+                        errors: new ErrorHttpResponse(errors).generate()
+                    });
+                }
             }
         }
     }
 }
 
-export const authentication = () => new AuthMiddleware().use;
+export const authenticate = new AuthMiddleware().use;

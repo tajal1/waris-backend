@@ -1,8 +1,7 @@
 import { agencies } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
-import { validate } from '../../../validation/validationMiddleware';
 
-const agenciesRouter: IRouter = NodeServer.server().getRouter();
+const agenciesRouter: IRouter = NodeServer.server().router();
 const controller = require('../../../controller/agency/AgenciesController');
 agenciesRouter.post(agencies.POST_AGENCY, controller.createAgency);
 agenciesRouter.put(agencies.PUT_AGENCY, controller.updateAgency);

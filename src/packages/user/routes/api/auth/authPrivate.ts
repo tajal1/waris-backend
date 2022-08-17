@@ -1,7 +1,7 @@
 import { auth } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 
-const authPrivateRouter: IRouter = NodeServer.server().getRouter();
+const authPrivateRouter: IRouter = NodeServer.server().router();
 const controller = require('./../../../controller/auth/AuthController');
 const agencyController = require('./../../../controller/auth/AgencyAuthController');
 

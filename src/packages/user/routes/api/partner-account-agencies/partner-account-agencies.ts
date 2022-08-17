@@ -1,8 +1,7 @@
 import { partnerAccountAgencies } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
-const partnerAccountAgenciesRouter: IRouter = NodeServer.server().getRouter();
+const partnerAccountAgenciesRouter: IRouter = NodeServer.server().router();
 const controller = require('../../../controller/partnerAccountAgency/PartnerAccountAgenciesController');
-import { validate } from '../../../validation/validationMiddleware';
 
 partnerAccountAgenciesRouter.post(
     partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY,

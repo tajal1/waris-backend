@@ -1,8 +1,7 @@
 import { partnerAccounts } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
-const partnerAccountsRouter: IRouter = NodeServer.server().getRouter();
+const partnerAccountsRouter: IRouter = NodeServer.server().router();
 const controller = require('../../../controller/partnerAccount/PartnerAccountsController');
-import { validate } from '../../../validation/validationMiddleware';
 
 partnerAccountsRouter.post(partnerAccounts.POST_PARTNERACCOUNT, controller.createPartnerAccount);
 partnerAccountsRouter.put(partnerAccounts.PUT_PARTNERACCOUNT, controller.updatePartnerAccount);

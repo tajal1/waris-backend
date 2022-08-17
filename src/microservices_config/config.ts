@@ -5,11 +5,11 @@ const initServices = [
     }
 ];
 
-const runningServices = () => {
+const importServicesPackagesRoutes = () => {
     initServices.forEach((services: any) => {
         const routePath = services.routePath;
         import(routePath);
     });
 };
 
-export const SERVICES = runningServices();
+export const USE_CONFIGURED_SERVICE_PACKAGE_ROUTES = importServicesPackagesRoutes;

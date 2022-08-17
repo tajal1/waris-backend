@@ -1,11 +1,8 @@
-import { Response } from 'express';
-import { AuthMiddleware } from './middleware/auth.middleware';
 import { throwVerificationErrorMsg } from '../../../../private_modules/error/customErrorThrow.service';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
 import { ErrorResponseTypes } from '../../../../private_modules/error/errorResponseTypes';
 import { responseConstant } from '../../constants/response.constant';
 import Auth from '../../model/auth/auth';
-import TokenService from '../../../../private_modules/tokens/tokens';
 
 export const login = async (req: any, res: any) => {
     new Auth()
@@ -35,7 +32,6 @@ export const logout = async (req: any, res: any) => {};
 export const register = async (req: any, res: any) => {};
 
 export const token = async (req: any, res: any) => {
-    req = await authMiddleware(req, res);
     const decodeToken = req?.headers?.token;
 
     new Auth()
@@ -59,8 +55,6 @@ export const token = async (req: any, res: any) => {
 };
 
 export const verifyToken = async (req: any, res: any) => {
-    req = await authMiddleware(req, res);
-
     const isValid: any = await new Auth().verifyToken(req);
 
     if (isValid) {
@@ -92,7 +86,6 @@ export const forgetPassword = async (req: any, res: any) => {};
 export const resetPassword = async (req: any, res: any) => {};
 
 export const getMe = async (req: any, res: any) => {
-    req = await authMiddleware(req, res);
     const { email } = req?.headers?.token;
 
     new Auth()
@@ -113,41 +106,6 @@ export const getMe = async (req: any, res: any) => {
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
-};
-
-const authMiddleware = async (req: any, res: any) => {
-    let token = `${req.headers.authorization}`;
-    token = token.replace('Bearer ', '');
-
-    if (await new TokenService().verifyToken(token)) {
-        const decoded: any = await new TokenService().decodeToken(token);
-
-        if (decoded === null) {
-            const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-            const errors = throwVerificationErrorMsg(MESSAGE, CODE);
-
-            return res.status(401).send({
-                success: false,
-                message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
-                code: responseConstant.AUTH.TOKEN.ERROR.CODE,
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        }
-
-        req.headers.token = decoded;
-    } else {
-        const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-        const errors = throwVerificationErrorMsg(MESSAGE, CODE);
-
-        return res.status(401).send({
-            success: false,
-            message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
-            code: responseConstant.AUTH.TOKEN.ERROR.CODE,
-            errors: new ErrorHttpResponse(errors).generate()
-        });
-    }
-
-    return req;
 };
 
 export const updateMe = async (req: any, res: any) => {};
