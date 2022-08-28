@@ -7,7 +7,7 @@
         "lint": "eslint \"src/**/*.{js,ts}\" --fix",
         "build": "rimraf ./dist && tsc",
         "start": "npm run build && node dist/src/app",
-        "dev": "nodemon --watch --poll '**/*.ts' --exec 'ts-node' dist/app.js",
+        "dev": "nodemon --watch '**/*.ts' --exec 'ts-node' src/app.ts",
         "watch": "npm run build && npm run dev",
         "migrate": "cd src/packages/user/db && npx sequelize db:migrate",
         "migrate:prod": "cd src/packages/user/db && NODE_ENV=production npm run migrate"
