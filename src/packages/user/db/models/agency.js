@@ -3,19 +3,46 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class Agency extends Model {
         static associate(models) {
-            Agency.hasMany(models.PartnerAccountAgency, {
-                as: 'partnerAccountAgencies',
-                referenceKey: 'id',
-                foreignKey: 'agencyId',
-                onUpdate: 'true',
-                onDelete: 'true'
-            });
             Agency.hasMany(models.AgentAccountAgency, {
                 as: 'agentAccountAgencies',
-                referenceKey: 'id',
-                foreignKey: 'agencyId',
-                onUpdate: 'true',
-                onDelete: 'true'
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.AgencyClient, { as: 'agencyClients', sourceKey: 'id', foreignKey: 'agencyId' });
+            Agency.hasMany(models.PartnerAccountResumeAgency, {
+                as: 'partnerAccountResumeAgencies',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.PartnerAccountAgency, {
+                as: 'partnerAccountAgencies',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.PartnerAccountAgencyDetailedProfile, {
+                as: 'partnerAccountAgencyDetailedProfiles',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.PartnerAccountProfileAgency, {
+                as: 'partnerAccountProfileAgencies',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.AgencyRolePermission, {
+                as: 'agencyRolePermissions',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.AgencyProfessionalSkill, {
+                as: 'agencyProfessionalSkills',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
+            });
+            Agency.hasMany(models.AgencySkillLevel, {
+                as: 'agencySkillLevels',
+                sourceKey: 'id',
+                foreignKey: 'agencyId'
             });
         }
     }
@@ -38,7 +65,7 @@ module.exports = (sequelize, DataTypes) => {
         return Agency.findAndCountAll(query);
     };
     Agency.createAgency = (data) => {
-        var model = {};
+        const model = {};
         if (data.domain) model.domain = data.domain;
 
         return Agency.create(model);

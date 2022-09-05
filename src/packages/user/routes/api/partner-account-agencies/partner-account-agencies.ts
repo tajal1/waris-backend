@@ -2,20 +2,16 @@ import { partnerAccountAgencies } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 const partnerAccountAgenciesRouter: IRouter = NodeServer.server().router();
 const controller = require('../../../controller/partnerAccountAgency/PartnerAccountAgenciesController');
-
 partnerAccountAgenciesRouter.post(
     partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY,
-
     controller.createPartnerAccountAgency
 );
 partnerAccountAgenciesRouter.put(
     partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY,
-
     controller.updatePartnerAccountAgency
 );
 partnerAccountAgenciesRouter.patch(
     partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY,
-
     controller.patchPartnerAccountAgency
 );
 partnerAccountAgenciesRouter.get(

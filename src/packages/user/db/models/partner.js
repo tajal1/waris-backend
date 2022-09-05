@@ -5,7 +5,7 @@ module.exports = (sequelize, DataTypes) => {
         static associate(models) {
             Partner.hasMany(models.PartnerAccount, {
                 as: 'partnerAccounts',
-                referenceKey: 'id',
+                sourceKey: 'id',
                 foreignKey: 'partnerId'
             });
         }
@@ -13,9 +13,9 @@ module.exports = (sequelize, DataTypes) => {
     Partner.init(
         {
             email: DataTypes.STRING,
-            isEmailVerified: DataTypes.STRING,
-            isAgreedTerms: DataTypes.STRING,
-            isAgreedPDSTerms: DataTypes.STRING
+            isEmailVerified: DataTypes.BOOLEAN,
+            isAgreedTerms: DataTypes.BOOLEAN,
+            isAgreedPDSTerms: DataTypes.BOOLEAN
         },
         {
             sequelize,
@@ -32,19 +32,19 @@ module.exports = (sequelize, DataTypes) => {
         return Partner.findAndCountAll(query);
     };
     Partner.createPartner = (data) => {
-        var model = {};
+        const model = {};
         if (data.email) model.email = data.email;
-        if (data.isEmailVerified) model.isEmailVerified = data.isEmailVerified;
-        if (data.isAgreedTerms) model.isAgreedTerms = data.isAgreedTerms;
-        if (data.isAgreedPDSTerms) model.isAgreedPDSTerms = data.isAgreedPDSTerms;
+        if ('isEmailVerified' in data) model.isEmailVerified = data.isEmailVerified;
+        if ('isAgreedTerms' in data) model.isAgreedTerms = data.isAgreedTerms;
+        if ('isAgreedPDSTerms' in data) model.isAgreedPDSTerms = data.isAgreedPDSTerms;
 
         return Partner.create(model);
     };
     Partner.updatePartner = (model, data) => {
         if (data.email) model.email = data.email;
-        if (data.isEmailVerified) model.isEmailVerified = data.isEmailVerified;
-        if (data.isAgreedTerms) model.isAgreedTerms = data.isAgreedTerms;
-        if (data.isAgreedPDSTerms) model.isAgreedPDSTerms = data.isAgreedPDSTerms;
+        if ('isEmailVerified' in data) model.isEmailVerified = data.isEmailVerified;
+        if ('isAgreedTerms' in data) model.isAgreedTerms = data.isAgreedTerms;
+        if ('isAgreedPDSTerms' in data) model.isAgreedPDSTerms = data.isAgreedPDSTerms;
 
         return model.save();
     };

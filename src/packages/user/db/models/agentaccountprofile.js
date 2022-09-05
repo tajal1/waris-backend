@@ -4,9 +4,17 @@ module.exports = (sequelize, DataTypes) => {
     class AgentAccountProfile extends Model {
         static associate(models) {
             AgentAccountProfile.belongsTo(models.AgentAccount, {
-                as: 'agentAccount',
-                referenceKey: 'id',
-                foreignKey: 'agentAccountId'
+                as: 'agentAccount'
+            });
+            AgentAccountProfile.hasMany(models.AgentAccountProfileSharing, {
+                as: 'agentAccountProfileSharings',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountProfileId'
+            });
+            AgentAccountProfile.hasMany(models.AgentAccountProfileSharing, {
+                as: 'sharedAgentAccountProfiles',
+                sourceKey: 'id',
+                foreignKey: 'sharedAgentAccountProfileId'
             });
         }
     }
@@ -16,7 +24,7 @@ module.exports = (sequelize, DataTypes) => {
             name: DataTypes.STRING,
             profileImageURL: DataTypes.STRING,
             salesforceId: DataTypes.STRING,
-            agentUId: DataTypes.STRING
+            agentUID: DataTypes.STRING
         },
         {
             sequelize,
@@ -33,21 +41,21 @@ module.exports = (sequelize, DataTypes) => {
         return AgentAccountProfile.findAndCountAll(query);
     };
     AgentAccountProfile.createAgentAccountProfile = (data) => {
-        var model = {};
-        if (data.agentAccountId) model.agentAccountId = data.agentAccountId;
+        const model = {};
+        if (data.agentAccountId) model.agentAccountId = +data.agentAccountId;
         if (data.name) model.name = data.name;
         if (data.profileImageURL) model.profileImageURL = data.profileImageURL;
         if (data.salesforceId) model.salesforceId = data.salesforceId;
-        if (data.agentUId) model.agentUId = data.agentUId;
+        if (data.agentUID) model.agentUID = data.agentUID;
 
         return AgentAccountProfile.create(model);
     };
     AgentAccountProfile.updateAgentAccountProfile = (model, data) => {
-        if (data.agentAccountId) model.agentAccountId = data.agentAccountId;
+        if (data.agentAccountId) model.agentAccountId = +data.agentAccountId;
         if (data.name) model.name = data.name;
         if (data.profileImageURL) model.profileImageURL = data.profileImageURL;
         if (data.salesforceId) model.salesforceId = data.salesforceId;
-        if (data.agentUId) model.agentUId = data.agentUId;
+        if (data.agentUID) model.agentUID = data.agentUID;
 
         return model.save();
     };

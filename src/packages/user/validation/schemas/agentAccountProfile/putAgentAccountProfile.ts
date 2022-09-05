@@ -44,7 +44,7 @@ export const putAgentAccountProfileValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                agentUId: Yup.string()
+                agentUID: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })

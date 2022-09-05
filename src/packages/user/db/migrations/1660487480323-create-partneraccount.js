@@ -8,9 +8,16 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerId: { type: Sequelize.INTEGER, isRequired: true },
+            partnerId: {
+                type: Sequelize.INTEGER,
+                isRequired: true,
+                references: {
+                    model: 'Partners',
+                    key: 'id'
+                }
+            },
             password: { type: Sequelize.STRING, isRequired: true },
-            lastLogin: { type: Sequelize.STRING, isRequired: false },
+            lastLogin: { type: Sequelize.BIGINT, isRequired: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

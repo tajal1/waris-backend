@@ -4,21 +4,25 @@ module.exports = (sequelize, DataTypes) => {
     class PartnerAccountAgency extends Model {
         static associate(models) {
             PartnerAccountAgency.belongsTo(models.PartnerAccount, {
-                as: 'partnerAccount',
-                referenceKey: 'id',
-                foreignKey: 'partnerAccountId'
+                as: 'partnerAccount'
             });
-            PartnerAccountAgency.belongsTo(models.Agency, { as: 'agency', referenceKey: 'id', foreignKey: 'agencyId' });
+            PartnerAccountAgency.belongsTo(models.Agency, { as: 'agency' });
+            PartnerAccountAgency.hasMany(models.PartnerAccountAgencyAgentAccountAgencyMemo, {
+                as: 'partnerAccountAgencyAgentAccountAgencyMemos',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountAgencyId'
+            });
         }
     }
     PartnerAccountAgency.init(
         {
             partnerAccountId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
-            lastUpdateAgentId: DataTypes.INTEGER,
-            lastUpdateTimestamp: DataTypes.STRING,
             partnerUID: DataTypes.STRING,
-            dateOfRegistration: DataTypes.DATE
+            dateOfRegistration: DataTypes.DATE,
+            isFavorite: DataTypes.BOOLEAN,
+            lastUpdateAgentAccountAgencyId: DataTypes.INTEGER,
+            lastUpdateTimestamp: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -35,23 +39,27 @@ module.exports = (sequelize, DataTypes) => {
         return PartnerAccountAgency.findAndCountAll(query);
     };
     PartnerAccountAgency.createPartnerAccountAgency = (data) => {
-        var model = {};
-        if (data.partnerAccountId) model.partnerAccountId = data.partnerAccountId;
-        if (data.agencyId) model.agencyId = data.agencyId;
-        if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
-        if (data.lastUpdateTimestamp) model.lastUpdateTimestamp = data.lastUpdateTimestamp;
+        const model = {};
+        if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.partnerUID) model.partnerUID = data.partnerUID;
         if (data.dateOfRegistration) model.dateOfRegistration = data.dateOfRegistration;
+        if (data.isFavorite) model.isFavorite = data.isFavorite;
+        if (data.lastUpdateAgentAccountAgencyId)
+            model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
+        if (data.lastUpdateTimestamp) model.lastUpdateTimestamp = +data.lastUpdateTimestamp;
 
         return PartnerAccountAgency.create(model);
     };
     PartnerAccountAgency.updatePartnerAccountAgency = (model, data) => {
-        if (data.partnerAccountId) model.partnerAccountId = data.partnerAccountId;
-        if (data.agencyId) model.agencyId = data.agencyId;
-        if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
-        if (data.lastUpdateTimestamp) model.lastUpdateTimestamp = data.lastUpdateTimestamp;
+        if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.partnerUID) model.partnerUID = data.partnerUID;
         if (data.dateOfRegistration) model.dateOfRegistration = data.dateOfRegistration;
+        if (data.isFavorite) model.isFavorite = data.isFavorite;
+        if (data.lastUpdateAgentAccountAgencyId)
+            model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
+        if (data.lastUpdateTimestamp) model.lastUpdateTimestamp = +data.lastUpdateTimestamp;
 
         return model.save();
     };

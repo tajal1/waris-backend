@@ -3,15 +3,35 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class PartnerAccount extends Model {
         static associate(models) {
-            PartnerAccount.belongsTo(models.Partner, { as: 'partner', referenceKey: 'id', foreignKey: 'partnerId' });
+            PartnerAccount.belongsTo(models.Partner, { as: 'partner' });
+            PartnerAccount.hasMany(models.PartnerAccountRole, {
+                as: 'partnerAccountRoles',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountId'
+            });
             PartnerAccount.hasMany(models.PartnerAccountAgency, {
                 as: 'partnerAccountAgencies',
-                referenceKey: 'id',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountId'
+            });
+            PartnerAccount.hasMany(models.PartnerAccountJobFavorite, {
+                as: 'partnerAccountJobFavorites',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountId'
+            });
+            PartnerAccount.hasMany(models.PartnerAccountJobRecommendation, {
+                as: 'partnerAccountJobRecommendations',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountId'
+            });
+            PartnerAccount.hasMany(models.PartnerAccountAgencyDetailedProfile, {
+                as: 'partnerAccountAgencyDetailedProfiles',
+                sourceKey: 'id',
                 foreignKey: 'partnerAccountId'
             });
             PartnerAccount.hasMany(models.PartnerAccountProfile, {
                 as: 'partnerAccountProfiles',
-                referenceKey: 'id',
+                sourceKey: 'id',
                 foreignKey: 'partnerAccountId'
             });
         }
@@ -20,7 +40,7 @@ module.exports = (sequelize, DataTypes) => {
         {
             partnerId: DataTypes.INTEGER,
             password: DataTypes.STRING,
-            lastLogin: DataTypes.STRING
+            lastLogin: DataTypes.BIGINT
         },
         {
             defaultScope: {
@@ -45,17 +65,17 @@ module.exports = (sequelize, DataTypes) => {
         return PartnerAccount.findAndCountAll(query);
     };
     PartnerAccount.createPartnerAccount = (data) => {
-        var model = {};
-        if (data.partnerId) model.partnerId = data.partnerId;
+        const model = {};
+        if (data.partnerId) model.partnerId = +data.partnerId;
         if (data.password) model.password = data.password;
-        if (data.lastLogin) model.lastLogin = data.lastLogin;
+        if (data.lastLogin) model.lastLogin = +data.lastLogin;
 
         return PartnerAccount.create(model);
     };
     PartnerAccount.updatePartnerAccount = (model, data) => {
-        if (data.partnerId) model.partnerId = data.partnerId;
+        if (data.partnerId) model.partnerId = +data.partnerId;
         if (data.password) model.password = data.password;
-        if (data.lastLogin) model.lastLogin = data.lastLogin;
+        if (data.lastLogin) model.lastLogin = +data.lastLogin;
 
         return model.save();
     };

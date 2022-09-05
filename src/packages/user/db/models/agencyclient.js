@@ -3,19 +3,16 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class AgencyClient extends Model {
         static associate(models) {
-            AgencyClient.belongsTo(models.Agency, {
-                as: 'agency',
-                referenceKey: 'id',
-                foreignKey: 'agencyId',
-                onUpdate: 'true',
-                onDelete: 'true'
-            });
+            AgencyClient.belongsTo(models.Agency, { as: 'agency' });
             AgencyClient.hasMany(models.AgencyClientContact, {
-                as: 'agencyClientContact',
-                referenceKey: 'agencyId',
-                foreignKey: 'id',
-                onUpdate: 'true',
-                onDelete: 'true'
+                as: 'agencyClientContacts',
+                sourceKey: 'id',
+                foreignKey: 'agencyClientId'
+            });
+            AgencyClient.hasMany(models.AgencyClientMemo, {
+                as: 'agencyClientMemos',
+                sourceKey: 'id',
+                foreignKey: 'agencyClientId'
             });
         }
     }
@@ -32,21 +29,23 @@ module.exports = (sequelize, DataTypes) => {
             zipCode: DataTypes.STRING,
             address: DataTypes.STRING,
             estYear: DataTypes.DATE,
-            numberOfEmployees: DataTypes.STRING,
+            numberOfEmployees: DataTypes.INTEGER,
             capital: DataTypes.STRING,
             privacy: DataTypes.STRING,
-            lastYearSales: DataTypes.STRING,
+            lastYearSales: DataTypes.INTEGER,
             industryMajor: DataTypes.STRING,
             industryMinor: DataTypes.STRING,
             corporatePhase: DataTypes.STRING,
             phone: DataTypes.STRING,
-            monthlyInvoiceDeadline: DataTypes.STRING,
+            monthlyInvoiceDeadline: DataTypes.INTEGER,
             paymentMethod: DataTypes.STRING,
-            monthlyPaymentDate: DataTypes.DATE,
+            monthlyPaymentDate: DataTypes.INTEGER,
             paymentRemark: DataTypes.STRING,
             isDisabled: DataTypes.BOOLEAN,
-            authorAgentId: DataTypes.INTEGER,
-            lastUpdateAgentId: DataTypes.STRING
+            createdAt: DataTypes.DATE,
+            authorAgentAccountAgencyId: DataTypes.INTEGER,
+            updatedAt: DataTypes.DATE,
+            lastUpdateAgentAccountAgencyId: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -63,12 +62,10 @@ module.exports = (sequelize, DataTypes) => {
         return AgencyClient.findAndCountAll(query);
     };
     AgencyClient.createAgencyClient = (data) => {
-        var model = {};
-        if (data.agencyId) model.agencyId = data.agencyId;
+        const model = {};
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.name) model.name = data.name;
         if (data.nameFurigana) model.nameFurigana = data.nameFurigana;
-        if (data.lastUpdateAgent) model.lastUpdateAgent = data.lastUpdateAgent;
-        if (data.lastUpdateTimestamp) model.lastUpdateTimestamp = data.lastUpdateTimestamp;
         if (data.clientUId) model.clientUId = data.clientUId;
         if (data.salesforceId) model.salesforceId = data.salesforceId;
         if (data.companyName) model.companyName = data.companyName;
@@ -77,30 +74,31 @@ module.exports = (sequelize, DataTypes) => {
         if (data.zipCode) model.zipCode = data.zipCode;
         if (data.address) model.address = data.address;
         if (data.estYear) model.estYear = data.estYear;
-        if (data.numberOfEmployees) model.numberOfEmployees = data.numberOfEmployees;
+        if (data.numberOfEmployees) model.numberOfEmployees = +data.numberOfEmployees;
         if (data.capital) model.capital = data.capital;
         if (data.privacy) model.privacy = data.privacy;
-        if (data.lastYearSales) model.lastYearSales = data.lastYearSales;
+        if (data.lastYearSales) model.lastYearSales = +data.lastYearSales;
         if (data.industryMajor) model.industryMajor = data.industryMajor;
         if (data.industryMinor) model.industryMinor = data.industryMinor;
         if (data.corporatePhase) model.corporatePhase = data.corporatePhase;
         if (data.phone) model.phone = data.phone;
-        if (data.monthlyInvoiceDeadline) model.monthlyInvoiceDeadline = data.monthlyInvoiceDeadline;
+        if (data.monthlyInvoiceDeadline) model.monthlyInvoiceDeadline = +data.monthlyInvoiceDeadline;
         if (data.paymentMethod) model.paymentMethod = data.paymentMethod;
-        if (data.monthlyPaymentDate) model.monthlyPaymentDate = data.monthlyPaymentDate;
+        if (data.monthlyPaymentDate) model.monthlyPaymentDate = +data.monthlyPaymentDate;
         if (data.paymentRemark) model.paymentRemark = data.paymentRemark;
         if (data.isDisabled) model.isDisabled = data.isDisabled;
-        if (data.authorAgentId) model.authorAgentId = data.authorAgentId;
-        if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
+        if (data.createdAt) model.createdAt = data.createdAt;
+        if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
+        if (data.updatedAt) model.updatedAt = data.updatedAt;
+        if (data.lastUpdateAgentAccountAgencyId)
+            model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
         return AgencyClient.create(model);
     };
     AgencyClient.updateAgencyClient = (model, data) => {
-        if (data.agencyId) model.agencyId = data.agencyId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.name) model.name = data.name;
         if (data.nameFurigana) model.nameFurigana = data.nameFurigana;
-        if (data.lastUpdateAgent) model.lastUpdateAgent = data.lastUpdateAgent;
-        if (data.lastUpdateTimestamp) model.lastUpdateTimestamp = data.lastUpdateTimestamp;
         if (data.clientUId) model.clientUId = data.clientUId;
         if (data.salesforceId) model.salesforceId = data.salesforceId;
         if (data.companyName) model.companyName = data.companyName;
@@ -109,21 +107,24 @@ module.exports = (sequelize, DataTypes) => {
         if (data.zipCode) model.zipCode = data.zipCode;
         if (data.address) model.address = data.address;
         if (data.estYear) model.estYear = data.estYear;
-        if (data.numberOfEmployees) model.numberOfEmployees = data.numberOfEmployees;
+        if (data.numberOfEmployees) model.numberOfEmployees = +data.numberOfEmployees;
         if (data.capital) model.capital = data.capital;
         if (data.privacy) model.privacy = data.privacy;
-        if (data.lastYearSales) model.lastYearSales = data.lastYearSales;
+        if (data.lastYearSales) model.lastYearSales = +data.lastYearSales;
         if (data.industryMajor) model.industryMajor = data.industryMajor;
         if (data.industryMinor) model.industryMinor = data.industryMinor;
         if (data.corporatePhase) model.corporatePhase = data.corporatePhase;
         if (data.phone) model.phone = data.phone;
-        if (data.monthlyInvoiceDeadline) model.monthlyInvoiceDeadline = data.monthlyInvoiceDeadline;
+        if (data.monthlyInvoiceDeadline) model.monthlyInvoiceDeadline = +data.monthlyInvoiceDeadline;
         if (data.paymentMethod) model.paymentMethod = data.paymentMethod;
-        if (data.monthlyPaymentDate) model.monthlyPaymentDate = data.monthlyPaymentDate;
+        if (data.monthlyPaymentDate) model.monthlyPaymentDate = +data.monthlyPaymentDate;
         if (data.paymentRemark) model.paymentRemark = data.paymentRemark;
         if (data.isDisabled) model.isDisabled = data.isDisabled;
-        if (data.authorAgentId) model.authorAgentId = data.authorAgentId;
-        if (data.lastUpdateAgentId) model.lastUpdateAgentId = data.lastUpdateAgentId;
+        if (data.createdAt) model.createdAt = data.createdAt;
+        if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
+        if (data.updatedAt) model.updatedAt = data.updatedAt;
+        if (data.lastUpdateAgentAccountAgencyId)
+            model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
         return model.save();
     };

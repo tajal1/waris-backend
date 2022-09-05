@@ -2,27 +2,27 @@ const db = require('../../db/models');
 const queryParser = require('../../queryParser/queryParser');
 export class AgencyClientContacts {
     public createAgencyClientContact(req: any) {
-        const data = { ...req.body, ...req['params'] };
+        const data = { ...req.body, ...req.params };
         return db.AgencyClientContact.createAgencyClientContact(data);
     }
     public async updateAgencyClientContact(req: any) {
-        let model = await this.getAgencyClientContact(req);
+        const model = await this.getAgencyClientContact(req);
         if (model === null) return Promise.resolve(null);
         return db.AgencyClientContact.updateAgencyClientContact(model, req.body);
     }
     public async patchAgencyClientContact(req: any) {
-        let model = await this.getAgencyClientContact(req);
+        const model = await this.getAgencyClientContact(req);
         if (model === null) return Promise.resolve(null);
         return db.AgencyClientContact.updateAgencyClientContact(model, req.body);
     }
     public async getAgencyClientContacts(req: any) {
-        let query = await queryParser.parse(req);
+        const query = await queryParser.parse(req);
         return db.AgencyClientContact.getAgencyClientContacts(query);
     }
 
     public async getAgencyClientContact(req: any) {
-        let query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req['params'] };
+        const query = await queryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.AgencyClientContact.getAgencyClientContact(query);
     }
 

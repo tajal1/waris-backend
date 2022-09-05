@@ -4,17 +4,35 @@ module.exports = (sequelize, DataTypes) => {
     class AgentAccountAgency extends Model {
         static associate(models) {
             AgentAccountAgency.belongsTo(models.AgentAccount, {
-                as: 'agentAccount',
-                referenceKey: 'id',
-                foreignKey: 'agentAccountId'
+                as: 'agentAccount'
             });
-            AgentAccountAgency.belongsTo(models.Agency, { as: 'agency', referenceKey: 'id', foreignKey: 'agencyId' });
+            AgentAccountAgency.belongsTo(models.Agency, { as: 'agency' });
+            AgentAccountAgency.hasMany(models.AgentAccountAgencyRolePermission, {
+                as: 'agentAccountAgencyRolePermissions',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountAgencyId'
+            });
+            AgentAccountAgency.hasMany(models.AgencyClientMemo, {
+                as: 'agencyClientMemos',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountAgencyId'
+            });
+            AgentAccountAgency.hasMany(models.AgencyClientContactMemo, {
+                as: 'agencyClientContactMemos',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountAgencyId'
+            });
+            AgentAccountAgency.hasMany(models.PartnerAccountAgencyAgentAccountAgencyMemo, {
+                as: 'partnerAccountAgencyAgentAccountAgencyMemos',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountAgencyId'
+            });
         }
     }
     AgentAccountAgency.init(
         {
-            agentAccountId: DataTypes.STRING,
-            agencyId: DataTypes.STRING
+            agentAccountId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -31,15 +49,15 @@ module.exports = (sequelize, DataTypes) => {
         return AgentAccountAgency.findAndCountAll(query);
     };
     AgentAccountAgency.createAgentAccountAgency = (data) => {
-        var model = {};
-        if (data.agentAccountId) model.agentAccountId = data.agentAccountId;
-        if (data.agencyId) model.agencyId = data.agencyId;
+        const model = {};
+        if (data.agentAccountId) model.agentAccountId = +data.agentAccountId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
 
         return AgentAccountAgency.create(model);
     };
     AgentAccountAgency.updateAgentAccountAgency = (model, data) => {
-        if (data.agentAccountId) model.agentAccountId = data.agentAccountId;
-        if (data.agencyId) model.agencyId = data.agencyId;
+        if (data.agentAccountId) model.agentAccountId = +data.agentAccountId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
 
         return model.save();
     };

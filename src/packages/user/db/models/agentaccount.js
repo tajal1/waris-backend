@@ -3,10 +3,15 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class AgentAccount extends Model {
         static associate(models) {
-            AgentAccount.belongsTo(models.Agent, { as: 'agent', referenceKey: 'id', foreignKey: 'agentId' });
+            AgentAccount.belongsTo(models.Agent, { as: 'agent' });
             AgentAccount.hasOne(models.AgentAccountProfile, {
                 as: 'agentAccountProfile',
-                referenceKey: 'id',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountId'
+            });
+            AgentAccount.hasOne(models.AgentAccountAgency, {
+                as: 'agentAccountAgency',
+                sourceKey: 'id',
                 foreignKey: 'agentAccountId'
             });
         }
@@ -15,7 +20,7 @@ module.exports = (sequelize, DataTypes) => {
         {
             agentId: DataTypes.INTEGER,
             password: DataTypes.STRING,
-            isDisabled: DataTypes.STRING
+            isDisabled: DataTypes.BOOLEAN
         },
         {
             defaultScope: {
@@ -40,7 +45,7 @@ module.exports = (sequelize, DataTypes) => {
         return AgentAccount.findAndCountAll(query);
     };
     AgentAccount.createAgentAccount = (data) => {
-        var model = {};
+        const model = {};
         if (data.agentId) model.agentId = +data.agentId;
         if (data.password) model.password = data.password;
         if ('isDisabled' in data) model.isDisabled = data.isDisabled;

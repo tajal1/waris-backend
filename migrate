@@ -1,0 +1,15 @@
+#!/bin/bash
+
+cd ./src/packages
+cd ./billing/db
+sequelize db:migrate
+cd ../../changeLog/db
+sequelize db:migrate
+cd ../../job/db
+sequelize db:migrate
+cd ../../messaging/db
+sequelize db:migrate
+cd ../../resume/db
+sequelize db:migrate
+cd ../../user/db
+sequelize db:migrate

@@ -14,9 +14,9 @@ export const patchAgentValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isEmailVerified: Yup.number()
+                isEmailVerified: Yup.boolean()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {

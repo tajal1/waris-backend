@@ -8,7 +8,6 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerAccountId: { type: Sequelize.INTEGER, isRequired: true },
             firstName: { type: Sequelize.STRING, isRequired: true },
             lastName: { type: Sequelize.STRING, isRequired: true },
             firstNameFurigana: { type: Sequelize.STRING, isRequired: true },
@@ -16,12 +15,13 @@ module.exports = {
             corporateName: { type: Sequelize.STRING, isRequired: true },
             dateOfBirth: { type: Sequelize.DATE, isRequired: true },
             sex: { type: Sequelize.STRING, isRequired: true },
-            zipCode: { type: Sequelize.STRING, isRequired: true },
+            zipCode: { type: Sequelize.INTEGER, isRequired: true },
             prefecture: { type: Sequelize.STRING, isRequired: true },
             address: { type: Sequelize.STRING, isRequired: true },
             nearestStation: { type: Sequelize.STRING, isRequired: true },
             phone: { type: Sequelize.STRING, isRequired: true },
             profileImageURL: { type: Sequelize.STRING, isRequired: true },
+            counselorAgentAccountAgencyId: { type: Sequelize.INTEGER, isRequired: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

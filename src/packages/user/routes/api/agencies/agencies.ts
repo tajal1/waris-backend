@@ -1,6 +1,5 @@
 import { agencies } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
-
 const agenciesRouter: IRouter = NodeServer.server().router();
 const controller = require('../../../controller/agency/AgenciesController');
 agenciesRouter.post(agencies.POST_AGENCY, controller.createAgency);

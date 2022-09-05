@@ -2,7 +2,6 @@ import { partners } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 const partnersRouter: IRouter = NodeServer.server().router();
 const controller = require('../../../controller/partner/PartnersController');
-
 partnersRouter.post(partners.POST_PARTNER, controller.createPartner);
 partnersRouter.put(partners.PUT_PARTNER, controller.updatePartner);
 partnersRouter.patch(partners.PATCH_PARTNER, controller.patchPartner);

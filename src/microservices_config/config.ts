@@ -1,5 +1,25 @@
 const initServices = [
     {
+        name: 'Billing',
+        routePath: '../packages/billing/routes'
+    },
+    {
+        name: 'ChangeLog',
+        routePath: '../packages/changeLog/routes'
+    },
+    {
+        name: 'Job',
+        routePath: '../packages/job/routes'
+    },
+    {
+        name: 'Messaging',
+        routePath: '../packages/messaging/routes'
+    },
+    {
+        name: 'Resume',
+        routePath: '../packages/resume/routes'
+    },
+    {
         name: 'User',
         routePath: '../packages/user/routes'
     }

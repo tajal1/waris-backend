@@ -1,7 +1,6 @@
 import { agentAccounts } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 const agentAccountsRouter: IRouter = NodeServer.server().router();
-
 const controller = require('../../../controller/agentAccount/AgentAccountsController');
 agentAccountsRouter.post(agentAccounts.POST_AGENTACCOUNT, controller.createAgentAccount);
 agentAccountsRouter.put(agentAccounts.PUT_AGENTACCOUNT, controller.updateAgentAccount);

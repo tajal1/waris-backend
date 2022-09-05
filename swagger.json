@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "127.0.0.1:8000",
+    "host": "localhost:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {
@@ -15,85 +15,65 @@
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Auth" } }]
             }
         },
-        "/api/auth/partner/me": {
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
-        "/api/auth/partner/token": {
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
-        "/api/auth/partner/verify-token": {
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
+        "/api/auth/partner/me": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
+        "/api/auth/partner/token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
+        "/api/auth/partner/verify-token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
         "/api/auth/agent/login": {
             "post": {
                 "responses": {},
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Auth" } }]
             }
         },
-        "/api/auth/agent/me": {
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
-        "/api/auth/agent/token": {
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
-        "/api/auth/agent/verify-token": {
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
+        "/api/auth/agent/me": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
+        "/api/auth/agent/token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
+        "/api/auth/agent/verify-token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
         "/api/partners": {
             "post": {
+                "tags": ["Partner"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }]
             },
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
+            "get": { "tags": ["Partner"], "responses": {} }
         },
         "/api/partners/{id}": {
             "put": {
+                "tags": ["Partner"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
                 ]
             },
             "patch": {
+                "tags": ["Partner"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
                 ]
             },
-            "get": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            },
-            "delete": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            }
+            "get": { "tags": ["Partner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Partner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
         },
         "/api/partners/{partnerId}/accounts": {
             "post": {
+                "tags": ["PartnerAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccount" } }
                 ]
             },
             "get": {
+                "tags": ["PartnerAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerId" }]
             }
         },
         "/api/partners/{partnerId}/accounts/{id}": {
             "put": {
+                "tags": ["PartnerAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" },
@@ -101,8 +81,8 @@
                 ]
             },
             "patch": {
+                "tags": ["PartnerAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" },
@@ -110,16 +90,16 @@
                 ]
             },
             "get": {
+                "tags": ["PartnerAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
+                "tags": ["PartnerAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" }
@@ -128,59 +108,51 @@
         },
         "/api/agencies": {
             "post": {
+                "tags": ["Agency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }]
             },
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
+            "get": { "tags": ["Agency"], "responses": {} }
         },
         "/api/agencies/{id}": {
             "put": {
+                "tags": ["Agency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
                 ]
             },
             "patch": {
+                "tags": ["Agency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
                 ]
             },
-            "get": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            },
-            "delete": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            }
+            "get": { "tags": ["Agency"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Agency"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
         },
         "/api/agencies/{agencyId}/partner_accounts": {
             "post": {
+                "tags": ["PartnerAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountAgency" } }
                 ]
             },
             "get": {
+                "tags": ["PartnerAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
         "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
             "put": {
+                "tags": ["PartnerAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" },
@@ -188,8 +160,8 @@
                 ]
             },
             "patch": {
+                "tags": ["PartnerAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" },
@@ -197,16 +169,16 @@
                 ]
             },
             "get": {
+                "tags": ["PartnerAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" }
                 ]
             },
             "delete": {
+                "tags": ["PartnerAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" }
@@ -215,23 +187,23 @@
         },
         "/api/partner_accounts/{partnerAccountId}/profiles": {
             "post": {
+                "tags": ["PartnerAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
                 ]
             },
             "get": {
+                "tags": ["PartnerAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountId" }]
             }
         },
         "/api/partner_accounts/{partnerAccountId}/profiles/{id}": {
             "put": {
+                "tags": ["PartnerAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -239,8 +211,8 @@
                 ]
             },
             "patch": {
+                "tags": ["PartnerAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -248,16 +220,16 @@
                 ]
             },
             "get": {
+                "tags": ["PartnerAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
+                "tags": ["PartnerAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -266,59 +238,47 @@
         },
         "/api/agents": {
             "post": {
+                "tags": ["Agent"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }]
             },
-            "get": { "responses": {}, "security": [{ "bearerAuth": [] }] }
+            "get": { "tags": ["Agent"], "responses": {} }
         },
         "/api/agents/{id}": {
             "put": {
+                "tags": ["Agent"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
                 ]
             },
             "patch": {
+                "tags": ["Agent"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
                 ]
             },
-            "get": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            },
-            "delete": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            }
+            "get": { "tags": ["Agent"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Agent"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
         },
         "/api/agents/{agentId}/accounts": {
             "post": {
+                "tags": ["AgentAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccount" } }
                 ]
             },
-            "get": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agentId" }]
-            }
+            "get": { "tags": ["AgentAccount"], "responses": {}, "parameters": [{ "in": "path", "name": "agentId" }] }
         },
         "/api/agents/{agentId}/accounts/{id}": {
             "put": {
+                "tags": ["AgentAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" },
@@ -326,8 +286,8 @@
                 ]
             },
             "patch": {
+                "tags": ["AgentAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" },
@@ -335,16 +295,16 @@
                 ]
             },
             "get": {
+                "tags": ["AgentAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
+                "tags": ["AgentAccount"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" }
@@ -353,23 +313,23 @@
         },
         "/api/agencies/{agencyId}/agent_accounts": {
             "post": {
+                "tags": ["AgentAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountAgency" } }
                 ]
             },
             "get": {
+                "tags": ["AgentAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
         "/api/agencies/{agencyId}/agent_accounts/{agentAccountId}": {
             "put": {
+                "tags": ["AgentAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" },
@@ -377,8 +337,8 @@
                 ]
             },
             "patch": {
+                "tags": ["AgentAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" },
@@ -386,16 +346,16 @@
                 ]
             },
             "get": {
+                "tags": ["AgentAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" }
                 ]
             },
             "delete": {
+                "tags": ["AgentAccountAgency"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" }
@@ -404,23 +364,23 @@
         },
         "/api/agent_accounts/{agentAccountId}/profiles": {
             "post": {
+                "tags": ["AgentAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfile" } }
                 ]
             },
             "get": {
+                "tags": ["AgentAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agentAccountId" }]
             }
         },
         "/api/agent_accounts/{agentAccountId}/profiles/{id}": {
             "put": {
+                "tags": ["AgentAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" },
@@ -428,8 +388,8 @@
                 ]
             },
             "patch": {
+                "tags": ["AgentAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" },
@@ -437,16 +397,16 @@
                 ]
             },
             "get": {
+                "tags": ["AgentAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
+                "tags": ["AgentAccountProfile"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
@@ -455,23 +415,19 @@
         },
         "/api/agencies/{agencyId}/clients": {
             "post": {
+                "tags": ["AgencyClient"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClient" } }
                 ]
             },
-            "get": {
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agencyId" }]
-            }
+            "get": { "tags": ["AgencyClient"], "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
         },
         "/api/agencies/{agencyId}/clients/{id}": {
             "put": {
+                "tags": ["AgencyClient"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -479,8 +435,8 @@
                 ]
             },
             "patch": {
+                "tags": ["AgencyClient"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -488,16 +444,16 @@
                 ]
             },
             "get": {
+                "tags": ["AgencyClient"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
+                "tags": ["AgencyClient"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -506,23 +462,23 @@
         },
         "/api/agency_clients/{agencyClientId}/contacts": {
             "post": {
+                "tags": ["AgencyClientContact"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContact" } }
                 ]
             },
             "get": {
+                "tags": ["AgencyClientContact"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyClientId" }]
             }
         },
         "/api/agency_clients/{agencyClientId}/contacts/{id}": {
             "put": {
+                "tags": ["AgencyClientContact"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -530,8 +486,8 @@
                 ]
             },
             "patch": {
+                "tags": ["AgencyClientContact"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -539,18 +495,3026 @@
                 ]
             },
             "get": {
+                "tags": ["AgencyClientContact"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
+                "tags": ["AgencyClientContact"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/contracts": {
+            "post": {
+                "tags": ["Contract"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }]
+            },
+            "get": { "tags": ["Contract"], "responses": {} }
+        },
+        "/api/contracts/{id}": {
+            "put": {
+                "tags": ["Contract"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
+                ]
+            },
+            "patch": {
+                "tags": ["Contract"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
+                ]
+            },
+            "get": { "tags": ["Contract"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Contract"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/quotations": {
+            "post": {
+                "tags": ["Quotation"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Quotation" } }]
+            },
+            "get": { "tags": ["Quotation"], "responses": {} }
+        },
+        "/api/quotations/{id}": {
+            "put": {
+                "tags": ["Quotation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Quotation" } }
+                ]
+            },
+            "patch": {
+                "tags": ["Quotation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Quotation" } }
+                ]
+            },
+            "get": { "tags": ["Quotation"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Quotation"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/quotations/{quotationId}/items": {
+            "post": {
+                "tags": ["QuotationItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "quotationId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/QuotationItem" } }
+                ]
+            },
+            "get": {
+                "tags": ["QuotationItem"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "quotationId" }]
+            }
+        },
+        "/api/quotations/{quotationId}/items/{id}": {
+            "put": {
+                "tags": ["QuotationItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "quotationId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/QuotationItem" } }
+                ]
+            },
+            "patch": {
+                "tags": ["QuotationItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "quotationId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/QuotationItem" } }
+                ]
+            },
+            "get": {
+                "tags": ["QuotationItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "quotationId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["QuotationItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "quotationId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/sale_bills": {
+            "post": {
+                "tags": ["SaleBill"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleBill" } }]
+            },
+            "get": { "tags": ["SaleBill"], "responses": {} }
+        },
+        "/api/sale_bills/{id}": {
+            "put": {
+                "tags": ["SaleBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleBill" } }
+                ]
+            },
+            "patch": {
+                "tags": ["SaleBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleBill" } }
+                ]
+            },
+            "get": { "tags": ["SaleBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["SaleBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/sale_bills/{saleBillId}/months": {
+            "post": {
+                "tags": ["SaleMonth"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "saleBillId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleMonth" } }
+                ]
+            },
+            "get": { "tags": ["SaleMonth"], "responses": {}, "parameters": [{ "in": "path", "name": "saleBillId" }] }
+        },
+        "/api/sale_bills/{saleBillId}/months/{id}": {
+            "put": {
+                "tags": ["SaleMonth"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "saleBillId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleMonth" } }
+                ]
+            },
+            "patch": {
+                "tags": ["SaleMonth"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "saleBillId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleMonth" } }
+                ]
+            },
+            "get": {
+                "tags": ["SaleMonth"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "saleBillId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["SaleMonth"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "saleBillId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/purchase_orders": {
+            "post": {
+                "tags": ["PurchaseOrder"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrder" } }]
+            },
+            "get": { "tags": ["PurchaseOrder"], "responses": {} }
+        },
+        "/api/purchase_orders/{id}": {
+            "put": {
+                "tags": ["PurchaseOrder"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrder" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PurchaseOrder"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrder" } }
+                ]
+            },
+            "get": { "tags": ["PurchaseOrder"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["PurchaseOrder"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/operation_bills": {
+            "post": {
+                "tags": ["OperationBill"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBill" } }]
+            },
+            "get": { "tags": ["OperationBill"], "responses": {} }
+        },
+        "/api/operation_bills/{id}": {
+            "put": {
+                "tags": ["OperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBill" } }
+                ]
+            },
+            "patch": {
+                "tags": ["OperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBill" } }
+                ]
+            },
+            "get": { "tags": ["OperationBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["OperationBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/operation_bills/{operationBillId}/items": {
+            "post": {
+                "tags": ["OperationBillItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBillItem" } }
+                ]
+            },
+            "get": {
+                "tags": ["OperationBillItem"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "operationBillId" }]
+            }
+        },
+        "/api/operation_bills/{operationBillId}/items/{id}": {
+            "put": {
+                "tags": ["OperationBillItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBillItem" } }
+                ]
+            },
+            "patch": {
+                "tags": ["OperationBillItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBillItem" } }
+                ]
+            },
+            "get": {
+                "tags": ["OperationBillItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["OperationBillItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_invoices": {
+            "post": {
+                "tags": ["PartnerInvoice"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoice" } }]
+            },
+            "get": { "tags": ["PartnerInvoice"], "responses": {} }
+        },
+        "/api/partner_invoices/{id}": {
+            "put": {
+                "tags": ["PartnerInvoice"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoice" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerInvoice"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoice" } }
+                ]
+            },
+            "get": { "tags": ["PartnerInvoice"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["PartnerInvoice"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/partner_invoices/{partnerInvoiceId}/operation_bills/{operationBillId}": {
+            "post": {
+                "tags": ["PartnerInvoiceOperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerInvoiceId" },
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoiceOperationBill" } }
+                ]
+            },
+            "put": {
+                "tags": ["PartnerInvoiceOperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerInvoiceId" },
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoiceOperationBill" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerInvoiceOperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerInvoiceId" },
+                    { "in": "path", "name": "operationBillId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoiceOperationBill" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerInvoiceOperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerInvoiceId" },
+                    { "in": "path", "name": "operationBillId" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerInvoiceOperationBill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerInvoiceId" },
+                    { "in": "path", "name": "operationBillId" }
+                ]
+            }
+        },
+        "/api/partner_invoices/{partnerInvoiceId}/operation_bills": {
+            "get": {
+                "tags": ["PartnerInvoiceOperationBill"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerInvoiceId" }]
+            }
+        },
+        "/api/agency_change_logs": {
+            "post": {
+                "tags": ["AgencyChangeLog"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyChangeLog" } }]
+            },
+            "get": { "tags": ["AgencyChangeLog"], "responses": {} }
+        },
+        "/api/agency_change_logs/{id}": {
+            "put": {
+                "tags": ["AgencyChangeLog"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyChangeLog" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyChangeLog"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyChangeLog" } }
+                ]
+            },
+            "get": { "tags": ["AgencyChangeLog"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["AgencyChangeLog"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/agency_change_logs/{agencyChangeLogId}/details": {
+            "post": {
+                "tags": ["ChangeLogDetail"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyChangeLogId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogDetail" } }
+                ]
+            },
+            "get": {
+                "tags": ["ChangeLogDetail"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyChangeLogId" }]
+            }
+        },
+        "/api/agency_change_logs/{agencyChangeLogId}/details/{id}": {
+            "put": {
+                "tags": ["ChangeLogDetail"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyChangeLogId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogDetail" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ChangeLogDetail"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyChangeLogId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogDetail" } }
+                ]
+            },
+            "get": {
+                "tags": ["ChangeLogDetail"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyChangeLogId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ChangeLogDetail"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyChangeLogId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/change_log_details/{changeLogDetailId}/attributes": {
+            "post": {
+                "tags": ["ChangeLogAttribute"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "changeLogDetailId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogAttribute" } }
+                ]
+            },
+            "get": {
+                "tags": ["ChangeLogAttribute"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "changeLogDetailId" }]
+            }
+        },
+        "/api/change_log_details/{changeLogDetailId}/attributes/{id}": {
+            "put": {
+                "tags": ["ChangeLogAttribute"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "changeLogDetailId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogAttribute" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ChangeLogAttribute"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "changeLogDetailId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogAttribute" } }
+                ]
+            },
+            "get": {
+                "tags": ["ChangeLogAttribute"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "changeLogDetailId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ChangeLogAttribute"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "changeLogDetailId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs": {
+            "post": {
+                "tags": ["Job"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }]
+            },
+            "get": { "tags": ["Job"], "responses": {} }
+        },
+        "/api/jobs/{id}": {
+            "put": {
+                "tags": ["Job"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }
+                ]
+            },
+            "patch": {
+                "tags": ["Job"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }
+                ]
+            },
+            "get": { "tags": ["Job"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Job"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/jobs/{jobId}/sales_agents": {
+            "post": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
+                ]
+            },
+            "get": { "tags": ["JobSalesAgent"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/sales_agents/{id}": {
+            "put": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs/{jobId}/required_professional_skills": {
+            "post": {
+                "tags": ["JobRequiredProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobRequiredProfessionalSkill" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobRequiredProfessionalSkill"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "jobId" }]
+            }
+        },
+        "/api/jobs/{jobId}/required_professional_skills/{id}": {
+            "put": {
+                "tags": ["JobRequiredProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobRequiredProfessionalSkill" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobRequiredProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobRequiredProfessionalSkill" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobRequiredProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobRequiredProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_job_progress_stages": {
+            "post": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
+                ]
+            },
+            "get": { "tags": ["AgencyJobProgressStage"], "responses": {} }
+        },
+        "/api/agency_job_progress_stages/{id}": {
+            "put": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/agency_job_action_settings": {
+            "post": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
+                ]
+            },
+            "get": { "tags": ["AgencyJobActionSetting"], "responses": {} }
+        },
+        "/api/agency_job_action_settings/{id}": {
+            "put": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/agency_job_progress_stages/{agencyJobProgressStageId}/states": {
+            "post": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyJobProgressStageId" }]
+            }
+        },
+        "/api/agency_job_progress_stages/{agencyJobProgressStageId}/states/{id}": {
+            "put": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs/{jobId}/progresses": {
+            "post": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
+                ]
+            },
+            "get": { "tags": ["JobProgress"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/progresses/{id}": {
+            "put": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/job_progresses/{jobProgressId}/flows": {
+            "post": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "jobProgressId" }]
+            }
+        },
+        "/api/job_progresses/{jobProgressId}/flows/{id}": {
+            "put": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_job_action_settings/{agencyJobActionSettingId}/action_transitions": {
+            "post": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyJobActionSettingActionTransition" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyJobActionSettingId" }]
+            }
+        },
+        "/api/agency_job_action_settings/{agencyJobActionSettingId}/action_transitions/{id}": {
+            "put": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyJobActionSettingActionTransition" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyJobActionSettingActionTransition" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs/{jobId}/contract_types": {
+            "post": {
+                "tags": ["JobContractType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobContractType" } }
+                ]
+            },
+            "get": { "tags": ["JobContractType"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/contract_types/{id}": {
+            "put": {
+                "tags": ["JobContractType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobContractType" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobContractType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobContractType" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobContractType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobContractType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs/{jobId}/work_styles": {
+            "post": {
+                "tags": ["JobWorkStyle"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobWorkStyle" } }
+                ]
+            },
+            "get": { "tags": ["JobWorkStyle"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/work_styles/{id}": {
+            "put": {
+                "tags": ["JobWorkStyle"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobWorkStyle" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobWorkStyle"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobWorkStyle" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobWorkStyle"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobWorkStyle"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs/{jobId}/profession_types": {
+            "post": {
+                "tags": ["JobProfessionType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProfessionType" } }
+                ]
+            },
+            "get": { "tags": ["JobProfessionType"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/profession_types/{id}": {
+            "put": {
+                "tags": ["JobProfessionType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProfessionType" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobProfessionType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProfessionType" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProfessionType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobProfessionType"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/job_action_settings/{jobActionSettingId}/permission_agency_roles": {
+            "post": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/JobActionSettingPermissionAgencyRole" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "jobActionSettingId" }]
+            }
+        },
+        "/api/job_action_settings/{jobActionSettingId}/permission_agency_roles/{id}": {
+            "put": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/JobActionSettingPermissionAgencyRole" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/JobActionSettingPermissionAgencyRole" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_job_action_setting_groups": {
+            "post": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
+                ]
+            },
+            "get": { "tags": ["AgencyJobActionSettingGroup"], "responses": {} }
+        },
+        "/api/agency_job_action_setting_groups/{id}": {
+            "put": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/message_recipient_groups": {
+            "post": {
+                "tags": ["MessageRecipientGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageRecipientGroup" } }
+                ]
+            },
+            "get": { "tags": ["MessageRecipientGroup"], "responses": {} }
+        },
+        "/api/message_recipient_groups/{id}": {
+            "put": {
+                "tags": ["MessageRecipientGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageRecipientGroup" } }
+                ]
+            },
+            "patch": {
+                "tags": ["MessageRecipientGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageRecipientGroup" } }
+                ]
+            },
+            "get": {
+                "tags": ["MessageRecipientGroup"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["MessageRecipientGroup"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/message_recipient_groups/{messageRecipientGroupId}/receivers": {
+            "post": {
+                "tags": ["MessageRecipientGroupReceiver"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageRecipientGroupId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/MessageRecipientGroupReceiver" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["MessageRecipientGroupReceiver"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "messageRecipientGroupId" }]
+            }
+        },
+        "/api/message_recipient_groups/{messageRecipientGroupId}/receivers/{id}": {
+            "put": {
+                "tags": ["MessageRecipientGroupReceiver"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageRecipientGroupId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/MessageRecipientGroupReceiver" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["MessageRecipientGroupReceiver"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageRecipientGroupId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/MessageRecipientGroupReceiver" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["MessageRecipientGroupReceiver"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageRecipientGroupId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["MessageRecipientGroupReceiver"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageRecipientGroupId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/message_templates": {
+            "post": {
+                "tags": ["MessageTemplate"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplate" } }]
+            },
+            "get": { "tags": ["MessageTemplate"], "responses": {} }
+        },
+        "/api/message_templates/{id}": {
+            "put": {
+                "tags": ["MessageTemplate"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplate" } }
+                ]
+            },
+            "patch": {
+                "tags": ["MessageTemplate"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplate" } }
+                ]
+            },
+            "get": { "tags": ["MessageTemplate"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["MessageTemplate"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/message_templates/{messageTemplateId}/access_roles": {
+            "post": {
+                "tags": ["MessageTemplateAccessRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageTemplateId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplateAccessRole" } }
+                ]
+            },
+            "get": {
+                "tags": ["MessageTemplateAccessRole"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "messageTemplateId" }]
+            }
+        },
+        "/api/message_templates/{messageTemplateId}/access_roles/{id}": {
+            "put": {
+                "tags": ["MessageTemplateAccessRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageTemplateId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplateAccessRole" } }
+                ]
+            },
+            "patch": {
+                "tags": ["MessageTemplateAccessRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageTemplateId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplateAccessRole" } }
+                ]
+            },
+            "get": {
+                "tags": ["MessageTemplateAccessRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageTemplateId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["MessageTemplateAccessRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "messageTemplateId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/threads": {
+            "post": {
+                "tags": ["Thread"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Thread" } }]
+            },
+            "get": { "tags": ["Thread"], "responses": {} }
+        },
+        "/api/threads/{id}": {
+            "put": {
+                "tags": ["Thread"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Thread" } }
+                ]
+            },
+            "patch": {
+                "tags": ["Thread"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Thread" } }
+                ]
+            },
+            "get": { "tags": ["Thread"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Thread"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/threads/{threadId}/drafts": {
+            "post": {
+                "tags": ["ThreadDraft"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraft" } }
+                ]
+            },
+            "get": { "tags": ["ThreadDraft"], "responses": {}, "parameters": [{ "in": "path", "name": "threadId" }] }
+        },
+        "/api/threads/{threadId}/drafts/{id}": {
+            "put": {
+                "tags": ["ThreadDraft"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraft" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadDraft"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraft" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadDraft"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ThreadDraft"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/thread_drafts/{threadDraftId}/attachments": {
+            "post": {
+                "tags": ["ThreadDraftAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadDraftId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraftAttachment" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadDraftAttachment"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "threadDraftId" }]
+            }
+        },
+        "/api/thread_drafts/{threadDraftId}/attachments/{id}": {
+            "put": {
+                "tags": ["ThreadDraftAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadDraftId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraftAttachment" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadDraftAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadDraftId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraftAttachment" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadDraftAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadDraftId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ThreadDraftAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadDraftId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/threads/{threadId}/messages": {
+            "post": {
+                "tags": ["ThreadMessage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessage" } }
+                ]
+            },
+            "get": { "tags": ["ThreadMessage"], "responses": {}, "parameters": [{ "in": "path", "name": "threadId" }] }
+        },
+        "/api/threads/{threadId}/messages/{id}": {
+            "put": {
+                "tags": ["ThreadMessage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessage" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadMessage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessage" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadMessage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ThreadMessage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/thread_messages/{threadMessageId}/attachments": {
+            "post": {
+                "tags": ["ThreadMessageAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageAttachment" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadMessageAttachment"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "threadMessageId" }]
+            }
+        },
+        "/api/thread_messages/{threadMessageId}/attachments/{id}": {
+            "put": {
+                "tags": ["ThreadMessageAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageAttachment" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadMessageAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageAttachment" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadMessageAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ThreadMessageAttachment"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/thread_messages/{threadMessageId}/read_statuses": {
+            "post": {
+                "tags": ["ThreadMessageReadStatus"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageReadStatus" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadMessageReadStatus"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "threadMessageId" }]
+            }
+        },
+        "/api/thread_messages/{threadMessageId}/read_statuses/{id}": {
+            "put": {
+                "tags": ["ThreadMessageReadStatus"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageReadStatus" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadMessageReadStatus"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageReadStatus" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadMessageReadStatus"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ThreadMessageReadStatus"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadMessageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/thread_message_notifications": {
+            "post": {
+                "tags": ["ThreadMessageNotification"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageNotification" } }
+                ]
+            },
+            "get": { "tags": ["ThreadMessageNotification"], "responses": {} }
+        },
+        "/api/thread_message_notifications/{id}": {
+            "put": {
+                "tags": ["ThreadMessageNotification"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageNotification" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadMessageNotification"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageNotification" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadMessageNotification"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["ThreadMessageNotification"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/threads/{threadId}/users": {
+            "post": {
+                "tags": ["ThreadUser"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadUser" } }
+                ]
+            },
+            "get": { "tags": ["ThreadUser"], "responses": {}, "parameters": [{ "in": "path", "name": "threadId" }] }
+        },
+        "/api/threads/{threadId}/users/{id}": {
+            "put": {
+                "tags": ["ThreadUser"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadUser" } }
+                ]
+            },
+            "patch": {
+                "tags": ["ThreadUser"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadUser" } }
+                ]
+            },
+            "get": {
+                "tags": ["ThreadUser"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["ThreadUser"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "threadId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_account_resumes": {
+            "post": {
+                "tags": ["PartnerAccountResume"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResume" } }
+                ]
+            },
+            "get": { "tags": ["PartnerAccountResume"], "responses": {} }
+        },
+        "/api/partner_account_resumes/{id}": {
+            "put": {
+                "tags": ["PartnerAccountResume"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResume" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountResume"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResume" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountResume"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["PartnerAccountResume"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/partner_account_experiences": {
+            "post": {
+                "tags": ["PartnerAccountExperience"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountExperience" } }
+                ]
+            },
+            "get": { "tags": ["PartnerAccountExperience"], "responses": {} }
+        },
+        "/api/partner_account_experiences/{id}": {
+            "put": {
+                "tags": ["PartnerAccountExperience"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountExperience" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountExperience"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountExperience" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountExperience"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["PartnerAccountExperience"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/partner_account_profiles/{partnerAccountProfileId}/educations": {
+            "post": {
+                "tags": ["PartnerAccountProfileEducation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountProfileEducation" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileEducation"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
+            }
+        },
+        "/api/partner_account_profiles/{partnerAccountProfileId}/educations/{id}": {
+            "put": {
+                "tags": ["PartnerAccountProfileEducation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountProfileEducation" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountProfileEducation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountProfileEducation" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileEducation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountProfileEducation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/educational_degrees": {
+            "post": {
+                "tags": ["EducationalDegree"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/EducationalDegree" } }
+                ]
+            },
+            "get": { "tags": ["EducationalDegree"], "responses": {} }
+        },
+        "/api/educational_degrees/{id}": {
+            "put": {
+                "tags": ["EducationalDegree"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/EducationalDegree" } }
+                ]
+            },
+            "patch": {
+                "tags": ["EducationalDegree"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/EducationalDegree" } }
+                ]
+            },
+            "get": { "tags": ["EducationalDegree"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["EducationalDegree"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/partner_account_profiles/{partnerAccountProfileId}/works": {
+            "post": {
+                "tags": ["PartnerAccountProfileWork"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileWork"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
+            }
+        },
+        "/api/partner_account_profiles/{partnerAccountProfileId}/works/{id}": {
+            "put": {
+                "tags": ["PartnerAccountProfileWork"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountProfileWork"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileWork"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountProfileWork"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/agencies/{agencyId}/detailed_profiles": {
+            "post": {
+                "tags": ["PartnerAccountAgencyDetailedProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountAgencyDetailedProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "agencyId" }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/agencies/{agencyId}/detailed_profiles/{id}": {
+            "put": {
+                "tags": ["PartnerAccountAgencyDetailedProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountAgencyDetailedProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountAgencyDetailedProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountAgencyDetailedProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/job_recommendations": {
+            "post": {
+                "tags": ["PartnerAccountJobRecommendation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountJobRecommendation" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountJobRecommendation"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/job_recommendations/{id}": {
+            "put": {
+                "tags": ["PartnerAccountJobRecommendation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountJobRecommendation" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountJobRecommendation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountJobRecommendation" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountJobRecommendation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountJobRecommendation"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/job_favorites": {
+            "post": {
+                "tags": ["PartnerAccountJobFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountJobFavorite" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountJobFavorite"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/job_favorites/{id}": {
+            "put": {
+                "tags": ["PartnerAccountJobFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountJobFavorite" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountJobFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountJobFavorite" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountJobFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountJobFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_resumes": {
+            "post": {
+                "tags": ["PartnerAccountResumeAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResumeAgency" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountResumeAgency"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_resumes/{id}": {
+            "put": {
+                "tags": ["PartnerAccountResumeAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResumeAgency" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountResumeAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResumeAgency" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountResumeAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountResumeAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_account_profiles/{partnerAccountProfileId}/professional_skills": {
+            "post": {
+                "tags": ["PartnerAccountProfileProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountProfileProfessionalSkill" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileProfessionalSkill"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
+            }
+        },
+        "/api/partner_account_profiles/{partnerAccountProfileId}/professional_skills/{id}": {
+            "put": {
+                "tags": ["PartnerAccountProfileProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountProfileProfessionalSkill" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountProfileProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountProfileProfessionalSkill" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountProfileProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/temporary_partners": {
+            "post": {
+                "tags": ["TemporaryPartner"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/TemporaryPartner" } }]
+            },
+            "get": { "tags": ["TemporaryPartner"], "responses": {} }
+        },
+        "/api/temporary_partners/{id}": {
+            "put": {
+                "tags": ["TemporaryPartner"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/TemporaryPartner" } }
+                ]
+            },
+            "patch": {
+                "tags": ["TemporaryPartner"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/TemporaryPartner" } }
+                ]
+            },
+            "get": { "tags": ["TemporaryPartner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["TemporaryPartner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/agencies/{agencyId}/partner_account_profiles": {
+            "post": {
+                "tags": ["PartnerAccountProfileAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileAgency"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_profiles/{id}": {
+            "put": {
+                "tags": ["PartnerAccountProfileAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountProfileAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountProfileAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountProfileAgency"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/permission_groups": {
+            "post": {
+                "tags": ["PermissionGroup"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroup" } }]
+            },
+            "get": { "tags": ["PermissionGroup"], "responses": {} }
+        },
+        "/api/permission_groups/{id}": {
+            "put": {
+                "tags": ["PermissionGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroup" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PermissionGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroup" } }
+                ]
+            },
+            "get": { "tags": ["PermissionGroup"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["PermissionGroup"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/roles": {
+            "post": {
+                "tags": ["Role"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Role" } }]
+            },
+            "get": { "tags": ["Role"], "responses": {} }
+        },
+        "/api/roles/{id}": {
+            "put": {
+                "tags": ["Role"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Role" } }
+                ]
+            },
+            "patch": {
+                "tags": ["Role"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Role" } }
+                ]
+            },
+            "get": { "tags": ["Role"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Role"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/partner_accounts/{partnerAccountId}/roles": {
+            "post": {
+                "tags": ["PartnerAccountRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountRole" } }
+                ]
+            },
+            "put": {
+                "tags": ["PartnerAccountRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountRole" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountRole" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountRole"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }]
+            },
+            "delete": {
+                "tags": ["PartnerAccountRole"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }]
+            }
+        },
+        "/api/permission_tables": {
+            "post": {
+                "tags": ["PermissionTable"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionTable" } }]
+            },
+            "get": { "tags": ["PermissionTable"], "responses": {} }
+        },
+        "/api/permission_tables/{id}": {
+            "put": {
+                "tags": ["PermissionTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionTable" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PermissionTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionTable" } }
+                ]
+            },
+            "get": { "tags": ["PermissionTable"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["PermissionTable"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/permission_groups/{permissionGroupId}/tables": {
+            "post": {
+                "tags": ["PermissionGroupTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "permissionGroupId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroupTable" } }
+                ]
+            },
+            "get": {
+                "tags": ["PermissionGroupTable"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "permissionGroupId" }]
+            }
+        },
+        "/api/permission_groups/{permissionGroupId}/tables/{id}": {
+            "put": {
+                "tags": ["PermissionGroupTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "permissionGroupId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroupTable" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PermissionGroupTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "permissionGroupId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroupTable" } }
+                ]
+            },
+            "get": {
+                "tags": ["PermissionGroupTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "permissionGroupId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PermissionGroupTable"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "permissionGroupId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/roles/{roleId}/permissions": {
+            "post": {
+                "tags": ["RolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "roleId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/RolePermission" } }
+                ]
+            },
+            "get": { "tags": ["RolePermission"], "responses": {}, "parameters": [{ "in": "path", "name": "roleId" }] }
+        },
+        "/api/roles/{roleId}/permissions/{id}": {
+            "put": {
+                "tags": ["RolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "roleId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/RolePermission" } }
+                ]
+            },
+            "patch": {
+                "tags": ["RolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "roleId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/RolePermission" } }
+                ]
+            },
+            "get": {
+                "tags": ["RolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "roleId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["RolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "roleId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/professional_skills": {
+            "post": {
+                "tags": ["AgencyProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyProfessionalSkill"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/professional_skills/{id}": {
+            "put": {
+                "tags": ["AgencyProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyProfessionalSkill"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/skill_levels": {
+            "post": {
+                "tags": ["AgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencySkillLevel"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/skill_levels/{id}": {
+            "put": {
+                "tags": ["AgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/partner_account_agencies/{partnerAccountAgencyId}/agent_account_agency_memos": {
+            "post": {
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyAgentAccountAgencyMemo" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "partnerAccountAgencyId" }]
+            }
+        },
+        "/api/partner_account_agencies/{partnerAccountAgencyId}/agent_account_agency_memos/{id}": {
+            "put": {
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyAgentAccountAgencyMemo" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyAgentAccountAgencyMemo" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_professional_skills/{agencyProfessionalSkillId}/agency_skill_levels/{agencySkillLevelId}": {
+            "post": {
+                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyProfessionalSkillId" },
+                    { "in": "path", "name": "agencySkillLevelId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyProfessionalSkillAgencySkillLevel" }
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyProfessionalSkillId" },
+                    { "in": "path", "name": "agencySkillLevelId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyProfessionalSkillAgencySkillLevel" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyProfessionalSkillId" },
+                    { "in": "path", "name": "agencySkillLevelId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyProfessionalSkillAgencySkillLevel" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyProfessionalSkillId" },
+                    { "in": "path", "name": "agencySkillLevelId" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyProfessionalSkillId" },
+                    { "in": "path", "name": "agencySkillLevelId" }
+                ]
+            }
+        },
+        "/api/agency_professional_skills/{agencyProfessionalSkillId}/agency_skill_levels": {
+            "get": {
+                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyProfessionalSkillId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/role_permissions": {
+            "post": {
+                "tags": ["AgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyRolePermission" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyRolePermission"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/role_permissions/{id}": {
+            "put": {
+                "tags": ["AgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyRolePermission" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyRolePermission" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agent_account_agencies/{agentAccountAgencyId}/role_permissions/{agencyRolePermissionId}": {
+            "post": {
+                "tags": ["AgentAccountAgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyId" },
+                    { "in": "path", "name": "agencyRolePermissionId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgentAccountAgencyRolePermission" }
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["AgentAccountAgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyId" },
+                    { "in": "path", "name": "agencyRolePermissionId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgentAccountAgencyRolePermission" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgentAccountAgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyId" },
+                    { "in": "path", "name": "agencyRolePermissionId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgentAccountAgencyRolePermission" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgentAccountAgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyId" },
+                    { "in": "path", "name": "agencyRolePermissionId" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgentAccountAgencyRolePermission"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyId" },
+                    { "in": "path", "name": "agencyRolePermissionId" }
+                ]
+            }
+        },
+        "/api/agent_account_agencies/{agentAccountAgencyId}/role_permissions": {
+            "get": {
+                "tags": ["AgentAccountAgencyRolePermission"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agentAccountAgencyId" }]
+            }
+        },
+        "/api/agency_clients/{agencyClientId}/memos": {
+            "post": {
+                "tags": ["AgencyClientMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientMemo" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyClientMemo"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyClientId" }]
+            }
+        },
+        "/api/agency_clients/{agencyClientId}/memos/{id}": {
+            "put": {
+                "tags": ["AgencyClientMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientMemo" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyClientMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientMemo" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyClientMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyClientMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agent_account_profiles/{agentAccountProfileId}/sharings": {
+            "post": {
+                "tags": ["AgentAccountProfileSharing"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountProfileId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfileSharing" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgentAccountProfileSharing"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agentAccountProfileId" }]
+            }
+        },
+        "/api/agent_account_profiles/{agentAccountProfileId}/sharings/{id}": {
+            "put": {
+                "tags": ["AgentAccountProfileSharing"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfileSharing" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgentAccountProfileSharing"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountProfileId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfileSharing" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgentAccountProfileSharing"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgentAccountProfileSharing"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountProfileId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_client_contacts/{agencyClientContactId}/memos": {
+            "post": {
+                "tags": ["AgencyClientContactMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientContactId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContactMemo" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyClientContactMemo"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyClientContactId" }]
+            }
+        },
+        "/api/agency_client_contacts/{agencyClientContactId}/memos/{id}": {
+            "put": {
+                "tags": ["AgencyClientContactMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientContactId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContactMemo" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyClientContactMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientContactId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContactMemo" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyClientContactMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientContactId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyClientContactMemo"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyClientContactId" },
                     { "in": "path", "name": "id" }
                 ]
             }
@@ -576,123 +3540,652 @@
         "Partner": {
             "type": "object",
             "properties": {
-                "email": { "type": "string" },
-                "isEmailVerified": { "type": "number" },
-                "isAgreedTerms": { "type": "number" },
-                "isAgreedPDSTerms": { "type": "number" }
+                "email": { "type": "string", "description": "Reuired:true" },
+                "isEmailVerified": { "type": "boolean", "description": "Reuired:true" },
+                "isAgreedTerms": { "type": "boolean", "description": "Reuired:true" },
+                "isAgreedPDSTerms": { "type": "boolean", "description": "Reuired:true" }
             }
         },
         "PartnerAccount": {
             "type": "object",
             "properties": {
-                "partnerId": { "type": "number" },
-                "password": { "type": "string" },
-                "lastLogin": { "type": "number" }
+                "password": { "type": "string", "description": "Reuired:true,minChar:8,maxChar:32" },
+                "lastLogin": { "type": "number", "description": "Reuired:false" }
             }
         },
-        "Agency": { "type": "object", "properties": { "domain": { "type": "string" } } },
+        "Agency": { "type": "object", "properties": { "domain": { "type": "string", "description": "Reuired:true" } } },
         "PartnerAccountAgency": {
             "type": "object",
             "properties": {
-                "partnerAccountId": { "type": "number" },
-                "agencyId": { "type": "number" },
-                "lastUpdateAgentId": { "type": "number" },
-                "lastUpdateTimestamp": { "type": "number" },
-                "partnerUID": { "type": "string" },
-                "dateOfRegistration": { "type": "string", "format": "date-time" }
+                "partnerUID": { "type": "string", "description": "Reuired:true" },
+                "dateOfRegistration": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "isFavorite": { "type": "boolean", "description": "Reuired:true" },
+                "lastUpdateAgentAccountAgencyId": { "type": "number", "description": "Reuired:false" },
+                "lastUpdateTimestamp": { "type": "number", "description": "Reuired:false" }
             }
         },
         "PartnerAccountProfile": {
             "type": "object",
             "properties": {
-                "partnerAccountId": { "type": "number" },
-                "firstName": { "type": "string" },
-                "lastName": { "type": "string" },
-                "firstNameFurigana": { "type": "string" },
-                "lastNameFurigana": { "type": "string" },
-                "corporateName": { "type": "string" },
-                "dateOfBirth": { "type": "string", "format": "date-time" },
-                "sex": { "type": "string" },
-                "zipCode": { "type": "number" },
-                "prefecture": { "type": "string" },
-                "address": { "type": "string" },
-                "nearestStation": { "type": "string" },
-                "phone": { "type": "string" },
-                "profileImageURL": { "type": "string" }
+                "firstName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
+                "lastName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
+                "firstNameFurigana": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
+                "lastNameFurigana": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
+                "corporateName": {
+                    "type": "string",
+                    "description": "Reuired:true,minChar:3,maxChar:32,isNullAble:false"
+                },
+                "dateOfBirth": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "sex": { "type": "string", "description": "Reuired:true" },
+                "zipCode": { "type": "number", "description": "Reuired:true" },
+                "prefecture": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
+                "address": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
+                "nearestStation": { "type": "string", "description": "Reuired:true" },
+                "phone": { "type": "string", "description": "Reuired:true" },
+                "profileImageURL": { "type": "string", "description": "Reuired:true" },
+                "counselorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" }
             }
         },
         "Agent": {
             "type": "object",
-            "properties": { "email": { "type": "string" }, "isEmailVerified": { "type": "number" } }
+            "properties": {
+                "email": { "type": "string", "description": "Reuired:true" },
+                "isEmailVerified": { "type": "boolean", "description": "Reuired:true" }
+            }
         },
         "AgentAccount": {
             "type": "object",
             "properties": {
-                "agentId": { "type": "number" },
-                "password": { "type": "string" },
-                "isDisabled": { "type": "number" }
+                "password": { "type": "string", "description": "Reuired:true,minChar:8,maxChar:32" },
+                "isDisabled": { "type": "number", "description": "Reuired:true" }
             }
         },
-        "AgentAccountAgency": {
-            "type": "object",
-            "properties": { "agentAccountId": { "type": "number" }, "agencyId": { "type": "number" } }
-        },
+        "AgentAccountAgency": { "type": "object", "properties": {} },
         "AgentAccountProfile": {
             "type": "object",
             "properties": {
-                "agentAccountId": { "type": "number" },
-                "name": { "type": "string" },
-                "profileImageURL": { "type": "string" },
-                "salesforceId": { "type": "string" },
-                "agentUId": { "type": "string" }
+                "name": { "type": "string", "description": "Reuired:true,minChar:4,maxChar:32" },
+                "profileImageURL": { "type": "string", "description": "Reuired:true" },
+                "salesforceId": { "type": "string", "description": "Reuired:true" },
+                "agentUID": { "type": "string", "description": "Reuired:true" }
             }
         },
         "AgencyClient": {
             "type": "object",
             "properties": {
-                "agencyId": { "type": "number" },
-                "name": { "type": "string" },
-                "nameFurigana": { "type": "string" },
-                "clientUId": { "type": "string" },
-                "salesforceId": { "type": "string" },
-                "companyName": { "type": "string" },
-                "companyOverview": { "type": "string" },
-                "companySlogan": { "type": "string" },
-                "zipCode": { "type": "string" },
-                "address": { "type": "string" },
-                "estYear": { "type": "string", "format": "date-time" },
-                "numberOfEmployees": { "type": "number" },
-                "capital": { "type": "string" },
-                "privacy": { "type": "string" },
-                "lastYearSales": { "type": "number" },
-                "industryMajor": { "type": "string" },
-                "industryMinor": { "type": "string" },
-                "corporatePhase": { "type": "string" },
-                "phone": { "type": "string" },
-                "monthlyInvoiceDeadline": { "type": "number" },
-                "paymentMethod": { "type": "string" },
-                "monthlyPaymentDate": { "type": "string", "format": "date-time" },
-                "paymentRemark": { "type": "string" },
-                "isDisabled": { "type": "boolean" },
-                "authorAgentId": { "type": "number" },
-                "lastUpdateAgentId": { "type": "number" }
+                "name": { "type": "string", "description": "Reuired:true" },
+                "nameFurigana": { "type": "string", "description": "Reuired:true" },
+                "clientUId": { "type": "string", "description": "Reuired:true" },
+                "salesforceId": { "type": "string", "description": "Reuired:true" },
+                "companyName": { "type": "string", "description": "Reuired:true" },
+                "companyOverview": { "type": "string", "description": "Reuired:true" },
+                "companySlogan": { "type": "string", "description": "Reuired:true" },
+                "zipCode": { "type": "string", "description": "Reuired:true" },
+                "address": { "type": "string", "description": "Reuired:true" },
+                "estYear": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "numberOfEmployees": { "type": "number", "description": "Reuired:true" },
+                "capital": { "type": "string", "description": "Reuired:true" },
+                "privacy": { "type": "enum", "description": "Reuired:true" },
+                "lastYearSales": { "type": "number", "description": "Reuired:true" },
+                "industryMajor": { "type": "string", "description": "Reuired:true" },
+                "industryMinor": { "type": "string", "description": "Reuired:true" },
+                "corporatePhase": { "type": "string", "description": "Reuired:true" },
+                "phone": { "type": "string", "description": "Reuired:true" },
+                "monthlyInvoiceDeadline": { "type": "number", "description": "Reuired:true" },
+                "paymentMethod": { "type": "string", "description": "Reuired:true" },
+                "monthlyPaymentDate": { "type": "number", "description": "Reuired:true" },
+                "paymentRemark": { "type": "string", "description": "Reuired:true" },
+                "isDisabled": { "type": "boolean", "description": "Reuired:true" },
+                "createdAt": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "authorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "updatedAt": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "lastUpdateAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" }
             }
         },
         "AgencyClientContact": {
             "type": "object",
             "properties": {
-                "agencyClientId": { "type": "number" },
-                "contactUId": { "type": "string" },
-                "firstName": { "type": "string" },
-                "lastName": { "type": "boolean" },
-                "department": { "type": "number" },
-                "extCollabId": { "type": "number" },
-                "email": { "type": "string" },
-                "phone": { "type": "string" },
-                "salesAgent": { "type": "string" },
-                "isRetired": { "type": "boolean" },
-                "authorAgentId": { "type": "number" },
-                "lastUpdateAgentId": { "type": "number" }
+                "contactUId": { "type": "string", "description": "Reuired:true" },
+                "firstName": { "type": "string", "description": "Reuired:true" },
+                "lastName": { "type": "string", "description": "Reuired:true" },
+                "department": { "type": "string", "description": "Reuired:true" },
+                "extCollabId": { "type": "number", "description": "Reuired:true" },
+                "email": { "type": "string", "description": "Reuired:true" },
+                "phone": { "type": "string", "description": "Reuired:true" },
+                "salesAgent": { "type": "string", "description": "Reuired:true" },
+                "isRetired": { "type": "boolean", "description": "Reuired:true" },
+                "createdAt": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "authorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "updatedAt": { "type": "string", "format": "date-time", "description": "Reuired:true" }
+            }
+        },
+        "Contract": {
+            "type": "object",
+            "properties": {
+                "jobProgressId": { "type": "number", "description": "Reuired:true" },
+                "contractType": { "type": "enum", "description": "Reuired:true" },
+                "contractDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "opsPeriodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "opsPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "isFortyDayPriorAlert": { "type": "boolean", "description": "Reuired:true" },
+                "alertDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "rewardUnit": { "type": "enum", "description": "Reuired:true" },
+                "rewardPrice": { "type": "float", "description": "Reuired:true" },
+                "manHours": { "type": "number", "description": "Reuired:true" },
+                "opsDetails": { "type": "string", "description": "Reuired:false" },
+                "isExpensePayment": { "type": "boolean", "description": "Reuired:true" },
+                "businessMemo": { "type": "string", "description": "Reuired:false" },
+                "shouldCheckOpsReport": { "type": "boolean", "description": "Reuired:true" },
+                "isNoWithholdingTax": { "type": "boolean", "description": "Reuired:true" },
+                "billingMemo": { "type": "string", "description": "Reuired:false" }
+            }
+        },
+        "Quotation": {
+            "type": "object",
+            "properties": {
+                "contractId": { "type": "number", "description": "Reuired:false" },
+                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "jobId": { "type": "number", "description": "Reuired:true" },
+                "agencyClientId": { "type": "number", "description": "Reuired:true" },
+                "issuanceDate": { "type": "string", "format": "date-time", "description": "Reuired:false" },
+                "isIssued": { "type": "boolean", "description": "Reuired:true" },
+                "postCode": { "type": "string", "description": "Reuired:true" },
+                "address": { "type": "string", "description": "Reuired:true" },
+                "quotationUID": { "type": "string", "description": "Reuired:true" },
+                "subject": { "type": "string", "description": "Reuired:true" },
+                "validUntil": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "estCost": { "type": "float", "description": "Reuired:true" },
+                "remarks": { "type": "string", "description": "Reuired:true" },
+                "contractPeriodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "contractPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "reviewStatus": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "QuotationItem": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:true" },
+                "unitPrice": { "type": "float", "description": "Reuired:true" },
+                "quantity": { "type": "number", "description": "Reuired:true" },
+                "unit": { "type": "enum", "description": "Reuired:true" },
+                "price": { "type": "float", "description": "Reuired:true" },
+                "isTaxed": { "type": "boolean", "description": "Reuired:true" },
+                "tax": { "type": "float", "description": "Reuired:true" },
+                "remarks": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "SaleBill": {
+            "type": "object",
+            "properties": {
+                "jobProgressId": { "type": "number", "description": "Reuired:true" },
+                "quotationId": { "type": "number", "description": "Reuired:false" },
+                "saleBillUID": { "type": "string", "description": "Reuired:true" },
+                "issueDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "isMonthConfirmed": { "type": "boolean", "description": "Reuired:true" },
+                "isProcessed": { "type": "boolean", "description": "Reuired:true" },
+                "isReviewed": { "type": "boolean", "description": "Reuired:true" },
+                "remarks": { "type": "string", "description": "Reuired:false" }
+            }
+        },
+        "SaleMonth": {
+            "type": "object",
+            "properties": {
+                "expectedBillingDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "billAmount ": { "type": "float", "description": "Reuired:true" },
+                "memo": { "type": "string", "description": "Reuired:false" },
+                "isSaleRequestConfirmed": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "PurchaseOrder": {
+            "type": "object",
+            "properties": {
+                "jobProgressId": { "type": "number", "description": "Reuired:true" },
+                "quotationId": { "type": "number", "description": "Reuired:true" },
+                "purchaseOrderUID": { "type": "string", "description": "Reuired:true" },
+                "price": { "type": "float", "description": "Reuired:true" },
+                "issueDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "reviewStatus": { "type": "enum", "description": "Reuired:true" },
+                "isIssued": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "OperationBill": {
+            "type": "object",
+            "properties": {
+                "contractId": { "type": "number", "description": "Reuired:true" },
+                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "jobId": { "type": "number", "description": "Reuired:true" },
+                "isDraft": { "type": "boolean", "description": "Reuired:true" },
+                "opsReportFileURL": { "type": "string", "description": "Reuired:false" },
+                "filingDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "opsPeriodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "opsPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "reviewStatus": { "type": "enum", "description": "Reuired:true" },
+                "remarks": { "type": "string", "description": "Reuired:true" },
+                "isNoConsumptionTax": { "type": "boolean", "description": "Reuired:true" },
+                "isNoWithholdingTax": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "OperationBillItem": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:true" },
+                "unitPrice": { "type": "float", "description": "Reuired:true" },
+                "quantity": { "type": "number", "description": "Reuired:true" },
+                "unit": { "type": "enum", "description": "Reuired:true" },
+                "price": { "type": "float", "description": "Reuired:true" },
+                "consumptionTax": { "type": "json", "description": "Reuired:true" },
+                "withholdingTax": { "type": "json", "description": "Reuired:true" },
+                "texedPrice": { "type": "float", "description": "Reuired:true" },
+                "remarks": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "PartnerInvoice": {
+            "type": "object",
+            "properties": {
+                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "reviewStatus": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "PartnerInvoiceOperationBill": { "type": "object", "properties": {} },
+        "AgencyChangeLog": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "userId": { "type": "number", "description": "Reuired:true" },
+                "group": { "type": "enum", "description": "Reuired:true" },
+                "actions": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "ChangeLogDetail": {
+            "type": "object",
+            "properties": {
+                "service": { "type": "string", "description": "Reuired:true" },
+                "model": { "type": "string", "description": "Reuired:true" },
+                "modelId": { "type": "number", "description": "Reuired:true" },
+                "logTimeStamp": { "type": "number", "description": "Reuired:true" }
+            }
+        },
+        "ChangeLogAttribute": {
+            "type": "object",
+            "properties": {
+                "attribute": { "type": "string", "description": "Reuired:true" },
+                "oldData": { "type": "string", "description": "Reuired:true" },
+                "newData": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "Job": {
+            "type": "object",
+            "properties": {
+                "agencyClientId": { "type": "number", "description": "Reuired:true" },
+                "noSqlId": { "type": "string", "description": "Reuired:false" },
+                "authorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "updatedAt": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "lastUpdateAgentAccountAgencyId": { "type": "string", "description": "Reuired:true" },
+                "jobUID": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "JobSalesAgent": {
+            "type": "object",
+            "properties": { "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "JobRequiredProfessionalSkill": {
+            "type": "object",
+            "properties": {
+                "professionalSkillId": { "type": "number", "description": "Reuired:true" },
+                "professionalSkillLevelId": { "type": "number", "description": "Reuired:true" }
+            }
+        },
+        "AgencyJobProgressStage": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "name": { "type": "string", "description": "Reuired:true" },
+                "tag": { "type": "string", "description": "Reuired:true" },
+                "isDefault": { "type": "boolean", "description": "Reuired:false" },
+                "isDeletable": { "type": "boolean", "description": "Reuired:false" }
+            }
+        },
+        "AgencyJobActionSetting": {
+            "type": "object",
+            "properties": {
+                "srcJobProgressStageStateId": { "type": "number", "description": "Reuired:true" },
+                "jobActionSettingGroupId": { "type": "number", "description": "Reuired:true" },
+                "actionType": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "AgencyJobProgressStageState": {
+            "type": "object",
+            "properties": {
+                "jobProgressStageId": { "type": "number", "description": "Reuired:true" },
+                "name": { "type": "string", "description": "Reuired:true" },
+                "tag": { "type": "string", "description": "Reuired:true" },
+                "isDefault": { "type": "boolean", "description": "Reuired:false" },
+                "isDeletable": { "type": "boolean", "description": "Reuired:false" }
+            }
+        },
+        "JobProgress": {
+            "type": "object",
+            "properties": {
+                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "count": { "type": "number", "description": "Reuired:true" }
+            }
+        },
+        "JobProgressFlow": {
+            "type": "object",
+            "properties": {
+                "jobActionSettingId": { "type": "number", "description": "Reuired:true" },
+                "previousJobProgressFlowId": { "type": "number", "description": "Reuired:false" },
+                "action": { "type": "string", "description": "Reuired:true" },
+                "comments": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "AgencyJobActionSettingActionTransition": {
+            "type": "object",
+            "properties": {
+                "destJobProgressStageStateId": { "type": "number", "description": "Reuired:true" },
+                "actions": { "type": "json", "description": "Reuired:true" },
+                "agencyMessageTemplateId": { "type": "number", "description": "Reuired:true" }
+            }
+        },
+        "JobContractType": {
+            "type": "object",
+            "properties": { "contractType": { "type": "enum", "description": "Reuired:true" } }
+        },
+        "JobWorkStyle": {
+            "type": "object",
+            "properties": { "workStyle": { "type": "enum", "description": "Reuired:true" } }
+        },
+        "JobProfessionType": {
+            "type": "object",
+            "properties": { "professionType": { "type": "enum", "description": "Reuired:true" } }
+        },
+        "JobActionSettingPermissionAgencyRole": {
+            "type": "object",
+            "properties": { "agencyRoleId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "AgencyJobActionSettingGroup": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "name": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "MessageRecipientGroup": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "name": { "type": "string", "description": "Reuired:true" },
+                "displayGroupId": { "type": "number", "description": "Reuired:true" },
+                "status": { "type": "enum", "description": "Reuired:true" },
+                "isDefault": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "MessageRecipientGroupReceiver": {
+            "type": "object",
+            "properties": { "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "MessageTemplate": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "name": { "type": "string", "description": "Reuired:true" },
+                "tag": { "type": "string", "description": "Reuired:false" },
+                "isDefault": { "type": "boolean", "description": "Reuired:true" },
+                "status": { "type": "enum", "description": "Reuired:true" },
+                "msgTitle": { "type": "string", "description": "Reuired:true" },
+                "msgBody": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "MessageTemplateAccessRole": {
+            "type": "object",
+            "properties": { "roleId ": { "type": "number", "description": "Reuired:true" } }
+        },
+        "Thread": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:true" },
+                "ownerId": { "type": "number", "description": "Reuired:true" },
+                "group": { "type": "number", "description": "Reuired:false" },
+                "filterTag": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "ThreadDraft": {
+            "type": "object",
+            "properties": {
+                "userId": { "type": "number", "description": "Reuired:true" },
+                "senderGroup": { "type": "enum", "description": "Reuired:true" },
+                "threadMessages": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "ThreadDraftAttachment": {
+            "type": "object",
+            "properties": {
+                "attachmentName": { "type": "string", "description": "Reuired:true" },
+                "attachmentURL": { "type": "string", "description": "Reuired:true" },
+                "isDeleted": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "ThreadMessage": {
+            "type": "object",
+            "properties": {
+                "senderId": { "type": "number", "description": "Reuired:true" },
+                "senderGroup": { "type": "enum", "description": "Reuired:true" },
+                "message": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "ThreadMessageAttachment": {
+            "type": "object",
+            "properties": {
+                "attachmentURL": { "type": "string", "description": "Reuired:true" },
+                "isDeleted": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "ThreadMessageReadStatus": {
+            "type": "object",
+            "properties": {
+                "userId": { "type": "number", "description": "Reuired:true" },
+                "group": { "type": "enum", "description": "Reuired:true" },
+                "isRead": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "ThreadMessageNotification": {
+            "type": "object",
+            "properties": {
+                "threadMessageId": { "type": "number", "description": "Reuired:true" },
+                "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" }
+            }
+        },
+        "ThreadUser": {
+            "type": "object",
+            "properties": {
+                "userId": { "type": "number", "description": "Reuired:true" },
+                "group": { "type": "enum", "description": "Reuired:true" },
+                "actions": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "PartnerAccountResume": {
+            "type": "object",
+            "properties": {
+                "partnerAccountId": { "type": "number", "description": "Reuired:true" },
+                "fileName": { "type": "string", "description": "Reuired:true" },
+                "tags": { "type": "json", "description": "Reuired:true" },
+                "type": { "type": "enum", "description": "Reuired:true" },
+                "uploadDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "fileURL": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "PartnerAccountExperience": {
+            "type": "object",
+            "properties": {
+                "partnerAccountId": { "type": "number", "description": "Reuired:true" },
+                "company": { "type": "string", "description": "Reuired:true" },
+                "startDate ": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "endDate": { "type": "string", "format": "date-time", "description": "Reuired:false" },
+                "isStillWorking": { "type": "boolean", "description": "Reuired:false" },
+                "jobTitle": { "type": "string", "description": "Reuired:true" },
+                "contractType": { "type": "string", "description": "Reuired:true" },
+                "agency": { "type": "string", "description": "Reuired:false" }
+            }
+        },
+        "PartnerAccountProfileEducation": {
+            "type": "object",
+            "properties": {
+                "degree": { "type": "enum", "description": "Reuired:true" },
+                "enrollmentYear": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "passingYear": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "school": { "type": "string", "description": "Reuired:true" },
+                "department": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "EducationalDegree": {
+            "type": "object",
+            "properties": { "name": { "type": "string", "description": "Reuired:true" } }
+        },
+        "PartnerAccountProfileWork": {
+            "type": "object",
+            "properties": {
+                "joiningDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "leavingDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "company": { "type": "string", "description": "Reuired:true" },
+                "position ": { "type": "number", "description": "Reuired:true" },
+                "overview ": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "PartnerAccountAgencyDetailedProfile": {
+            "type": "object",
+            "properties": { "noSQLId": { "type": "string", "description": "Reuired:false" } }
+        },
+        "PartnerAccountJobRecommendation": {
+            "type": "object",
+            "properties": { "jobId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "PartnerAccountJobFavorite": {
+            "type": "object",
+            "properties": { "jobId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "PartnerAccountResumeAgency": {
+            "type": "object",
+            "properties": { "partnerAccountResumeId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "PartnerAccountProfileProfessionalSkill": {
+            "type": "object",
+            "properties": {
+                "agencyProfessionalSkillId": { "type": "number", "description": "Reuired:true" },
+                "agencySkillLevelId": { "type": "number", "description": "Reuired:false" }
+            }
+        },
+        "TemporaryPartner": {
+            "type": "object",
+            "properties": {
+                "email": { "type": "string", "description": "Reuired:true" },
+                "isEmailVerified": { "type": "boolean", "description": "Reuired:false" },
+                "isAgreedTerms": { "type": "boolean", "description": "Reuired:true" },
+                "isAgreedPDSTerms": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "PartnerAccountProfileAgency": {
+            "type": "object",
+            "properties": {
+                "partnerAccountProfileId": { "type": "number", "description": "Reuired:true" },
+                "profilePrivacy": { "type": "enum", "description": "Reuired:true" },
+                "isNotShared": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "PermissionGroup": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:true" },
+                "group": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "Role": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:true" },
+                "group": { "type": "enum", "description": "Reuired:true" },
+                "tag": { "type": "enum", "description": "Reuired:true" }
+            }
+        },
+        "PartnerAccountRole": {
+            "type": "object",
+            "properties": { "roleId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "PermissionTable": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:true" },
+                "attributes": { "type": "json", "description": "Reuired:false" }
+            }
+        },
+        "PermissionGroupTable": {
+            "type": "object",
+            "properties": { "permissionTableId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "RolePermission": {
+            "type": "object",
+            "properties": {
+                "resourceType": { "type": "enum", "description": "Reuired:true" },
+                "resource": { "type": "string", "description": "Reuired:true" },
+                "action": { "type": "enum", "description": "Reuired:true" },
+                "attributes": { "type": "json", "description": "Reuired:false" }
+            }
+        },
+        "AgencyProfessionalSkill": {
+            "type": "object",
+            "properties": {
+                "agencyProfessionalSkillId": { "type": "number", "description": "Reuired:true" },
+                "name": { "type": "string", "description": "Reuired:false" },
+                "tag": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "AgencySkillLevel": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:true" },
+                "tag": { "type": "string", "description": "Reuired:false" }
+            }
+        },
+        "PartnerAccountAgencyAgentAccountAgencyMemo": {
+            "type": "object",
+            "properties": {
+                "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "timestamp": { "type": "number", "description": "Reuired:true" },
+                "note": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "AgencyProfessionalSkillAgencySkillLevel": {
+            "type": "object",
+            "properties": { "agencySkillLevelId ": { "type": "number", "description": "Reuired:true" } }
+        },
+        "AgencyRolePermission": {
+            "type": "object",
+            "properties": {
+                "rolePermissionId": { "type": "number", "description": "Reuired:false" },
+                "roleId": { "type": "number", "description": "Reuired:true" },
+                "isDisabled": { "type": "boolean", "description": "Reuired:true" }
+            }
+        },
+        "AgentAccountAgencyRolePermission": { "type": "object", "properties": {} },
+        "AgencyClientMemo": {
+            "type": "object",
+            "properties": {
+                "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "timestamp": { "type": "number", "description": "Reuired:true" },
+                "note": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "AgentAccountProfileSharing": {
+            "type": "object",
+            "properties": { "sharedAgentAccountProfileId": { "type": "number", "description": "Reuired:true" } }
+        },
+        "AgencyClientContactMemo": {
+            "type": "object",
+            "properties": {
+                "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
+                "timestamp": { "type": "number", "description": "Reuired:true" },
+                "note": { "type": "string", "description": "Reuired:true" }
             }
         }
     }

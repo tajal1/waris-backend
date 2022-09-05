@@ -2,27 +2,27 @@ const db = require('../../db/models');
 const queryParser = require('../../queryParser/queryParser');
 export class PartnerAccountAgencies {
     public createPartnerAccountAgency(req: any) {
-        const data = { ...req.body, ...req['params'] };
+        const data = { ...req.body, ...req.params };
         return db.PartnerAccountAgency.createPartnerAccountAgency(data);
     }
     public async updatePartnerAccountAgency(req: any) {
-        let model = await this.getPartnerAccountAgency(req);
+        const model = await this.getPartnerAccountAgency(req);
         if (model === null) return Promise.resolve(null);
         return db.PartnerAccountAgency.updatePartnerAccountAgency(model, req.body);
     }
     public async patchPartnerAccountAgency(req: any) {
-        let model = await this.getPartnerAccountAgency(req);
+        const model = await this.getPartnerAccountAgency(req);
         if (model === null) return Promise.resolve(null);
         return db.PartnerAccountAgency.updatePartnerAccountAgency(model, req.body);
     }
     public async getPartnerAccountAgencies(req: any) {
-        let query = await queryParser.parse(req);
+        const query = await queryParser.parse(req);
         return db.PartnerAccountAgency.getPartnerAccountAgencies(query);
     }
 
     public async getPartnerAccountAgency(req: any) {
-        let query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req['params'] };
+        const query = await queryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccountAgency.getPartnerAccountAgency(query);
     }
 

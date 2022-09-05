@@ -4,9 +4,27 @@ module.exports = (sequelize, DataTypes) => {
     class PartnerAccountProfile extends Model {
         static associate(models) {
             PartnerAccountProfile.belongsTo(models.PartnerAccount, {
-                as: 'partnerAccount',
-                referenceKey: 'id',
-                foreignKey: 'partnerAccountId'
+                as: 'partnerAccount'
+            });
+            PartnerAccountProfile.hasMany(models.PartnerAccountProfileProfessionalSkill, {
+                as: 'partnerAccountProfileProfessionalSkills',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountProfileId'
+            });
+            PartnerAccountProfile.hasMany(models.PartnerAccountProfileAgency, {
+                as: 'partnerAccountProfileAgencies',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountProfileId'
+            });
+            PartnerAccountProfile.hasMany(models.PartnerAccountProfileWork, {
+                as: 'partnerAccountProfileWorks',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountProfileId'
+            });
+            PartnerAccountProfile.hasMany(models.PartnerAccountProfileEducation, {
+                as: 'partnerAccountProfileEducations',
+                sourceKey: 'id',
+                foreignKey: 'partnerAccountProfileId'
             });
         }
     }
@@ -20,12 +38,13 @@ module.exports = (sequelize, DataTypes) => {
             corporateName: DataTypes.STRING,
             dateOfBirth: DataTypes.DATE,
             sex: DataTypes.STRING,
-            zipCode: DataTypes.STRING,
+            zipCode: DataTypes.INTEGER,
             prefecture: DataTypes.STRING,
             address: DataTypes.STRING,
             nearestStation: DataTypes.STRING,
             phone: DataTypes.STRING,
-            profileImageURL: DataTypes.STRING
+            profileImageURL: DataTypes.STRING,
+            counselorAgentAccountAgencyId: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -42,8 +61,8 @@ module.exports = (sequelize, DataTypes) => {
         return PartnerAccountProfile.findAndCountAll(query);
     };
     PartnerAccountProfile.createPartnerAccountProfile = (data) => {
-        var model = {};
-        if (data.partnerAccountId) model.partnerAccountId = data.partnerAccountId;
+        const model = {};
+        if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
         if (data.firstName) model.firstName = data.firstName;
         if (data.lastName) model.lastName = data.lastName;
         if (data.firstNameFurigana) model.firstNameFurigana = data.firstNameFurigana;
@@ -51,17 +70,19 @@ module.exports = (sequelize, DataTypes) => {
         if (data.corporateName) model.corporateName = data.corporateName;
         if (data.dateOfBirth) model.dateOfBirth = data.dateOfBirth;
         if (data.sex) model.sex = data.sex;
-        if (data.zipCode) model.zipCode = data.zipCode;
+        if (data.zipCode) model.zipCode = +data.zipCode;
         if (data.prefecture) model.prefecture = data.prefecture;
         if (data.address) model.address = data.address;
         if (data.nearestStation) model.nearestStation = data.nearestStation;
         if (data.phone) model.phone = data.phone;
         if (data.profileImageURL) model.profileImageURL = data.profileImageURL;
+        if (data.counselorAgentAccountAgencyId)
+            model.counselorAgentAccountAgencyId = +data.counselorAgentAccountAgencyId;
 
         return PartnerAccountProfile.create(model);
     };
     PartnerAccountProfile.updatePartnerAccountProfile = (model, data) => {
-        if (data.partnerAccountId) model.partnerAccountId = data.partnerAccountId;
+        if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
         if (data.firstName) model.firstName = data.firstName;
         if (data.lastName) model.lastName = data.lastName;
         if (data.firstNameFurigana) model.firstNameFurigana = data.firstNameFurigana;
@@ -69,12 +90,14 @@ module.exports = (sequelize, DataTypes) => {
         if (data.corporateName) model.corporateName = data.corporateName;
         if (data.dateOfBirth) model.dateOfBirth = data.dateOfBirth;
         if (data.sex) model.sex = data.sex;
-        if (data.zipCode) model.zipCode = data.zipCode;
+        if (data.zipCode) model.zipCode = +data.zipCode;
         if (data.prefecture) model.prefecture = data.prefecture;
         if (data.address) model.address = data.address;
         if (data.nearestStation) model.nearestStation = data.nearestStation;
         if (data.phone) model.phone = data.phone;
         if (data.profileImageURL) model.profileImageURL = data.profileImageURL;
+        if (data.counselorAgentAccountAgencyId)
+            model.counselorAgentAccountAgencyId = +data.counselorAgentAccountAgencyId;
 
         return model.save();
     };

@@ -8,11 +8,18 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agentAccountId: { type: Sequelize.INTEGER, isRequired: true },
+            agentAccountId: {
+                type: Sequelize.INTEGER,
+                isRequired: true,
+                references: {
+                    model: 'AgentAccounts',
+                    key: 'id'
+                }
+            },
             name: { type: Sequelize.STRING, isRequired: true },
             profileImageURL: { type: Sequelize.STRING, isRequired: true },
             salesforceId: { type: Sequelize.STRING, isRequired: true },
-            agentUId: { type: Sequelize.STRING, isRequired: true },
+            agentUID: { type: Sequelize.STRING, isRequired: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

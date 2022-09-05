@@ -9,7 +9,7 @@ module.exports = {
                 type: Sequelize.INTEGER
             },
             email: { type: Sequelize.STRING, isRequired: true },
-            isEmailVerified: { type: Sequelize.STRING, isRequired: true, defaultValue: false },
+            isEmailVerified: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

@@ -1,23 +1,10 @@
 import { agentAccountAgencies } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 const agentAccountAgenciesRouter: IRouter = NodeServer.server().router();
-
 const controller = require('../../../controller/agentAccountAgency/AgentAccountAgenciesController');
-agentAccountAgenciesRouter.post(
-    agentAccountAgencies.POST_AGENTACCOUNTAGENCY,
-
-    controller.createAgentAccountAgency
-);
-agentAccountAgenciesRouter.put(
-    agentAccountAgencies.PUT_AGENTACCOUNTAGENCY,
-
-    controller.updateAgentAccountAgency
-);
-agentAccountAgenciesRouter.patch(
-    agentAccountAgencies.PATCH_AGENTACCOUNTAGENCY,
-
-    controller.patchAgentAccountAgency
-);
+agentAccountAgenciesRouter.post(agentAccountAgencies.POST_AGENTACCOUNTAGENCY, controller.createAgentAccountAgency);
+agentAccountAgenciesRouter.put(agentAccountAgencies.PUT_AGENTACCOUNTAGENCY, controller.updateAgentAccountAgency);
+agentAccountAgenciesRouter.patch(agentAccountAgencies.PATCH_AGENTACCOUNTAGENCY, controller.patchAgentAccountAgency);
 agentAccountAgenciesRouter.get(agentAccountAgencies.GET_AGENTACCOUNTAGENCIES, controller.getAgentAccountAgencies);
 agentAccountAgenciesRouter.get(agentAccountAgencies.GET_AGENTACCOUNTAGENCY, controller.getAgentAccountAgency);
 agentAccountAgenciesRouter.delete(agentAccountAgencies.DELETE_AGENTACCOUNTAGENCY, controller.deleteAgentAccountAgency);

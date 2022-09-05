@@ -8,8 +8,22 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agentAccountId: { type: Sequelize.INTEGER, isRequired: true },
-            agencyId: { type: Sequelize.INTEGER, isRequired: true },
+            agentAccountId: {
+                type: Sequelize.INTEGER,
+                isRequired: true,
+                references: {
+                    model: 'AgentAccounts',
+                    key: 'id'
+                }
+            },
+            agencyId: {
+                type: Sequelize.INTEGER,
+                isRequired: true,
+                references: {
+                    model: 'Agencies',
+                    key: 'id'
+                }
+            },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

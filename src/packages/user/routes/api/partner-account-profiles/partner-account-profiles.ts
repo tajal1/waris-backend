@@ -1,21 +1,17 @@
 import { partnerAccountProfiles } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 const partnerAccountProfilesRouter: IRouter = NodeServer.server().router();
-
 const controller = require('../../../controller/partnerAccountProfile/PartnerAccountProfilesController');
 partnerAccountProfilesRouter.post(
     partnerAccountProfiles.POST_PARTNERACCOUNTPROFILE,
-
     controller.createPartnerAccountProfile
 );
 partnerAccountProfilesRouter.put(
     partnerAccountProfiles.PUT_PARTNERACCOUNTPROFILE,
-
     controller.updatePartnerAccountProfile
 );
 partnerAccountProfilesRouter.patch(
     partnerAccountProfiles.PATCH_PARTNERACCOUNTPROFILE,
-
     controller.patchPartnerAccountProfile
 );
 partnerAccountProfilesRouter.get(
