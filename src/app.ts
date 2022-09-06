@@ -1,9 +1,11 @@
-import { USE_CONFIGURED_SERVICE_PACKAGE_ROUTES } from './microservices_config/config';
+require('dotenv-flow').config();
+
 import { APP_CONFIG } from './config/app.config';
 import { NodeServer, FrameWorks } from 'lib-node-server';
 import * as swaggerUi from 'swagger-ui-express';
 import bodyParser from 'body-parser';
 import cors from 'cors';
+import { USE_CONFIGURED_SERVICE_PACKAGE_ROUTES } from './microservices_config/config';
 
 import swaggerDocument from '../swagger.json';
 const nodeServer = NodeServer.server(FrameWorks.EXPRESS);
@@ -16,5 +18,10 @@ nodeServer.use(cors());
 
 // run microservices
 USE_CONFIGURED_SERVICE_PACKAGE_ROUTES();
+
+// switch swagger host
+if (APP_CONFIG.NODE_ENV === 'production') {
+    swaggerDocument.host = `${APP_CONFIG.APP_HOST}:${APP_CONFIG.PORT}/`;
+}
 
 nodeServer.use('/api/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));

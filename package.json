@@ -2,12 +2,12 @@
     "name": "waris",
     "scripts": {
         "test": "jest --config jestconfig.json",
-        "create-config": "cp .env.example .env",
+        "dotenv": "cp .env.example .env & cp .env.example .env.production & cp .env.example .env.development",
         "format": "prettier --write \"src/**/*.{js,ts}\"",
         "lint": "eslint \"src/**/*.{js,ts}\" --fix",
         "build": "rimraf ./dist && tsc",
-        "start": "npm run build && node dist/src/app",
-        "dev": "nodemon --watch '**/*.ts' --exec 'ts-node' src/app.ts",
+        "prod": "npm run build && NODE_ENV=production node dist/src/app",
+        "dev": "NODE_ENV=development nodemon --watch '**/*.ts' --exec 'ts-node' src/app.ts",
         "watch": "npm run build && npm run dev",
         "migrate": "cd src/packages/user/db && npx sequelize db:migrate",
         "migrate:prod": "cd src/packages/user/db && NODE_ENV=production npm run migrate"
