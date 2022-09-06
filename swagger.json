@@ -11,34 +11,50 @@
     "paths": {
         "/api/auth/partner/login": {
             "post": {
+                "tags": ["Partner Auth"],
                 "responses": {},
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Auth" } }]
             }
         },
-        "/api/auth/partner/me": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
-        "/api/auth/partner/token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
-        "/api/auth/partner/verify-token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
+        "/api/auth/partner/me": {
+            "get": { "tags": ["Partner Auth"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+        },
+        "/api/auth/partner/token": {
+            "get": { "tags": ["Partner Auth"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+        },
+        "/api/auth/partner/verify-token": {
+            "get": { "tags": ["Partner Auth"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+        },
         "/api/auth/agent/login": {
             "post": {
+                "tags": ["Agent Auth"],
                 "responses": {},
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Auth" } }]
             }
         },
-        "/api/auth/agent/me": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
-        "/api/auth/agent/token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
-        "/api/auth/agent/verify-token": { "get": { "responses": {}, "security": [{ "bearerAuth": [] }] } },
+        "/api/auth/agent/me": {
+            "get": { "tags": ["Agent Auth"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+        },
+        "/api/auth/agent/token": {
+            "get": { "tags": ["Agent Auth"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+        },
+        "/api/auth/agent/verify-token": {
+            "get": { "tags": ["Agent Auth"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+        },
         "/api/partners": {
             "post": {
                 "tags": ["Partner"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }]
             },
-            "get": { "tags": ["Partner"], "responses": {} }
+            "get": { "tags": ["Partner"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/partners/{id}": {
             "put": {
                 "tags": ["Partner"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
@@ -47,18 +63,30 @@
             "patch": {
                 "tags": ["Partner"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Partner" } }
                 ]
             },
-            "get": { "tags": ["Partner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Partner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Partner"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Partner"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/partners/{partnerId}/accounts": {
             "post": {
                 "tags": ["PartnerAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccount" } }
@@ -67,6 +95,7 @@
             "get": {
                 "tags": ["PartnerAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerId" }]
             }
         },
@@ -74,6 +103,7 @@
             "put": {
                 "tags": ["PartnerAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" },
@@ -83,6 +113,7 @@
             "patch": {
                 "tags": ["PartnerAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" },
@@ -92,6 +123,7 @@
             "get": {
                 "tags": ["PartnerAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" }
@@ -100,6 +132,7 @@
             "delete": {
                 "tags": ["PartnerAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerId" },
                     { "in": "path", "name": "id" }
@@ -110,14 +143,16 @@
             "post": {
                 "tags": ["Agency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }]
             },
-            "get": { "tags": ["Agency"], "responses": {} }
+            "get": { "tags": ["Agency"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agencies/{id}": {
             "put": {
                 "tags": ["Agency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
@@ -126,18 +161,30 @@
             "patch": {
                 "tags": ["Agency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agency" } }
                 ]
             },
-            "get": { "tags": ["Agency"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Agency"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Agency"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Agency"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/agencies/{agencyId}/partner_accounts": {
             "post": {
                 "tags": ["PartnerAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountAgency" } }
@@ -146,6 +193,7 @@
             "get": {
                 "tags": ["PartnerAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -153,6 +201,7 @@
             "put": {
                 "tags": ["PartnerAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" },
@@ -162,6 +211,7 @@
             "patch": {
                 "tags": ["PartnerAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" },
@@ -171,6 +221,7 @@
             "get": {
                 "tags": ["PartnerAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" }
@@ -179,6 +230,7 @@
             "delete": {
                 "tags": ["PartnerAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "partnerAccountId" }
@@ -189,6 +241,7 @@
             "post": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
@@ -197,6 +250,7 @@
             "get": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountId" }]
             }
         },
@@ -204,6 +258,7 @@
             "put": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -213,6 +268,7 @@
             "patch": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -222,6 +278,7 @@
             "get": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -230,6 +287,7 @@
             "delete": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -240,14 +298,16 @@
             "post": {
                 "tags": ["Agent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }]
             },
-            "get": { "tags": ["Agent"], "responses": {} }
+            "get": { "tags": ["Agent"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agents/{id}": {
             "put": {
                 "tags": ["Agent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
@@ -256,29 +316,47 @@
             "patch": {
                 "tags": ["Agent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Agent" } }
                 ]
             },
-            "get": { "tags": ["Agent"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Agent"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Agent"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Agent"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/agents/{agentId}/accounts": {
             "post": {
                 "tags": ["AgentAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccount" } }
                 ]
             },
-            "get": { "tags": ["AgentAccount"], "responses": {}, "parameters": [{ "in": "path", "name": "agentId" }] }
+            "get": {
+                "tags": ["AgentAccount"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agentId" }]
+            }
         },
         "/api/agents/{agentId}/accounts/{id}": {
             "put": {
                 "tags": ["AgentAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" },
@@ -288,6 +366,7 @@
             "patch": {
                 "tags": ["AgentAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" },
@@ -297,6 +376,7 @@
             "get": {
                 "tags": ["AgentAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" }
@@ -305,6 +385,7 @@
             "delete": {
                 "tags": ["AgentAccount"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentId" },
                     { "in": "path", "name": "id" }
@@ -315,6 +396,7 @@
             "post": {
                 "tags": ["AgentAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountAgency" } }
@@ -323,6 +405,7 @@
             "get": {
                 "tags": ["AgentAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -330,6 +413,7 @@
             "put": {
                 "tags": ["AgentAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" },
@@ -339,6 +423,7 @@
             "patch": {
                 "tags": ["AgentAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" },
@@ -348,6 +433,7 @@
             "get": {
                 "tags": ["AgentAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" }
@@ -356,6 +442,7 @@
             "delete": {
                 "tags": ["AgentAccountAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "agentAccountId" }
@@ -366,6 +453,7 @@
             "post": {
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfile" } }
@@ -374,6 +462,7 @@
             "get": {
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agentAccountId" }]
             }
         },
@@ -381,6 +470,7 @@
             "put": {
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" },
@@ -390,6 +480,7 @@
             "patch": {
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" },
@@ -399,6 +490,7 @@
             "get": {
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
@@ -407,6 +499,7 @@
             "delete": {
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
@@ -417,17 +510,24 @@
             "post": {
                 "tags": ["AgencyClient"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClient" } }
                 ]
             },
-            "get": { "tags": ["AgencyClient"], "responses": {}, "parameters": [{ "in": "path", "name": "agencyId" }] }
+            "get": {
+                "tags": ["AgencyClient"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
         },
         "/api/agencies/{agencyId}/clients/{id}": {
             "put": {
                 "tags": ["AgencyClient"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -437,6 +537,7 @@
             "patch": {
                 "tags": ["AgencyClient"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -446,6 +547,7 @@
             "get": {
                 "tags": ["AgencyClient"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -454,6 +556,7 @@
             "delete": {
                 "tags": ["AgencyClient"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -464,6 +567,7 @@
             "post": {
                 "tags": ["AgencyClientContact"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContact" } }
@@ -472,6 +576,7 @@
             "get": {
                 "tags": ["AgencyClientContact"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyClientId" }]
             }
         },
@@ -479,6 +584,7 @@
             "put": {
                 "tags": ["AgencyClientContact"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -488,6 +594,7 @@
             "patch": {
                 "tags": ["AgencyClientContact"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -497,6 +604,7 @@
             "get": {
                 "tags": ["AgencyClientContact"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
@@ -505,6 +613,7 @@
             "delete": {
                 "tags": ["AgencyClientContact"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
@@ -515,14 +624,16 @@
             "post": {
                 "tags": ["Contract"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }]
             },
-            "get": { "tags": ["Contract"], "responses": {} }
+            "get": { "tags": ["Contract"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/contracts/{id}": {
             "put": {
                 "tags": ["Contract"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
@@ -531,26 +642,39 @@
             "patch": {
                 "tags": ["Contract"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
                 ]
             },
-            "get": { "tags": ["Contract"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Contract"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Contract"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Contract"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/quotations": {
             "post": {
                 "tags": ["Quotation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Quotation" } }]
             },
-            "get": { "tags": ["Quotation"], "responses": {} }
+            "get": { "tags": ["Quotation"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/quotations/{id}": {
             "put": {
                 "tags": ["Quotation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Quotation" } }
@@ -559,18 +683,30 @@
             "patch": {
                 "tags": ["Quotation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Quotation" } }
                 ]
             },
-            "get": { "tags": ["Quotation"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Quotation"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Quotation"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Quotation"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/quotations/{quotationId}/items": {
             "post": {
                 "tags": ["QuotationItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "quotationId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/QuotationItem" } }
@@ -579,6 +715,7 @@
             "get": {
                 "tags": ["QuotationItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "quotationId" }]
             }
         },
@@ -586,6 +723,7 @@
             "put": {
                 "tags": ["QuotationItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "quotationId" },
                     { "in": "path", "name": "id" },
@@ -595,6 +733,7 @@
             "patch": {
                 "tags": ["QuotationItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "quotationId" },
                     { "in": "path", "name": "id" },
@@ -604,6 +743,7 @@
             "get": {
                 "tags": ["QuotationItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "quotationId" },
                     { "in": "path", "name": "id" }
@@ -612,6 +752,7 @@
             "delete": {
                 "tags": ["QuotationItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "quotationId" },
                     { "in": "path", "name": "id" }
@@ -622,14 +763,16 @@
             "post": {
                 "tags": ["SaleBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleBill" } }]
             },
-            "get": { "tags": ["SaleBill"], "responses": {} }
+            "get": { "tags": ["SaleBill"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/sale_bills/{id}": {
             "put": {
                 "tags": ["SaleBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleBill" } }
@@ -638,29 +781,47 @@
             "patch": {
                 "tags": ["SaleBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleBill" } }
                 ]
             },
-            "get": { "tags": ["SaleBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["SaleBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["SaleBill"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["SaleBill"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/sale_bills/{saleBillId}/months": {
             "post": {
                 "tags": ["SaleMonth"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "saleBillId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/SaleMonth" } }
                 ]
             },
-            "get": { "tags": ["SaleMonth"], "responses": {}, "parameters": [{ "in": "path", "name": "saleBillId" }] }
+            "get": {
+                "tags": ["SaleMonth"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "saleBillId" }]
+            }
         },
         "/api/sale_bills/{saleBillId}/months/{id}": {
             "put": {
                 "tags": ["SaleMonth"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "saleBillId" },
                     { "in": "path", "name": "id" },
@@ -670,6 +831,7 @@
             "patch": {
                 "tags": ["SaleMonth"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "saleBillId" },
                     { "in": "path", "name": "id" },
@@ -679,6 +841,7 @@
             "get": {
                 "tags": ["SaleMonth"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "saleBillId" },
                     { "in": "path", "name": "id" }
@@ -687,6 +850,7 @@
             "delete": {
                 "tags": ["SaleMonth"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "saleBillId" },
                     { "in": "path", "name": "id" }
@@ -697,14 +861,16 @@
             "post": {
                 "tags": ["PurchaseOrder"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrder" } }]
             },
-            "get": { "tags": ["PurchaseOrder"], "responses": {} }
+            "get": { "tags": ["PurchaseOrder"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/purchase_orders/{id}": {
             "put": {
                 "tags": ["PurchaseOrder"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrder" } }
@@ -713,26 +879,39 @@
             "patch": {
                 "tags": ["PurchaseOrder"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrder" } }
                 ]
             },
-            "get": { "tags": ["PurchaseOrder"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["PurchaseOrder"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["PurchaseOrder"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["PurchaseOrder"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/operation_bills": {
             "post": {
                 "tags": ["OperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBill" } }]
             },
-            "get": { "tags": ["OperationBill"], "responses": {} }
+            "get": { "tags": ["OperationBill"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/operation_bills/{id}": {
             "put": {
                 "tags": ["OperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBill" } }
@@ -741,18 +920,30 @@
             "patch": {
                 "tags": ["OperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBill" } }
                 ]
             },
-            "get": { "tags": ["OperationBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["OperationBill"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["OperationBill"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["OperationBill"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/operation_bills/{operationBillId}/items": {
             "post": {
                 "tags": ["OperationBillItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "operationBillId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/OperationBillItem" } }
@@ -761,6 +952,7 @@
             "get": {
                 "tags": ["OperationBillItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "operationBillId" }]
             }
         },
@@ -768,6 +960,7 @@
             "put": {
                 "tags": ["OperationBillItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "operationBillId" },
                     { "in": "path", "name": "id" },
@@ -777,6 +970,7 @@
             "patch": {
                 "tags": ["OperationBillItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "operationBillId" },
                     { "in": "path", "name": "id" },
@@ -786,6 +980,7 @@
             "get": {
                 "tags": ["OperationBillItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "operationBillId" },
                     { "in": "path", "name": "id" }
@@ -794,6 +989,7 @@
             "delete": {
                 "tags": ["OperationBillItem"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "operationBillId" },
                     { "in": "path", "name": "id" }
@@ -804,14 +1000,16 @@
             "post": {
                 "tags": ["PartnerInvoice"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoice" } }]
             },
-            "get": { "tags": ["PartnerInvoice"], "responses": {} }
+            "get": { "tags": ["PartnerInvoice"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/partner_invoices/{id}": {
             "put": {
                 "tags": ["PartnerInvoice"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoice" } }
@@ -820,18 +1018,30 @@
             "patch": {
                 "tags": ["PartnerInvoice"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerInvoice" } }
                 ]
             },
-            "get": { "tags": ["PartnerInvoice"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["PartnerInvoice"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["PartnerInvoice"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["PartnerInvoice"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/partner_invoices/{partnerInvoiceId}/operation_bills/{operationBillId}": {
             "post": {
                 "tags": ["PartnerInvoiceOperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerInvoiceId" },
                     { "in": "path", "name": "operationBillId" },
@@ -841,6 +1051,7 @@
             "put": {
                 "tags": ["PartnerInvoiceOperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerInvoiceId" },
                     { "in": "path", "name": "operationBillId" },
@@ -850,6 +1061,7 @@
             "patch": {
                 "tags": ["PartnerInvoiceOperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerInvoiceId" },
                     { "in": "path", "name": "operationBillId" },
@@ -859,6 +1071,7 @@
             "get": {
                 "tags": ["PartnerInvoiceOperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerInvoiceId" },
                     { "in": "path", "name": "operationBillId" }
@@ -867,6 +1080,7 @@
             "delete": {
                 "tags": ["PartnerInvoiceOperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerInvoiceId" },
                     { "in": "path", "name": "operationBillId" }
@@ -877,6 +1091,7 @@
             "get": {
                 "tags": ["PartnerInvoiceOperationBill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerInvoiceId" }]
             }
         },
@@ -884,14 +1099,16 @@
             "post": {
                 "tags": ["AgencyChangeLog"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyChangeLog" } }]
             },
-            "get": { "tags": ["AgencyChangeLog"], "responses": {} }
+            "get": { "tags": ["AgencyChangeLog"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agency_change_logs/{id}": {
             "put": {
                 "tags": ["AgencyChangeLog"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyChangeLog" } }
@@ -900,18 +1117,30 @@
             "patch": {
                 "tags": ["AgencyChangeLog"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyChangeLog" } }
                 ]
             },
-            "get": { "tags": ["AgencyChangeLog"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["AgencyChangeLog"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["AgencyChangeLog"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyChangeLog"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/agency_change_logs/{agencyChangeLogId}/details": {
             "post": {
                 "tags": ["ChangeLogDetail"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyChangeLogId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogDetail" } }
@@ -920,6 +1149,7 @@
             "get": {
                 "tags": ["ChangeLogDetail"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyChangeLogId" }]
             }
         },
@@ -927,6 +1157,7 @@
             "put": {
                 "tags": ["ChangeLogDetail"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyChangeLogId" },
                     { "in": "path", "name": "id" },
@@ -936,6 +1167,7 @@
             "patch": {
                 "tags": ["ChangeLogDetail"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyChangeLogId" },
                     { "in": "path", "name": "id" },
@@ -945,6 +1177,7 @@
             "get": {
                 "tags": ["ChangeLogDetail"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyChangeLogId" },
                     { "in": "path", "name": "id" }
@@ -953,6 +1186,7 @@
             "delete": {
                 "tags": ["ChangeLogDetail"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyChangeLogId" },
                     { "in": "path", "name": "id" }
@@ -963,6 +1197,7 @@
             "post": {
                 "tags": ["ChangeLogAttribute"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "changeLogDetailId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ChangeLogAttribute" } }
@@ -971,6 +1206,7 @@
             "get": {
                 "tags": ["ChangeLogAttribute"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "changeLogDetailId" }]
             }
         },
@@ -978,6 +1214,7 @@
             "put": {
                 "tags": ["ChangeLogAttribute"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "changeLogDetailId" },
                     { "in": "path", "name": "id" },
@@ -987,6 +1224,7 @@
             "patch": {
                 "tags": ["ChangeLogAttribute"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "changeLogDetailId" },
                     { "in": "path", "name": "id" },
@@ -996,6 +1234,7 @@
             "get": {
                 "tags": ["ChangeLogAttribute"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "changeLogDetailId" },
                     { "in": "path", "name": "id" }
@@ -1004,6 +1243,7 @@
             "delete": {
                 "tags": ["ChangeLogAttribute"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "changeLogDetailId" },
                     { "in": "path", "name": "id" }
@@ -1014,14 +1254,16 @@
             "post": {
                 "tags": ["Job"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }]
             },
-            "get": { "tags": ["Job"], "responses": {} }
+            "get": { "tags": ["Job"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/jobs/{id}": {
             "put": {
                 "tags": ["Job"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }
@@ -1030,29 +1272,47 @@
             "patch": {
                 "tags": ["Job"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }
                 ]
             },
-            "get": { "tags": ["Job"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Job"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/jobs/{jobId}/sales_agents": {
             "post": {
                 "tags": ["JobSalesAgent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
                 ]
             },
-            "get": { "tags": ["JobSalesAgent"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+            "get": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "jobId" }]
+            }
         },
         "/api/jobs/{jobId}/sales_agents/{id}": {
             "put": {
                 "tags": ["JobSalesAgent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1062,6 +1322,7 @@
             "patch": {
                 "tags": ["JobSalesAgent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1071,6 +1332,7 @@
             "get": {
                 "tags": ["JobSalesAgent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1079,6 +1341,7 @@
             "delete": {
                 "tags": ["JobSalesAgent"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1089,6 +1352,7 @@
             "post": {
                 "tags": ["JobRequiredProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobRequiredProfessionalSkill" } }
@@ -1097,6 +1361,7 @@
             "get": {
                 "tags": ["JobRequiredProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "jobId" }]
             }
         },
@@ -1104,6 +1369,7 @@
             "put": {
                 "tags": ["JobRequiredProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1113,6 +1379,7 @@
             "patch": {
                 "tags": ["JobRequiredProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1122,6 +1389,7 @@
             "get": {
                 "tags": ["JobRequiredProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1130,6 +1398,7 @@
             "delete": {
                 "tags": ["JobRequiredProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1140,16 +1409,18 @@
             "post": {
                 "tags": ["AgencyJobProgressStage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
                 ]
             },
-            "get": { "tags": ["AgencyJobProgressStage"], "responses": {} }
+            "get": { "tags": ["AgencyJobProgressStage"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agency_job_progress_stages/{id}": {
             "put": {
                 "tags": ["AgencyJobProgressStage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
@@ -1158,6 +1429,7 @@
             "patch": {
                 "tags": ["AgencyJobProgressStage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
@@ -1166,11 +1438,13 @@
             "get": {
                 "tags": ["AgencyJobProgressStage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["AgencyJobProgressStage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -1178,16 +1452,18 @@
             "post": {
                 "tags": ["AgencyJobActionSetting"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
                 ]
             },
-            "get": { "tags": ["AgencyJobActionSetting"], "responses": {} }
+            "get": { "tags": ["AgencyJobActionSetting"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agency_job_action_settings/{id}": {
             "put": {
                 "tags": ["AgencyJobActionSetting"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
@@ -1196,6 +1472,7 @@
             "patch": {
                 "tags": ["AgencyJobActionSetting"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
@@ -1204,11 +1481,13 @@
             "get": {
                 "tags": ["AgencyJobActionSetting"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["AgencyJobActionSetting"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -1216,6 +1495,7 @@
             "post": {
                 "tags": ["AgencyJobProgressStageState"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobProgressStageId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
@@ -1224,6 +1504,7 @@
             "get": {
                 "tags": ["AgencyJobProgressStageState"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyJobProgressStageId" }]
             }
         },
@@ -1231,6 +1512,7 @@
             "put": {
                 "tags": ["AgencyJobProgressStageState"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobProgressStageId" },
                     { "in": "path", "name": "id" },
@@ -1240,6 +1522,7 @@
             "patch": {
                 "tags": ["AgencyJobProgressStageState"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobProgressStageId" },
                     { "in": "path", "name": "id" },
@@ -1249,6 +1532,7 @@
             "get": {
                 "tags": ["AgencyJobProgressStageState"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobProgressStageId" },
                     { "in": "path", "name": "id" }
@@ -1257,6 +1541,7 @@
             "delete": {
                 "tags": ["AgencyJobProgressStageState"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobProgressStageId" },
                     { "in": "path", "name": "id" }
@@ -1267,17 +1552,24 @@
             "post": {
                 "tags": ["JobProgress"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
                 ]
             },
-            "get": { "tags": ["JobProgress"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+            "get": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "jobId" }]
+            }
         },
         "/api/jobs/{jobId}/progresses/{id}": {
             "put": {
                 "tags": ["JobProgress"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1287,6 +1579,7 @@
             "patch": {
                 "tags": ["JobProgress"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1296,6 +1589,7 @@
             "get": {
                 "tags": ["JobProgress"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1304,6 +1598,7 @@
             "delete": {
                 "tags": ["JobProgress"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1314,6 +1609,7 @@
             "post": {
                 "tags": ["JobProgressFlow"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobProgressId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
@@ -1322,6 +1618,7 @@
             "get": {
                 "tags": ["JobProgressFlow"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "jobProgressId" }]
             }
         },
@@ -1329,6 +1626,7 @@
             "put": {
                 "tags": ["JobProgressFlow"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobProgressId" },
                     { "in": "path", "name": "id" },
@@ -1338,6 +1636,7 @@
             "patch": {
                 "tags": ["JobProgressFlow"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobProgressId" },
                     { "in": "path", "name": "id" },
@@ -1347,6 +1646,7 @@
             "get": {
                 "tags": ["JobProgressFlow"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobProgressId" },
                     { "in": "path", "name": "id" }
@@ -1355,6 +1655,7 @@
             "delete": {
                 "tags": ["JobProgressFlow"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobProgressId" },
                     { "in": "path", "name": "id" }
@@ -1365,6 +1666,7 @@
             "post": {
                 "tags": ["AgencyJobActionSettingActionTransition"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobActionSettingId" },
                     {
@@ -1377,6 +1679,7 @@
             "get": {
                 "tags": ["AgencyJobActionSettingActionTransition"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyJobActionSettingId" }]
             }
         },
@@ -1384,6 +1687,7 @@
             "put": {
                 "tags": ["AgencyJobActionSettingActionTransition"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" },
@@ -1397,6 +1701,7 @@
             "patch": {
                 "tags": ["AgencyJobActionSettingActionTransition"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" },
@@ -1410,6 +1715,7 @@
             "get": {
                 "tags": ["AgencyJobActionSettingActionTransition"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" }
@@ -1418,6 +1724,7 @@
             "delete": {
                 "tags": ["AgencyJobActionSettingActionTransition"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" }
@@ -1428,17 +1735,24 @@
             "post": {
                 "tags": ["JobContractType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobContractType" } }
                 ]
             },
-            "get": { "tags": ["JobContractType"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+            "get": {
+                "tags": ["JobContractType"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "jobId" }]
+            }
         },
         "/api/jobs/{jobId}/contract_types/{id}": {
             "put": {
                 "tags": ["JobContractType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1448,6 +1762,7 @@
             "patch": {
                 "tags": ["JobContractType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1457,6 +1772,7 @@
             "get": {
                 "tags": ["JobContractType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1465,6 +1781,7 @@
             "delete": {
                 "tags": ["JobContractType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1475,17 +1792,24 @@
             "post": {
                 "tags": ["JobWorkStyle"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobWorkStyle" } }
                 ]
             },
-            "get": { "tags": ["JobWorkStyle"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+            "get": {
+                "tags": ["JobWorkStyle"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "jobId" }]
+            }
         },
         "/api/jobs/{jobId}/work_styles/{id}": {
             "put": {
                 "tags": ["JobWorkStyle"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1495,6 +1819,7 @@
             "patch": {
                 "tags": ["JobWorkStyle"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1504,6 +1829,7 @@
             "get": {
                 "tags": ["JobWorkStyle"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1512,6 +1838,7 @@
             "delete": {
                 "tags": ["JobWorkStyle"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1522,17 +1849,24 @@
             "post": {
                 "tags": ["JobProfessionType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProfessionType" } }
                 ]
             },
-            "get": { "tags": ["JobProfessionType"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+            "get": {
+                "tags": ["JobProfessionType"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "jobId" }]
+            }
         },
         "/api/jobs/{jobId}/profession_types/{id}": {
             "put": {
                 "tags": ["JobProfessionType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1542,6 +1876,7 @@
             "patch": {
                 "tags": ["JobProfessionType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
@@ -1551,6 +1886,7 @@
             "get": {
                 "tags": ["JobProfessionType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1559,6 +1895,7 @@
             "delete": {
                 "tags": ["JobProfessionType"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" }
@@ -1569,6 +1906,7 @@
             "post": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobActionSettingId" },
                     {
@@ -1581,6 +1919,7 @@
             "get": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "jobActionSettingId" }]
             }
         },
@@ -1588,6 +1927,7 @@
             "put": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobActionSettingId" },
                     { "in": "path", "name": "id" },
@@ -1601,6 +1941,7 @@
             "patch": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobActionSettingId" },
                     { "in": "path", "name": "id" },
@@ -1614,6 +1955,7 @@
             "get": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobActionSettingId" },
                     { "in": "path", "name": "id" }
@@ -1622,6 +1964,7 @@
             "delete": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "jobActionSettingId" },
                     { "in": "path", "name": "id" }
@@ -1632,16 +1975,18 @@
             "post": {
                 "tags": ["AgencyJobActionSettingGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
                 ]
             },
-            "get": { "tags": ["AgencyJobActionSettingGroup"], "responses": {} }
+            "get": { "tags": ["AgencyJobActionSettingGroup"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/agency_job_action_setting_groups/{id}": {
             "put": {
                 "tags": ["AgencyJobActionSettingGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
@@ -1650,6 +1995,7 @@
             "patch": {
                 "tags": ["AgencyJobActionSettingGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
@@ -1658,11 +2004,13 @@
             "get": {
                 "tags": ["AgencyJobActionSettingGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["AgencyJobActionSettingGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -1670,16 +2018,18 @@
             "post": {
                 "tags": ["MessageRecipientGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageRecipientGroup" } }
                 ]
             },
-            "get": { "tags": ["MessageRecipientGroup"], "responses": {} }
+            "get": { "tags": ["MessageRecipientGroup"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/message_recipient_groups/{id}": {
             "put": {
                 "tags": ["MessageRecipientGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageRecipientGroup" } }
@@ -1688,6 +2038,7 @@
             "patch": {
                 "tags": ["MessageRecipientGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageRecipientGroup" } }
@@ -1696,11 +2047,13 @@
             "get": {
                 "tags": ["MessageRecipientGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["MessageRecipientGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -1708,6 +2061,7 @@
             "post": {
                 "tags": ["MessageRecipientGroupReceiver"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageRecipientGroupId" },
                     {
@@ -1720,6 +2074,7 @@
             "get": {
                 "tags": ["MessageRecipientGroupReceiver"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "messageRecipientGroupId" }]
             }
         },
@@ -1727,6 +2082,7 @@
             "put": {
                 "tags": ["MessageRecipientGroupReceiver"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageRecipientGroupId" },
                     { "in": "path", "name": "id" },
@@ -1740,6 +2096,7 @@
             "patch": {
                 "tags": ["MessageRecipientGroupReceiver"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageRecipientGroupId" },
                     { "in": "path", "name": "id" },
@@ -1753,6 +2110,7 @@
             "get": {
                 "tags": ["MessageRecipientGroupReceiver"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageRecipientGroupId" },
                     { "in": "path", "name": "id" }
@@ -1761,6 +2119,7 @@
             "delete": {
                 "tags": ["MessageRecipientGroupReceiver"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageRecipientGroupId" },
                     { "in": "path", "name": "id" }
@@ -1771,14 +2130,16 @@
             "post": {
                 "tags": ["MessageTemplate"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplate" } }]
             },
-            "get": { "tags": ["MessageTemplate"], "responses": {} }
+            "get": { "tags": ["MessageTemplate"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/message_templates/{id}": {
             "put": {
                 "tags": ["MessageTemplate"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplate" } }
@@ -1787,18 +2148,30 @@
             "patch": {
                 "tags": ["MessageTemplate"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplate" } }
                 ]
             },
-            "get": { "tags": ["MessageTemplate"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["MessageTemplate"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["MessageTemplate"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["MessageTemplate"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/message_templates/{messageTemplateId}/access_roles": {
             "post": {
                 "tags": ["MessageTemplateAccessRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageTemplateId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MessageTemplateAccessRole" } }
@@ -1807,6 +2180,7 @@
             "get": {
                 "tags": ["MessageTemplateAccessRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "messageTemplateId" }]
             }
         },
@@ -1814,6 +2188,7 @@
             "put": {
                 "tags": ["MessageTemplateAccessRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageTemplateId" },
                     { "in": "path", "name": "id" },
@@ -1823,6 +2198,7 @@
             "patch": {
                 "tags": ["MessageTemplateAccessRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageTemplateId" },
                     { "in": "path", "name": "id" },
@@ -1832,6 +2208,7 @@
             "get": {
                 "tags": ["MessageTemplateAccessRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageTemplateId" },
                     { "in": "path", "name": "id" }
@@ -1840,6 +2217,7 @@
             "delete": {
                 "tags": ["MessageTemplateAccessRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "messageTemplateId" },
                     { "in": "path", "name": "id" }
@@ -1850,14 +2228,16 @@
             "post": {
                 "tags": ["Thread"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Thread" } }]
             },
-            "get": { "tags": ["Thread"], "responses": {} }
+            "get": { "tags": ["Thread"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/threads/{id}": {
             "put": {
                 "tags": ["Thread"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Thread" } }
@@ -1866,29 +2246,47 @@
             "patch": {
                 "tags": ["Thread"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Thread" } }
                 ]
             },
-            "get": { "tags": ["Thread"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Thread"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Thread"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Thread"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/threads/{threadId}/drafts": {
             "post": {
                 "tags": ["ThreadDraft"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraft" } }
                 ]
             },
-            "get": { "tags": ["ThreadDraft"], "responses": {}, "parameters": [{ "in": "path", "name": "threadId" }] }
+            "get": {
+                "tags": ["ThreadDraft"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "threadId" }]
+            }
         },
         "/api/threads/{threadId}/drafts/{id}": {
             "put": {
                 "tags": ["ThreadDraft"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" },
@@ -1898,6 +2296,7 @@
             "patch": {
                 "tags": ["ThreadDraft"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" },
@@ -1907,6 +2306,7 @@
             "get": {
                 "tags": ["ThreadDraft"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" }
@@ -1915,6 +2315,7 @@
             "delete": {
                 "tags": ["ThreadDraft"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" }
@@ -1925,6 +2326,7 @@
             "post": {
                 "tags": ["ThreadDraftAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadDraftId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadDraftAttachment" } }
@@ -1933,6 +2335,7 @@
             "get": {
                 "tags": ["ThreadDraftAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "threadDraftId" }]
             }
         },
@@ -1940,6 +2343,7 @@
             "put": {
                 "tags": ["ThreadDraftAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadDraftId" },
                     { "in": "path", "name": "id" },
@@ -1949,6 +2353,7 @@
             "patch": {
                 "tags": ["ThreadDraftAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadDraftId" },
                     { "in": "path", "name": "id" },
@@ -1958,6 +2363,7 @@
             "get": {
                 "tags": ["ThreadDraftAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadDraftId" },
                     { "in": "path", "name": "id" }
@@ -1966,6 +2372,7 @@
             "delete": {
                 "tags": ["ThreadDraftAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadDraftId" },
                     { "in": "path", "name": "id" }
@@ -1976,17 +2383,24 @@
             "post": {
                 "tags": ["ThreadMessage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessage" } }
                 ]
             },
-            "get": { "tags": ["ThreadMessage"], "responses": {}, "parameters": [{ "in": "path", "name": "threadId" }] }
+            "get": {
+                "tags": ["ThreadMessage"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "threadId" }]
+            }
         },
         "/api/threads/{threadId}/messages/{id}": {
             "put": {
                 "tags": ["ThreadMessage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" },
@@ -1996,6 +2410,7 @@
             "patch": {
                 "tags": ["ThreadMessage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" },
@@ -2005,6 +2420,7 @@
             "get": {
                 "tags": ["ThreadMessage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" }
@@ -2013,6 +2429,7 @@
             "delete": {
                 "tags": ["ThreadMessage"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" }
@@ -2023,6 +2440,7 @@
             "post": {
                 "tags": ["ThreadMessageAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageAttachment" } }
@@ -2031,6 +2449,7 @@
             "get": {
                 "tags": ["ThreadMessageAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "threadMessageId" }]
             }
         },
@@ -2038,6 +2457,7 @@
             "put": {
                 "tags": ["ThreadMessageAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" },
@@ -2047,6 +2467,7 @@
             "patch": {
                 "tags": ["ThreadMessageAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" },
@@ -2056,6 +2477,7 @@
             "get": {
                 "tags": ["ThreadMessageAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" }
@@ -2064,6 +2486,7 @@
             "delete": {
                 "tags": ["ThreadMessageAttachment"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" }
@@ -2074,6 +2497,7 @@
             "post": {
                 "tags": ["ThreadMessageReadStatus"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageReadStatus" } }
@@ -2082,6 +2506,7 @@
             "get": {
                 "tags": ["ThreadMessageReadStatus"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "threadMessageId" }]
             }
         },
@@ -2089,6 +2514,7 @@
             "put": {
                 "tags": ["ThreadMessageReadStatus"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" },
@@ -2098,6 +2524,7 @@
             "patch": {
                 "tags": ["ThreadMessageReadStatus"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" },
@@ -2107,6 +2534,7 @@
             "get": {
                 "tags": ["ThreadMessageReadStatus"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" }
@@ -2115,6 +2543,7 @@
             "delete": {
                 "tags": ["ThreadMessageReadStatus"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadMessageId" },
                     { "in": "path", "name": "id" }
@@ -2125,16 +2554,18 @@
             "post": {
                 "tags": ["ThreadMessageNotification"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageNotification" } }
                 ]
             },
-            "get": { "tags": ["ThreadMessageNotification"], "responses": {} }
+            "get": { "tags": ["ThreadMessageNotification"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/thread_message_notifications/{id}": {
             "put": {
                 "tags": ["ThreadMessageNotification"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageNotification" } }
@@ -2143,6 +2574,7 @@
             "patch": {
                 "tags": ["ThreadMessageNotification"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadMessageNotification" } }
@@ -2151,11 +2583,13 @@
             "get": {
                 "tags": ["ThreadMessageNotification"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["ThreadMessageNotification"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -2163,17 +2597,24 @@
             "post": {
                 "tags": ["ThreadUser"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/ThreadUser" } }
                 ]
             },
-            "get": { "tags": ["ThreadUser"], "responses": {}, "parameters": [{ "in": "path", "name": "threadId" }] }
+            "get": {
+                "tags": ["ThreadUser"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "threadId" }]
+            }
         },
         "/api/threads/{threadId}/users/{id}": {
             "put": {
                 "tags": ["ThreadUser"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" },
@@ -2183,6 +2624,7 @@
             "patch": {
                 "tags": ["ThreadUser"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" },
@@ -2192,6 +2634,7 @@
             "get": {
                 "tags": ["ThreadUser"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" }
@@ -2200,6 +2643,7 @@
             "delete": {
                 "tags": ["ThreadUser"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "threadId" },
                     { "in": "path", "name": "id" }
@@ -2210,16 +2654,18 @@
             "post": {
                 "tags": ["PartnerAccountResume"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResume" } }
                 ]
             },
-            "get": { "tags": ["PartnerAccountResume"], "responses": {} }
+            "get": { "tags": ["PartnerAccountResume"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/partner_account_resumes/{id}": {
             "put": {
                 "tags": ["PartnerAccountResume"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResume" } }
@@ -2228,6 +2674,7 @@
             "patch": {
                 "tags": ["PartnerAccountResume"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResume" } }
@@ -2236,11 +2683,13 @@
             "get": {
                 "tags": ["PartnerAccountResume"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["PartnerAccountResume"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -2248,16 +2697,18 @@
             "post": {
                 "tags": ["PartnerAccountExperience"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountExperience" } }
                 ]
             },
-            "get": { "tags": ["PartnerAccountExperience"], "responses": {} }
+            "get": { "tags": ["PartnerAccountExperience"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/partner_account_experiences/{id}": {
             "put": {
                 "tags": ["PartnerAccountExperience"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountExperience" } }
@@ -2266,6 +2717,7 @@
             "patch": {
                 "tags": ["PartnerAccountExperience"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountExperience" } }
@@ -2274,11 +2726,13 @@
             "get": {
                 "tags": ["PartnerAccountExperience"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["PartnerAccountExperience"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
@@ -2286,6 +2740,7 @@
             "post": {
                 "tags": ["PartnerAccountProfileEducation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     {
@@ -2298,6 +2753,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileEducation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
             }
         },
@@ -2305,6 +2761,7 @@
             "put": {
                 "tags": ["PartnerAccountProfileEducation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -2318,6 +2775,7 @@
             "patch": {
                 "tags": ["PartnerAccountProfileEducation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -2331,6 +2789,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileEducation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -2339,6 +2798,7 @@
             "delete": {
                 "tags": ["PartnerAccountProfileEducation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -2349,16 +2809,18 @@
             "post": {
                 "tags": ["EducationalDegree"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/EducationalDegree" } }
                 ]
             },
-            "get": { "tags": ["EducationalDegree"], "responses": {} }
+            "get": { "tags": ["EducationalDegree"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/educational_degrees/{id}": {
             "put": {
                 "tags": ["EducationalDegree"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/EducationalDegree" } }
@@ -2367,18 +2829,30 @@
             "patch": {
                 "tags": ["EducationalDegree"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/EducationalDegree" } }
                 ]
             },
-            "get": { "tags": ["EducationalDegree"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["EducationalDegree"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["EducationalDegree"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["EducationalDegree"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/partner_account_profiles/{partnerAccountProfileId}/works": {
             "post": {
                 "tags": ["PartnerAccountProfileWork"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
@@ -2387,6 +2861,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileWork"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
             }
         },
@@ -2394,6 +2869,7 @@
             "put": {
                 "tags": ["PartnerAccountProfileWork"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -2403,6 +2879,7 @@
             "patch": {
                 "tags": ["PartnerAccountProfileWork"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -2412,6 +2889,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileWork"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -2420,6 +2898,7 @@
             "delete": {
                 "tags": ["PartnerAccountProfileWork"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -2430,6 +2909,7 @@
             "post": {
                 "tags": ["PartnerAccountAgencyDetailedProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "agencyId" },
@@ -2443,6 +2923,7 @@
             "get": {
                 "tags": ["PartnerAccountAgencyDetailedProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "agencyId" }
@@ -2453,6 +2934,7 @@
             "put": {
                 "tags": ["PartnerAccountAgencyDetailedProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "agencyId" },
@@ -2467,6 +2949,7 @@
             "patch": {
                 "tags": ["PartnerAccountAgencyDetailedProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "agencyId" },
@@ -2481,6 +2964,7 @@
             "get": {
                 "tags": ["PartnerAccountAgencyDetailedProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "agencyId" },
@@ -2490,6 +2974,7 @@
             "delete": {
                 "tags": ["PartnerAccountAgencyDetailedProfile"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "agencyId" },
@@ -2501,6 +2986,7 @@
             "post": {
                 "tags": ["PartnerAccountJobRecommendation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     {
@@ -2513,6 +2999,7 @@
             "get": {
                 "tags": ["PartnerAccountJobRecommendation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountId" }]
             }
         },
@@ -2520,6 +3007,7 @@
             "put": {
                 "tags": ["PartnerAccountJobRecommendation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -2533,6 +3021,7 @@
             "patch": {
                 "tags": ["PartnerAccountJobRecommendation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -2546,6 +3035,7 @@
             "get": {
                 "tags": ["PartnerAccountJobRecommendation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -2554,6 +3044,7 @@
             "delete": {
                 "tags": ["PartnerAccountJobRecommendation"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -2564,6 +3055,7 @@
             "post": {
                 "tags": ["PartnerAccountJobFavorite"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountJobFavorite" } }
@@ -2572,6 +3064,7 @@
             "get": {
                 "tags": ["PartnerAccountJobFavorite"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountId" }]
             }
         },
@@ -2579,6 +3072,7 @@
             "put": {
                 "tags": ["PartnerAccountJobFavorite"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -2588,6 +3082,7 @@
             "patch": {
                 "tags": ["PartnerAccountJobFavorite"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" },
@@ -2597,6 +3092,7 @@
             "get": {
                 "tags": ["PartnerAccountJobFavorite"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -2605,6 +3101,7 @@
             "delete": {
                 "tags": ["PartnerAccountJobFavorite"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "path", "name": "id" }
@@ -2615,6 +3112,7 @@
             "post": {
                 "tags": ["PartnerAccountResumeAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountResumeAgency" } }
@@ -2623,6 +3121,7 @@
             "get": {
                 "tags": ["PartnerAccountResumeAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -2630,6 +3129,7 @@
             "put": {
                 "tags": ["PartnerAccountResumeAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -2639,6 +3139,7 @@
             "patch": {
                 "tags": ["PartnerAccountResumeAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -2648,6 +3149,7 @@
             "get": {
                 "tags": ["PartnerAccountResumeAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -2656,6 +3158,7 @@
             "delete": {
                 "tags": ["PartnerAccountResumeAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -2666,6 +3169,7 @@
             "post": {
                 "tags": ["PartnerAccountProfileProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     {
@@ -2678,6 +3182,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
             }
         },
@@ -2685,6 +3190,7 @@
             "put": {
                 "tags": ["PartnerAccountProfileProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -2698,6 +3204,7 @@
             "patch": {
                 "tags": ["PartnerAccountProfileProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -2711,6 +3218,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -2719,6 +3227,7 @@
             "delete": {
                 "tags": ["PartnerAccountProfileProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -2729,14 +3238,16 @@
             "post": {
                 "tags": ["TemporaryPartner"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/TemporaryPartner" } }]
             },
-            "get": { "tags": ["TemporaryPartner"], "responses": {} }
+            "get": { "tags": ["TemporaryPartner"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/temporary_partners/{id}": {
             "put": {
                 "tags": ["TemporaryPartner"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/TemporaryPartner" } }
@@ -2745,18 +3256,30 @@
             "patch": {
                 "tags": ["TemporaryPartner"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/TemporaryPartner" } }
                 ]
             },
-            "get": { "tags": ["TemporaryPartner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["TemporaryPartner"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["TemporaryPartner"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["TemporaryPartner"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/agencies/{agencyId}/partner_account_profiles": {
             "post": {
                 "tags": ["PartnerAccountProfileAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
@@ -2765,6 +3288,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -2772,6 +3296,7 @@
             "put": {
                 "tags": ["PartnerAccountProfileAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -2781,6 +3306,7 @@
             "patch": {
                 "tags": ["PartnerAccountProfileAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -2790,6 +3316,7 @@
             "get": {
                 "tags": ["PartnerAccountProfileAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -2798,6 +3325,7 @@
             "delete": {
                 "tags": ["PartnerAccountProfileAgency"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -2808,14 +3336,16 @@
             "post": {
                 "tags": ["PermissionGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroup" } }]
             },
-            "get": { "tags": ["PermissionGroup"], "responses": {} }
+            "get": { "tags": ["PermissionGroup"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/permission_groups/{id}": {
             "put": {
                 "tags": ["PermissionGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroup" } }
@@ -2824,26 +3354,39 @@
             "patch": {
                 "tags": ["PermissionGroup"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroup" } }
                 ]
             },
-            "get": { "tags": ["PermissionGroup"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["PermissionGroup"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["PermissionGroup"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["PermissionGroup"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/roles": {
             "post": {
                 "tags": ["Role"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Role" } }]
             },
-            "get": { "tags": ["Role"], "responses": {} }
+            "get": { "tags": ["Role"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/roles/{id}": {
             "put": {
                 "tags": ["Role"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Role" } }
@@ -2852,18 +3395,30 @@
             "patch": {
                 "tags": ["Role"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Role" } }
                 ]
             },
-            "get": { "tags": ["Role"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Role"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["Role"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["Role"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/partner_accounts/{partnerAccountId}/roles": {
             "post": {
                 "tags": ["PartnerAccountRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountRole" } }
@@ -2872,6 +3427,7 @@
             "put": {
                 "tags": ["PartnerAccountRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountRole" } }
@@ -2880,6 +3436,7 @@
             "patch": {
                 "tags": ["PartnerAccountRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountRole" } }
@@ -2888,11 +3445,13 @@
             "get": {
                 "tags": ["PartnerAccountRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountId" }]
             },
             "delete": {
                 "tags": ["PartnerAccountRole"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountId" }]
             }
         },
@@ -2900,14 +3459,16 @@
             "post": {
                 "tags": ["PermissionTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionTable" } }]
             },
-            "get": { "tags": ["PermissionTable"], "responses": {} }
+            "get": { "tags": ["PermissionTable"], "responses": {}, "security": [{ "bearerAuth": [] }] }
         },
         "/api/permission_tables/{id}": {
             "put": {
                 "tags": ["PermissionTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionTable" } }
@@ -2916,18 +3477,30 @@
             "patch": {
                 "tags": ["PermissionTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionTable" } }
                 ]
             },
-            "get": { "tags": ["PermissionTable"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["PermissionTable"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["PermissionTable"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["PermissionTable"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         },
         "/api/permission_groups/{permissionGroupId}/tables": {
             "post": {
                 "tags": ["PermissionGroupTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "permissionGroupId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PermissionGroupTable" } }
@@ -2936,6 +3509,7 @@
             "get": {
                 "tags": ["PermissionGroupTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "permissionGroupId" }]
             }
         },
@@ -2943,6 +3517,7 @@
             "put": {
                 "tags": ["PermissionGroupTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "permissionGroupId" },
                     { "in": "path", "name": "id" },
@@ -2952,6 +3527,7 @@
             "patch": {
                 "tags": ["PermissionGroupTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "permissionGroupId" },
                     { "in": "path", "name": "id" },
@@ -2961,6 +3537,7 @@
             "get": {
                 "tags": ["PermissionGroupTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "permissionGroupId" },
                     { "in": "path", "name": "id" }
@@ -2969,6 +3546,7 @@
             "delete": {
                 "tags": ["PermissionGroupTable"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "permissionGroupId" },
                     { "in": "path", "name": "id" }
@@ -2979,17 +3557,24 @@
             "post": {
                 "tags": ["RolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "roleId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/RolePermission" } }
                 ]
             },
-            "get": { "tags": ["RolePermission"], "responses": {}, "parameters": [{ "in": "path", "name": "roleId" }] }
+            "get": {
+                "tags": ["RolePermission"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "roleId" }]
+            }
         },
         "/api/roles/{roleId}/permissions/{id}": {
             "put": {
                 "tags": ["RolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "roleId" },
                     { "in": "path", "name": "id" },
@@ -2999,6 +3584,7 @@
             "patch": {
                 "tags": ["RolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "roleId" },
                     { "in": "path", "name": "id" },
@@ -3008,6 +3594,7 @@
             "get": {
                 "tags": ["RolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "roleId" },
                     { "in": "path", "name": "id" }
@@ -3016,6 +3603,7 @@
             "delete": {
                 "tags": ["RolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "roleId" },
                     { "in": "path", "name": "id" }
@@ -3026,6 +3614,7 @@
             "post": {
                 "tags": ["AgencyProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
@@ -3034,6 +3623,7 @@
             "get": {
                 "tags": ["AgencyProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -3041,6 +3631,7 @@
             "put": {
                 "tags": ["AgencyProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -3050,6 +3641,7 @@
             "patch": {
                 "tags": ["AgencyProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -3059,6 +3651,7 @@
             "get": {
                 "tags": ["AgencyProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -3067,6 +3660,7 @@
             "delete": {
                 "tags": ["AgencyProfessionalSkill"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -3077,6 +3671,7 @@
             "post": {
                 "tags": ["AgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
@@ -3085,6 +3680,7 @@
             "get": {
                 "tags": ["AgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -3092,6 +3688,7 @@
             "put": {
                 "tags": ["AgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -3101,6 +3698,7 @@
             "patch": {
                 "tags": ["AgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -3110,6 +3708,7 @@
             "get": {
                 "tags": ["AgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -3118,6 +3717,7 @@
             "delete": {
                 "tags": ["AgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -3128,6 +3728,7 @@
             "post": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountAgencyId" },
                     {
@@ -3140,6 +3741,7 @@
             "get": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "partnerAccountAgencyId" }]
             }
         },
@@ -3147,6 +3749,7 @@
             "put": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountAgencyId" },
                     { "in": "path", "name": "id" },
@@ -3160,6 +3763,7 @@
             "patch": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountAgencyId" },
                     { "in": "path", "name": "id" },
@@ -3173,6 +3777,7 @@
             "get": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountAgencyId" },
                     { "in": "path", "name": "id" }
@@ -3181,6 +3786,7 @@
             "delete": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountAgencyId" },
                     { "in": "path", "name": "id" }
@@ -3191,6 +3797,7 @@
             "post": {
                 "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyProfessionalSkillId" },
                     { "in": "path", "name": "agencySkillLevelId" },
@@ -3204,6 +3811,7 @@
             "put": {
                 "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyProfessionalSkillId" },
                     { "in": "path", "name": "agencySkillLevelId" },
@@ -3217,6 +3825,7 @@
             "patch": {
                 "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyProfessionalSkillId" },
                     { "in": "path", "name": "agencySkillLevelId" },
@@ -3230,6 +3839,7 @@
             "get": {
                 "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyProfessionalSkillId" },
                     { "in": "path", "name": "agencySkillLevelId" }
@@ -3238,6 +3848,7 @@
             "delete": {
                 "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyProfessionalSkillId" },
                     { "in": "path", "name": "agencySkillLevelId" }
@@ -3248,6 +3859,7 @@
             "get": {
                 "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyProfessionalSkillId" }]
             }
         },
@@ -3255,6 +3867,7 @@
             "post": {
                 "tags": ["AgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyRolePermission" } }
@@ -3263,6 +3876,7 @@
             "get": {
                 "tags": ["AgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
@@ -3270,6 +3884,7 @@
             "put": {
                 "tags": ["AgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -3279,6 +3894,7 @@
             "patch": {
                 "tags": ["AgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" },
@@ -3288,6 +3904,7 @@
             "get": {
                 "tags": ["AgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -3296,6 +3913,7 @@
             "delete": {
                 "tags": ["AgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
                     { "in": "path", "name": "id" }
@@ -3306,6 +3924,7 @@
             "post": {
                 "tags": ["AgentAccountAgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountAgencyId" },
                     { "in": "path", "name": "agencyRolePermissionId" },
@@ -3319,6 +3938,7 @@
             "put": {
                 "tags": ["AgentAccountAgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountAgencyId" },
                     { "in": "path", "name": "agencyRolePermissionId" },
@@ -3332,6 +3952,7 @@
             "patch": {
                 "tags": ["AgentAccountAgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountAgencyId" },
                     { "in": "path", "name": "agencyRolePermissionId" },
@@ -3345,6 +3966,7 @@
             "get": {
                 "tags": ["AgentAccountAgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountAgencyId" },
                     { "in": "path", "name": "agencyRolePermissionId" }
@@ -3353,6 +3975,7 @@
             "delete": {
                 "tags": ["AgentAccountAgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountAgencyId" },
                     { "in": "path", "name": "agencyRolePermissionId" }
@@ -3363,6 +3986,7 @@
             "get": {
                 "tags": ["AgentAccountAgencyRolePermission"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agentAccountAgencyId" }]
             }
         },
@@ -3370,6 +3994,7 @@
             "post": {
                 "tags": ["AgencyClientMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientMemo" } }
@@ -3378,6 +4003,7 @@
             "get": {
                 "tags": ["AgencyClientMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyClientId" }]
             }
         },
@@ -3385,6 +4011,7 @@
             "put": {
                 "tags": ["AgencyClientMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -3394,6 +4021,7 @@
             "patch": {
                 "tags": ["AgencyClientMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" },
@@ -3403,6 +4031,7 @@
             "get": {
                 "tags": ["AgencyClientMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
@@ -3411,6 +4040,7 @@
             "delete": {
                 "tags": ["AgencyClientMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientId" },
                     { "in": "path", "name": "id" }
@@ -3421,6 +4051,7 @@
             "post": {
                 "tags": ["AgentAccountProfileSharing"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountProfileId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgentAccountProfileSharing" } }
@@ -3429,6 +4060,7 @@
             "get": {
                 "tags": ["AgentAccountProfileSharing"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agentAccountProfileId" }]
             }
         },
@@ -3436,6 +4068,7 @@
             "put": {
                 "tags": ["AgentAccountProfileSharing"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -3445,6 +4078,7 @@
             "patch": {
                 "tags": ["AgentAccountProfileSharing"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountProfileId" },
                     { "in": "path", "name": "id" },
@@ -3454,6 +4088,7 @@
             "get": {
                 "tags": ["AgentAccountProfileSharing"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -3462,6 +4097,7 @@
             "delete": {
                 "tags": ["AgentAccountProfileSharing"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agentAccountProfileId" },
                     { "in": "path", "name": "id" }
@@ -3472,6 +4108,7 @@
             "post": {
                 "tags": ["AgencyClientContactMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientContactId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyClientContactMemo" } }
@@ -3480,6 +4117,7 @@
             "get": {
                 "tags": ["AgencyClientContactMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "agencyClientContactId" }]
             }
         },
@@ -3487,6 +4125,7 @@
             "put": {
                 "tags": ["AgencyClientContactMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientContactId" },
                     { "in": "path", "name": "id" },
@@ -3496,6 +4135,7 @@
             "patch": {
                 "tags": ["AgencyClientContactMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientContactId" },
                     { "in": "path", "name": "id" },
@@ -3505,6 +4145,7 @@
             "get": {
                 "tags": ["AgencyClientContactMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientContactId" },
                     { "in": "path", "name": "id" }
@@ -3513,6 +4154,7 @@
             "delete": {
                 "tags": ["AgencyClientContactMemo"],
                 "responses": {},
+                "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyClientContactId" },
                     { "in": "path", "name": "id" }
