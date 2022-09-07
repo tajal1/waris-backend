@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            threadDraftId: { type: Sequelize.INTEGER, isRequired: true },
-            attachmentName: { type: Sequelize.STRING, isRequired: true },
-            attachmentURL: { type: Sequelize.STRING, isRequired: true },
-            isDeleted: { type: Sequelize.BOOLEAN, isRequired: true },
+            threadDraftId: { type: Sequelize.INTEGER, allowNull: false },
+            attachmentName: { type: Sequelize.STRING, allowNull: false },
+            attachmentURL: { type: Sequelize.STRING, allowNull: false },
+            isDeleted: { type: Sequelize.BOOLEAN, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

@@ -10,14 +10,14 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'
                 }
             },
-            name: { type: Sequelize.STRING, isRequired: true },
-            tag: { type: Sequelize.STRING, isRequired: false },
+            name: { type: Sequelize.STRING, allowNull: false },
+            tag: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

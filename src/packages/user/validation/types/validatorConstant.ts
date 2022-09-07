@@ -1,6 +1,6 @@
 export const RISK_STATUS = {
-    MIN: 1,
-    MAX: 3
+    MIN: 2,
+    MAX: 32
 };
 export const validatorConstant = {
     REQUIRED: {

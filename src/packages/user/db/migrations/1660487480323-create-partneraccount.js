@@ -10,14 +10,14 @@ module.exports = {
             },
             partnerId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Partners',
                     key: 'id'
                 }
             },
-            password: { type: Sequelize.STRING, isRequired: true },
-            lastLogin: { type: Sequelize.BIGINT, isRequired: false },
+            password: { type: Sequelize.STRING, allowNull: false },
+            lastLogin: { type: Sequelize.BIGINT, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

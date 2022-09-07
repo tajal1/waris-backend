@@ -10,7 +10,7 @@ module.exports = {
             },
             permissionGroupId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PermissionGroups',
                     key: 'id'
@@ -18,7 +18,7 @@ module.exports = {
             },
             permissionTableId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PermissionTables',
                     key: 'id'

@@ -10,14 +10,14 @@ module.exports = {
             },
             jobId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Jobs',
                     key: 'id'
                 }
             },
-            partnerAccountAgencyId: { type: Sequelize.INTEGER, isRequired: true },
-            count: { type: Sequelize.INTEGER, isRequired: true },
+            partnerAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
+            count: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

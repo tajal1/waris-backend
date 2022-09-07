@@ -10,16 +10,16 @@ module.exports = {
             },
             roleId: {
                 type: Sequelize.INTEGER,
-                isRequired: false,
+                allowNull: true,
                 references: {
                     model: 'Roles',
                     key: 'id'
                 }
             },
-            resourceType: { type: Sequelize.STRING, isRequired: true },
-            resource: { type: Sequelize.STRING, isRequired: true },
-            action: { type: Sequelize.STRING, isRequired: true },
-            attributes: { type: Sequelize.STRING, isRequired: false },
+            resourceType: { type: Sequelize.STRING, allowNull: false },
+            resource: { type: Sequelize.STRING, allowNull: false },
+            action: { type: Sequelize.STRING, allowNull: false },
+            attributes: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

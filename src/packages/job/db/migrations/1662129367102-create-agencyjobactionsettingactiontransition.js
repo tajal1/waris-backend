@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyJobActionSettingId: { type: Sequelize.INTEGER, isRequired: true },
-            destJobProgressStageStateId: { type: Sequelize.INTEGER, isRequired: true },
-            actions: { type: Sequelize.STRING, isRequired: true },
-            agencyMessageTemplateId: { type: Sequelize.INTEGER, isRequired: true },
+            agencyJobActionSettingId: { type: Sequelize.INTEGER, allowNull: false },
+            destJobProgressStageStateId: { type: Sequelize.INTEGER, allowNull: false },
+            actions: { type: Sequelize.STRING, allowNull: false },
+            agencyMessageTemplateId: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

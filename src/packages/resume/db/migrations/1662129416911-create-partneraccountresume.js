@@ -8,12 +8,12 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerAccountId: { type: Sequelize.INTEGER, isRequired: true },
-            fileName: { type: Sequelize.STRING, isRequired: true },
-            tags: { type: Sequelize.STRING, isRequired: true },
-            type: { type: Sequelize.STRING, isRequired: true },
-            uploadDate: { type: Sequelize.DATE, isRequired: true },
-            fileURL: { type: Sequelize.STRING, isRequired: true },
+            partnerAccountId: { type: Sequelize.INTEGER, allowNull: false },
+            fileName: { type: Sequelize.STRING, allowNull: false },
+            tags: { type: Sequelize.STRING, allowNull: false },
+            type: { type: Sequelize.STRING, allowNull: false },
+            uploadDate: { type: Sequelize.DATE, allowNull: false },
+            fileURL: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

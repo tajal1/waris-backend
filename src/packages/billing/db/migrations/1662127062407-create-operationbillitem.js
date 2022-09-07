@@ -10,21 +10,21 @@ module.exports = {
             },
             operationBillId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'OperationBills',
                     key: 'id'
                 }
             },
-            name: { type: Sequelize.STRING, isRequired: true },
-            unitPrice: { type: Sequelize.STRING, isRequired: true },
-            quantity: { type: Sequelize.INTEGER, isRequired: true },
-            unit: { type: Sequelize.STRING, isRequired: true },
-            price: { type: Sequelize.STRING, isRequired: true },
-            consumptionTax: { type: Sequelize.STRING, isRequired: true },
-            withholdingTax: { type: Sequelize.STRING, isRequired: true },
-            texedPrice: { type: Sequelize.STRING, isRequired: true },
-            remarks: { type: Sequelize.STRING, isRequired: true },
+            name: { type: Sequelize.STRING, allowNull: false },
+            unitPrice: { type: Sequelize.STRING, allowNull: false },
+            quantity: { type: Sequelize.INTEGER, allowNull: false },
+            unit: { type: Sequelize.STRING, allowNull: false },
+            price: { type: Sequelize.STRING, allowNull: false },
+            consumptionTax: { type: Sequelize.STRING, allowNull: false },
+            withholdingTax: { type: Sequelize.STRING, allowNull: false },
+            texedPrice: { type: Sequelize.STRING, allowNull: false },
+            remarks: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

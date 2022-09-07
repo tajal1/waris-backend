@@ -10,16 +10,16 @@ module.exports = {
             },
             saleBillId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'SaleBills',
                     key: 'id'
                 }
             },
-            expectedBillingDate: { type: Sequelize.DATE, isRequired: true },
-            billAmount: { type: Sequelize.STRING, isRequired: true },
-            memo: { type: Sequelize.STRING, isRequired: false },
-            isSaleRequestConfirmed: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
+            expectedBillingDate: { type: Sequelize.DATE, allowNull: false },
+            billAmount: { type: Sequelize.STRING, allowNull: false },
+            memo: { type: Sequelize.STRING, allowNull: true },
+            isSaleRequestConfirmed: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

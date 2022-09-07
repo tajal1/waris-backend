@@ -8,11 +8,11 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyChangeLogId: { type: Sequelize.INTEGER, isRequired: true },
-            service: { type: Sequelize.STRING, isRequired: true },
-            model: { type: Sequelize.STRING, isRequired: true },
-            modelId: { type: Sequelize.INTEGER, isRequired: true },
-            logTimeStamp: { type: Sequelize.INTEGER, isRequired: true },
+            agencyChangeLogId: { type: Sequelize.INTEGER, allowNull: false },
+            service: { type: Sequelize.STRING, allowNull: false },
+            model: { type: Sequelize.STRING, allowNull: false },
+            modelId: { type: Sequelize.INTEGER, allowNull: false },
+            logTimeStamp: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

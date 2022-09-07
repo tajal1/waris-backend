@@ -10,13 +10,13 @@ module.exports = {
             },
             agencyProfessionalSkillId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'AgencyProfessionalSkills',
                     key: 'id'
                 }
             },
-            agencySkillLevelId: { type: Sequelize.INTEGER, isRequired: true },
+            agencySkillLevelId: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

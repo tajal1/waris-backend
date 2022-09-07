@@ -8,11 +8,11 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyId: { type: Sequelize.INTEGER, isRequired: true },
-            name: { type: Sequelize.STRING, isRequired: true },
-            displayGroupId: { type: Sequelize.INTEGER, isRequired: true },
-            status: { type: Sequelize.STRING, isRequired: true },
-            isDefault: { type: Sequelize.BOOLEAN, isRequired: true },
+            agencyId: { type: Sequelize.INTEGER, allowNull: false },
+            name: { type: Sequelize.STRING, allowNull: false },
+            displayGroupId: { type: Sequelize.INTEGER, allowNull: false },
+            status: { type: Sequelize.STRING, allowNull: false },
+            isDefault: { type: Sequelize.BOOLEAN, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

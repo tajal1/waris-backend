@@ -8,8 +8,8 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerAccountAgencyId: { type: Sequelize.INTEGER, isRequired: true },
-            reviewStatus: { type: Sequelize.STRING, isRequired: true, defaultValue: 'unconfirmed' },
+            partnerAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
+            reviewStatus: { type: Sequelize.STRING, allowNull: false, defaultValue: 'unconfirmed' },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

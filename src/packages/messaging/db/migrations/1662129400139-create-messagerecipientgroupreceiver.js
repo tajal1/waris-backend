@@ -8,8 +8,8 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            messageRecipientGroupId: { type: Sequelize.INTEGER, isRequired: true },
-            agentAccountAgencyId: { type: Sequelize.INTEGER, isRequired: true },
+            messageRecipientGroupId: { type: Sequelize.INTEGER, allowNull: false },
+            agentAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

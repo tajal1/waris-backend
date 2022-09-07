@@ -8,8 +8,8 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            name: { type: Sequelize.STRING, isRequired: true },
-            attributes: { type: Sequelize.STRING, isRequired: false },
+            name: { type: Sequelize.STRING, allowNull: false },
+            attributes: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,
