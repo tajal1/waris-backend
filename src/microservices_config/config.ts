@@ -22,6 +22,10 @@ const initServices = [
     {
         name: 'User',
         routePath: '../packages/user/routes'
+    },
+    {
+        name: 'DynamicAttributeSchema',
+        routePath: '../packages/dynamicAttributeSchema/routes'
     }
 ];
 
