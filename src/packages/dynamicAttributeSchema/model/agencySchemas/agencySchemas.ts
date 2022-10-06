@@ -1,5 +1,5 @@
 import { agencySchemas } from '../../db/model/AgencySchema';
-const mongooseQueryParser = require('mongooseQueryParser');
+const mongooseQueryParser = require('lib-mongoose-query');
 
 export class AgencySchemas {
     public async createAgencySchema(req: any) {
