@@ -34,6 +34,7 @@ const initServices = [
 const importServicesPackagesRoutes = () => {
     initServices.forEach((services: any) => {
         const { routePath, name } = services;
+
         import(routePath);
 
         if (name === 'DynamicAttributeSchema') {

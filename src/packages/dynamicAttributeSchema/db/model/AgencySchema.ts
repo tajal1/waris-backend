@@ -2,16 +2,16 @@ import mongoose, { Schema } from 'mongoose';
 import AgencySchema from './../schema/AgencySchema';
 
 class AgencySchemaModel {
-    async getAgencySchemaById(id: Schema.Types.ObjectId) {
-        return await AgencySchema.findById(id);
+    getAgencySchemaById(id: Schema.Types.ObjectId) {
+        return AgencySchema.findById(id);
     }
 
-    async getAgencySchema(query: any) {
-        return await AgencySchema.findOne(query);
+    getAgencySchema(query: any) {
+        return AgencySchema.findOne(query);
     }
 
-    async getAgencySchemas(query: any) {
-        return await AgencySchema.find(query);
+    getAgencySchemas(query: any) {
+        return AgencySchema.find(query);
     }
 
     createAgencySchema(data: any) {
@@ -19,14 +19,14 @@ class AgencySchemaModel {
         return agencySchema.save();
     }
 
-    async updateAgencySchema(id: Schema.Types.ObjectId, data: any) {
-        return await AgencySchema.findByIdAndUpdate(id, data, {
+    updateAgencySchema(id: Schema.Types.ObjectId, data: any) {
+        return AgencySchema.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    async deleteAgencySchema(id: Schema.Types.ObjectId) {
-        return await AgencySchema.findByIdAndRemove(id);
+    deleteAgencySchema(id: Schema.Types.ObjectId) {
+        return AgencySchema.findByIdAndRemove(id);
     }
 }
 

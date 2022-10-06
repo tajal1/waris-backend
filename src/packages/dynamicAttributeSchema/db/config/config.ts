@@ -28,37 +28,19 @@ const isMongoDbUrl = JSON.parse(env.IS_MONGODB_CLOUD_URL);
 
 const uri = isMongoDbUrl
     ? env.MONGODB_CLOUD_URL
-    : `mongodb://${env.NoSQL_DB_HOST}:${env.NoSQL_DB_PORT}/${env.NoSQL_DB_NAME}/?ssl=true&replicaSet=globaldb&retrywrites=false&maxIdleTimeMS=120000&appName=@waris@&directConnection=true`;
+    : `mongodb://${env.NoSQL_DB_HOST}:${env.NoSQL_DB_PORT}/${env.NoSQL_DB_NAME}`;
 
-// mongoose
-//     .connect(uri, {
-//         useNewUrlParser: true,
-//         useCreateIndex: true,
-//         useUnifiedTopology: true,
-//         useFindAndModify: false
-//     })
-//     .then(() => {
-//         console.log('Connected to the database!');
-//     })
-//     .catch((error: any) => {
-//         console.log('Cannot connect to the database!', error);
-//         process.exit();
-//     });
+export const connectWithMongoDB = async () => {
+    try {
+        const options = {
+            maxIdleTimeMS: 80000,
+            serverSelectionTimeoutMS: 80000,
+            socketTimeoutMS: 0,
+            connectTimeoutMS: 0
+        };
 
-export const connectWithMongoDB = () => {
-    console.log('uri', uri);
-    mongoose
-        .connect(uri, {
-            useNewUrlParser: true,
-            // useCreateIndex: true,
-            useUnifiedTopology: true
-            // useFindAndModify: false
-        })
-        .then(() => {
-            console.debug('Connected to the database!');
-        })
-        .catch((error: any) => {
-            console.debug('Cannot connect to the database!', error);
-            process.exit();
-        });
+        await mongoose.connect(uri, options);
+    } catch (error) {
+        console.debug('Cannot connect to the database!', error);
+    }
 };
