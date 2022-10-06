@@ -1,14 +1,13 @@
-export class Schemas {
-    public createSchema(req: any) {
+import { agencySchemas } from '../../db/model/AgencySchema';
+
+export class AgencySchemas {
+    public async createAgencySchema(req: any) {
         const data = { ...req.body, ...req.params };
-        // return db.Schema.createSchema(data);
-        return new Promise((resolved, reject) => {
-            setTimeout(() => resolved(data), 0);
-        });
+        return await agencySchemas.createAgencySchema(data);
     }
 
-    public async updateSchema(req: any) {
-        const model = await this.getSchema(req);
+    public async updateAgencySchema(req: any) {
+        const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
         // return db.Schema.updateSchema(model, req.body);
         return new Promise((resolved, reject) => {
@@ -16,8 +15,8 @@ export class Schemas {
         });
     }
 
-    public async patchSchema(req: any) {
-        const model = await this.getSchema(req);
+    public async patchAgencySchema(req: any) {
+        const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
         // return db.Schema.updateSchema(model, req.body);
         return new Promise((resolved, reject) => {
@@ -25,7 +24,7 @@ export class Schemas {
         });
     }
 
-    public async getSchemas(req: any) {
+    public async getAgencySchemas(req: any) {
         // const query = await schemaQueryParser.parse(req);
         // return db.Schema.getSchemas(query);
         return new Promise((resolved, reject) => {
@@ -33,7 +32,7 @@ export class Schemas {
         });
     }
 
-    public async getSchema(req: any) {
+    public async getAgencySchema(req: any) {
         // const query = await schemaQueryParser.parse(req);
         // return db.Schema.getSchema(req?.params?.id, 'include' in query ? query.include : null);
         return new Promise((resolved, reject) => {
@@ -41,7 +40,7 @@ export class Schemas {
         });
     }
 
-    public deleteSchema(req: any) {
+    public deleteAgencySchema(req: any) {
         // return db.Schema.deleteSchema(req.params);
         return new Promise((resolved, reject) => {
             setTimeout(() => resolved(null), 0);

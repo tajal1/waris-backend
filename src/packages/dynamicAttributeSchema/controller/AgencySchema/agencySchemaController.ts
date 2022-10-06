@@ -1,9 +1,9 @@
-import { Schemas } from '../../model/schemas/schemas';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
+import { AgencySchemas } from '../../model/agencySchemas/agencySchemas';
 
-export const createSchema = (req: any, res: any) => {
-    return new Schemas()
-        .createSchema(req)
+export const createAgencySchema = (req: any, res: any) => {
+    return new AgencySchemas()
+        .createAgencySchema(req)
         .then((schema: any) => {
             res.status(200).send({
                 success: true,
@@ -19,9 +19,9 @@ export const createSchema = (req: any, res: any) => {
             });
         });
 };
-export const updateSchema = (req: any, res: any) => {
-    return new Schemas()
-        .updateSchema(req)
+export const updateAgencySchema = (req: any, res: any) => {
+    return new AgencySchemas()
+        .updateAgencySchema(req)
         .then((schema: any) => {
             if (schema === null) {
                 res.status(404).send({
@@ -44,9 +44,9 @@ export const updateSchema = (req: any, res: any) => {
             });
         });
 };
-export const patchSchema = (req: any, res: any) => {
-    return new Schemas()
-        .patchSchema(req)
+export const patchAgencySchema = (req: any, res: any) => {
+    return new AgencySchemas()
+        .patchAgencySchema(req)
         .then((schema: any) => {
             if (schema === null) {
                 res.status(404).send({
@@ -69,9 +69,9 @@ export const patchSchema = (req: any, res: any) => {
             });
         });
 };
-export const getSchemas = (req: any, res: any) => {
-    return new Schemas()
-        .getSchemas(req)
+export const getAgencySchemas = (req: any, res: any) => {
+    return new AgencySchemas()
+        .getAgencySchemas(req)
         .then((schema: any) => {
             res.status(200).send({
                 success: true,
@@ -88,9 +88,9 @@ export const getSchemas = (req: any, res: any) => {
         });
 };
 
-export const getSchema = (req: any, res: any) => {
-    return new Schemas()
-        .getSchema(req)
+export const getAgencySchema = (req: any, res: any) => {
+    return new AgencySchemas()
+        .getAgencySchema(req)
         .then((schema: any) => {
             if (schema === null) {
                 res.status(404).send({
@@ -113,9 +113,9 @@ export const getSchema = (req: any, res: any) => {
             });
         });
 };
-export const deleteSchema = (req: any, res: any) => {
-    return new Schemas()
-        .deleteSchema(req)
+export const deleteAgencySchema = (req: any, res: any) => {
+    return new AgencySchemas()
+        .deleteAgencySchema(req)
         .then((deletedSchema: any) => {
             if (!deletedSchema) {
                 res.status(404).send({
