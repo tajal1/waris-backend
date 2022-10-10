@@ -1,7 +1,7 @@
 {
     "development": {
         "username": "root",
-        "password": "Sourab 11",
+        "password": "root",
         "database": "waris",
         "host": "127.0.0.1",
         "dialect": "mysql"
