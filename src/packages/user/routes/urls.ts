@@ -336,3 +336,12 @@ export const agencyClientContactMemos = {
     GET_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
     DELETE_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id'
 };
+
+export const partnerDetails={
+    POST_PARTNERDETAIL: '/api/partner/:partnerId/details',
+    PUT_PARTNERDETAIL: '/api/partner/:partnerId/details/:id',
+    PATCH_PARTNERDETAIL: '/api/partner/:partnerId/details/:id',
+    GET_PARTNERDETAILS: '/api/partner/:partnerId/details',
+    GET_PARTNERDETAIL: '/api/partner/:partnerId/details/:id',
+    DELETE_PARTNERDETAIL: '/api/partner/:partnerId/details/:id'
+}
