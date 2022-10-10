@@ -1,10 +1,15 @@
 import {partnerDetail} from './../../db/documents/models/PartnerDetail';
+import {AgencySchemas} from "../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas";
 const mongooseQueryParser = require('lib-mongoose-query');
 
 export class PartnerDetails {
     public async createPartnerDetail(req: any) {
+        let agencySchemas = new AgencySchemas();
         const data = {...req.body, ...req.params};
+        await agencySchemas.validateAgencySchema(req, data, "PartnerDetailsDocSchema")
+
         return await partnerDetail.createPartnerDetail(data);
+
     }
     public async updatePartnerDetail(req: any) {
         const model = await this.getPartnerDetail(req);

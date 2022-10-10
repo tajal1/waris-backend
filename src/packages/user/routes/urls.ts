@@ -338,10 +338,10 @@ export const agencyClientContactMemos = {
 };
 
 export const partnerDetails={
-    POST_PARTNERDETAIL: '/api/partner/:partnerId/details',
-    PUT_PARTNERDETAIL: '/api/partner/:partnerId/details/:id',
-    PATCH_PARTNERDETAIL: '/api/partner/:partnerId/details/:id',
-    GET_PARTNERDETAILS: '/api/partner/:partnerId/details',
-    GET_PARTNERDETAIL: '/api/partner/:partnerId/details/:id',
-    DELETE_PARTNERDETAIL: '/api/partner/:partnerId/details/:id'
+    POST_PARTNERDETAIL: '/api/partner/:agencyId/details',
+    PUT_PARTNERDETAIL: '/api/partner/:agencyId/details/:id',
+    PATCH_PARTNERDETAIL: '/api/partner/:agencyId/details/:id',
+    GET_PARTNERDETAILS: '/api/partner/:agencyId/details',
+    GET_PARTNERDETAIL: '/api/partner/:agencyId/details/:id',
+    DELETE_PARTNERDETAIL: '/api/partner/:agencyId/details/:id'
 }

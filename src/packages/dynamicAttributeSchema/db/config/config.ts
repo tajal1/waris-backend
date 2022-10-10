@@ -24,7 +24,7 @@ const config: any = {
 };
 
 const env: any = config[config.NODE_ENV] || config['default'];
-const isMongoDbUrl = JSON.parse(env.IS_MONGODB_CLOUD_URL);
+const isMongoDbUrl = env.IS_MONGODB_CLOUD_URL;
 
 const uri = isMongoDbUrl
     ? env.MONGODB_CLOUD_URL
