@@ -11,6 +11,8 @@ export const createPartnerAccountAgencyDetailedProfile = (req: any, res: any) =>
             });
         })
         .catch((errors: any) => {
+            console.log("🚀 ~ file: PartnerAccountAgencyDetailedProfilesController.ts ~ line 14 ~ createPartnerAccountAgencyDetailedProfile ~ errors", errors)
+            
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountAgencyDetailedProfile creation failed.',

@@ -1,59 +1,59 @@
-import {partnerDetail} from "../../db/documents/models/PartnerDetail";
-import {AgencySchemas} from "../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas";
-import {CodedError, CustomError} from "../../validation/error/customError.service";
-import {Op} from "sequelize";
+import { partnerDetail } from '../../db/documents/models/PartnerDetail';
+import { AgencySchemas } from '../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas';
+import { CodedError, CustomError } from '../../validation/error/customError.service';
+import { Op } from 'sequelize';
 
 const db = require('../../db/models');
 const queryParser = require('../../queryParser/queryParser');
 
 export class PartnerAccountAgencyDetailedProfiles {
     public async createPartnerAccountAgencyDetailedProfile(req: any) {
-        const data = {...req.body, ...req.params};
-        // ......
-        const partnerAccountAgencyDetailedProfile = await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
-            where: {[Op.and]: [{partnerAccountId: data.partnerAccountId}, {agencyId: data.agencyId}]}
-        });
-        console.log("partnerAccountAgencyDetailedProfile----", partnerAccountAgencyDetailedProfile)
-        if (partnerAccountAgencyDetailedProfile && partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
-            const errors: [CodedError] = [{
-                msg: 'Partner Account Agency Detailed Profile Already Created', code: '5000'
-            }];
+        const data = { ...req.body, ...req.params };
+
+        const partnerAccountAgencyDetailedProfile =
+            await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
+                where: { [Op.and]: [{ partnerAccountId: data.partnerAccountId }, { agencyId: data.agencyId }] }
+            });
+
+        if (partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
+            const errors: [CodedError] = [
+                {
+                    msg: 'Partner Account Agency Detailed Profile Already Created',
+                    code: '5000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
-        // validate ...
-        let agencySchemas = new AgencySchemas();
-        let validation = await agencySchemas.validateAgencySchema(req, data, "PartnerDetailsDocSchema")
-        console.log("validation--", validation)
+
+        const validation = await new AgencySchemas().validateAgencySchema(data);
+
         if (!validation) {
-            const errors: [CodedError] = [{
-                msg: 'Validation failed', code: '4000'
-            }];
-
-            throw new CustomError(errors);
-        }
-        // .....
-
-        let mongoData = await partnerDetail.createPartnerDetail(data);
-        console.log("mongoData----", mongoData)
-        let sqlData = {
-            partnerAccountId: data.partnerAccountId, agencyId: data.agencyId, noSQLId: String(mongoData._id)
-        }
-        // await getPartnerAccountAgencyDetailedProfiles();
-        console.log("sqlData", sqlData);
-        try {
-            let mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.createPartnerAccountAgencyDetailedProfile(sqlData);
-            console.log("mySqlReturn----", mySqlReturn);
-            return {...mySqlReturn.dataValues, partnerDetails: mongoData};
-        }catch (e) {
-            console.log("mySqlReturn error ----", e);
-            const errors: [CodedError] = [{
-                msg: ' failed', code: '4004'
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'Validation failed',
+                    code: '4000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
 
+        const noSqlData = await partnerDetail.createPartnerDetail(data);
+
+        const sqlData = {
+            partnerAccountId: data.partnerAccountId,
+            agencyId: data.agencyId,
+            noSQLId: String(noSqlData._id)
+        };
+
+        const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.createPartnerAccountAgencyDetailedProfile(
+            sqlData
+        );
+
+        return { ...mySqlReturn.dataValues, partnerDetails: noSqlData };
     }
 
     public async updatePartnerAccountAgencyDetailedProfile(req: any) {
@@ -70,13 +70,13 @@ export class PartnerAccountAgencyDetailedProfiles {
 
     public async getPartnerAccountAgencyDetailedProfiles(req: any) {
         const query = await queryParser.parse(req);
-        query.where = {...query.where, ...req.params};
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfiles(query);
     }
 
     public async getPartnerAccountAgencyDetailedProfile(req: any) {
         const query = await queryParser.parse(req);
-        query.where = {...query.where, ...req.params};
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile(query);
     }
 
