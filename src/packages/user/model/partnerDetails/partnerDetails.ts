@@ -6,7 +6,7 @@ export class PartnerDetails {
     public async createPartnerDetail(req: any) {
         let agencySchemas = new AgencySchemas();
         const data = {...req.body, ...req.params};
-        await agencySchemas.validateAgencySchema(req, data, "PartnerDetailsDocSchema")
+        await agencySchemas.validateAgencySchema(data);
 
         return await partnerDetail.createPartnerDetail(data);
 

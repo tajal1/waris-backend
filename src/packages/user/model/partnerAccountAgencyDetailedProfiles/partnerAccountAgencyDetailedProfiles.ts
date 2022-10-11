@@ -2,6 +2,8 @@ import { partnerDetail } from '../../db/documents/models/PartnerDetail';
 import { AgencySchemas } from '../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas';
 import { CodedError, CustomError } from '../../validation/error/customError.service';
 import { Op } from 'sequelize';
+const mongooseTransform = require('lib-transform-to-mongoose-query');
+const mongooseQueryParser = require('lib-mongoose-query');
 
 const db = require('../../db/models');
 const queryParser = require('../../queryParser/queryParser');
@@ -27,6 +29,7 @@ export class PartnerAccountAgencyDetailedProfiles {
             throw new CustomError(errors);
         }
 
+        //validation
         const validation = await new AgencySchemas().validateAgencySchema(data);
 
         if (!validation) {
@@ -40,8 +43,8 @@ export class PartnerAccountAgencyDetailedProfiles {
 
             throw new CustomError(errors);
         }
-
-        const noSqlData = await partnerDetail.createPartnerDetail(data);
+        //..
+        const noSqlData = await partnerDetail.createPartnerDetail(validation);
 
         const sqlData = {
             partnerAccountId: data.partnerAccountId,
@@ -69,9 +72,16 @@ export class PartnerAccountAgencyDetailedProfiles {
     }
 
     public async getPartnerAccountAgencyDetailedProfiles(req: any) {
-        const query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfiles(query);
+        let noSQLtransformedQuery = await mongooseTransform.transform(req);
+        let nosqlQuery = mongooseQueryParser.parse(noSQLtransformedQuery);
+
+        let nosqlData = await partnerDetail.getPartnerDetails(nosqlQuery);
+
+        let query = await queryParser.parse(req);
+         query.where = { ...query.where, ...req.params };
+        let sqlData =  db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfiles(query);
+
+        return {...sqlData, PartnerDetail: nosqlData };
     }
 
     public async getPartnerAccountAgencyDetailedProfile(req: any) {
