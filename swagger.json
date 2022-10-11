@@ -4897,11 +4897,15 @@
                     "items": {
                         "type": "object",
                         "properties": {
-                            "name": { "type": "string", "example": "whenYouWantToStartWorking" },
+                            "name": { "type": "string", "example": "profession" },
                             "assignment": { "type": "string", "example": "manual" },
                             "type": { "type": "string", "example": "date" },
-                            "choices": { "type": "array" },
-                            "validation": { "type": "string", "example": "future date" },
+                            "choices": { "type": "array", "example": ["a", "b"] },
+                            "validation": {
+                                "type": "string",
+                                "format": "date-time",
+                                "example": "2022-10-11T14:19:08.155Z"
+                            },
                             "evaluationFormula": { "type": "string", "example": null },
                             "bEditable": { "type": "boolean", "example": true },
                             "bSearch": { "type": "boolean", "example": true },
@@ -4917,11 +4921,15 @@
                     "items": {
                         "type": "object",
                         "properties": {
-                            "name": { "type": "string", "example": "whenYouWantToStartWorking" },
+                            "name": { "type": "string", "example": "outline" },
                             "assignment": { "type": "string", "example": "manual" },
                             "type": { "type": "string", "example": "date" },
-                            "choices": { "type": "array" },
-                            "validation": { "type": "string", "example": "future date" },
+                            "choices": { "type": "array", "example": ["a", "b"] },
+                            "validation": {
+                                "type": "string",
+                                "format": "date-time",
+                                "example": "2022-10-11T14:19:08.155Z"
+                            },
                             "evaluationFormula": { "type": "string", "example": null },
                             "bEditable": { "type": "boolean", "example": true },
                             "bSearch": { "type": "boolean", "example": true },
@@ -4937,11 +4945,15 @@
                     "items": {
                         "type": "object",
                         "properties": {
-                            "name": { "type": "string", "example": "whenYouWantToStartWorking" },
+                            "name": { "type": "string", "example": "taxRate" },
                             "assignment": { "type": "string", "example": "manual" },
                             "type": { "type": "string", "example": "date" },
-                            "choices": { "type": "array" },
-                            "validation": { "type": "string", "example": "future date" },
+                            "choices": { "type": "array", "example": ["a", "b"] },
+                            "validation": {
+                                "type": "string",
+                                "format": "date-time",
+                                "example": "2022-10-11T14:19:08.155Z"
+                            },
                             "evaluationFormula": { "type": "string", "example": null },
                             "bEditable": { "type": "boolean", "example": true },
                             "bSearch": { "type": "boolean", "example": true },
