@@ -3,9 +3,6 @@ import {AgencySchemas} from '../../../dynamicAttributeSchema/model/agencySchemas
 import {CodedError, CustomError} from '../../validation/error/customError.service';
 import {Op} from 'sequelize';
 
-const mongooseTransform = require('lib-transform-to-mongoose-query');
-const mongooseQueryParser = require('lib-mongoose-query');
-
 const db = require('../../db/models');
 const queryParser = require('../../queryParser/queryParser');
 
@@ -55,15 +52,79 @@ export class PartnerAccountAgencyDetailedProfiles {
     }
 
     public async updatePartnerAccountAgencyDetailedProfile(req: any) {
-        const model = await this.getPartnerAccountAgencyDetailedProfile(req);
-        if (model === null) return Promise.resolve(null);
-        return db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(model, req.body);
+        const data = {...req.body, ...req.params};
+
+        const partnerAccountAgencyDetailedProfile = await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
+            where: {[Op.and]: [{partnerAccountId: data.partnerAccountId}, {agencyId: data.agencyId}]}
+        });
+        if (!partnerAccountAgencyDetailedProfile) {
+            const errors: [CodedError] = [{
+                msg: 'Partner Account Agency Detailed Profile Not Found', code: '5000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+        if (!partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
+            const errors: [CodedError] = [{
+                msg: 'Partner Account Agency Detailed  Profile noSQLId Not Found', code: '5000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+
+        // validate
+        const validation = await new AgencySchemas().validateAgencySchema(data);
+
+        if (!validation) {
+            const errors: [CodedError] = [{
+                msg: 'Validation failed', code: '4000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+        // update nosql data => merge old and new sent data
+        const noSqlData = await partnerDetail.updatePartnerDetail(partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId, validation);
+
+        // const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(model, req.body);
+        return {partnerDetails: noSqlData};
     }
 
     public async patchPartnerAccountAgencyDetailedProfile(req: any) {
-        const model = await this.getPartnerAccountAgencyDetailedProfile(req);
-        if (model === null) return Promise.resolve(null);
-        return db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(model, req.body);
+        const data = {...req.body, ...req.params};
+
+        const partnerAccountAgencyDetailedProfile = await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
+            where: {[Op.and]: [{partnerAccountId: data.partnerAccountId}, {agencyId: data.agencyId}]}
+        });
+        if (!partnerAccountAgencyDetailedProfile) {
+            const errors: [CodedError] = [{
+                msg: 'Partner Account Agency Detailed Profile Not Found', code: '5000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+        if (!partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
+            const errors: [CodedError] = [{
+                msg: 'Partner Account Agency Detailed  Profile noSQLId Not Found', code: '5000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+
+        // validate
+        const validation = await new AgencySchemas().validateAgencySchema(data);
+
+        if (!validation) {
+            const errors: [CodedError] = [{
+                msg: 'Validation failed', code: '4000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+        // update nosql data => merge old and new sent data
+        const noSqlData = await partnerDetail.updatePartnerDetail(partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId, validation);
+
+        // const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(model, req.body);
+        return {partnerDetails: noSqlData};
     }
 
     public async getPartnerAccountAgencyDetailedProfiles(req: any) {
@@ -92,7 +153,25 @@ export class PartnerAccountAgencyDetailedProfiles {
         return db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile(query);
     }
 
-    public deletePartnerAccountAgencyDetailedProfile(req: any) {
-        return db.PartnerAccountAgencyDetailedProfile.deletePartnerAccountAgencyDetailedProfile(req.params);
+    public async deletePartnerAccountAgencyDetailedProfile(req: any) {
+        const data = {...req.body, ...req.params};
+
+        const partnerAccountAgencyDetailedProfile = await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
+            where: {[Op.and]: [{partnerAccountId: data.partnerAccountId}, {agencyId: data.agencyId}]}
+        });
+        if (!partnerAccountAgencyDetailedProfile) {
+            const errors: [CodedError] = [{
+                msg: 'Partner Account Agency Detailed Profile Not Found', code: '5000', attribute: null
+            }];
+
+            throw new CustomError(errors);
+        }
+
+        if (partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
+            await partnerDetail.deletePartnerDetail(partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId);
+        }
+        const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.deletePartnerAccountAgencyDetailedProfile(req.params);
+
+        return {...mySqlReturn};
     }
 }
