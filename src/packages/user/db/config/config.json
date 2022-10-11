@@ -1,7 +1,7 @@
 {
     "development": {
-        "username": "hasan",
-        "password": "#sH1404087",
+        "username": "root",
+        "password": "root",
         "database": "waris",
         "host": "127.0.0.1",
         "dialect": "mysql"
@@ -14,8 +14,8 @@
         "dialect": "mysql"
     },
     "production": {
-        "username": "hasan",
-        "password": "#sH1404087",
+        "username": "root",
+        "password": "root",
         "database": "waris",
         "host": "127.0.0.1",
         "dialect": "mysql"
