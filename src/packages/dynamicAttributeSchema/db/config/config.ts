@@ -4,21 +4,21 @@ require('dotenv').config();
 const config: any = {
     NODE_ENV: process.env.NODE_ENV || 'development',
     default: {
-        NoSQL_DB_HOST: process.env.NoSQL_DB_HOST || 'localhost',
-        NoSQL_DB_NAME: process.env.NoSQL_DB_NAME || 'waris',
-        NoSQL_DB_PORT: process.env.NoSQL_DB_PORT || '27017',
+        NOSQL_DB_HOST: process.env.NOSQL_DB_HOST || 'localhost',
+        NOSQL_DB_NAME: process.env.NOSQL_DB_NAME || 'waris',
+        NOSQL_DB_PORT: process.env.NOSQL_DB_PORT || '27017',
         IS_MONGODB_CLOUD_URL: process.env.IS_MONGODB_CLOUD_URL || false
     },
     development: {
-        NoSQL_DB_HOST: process.env.NoSQL_DB_HOST,
-        NoSQL_DB_NAME: process.env.NoSQL_DB_NAME,
-        NoSQL_DB_PORT: process.env.NoSQL_DB_PORT,
+        NOSQL_DB_HOST: process.env.NOSQL_DB_HOST,
+        NOSQL_DB_NAME: process.env.NOSQL_DB_NAME,
+        NOSQL_DB_PORT: process.env.NOSQL_DB_PORT,
         IS_MONGODB_CLOUD_URL: process.env.IS_MONGODB_CLOUD_URL
     },
     production: {
-        NoSQL_DB_HOST: process.env.NoSQL_DB_HOST,
-        NoSQL_DB_NAME: process.env.NoSQL_DB_NAME,
-        NoSQL_DB_PORT: process.env.NoSQL_DB_PORT,
+        NOSQL_DB_HOST: process.env.NOSQL_DB_HOST,
+        NOSQL_DB_NAME: process.env.NOSQL_DB_NAME,
+        NOSQL_DB_PORT: process.env.NOSQL_DB_PORT,
         IS_MONGODB_CLOUD_URL: process.env.IS_MONGODB_CLOUD_URL
     }
 };
@@ -26,9 +26,11 @@ const config: any = {
 const env: any = config[config.NODE_ENV] || config['default'];
 const isMongoDbUrl = env.IS_MONGODB_CLOUD_URL;
 
-const uri = isMongoDbUrl
-    ? env.MONGODB_CLOUD_URL
-    : `mongodb://${env.NoSQL_DB_HOST}:${env.NoSQL_DB_PORT}/${env.NoSQL_DB_NAME}`;
+// const uri = isMongoDbUrl
+//     ? env.MONGODB_CLOUD_URL
+//     : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`;
+
+const uri ="mongodb://localhost:27017/waris";
 
 export const connectWithMongoDB = async () => {
     try {
