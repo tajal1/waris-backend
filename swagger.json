@@ -4755,17 +4755,7 @@
         "PartnerAccountAgencyDetailedProfile": {
             "type": "object",
             "properties": {
-                "assignment": { "type": "string", "example": "manual" },
-                "type": { "type": "string", "example": "date" },
-                "choices": { "type": "array" },
-                "validation": { "type": "string", "example": "future date" },
-                "evaluationFormula": { "type": "string", "example": null },
-                "bEditable": { "type": "boolean", "example": true },
-                "bSearch": { "type": "boolean", "example": true },
-                "bDisabled": { "type": "boolean", "example": false },
-                "bDisplay": { "type": "boolean", "example": true },
-                "bDeletable": { "type": "boolean", "example": true },
-                "bDefault": { "type": "boolean", "example": true }
+                "dynamicSchemaAttributeName": { "type": "string" }
             }
         },
         "PartnerAccountJobRecommendation": {
@@ -4905,94 +4895,61 @@
                 "PartnerDetailsDocSchema": {
                     "type": "array",
                     "items": {
-                        "name": "whenYouWantToStartWorking",
-                        "assignment": "manual",
-                        "type": "date",
-                        "choices": [],
-                        "validation": "future date",
-                        "evaluationFormula": null,
-                        "bEditable": true,
-                        "bSearch": true,
-                        "bDisabled": false,
-                        "bDisplay": true,
-                        "bDeletable": true,
-                        "bDefault": true
-                    },
-                    "example": {
-                        "name": "whenYouWantToStartWorking",
-                        "assignment": "manual",
-                        "type": "date",
-                        "choices": [],
-                        "validation": "future date",
-                        "evaluationFormula": null,
-                        "bEditable": true,
-                        "bSearch": true,
-                        "bDisabled": false,
-                        "bDisplay": true,
-                        "bDeletable": true,
-                        "bDefault": true
+                        "type": "object",
+                        "properties": {
+                            "name": { "type": "string", "example": "whenYouWantToStartWorking" },
+                            "assignment": { "type": "string", "example": "manual" },
+                            "type": { "type": "string", "example": "date" },
+                            "choices": { "type": "array" },
+                            "validation": { "type": "string", "example": "future date" },
+                            "evaluationFormula": { "type": "string", "example": null },
+                            "bEditable": { "type": "boolean", "example": true },
+                            "bSearch": { "type": "boolean", "example": true },
+                            "bDisabled": { "type": "boolean", "example": false },
+                            "bDisplay": { "type": "boolean", "example": true },
+                            "bDeletable": { "type": "boolean", "example": true },
+                            "bDefault": { "type": "boolean", "example": true }
+                        }
                     }
                 },
                 "JobDetailsDocSchema": {
                     "type": "array",
                     "items": {
-                        "name": "whenYouWantToStartWorking",
-                        "assignment": "manual",
-                        "type": "date",
-                        "choices": [],
-                        "validation": "future date",
-                        "evaluationFormula": null,
-                        "bEditable": true,
-                        "bSearch": true,
-                        "bDisabled": false,
-                        "bDisplay": true,
-                        "bDeletable": true,
-                        "bDefault": true
-                    },
-                    "example": {
-                        "name": "whenYouWantToStartWorking",
-                        "assignment": "manual",
-                        "type": "date",
-                        "choices": [],
-                        "validation": "future date",
-                        "evaluationFormula": null,
-                        "bEditable": true,
-                        "bSearch": true,
-                        "bDisabled": false,
-                        "bDisplay": true,
-                        "bDeletable": true,
-                        "bDefault": true
+                        "type": "object",
+                        "properties": {
+                            "name": { "type": "string", "example": "whenYouWantToStartWorking" },
+                            "assignment": { "type": "string", "example": "manual" },
+                            "type": { "type": "string", "example": "date" },
+                            "choices": { "type": "array" },
+                            "validation": { "type": "string", "example": "future date" },
+                            "evaluationFormula": { "type": "string", "example": null },
+                            "bEditable": { "type": "boolean", "example": true },
+                            "bSearch": { "type": "boolean", "example": true },
+                            "bDisabled": { "type": "boolean", "example": false },
+                            "bDisplay": { "type": "boolean", "example": true },
+                            "bDeletable": { "type": "boolean", "example": true },
+                            "bDefault": { "type": "boolean", "example": true }
+                        }
                     }
                 },
                 "CompanySettingsDocSchema": {
                     "type": "array",
                     "items": {
-                        "name": "whenYouWantToStartWorking",
-                        "assignment": "manual",
-                        "type": "date",
-                        "choices": [],
-                        "validation": "future date",
-                        "evaluationFormula": null,
-                        "bEditable": true,
-                        "bSearch": true,
-                        "bDisabled": false,
-                        "bDisplay": true,
-                        "bDeletable": true,
-                        "bDefault": true
-                    },
-                    "example": {
-                        "name": "whenYouWantToStartWorking",
-                        "assignment": "manual",
-                        "type": "date",
-                        "choices": [],
-                        "validation": "future date",
-                        "evaluationFormula": null,
-                        "bEditable": true,
-                        "bSearch": true,
-                        "bDisabled": false,
-                        "bDisplay": true,
-                        "bDeletable": true,
-                        "bDefault": true
+                        "type": "object",
+                        "properties": {
+                            "name": { "type": "string", "example": "whenYouWantToStartWorking" },
+                            "assignment": { "type": "string", "example": "manual" },
+                            "type": { "type": "string", "example": "date" },
+                            "choices": { "type": "array" },
+                            "validation": { "type": "string", "example": "future date" },
+                            "evaluationFormula": { "type": "string", "example": null },
+                            "bEditable": { "type": "boolean", "example": true },
+                            "bSearch": { "type": "boolean", "example": true },
+                            "bDisabled": { "type": "boolean", "example": false },
+                            "bDisplay": { "type": "boolean", "example": true },
+                            "bDeletable": { "type": "boolean", "example": true },
+                            "bDefault": { "type": "boolean", "example": true }
+                        }
                     }
                 }
             }
