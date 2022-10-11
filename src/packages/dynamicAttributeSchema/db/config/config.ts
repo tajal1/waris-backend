@@ -30,7 +30,7 @@ const isMongoDbUrl = env.IS_MONGODB_CLOUD_URL;
 //     ? env.MONGODB_CLOUD_URL
 //     : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`;
 
-const uri ="mongodb://adminWaris:cejBas-wusgy9-qagxen@docdb-2022-10-06-10-20-17.cluster-c3edf5uganbf.ap-northeast-1.docdb.amazonaws.com:27017/waris?tls=true&tlsCAFile=/Users/jmc/Documents/waris/rds-combined-ca-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false";
+const uri ="mongodb://adminWaris:cejBas-wusgy9-qagxen@docdb-2022-10-06-10-20-17.cluster-c3edf5uganbf.ap-northeast-1.docdb.amazonaws.com:27017/waris?tls=true&tlsCAFile=/home/ubuntu/rds-combined-ca-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false";
 
 export const connectWithMongoDB = async () => {
     try {
