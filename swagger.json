@@ -4256,6 +4256,7 @@
         "PartnerAccountAgency": {
             "type": "object",
             "properties": {
+                "partnerAccountId": { "type": "string", "description": "Reuired:true" },
                 "partnerUID": { "type": "string", "description": "Reuired:true" },
                 "dateOfRegistration": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "isFavorite": { "type": "boolean", "description": "Reuired:true" },
