@@ -33,4 +33,27 @@ export class AgencySchemas {
     public async deleteAgencySchema(req: any) {
         return await agencySchemas.deleteAgencySchema(req?.params?.id);
     }
+
+    public async validateAgencySchema(data: any) {
+        const query = { agencyId: data?.agencyId };
+        const model = await agencySchemas.getAgencySchemas(query);
+        if (model === null) return Promise.resolve(null);
+
+        const keys = Object.keys(data);
+        const schemas = model[0].PartnerDetailsDocSchema.map((d: { name: any }) => d.name);
+
+        for (const schema of schemas) {
+            if (!keys.includes(schema)) {
+                return Promise.resolve(null);
+            }
+        }
+
+        for(let i=0;i<keys.length; i++){
+            if(!schemas.includes(keys[i])){
+                delete data[keys[i]];
+            }
+        }
+
+        return Promise.resolve(data);
+    }
 }

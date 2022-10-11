@@ -11,9 +11,11 @@ export class ErrorHttpResponse {
     public generate(): any {
         let response: any;
 
-        if (Array.isArray(this.error) === true) response = this.error;
-        else if (this.error instanceof CustomError) response = this.error.errors;
-        else {
+        if (Array.isArray(this.error) === true) {
+            response = this.error;
+        } else if (this.error instanceof CustomError || this.error.errors) {
+            response = this.error.errors;
+        } else {
             response = [
                 {
                     type: 'system',
@@ -26,6 +28,7 @@ export class ErrorHttpResponse {
                 }
             ];
         }
+
         return response;
     }
 }

@@ -40,6 +40,7 @@ import agentAccountAgencyRolePermissionsRouter from './api/agent-account-agency-
 import agencyClientMemosRouter from './api/agency-client-memos/agency-client-memos';
 import agentAccountProfileSharingsRouter from './api/agent-account-profile-sharings/agent-account-profile-sharings';
 import agencyClientContactMemosRouter from './api/agency-client-contact-memos/agency-client-contact-memos';
+import partnerDetailsRouter from './api/partner-details/partner-details';
 // add new route
 
 // temporarily public
@@ -88,4 +89,5 @@ nodeServer.use(agentAccountAgencyRolePermissionsRouter);
 nodeServer.use(agencyClientMemosRouter);
 nodeServer.use(agentAccountProfileSharingsRouter);
 nodeServer.use(agencyClientContactMemosRouter);
+nodeServer.use(partnerDetailsRouter);
 // use new route
