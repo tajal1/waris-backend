@@ -2,6 +2,7 @@ import { partnerDetail } from '../../db/documents/models/PartnerDetail';
 import { AgencySchemas } from '../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas';
 import { CodedError, CustomError } from '../../validation/error/customError.service';
 import { Op } from 'sequelize';
+import PartnerDetails from "../../db/documents/schemas/PartnerDetailSchema";
 const mongooseTransform = require('lib-transform-to-mongoose-query');
 const mongooseQueryParser = require('lib-mongoose-query');
 
@@ -72,14 +73,21 @@ export class PartnerAccountAgencyDetailedProfiles {
     }
 
     public async getPartnerAccountAgencyDetailedProfiles(req: any) {
-        let noSQLtransformedQuery = await mongooseTransform.transform(req);
-        let nosqlQuery = mongooseQueryParser.parse(noSQLtransformedQuery);
+        // const noSqlModels = {
+        //     PartnerDetails: (query:any) => PartnerDetails.find(query),
+        // };
+        // let noSQLtransformedQuery = await mongooseTransform.transform(req,noSqlModels);
+        // console.log("noSQLtransformedQuery------",noSQLtransformedQuery);
+        // let nosqlQuery = mongooseQueryParser.parse(noSQLtransformedQuery);
 
-        let nosqlData = await partnerDetail.getPartnerDetails(nosqlQuery);
+        let nosqlData = await partnerDetail.getPartnerDetails({}); //nosqlQuery
+        console.log("nosqlData---",nosqlData);
 
         let query = await queryParser.parse(req);
          query.where = { ...query.where, ...req.params };
-        let sqlData =  db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfiles(query);
+        let sqlData =  await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfiles(query); //query
+
+        console.log("sqlData---",sqlData);
 
         return {...sqlData, PartnerDetail: nosqlData };
     }
