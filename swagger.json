@@ -4160,6 +4160,63 @@
                     { "in": "path", "name": "id" }
                 ]
             }
+        },
+        "/api/agencies/{agencyId}/schemas": {
+            "post": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySchema" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/schemas/{id}": {
+            "put": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySchema" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySchema" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
         }
     },
     "securityDefinitions": {
@@ -4697,7 +4754,19 @@
         },
         "PartnerAccountAgencyDetailedProfile": {
             "type": "object",
-            "properties": { "noSQLId": { "type": "string", "description": "Reuired:false" } }
+            "properties": {
+                "assignment": { "type": "string", "example": "manual" },
+                "type": { "type": "string", "example": "date" },
+                "choices": { "type": "array" },
+                "validation": { "type": "string", "example": "future date" },
+                "evaluationFormula": { "type": "string", "example": null },
+                "bEditable": { "type": "boolean", "example": true },
+                "bSearch": { "type": "boolean", "example": true },
+                "bDisabled": { "type": "boolean", "example": false },
+                "bDisplay": { "type": "boolean", "example": true },
+                "bDeletable": { "type": "boolean", "example": true },
+                "bDefault": { "type": "boolean", "example": true }
+            }
         },
         "PartnerAccountJobRecommendation": {
             "type": "object",
@@ -4828,6 +4897,104 @@
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
                 "timestamp": { "type": "number", "description": "Reuired:true" },
                 "note": { "type": "string", "description": "Reuired:true" }
+            }
+        },
+        "AgencySchema": {
+            "type": "object",
+            "properties": {
+                "PartnerDetailsDocSchema": {
+                    "type": "array",
+                    "items": {
+                        "name": "whenYouWantToStartWorking",
+                        "assignment": "manual",
+                        "type": "date",
+                        "choices": [],
+                        "validation": "future date",
+                        "evaluationFormula": null,
+                        "bEditable": true,
+                        "bSearch": true,
+                        "bDisabled": false,
+                        "bDisplay": true,
+                        "bDeletable": true,
+                        "bDefault": true
+                    },
+                    "example": {
+                        "name": "whenYouWantToStartWorking",
+                        "assignment": "manual",
+                        "type": "date",
+                        "choices": [],
+                        "validation": "future date",
+                        "evaluationFormula": null,
+                        "bEditable": true,
+                        "bSearch": true,
+                        "bDisabled": false,
+                        "bDisplay": true,
+                        "bDeletable": true,
+                        "bDefault": true
+                    }
+                },
+                "JobDetailsDocSchema": {
+                    "type": "array",
+                    "items": {
+                        "name": "whenYouWantToStartWorking",
+                        "assignment": "manual",
+                        "type": "date",
+                        "choices": [],
+                        "validation": "future date",
+                        "evaluationFormula": null,
+                        "bEditable": true,
+                        "bSearch": true,
+                        "bDisabled": false,
+                        "bDisplay": true,
+                        "bDeletable": true,
+                        "bDefault": true
+                    },
+                    "example": {
+                        "name": "whenYouWantToStartWorking",
+                        "assignment": "manual",
+                        "type": "date",
+                        "choices": [],
+                        "validation": "future date",
+                        "evaluationFormula": null,
+                        "bEditable": true,
+                        "bSearch": true,
+                        "bDisabled": false,
+                        "bDisplay": true,
+                        "bDeletable": true,
+                        "bDefault": true
+                    }
+                },
+                "CompanySettingsDocSchema": {
+                    "type": "array",
+                    "items": {
+                        "name": "whenYouWantToStartWorking",
+                        "assignment": "manual",
+                        "type": "date",
+                        "choices": [],
+                        "validation": "future date",
+                        "evaluationFormula": null,
+                        "bEditable": true,
+                        "bSearch": true,
+                        "bDisabled": false,
+                        "bDisplay": true,
+                        "bDeletable": true,
+                        "bDefault": true
+                    },
+                    "example": {
+                        "name": "whenYouWantToStartWorking",
+                        "assignment": "manual",
+                        "type": "date",
+                        "choices": [],
+                        "validation": "future date",
+                        "evaluationFormula": null,
+                        "bEditable": true,
+                        "bSearch": true,
+                        "bDisabled": false,
+                        "bDisplay": true,
+                        "bDeletable": true,
+                        "bDefault": true
+                    }
+                }
             }
         }
     }
