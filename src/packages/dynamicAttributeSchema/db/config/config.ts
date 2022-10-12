@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-require('dotenv').config();
 
 const config: any = {
     NODE_ENV: process.env.NODE_ENV || 'development',
@@ -7,30 +6,32 @@ const config: any = {
         NOSQL_DB_HOST: process.env.NOSQL_DB_HOST || 'localhost',
         NOSQL_DB_NAME: process.env.NOSQL_DB_NAME || 'waris',
         NOSQL_DB_PORT: process.env.NOSQL_DB_PORT || '27017',
-        IS_MONGODB_CLOUD_URL: process.env.IS_MONGODB_CLOUD_URL || false
+        MONGODB_CLOUD_URL: process.env.MONGODB_CLOUD_URL
     },
     development: {
-        NOSQL_DB_HOST: process.env.NOSQL_DB_HOST,
-        NOSQL_DB_NAME: process.env.NOSQL_DB_NAME,
-        NOSQL_DB_PORT: process.env.NOSQL_DB_PORT,
-        IS_MONGODB_CLOUD_URL: process.env.IS_MONGODB_CLOUD_URL
+        NOSQL_DB_HOST: process.env.NOSQL_DB_HOST || 'localhost',
+        NOSQL_DB_NAME: process.env.NOSQL_DB_NAME || 'waris',
+        NOSQL_DB_PORT: process.env.NOSQL_DB_PORT || '27017',
+        MONGODB_CLOUD_URL: process.env.MONGODB_CLOUD_URL
     },
     production: {
         NOSQL_DB_HOST: process.env.NOSQL_DB_HOST,
         NOSQL_DB_NAME: process.env.NOSQL_DB_NAME,
         NOSQL_DB_PORT: process.env.NOSQL_DB_PORT,
-        IS_MONGODB_CLOUD_URL: process.env.IS_MONGODB_CLOUD_URL
+        MONGODB_CLOUD_URL: process.env.MONGODB_CLOUD_URL
     }
 };
 
-const env: any = config[config.NODE_ENV] || config['default'];
-const isMongoDbUrl = env.IS_MONGODB_CLOUD_URL;
+const env: any = config[config.NODE_ENV];
+const mongodbCloudUrl = env.MONGODB_CLOUD_URL;
 
-// const uri = isMongoDbUrl
-//     ? env.MONGODB_CLOUD_URL
-//     : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`;
+const uri =
+    mongodbCloudUrl && mongodbCloudUrl.length > 0
+        ? env.MONGODB_CLOUD_URL
+        : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`;
 
-const uri ="mongodb://adminWaris:cejBas-wusgy9-qagxen@docdb-2022-10-06-10-20-17.cluster-c3edf5uganbf.ap-northeast-1.docdb.amazonaws.com:27017/waris?tls=true&tlsCAFile=/home/ubuntu/rds-combined-ca-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false";
+console.log('uri');
+console.log(uri);
 
 export const connectWithMongoDB = async () => {
     try {
@@ -38,10 +39,10 @@ export const connectWithMongoDB = async () => {
             maxIdleTimeMS: 80000,
             serverSelectionTimeoutMS: 80000,
             socketTimeoutMS: 0,
-            ssl: true,
-            sslValidate: false,
+            // ssl: true,
+            // sslValidate: false,
             connectTimeoutMS: 100000,
-            keepAlive: true,
+            keepAlive: true
         };
 
         await mongoose.connect(uri, options);
