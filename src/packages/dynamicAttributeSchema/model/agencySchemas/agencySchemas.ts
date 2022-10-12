@@ -21,13 +21,15 @@ export class AgencySchemas {
     }
 
     public async getAgencySchemas(req: any) {
-        const query = await mongooseQueryParser.parse(req);
-        return await agencySchemas.getAgencySchemas(query);
+        let mongooseQuery = await mongooseQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        return await agencySchemas.getAgencySchemas(mongooseQuery);
     }
 
     public async getAgencySchema(req: any) {
-        const query = await mongooseQueryParser.parse(req);
-        return await agencySchemas.getAgencySchema(query);
+        let mongooseQuery = await mongooseQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        return await agencySchemas.getAgencySchema(mongooseQuery);
     }
 
     public async deleteAgencySchema(req: any) {
@@ -48,9 +50,9 @@ export class AgencySchemas {
             }
         }
 
-        for(let i=0;i<keys.length; i++){
-            if(!schemas.includes(keys[i])){
-                delete data[keys[i]];
+        for (const key of keys) {
+            if (!schemas.includes(key)) {
+                delete data[key];
             }
         }
 
