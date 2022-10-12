@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const config: any = {
-    NODE_ENV: process.env.NODE_ENV || 'development',
+    NODE_ENV: process.env.NODE_ENV || 'production',
     default: {
         NOSQL_DB_HOST: process.env.NOSQL_DB_HOST || 'localhost',
         NOSQL_DB_NAME: process.env.NOSQL_DB_NAME || 'waris',
@@ -39,8 +39,8 @@ export const connectWithMongoDB = async () => {
             maxIdleTimeMS: 80000,
             serverSelectionTimeoutMS: 80000,
             socketTimeoutMS: 0,
-            // ssl: true,
-            // sslValidate: false,
+            ssl: true,
+            sslValidate: false,
             connectTimeoutMS: 100000,
             keepAlive: true
         };
