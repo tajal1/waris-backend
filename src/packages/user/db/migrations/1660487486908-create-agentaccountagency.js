@@ -10,7 +10,7 @@ module.exports = {
             },
             agentAccountId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'AgentAccounts',
                     key: 'id'
@@ -18,7 +18,7 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'

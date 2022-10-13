@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerAccountId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccounts',
                     key: 'id'
@@ -18,17 +18,17 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'
                 }
             },
-            partnerUID: { type: Sequelize.STRING, isRequired: true },
-            dateOfRegistration: { type: Sequelize.DATE, isRequired: true },
-            isFavorite: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
-            lastUpdateAgentAccountAgencyId: { type: Sequelize.INTEGER, isRequired: false },
-            lastUpdateTimestamp: { type: Sequelize.INTEGER, isRequired: false },
+            partnerUID: { type: Sequelize.STRING, allowNull: false },
+            dateOfRegistration: { type: Sequelize.DATE, allowNull: false },
+            isFavorite: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
+            lastUpdateAgentAccountAgencyId: { type: Sequelize.INTEGER, allowNull: true },
+            lastUpdateTimestamp: { type: Sequelize.INTEGER, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

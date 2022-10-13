@@ -10,13 +10,13 @@ module.exports = {
             },
             jobId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Jobs',
                     key: 'id'
                 }
             },
-            workStyle: { type: Sequelize.STRING, isRequired: true },
+            workStyle: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

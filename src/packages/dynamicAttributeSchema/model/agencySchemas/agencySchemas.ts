@@ -11,13 +11,13 @@ export class AgencySchemas {
         const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
 
-        return await agencySchemas.updateAgencySchema(req?.params?.id, req?.body);
+        return await agencySchemas.updateAgencySchema(req?.params?._id, req?.body);
     }
 
     public async patchAgencySchema(req: any) {
         const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
-        return await agencySchemas.updateAgencySchema(req?.params?.id, req?.body);
+        return await agencySchemas.updateAgencySchema(req?.params?._id, req?.body);
     }
 
     public async getAgencySchemas(req: any) {
@@ -33,7 +33,7 @@ export class AgencySchemas {
     }
 
     public async deleteAgencySchema(req: any) {
-        return await agencySchemas.deleteAgencySchema(req?.params?.id);
+        return await agencySchemas.deleteAgencySchema(req?.params?._id);
     }
 
     public async validateAgencySchema(data: any) {

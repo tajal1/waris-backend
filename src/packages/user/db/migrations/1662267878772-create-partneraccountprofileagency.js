@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerAccountProfileId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccountProfiles',
                     key: 'id'
@@ -18,14 +18,14 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'
                 }
             },
-            profilePrivacy: { type: Sequelize.STRING, isRequired: true, defaultValue: 'private' },
-            isNotShared: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
+            profilePrivacy: { type: Sequelize.STRING, allowNull: false, defaultValue: 'private' },
+            isNotShared: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

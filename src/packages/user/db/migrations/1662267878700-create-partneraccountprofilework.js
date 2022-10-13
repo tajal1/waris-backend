@@ -10,17 +10,17 @@ module.exports = {
             },
             partnerAccountProfileId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccountProfiles',
                     key: 'id'
                 }
             },
-            joiningDate: { type: Sequelize.DATE, isRequired: true },
-            leavingDate: { type: Sequelize.DATE, isRequired: true },
-            company: { type: Sequelize.STRING, isRequired: true },
-            position: { type: Sequelize.INTEGER, isRequired: true },
-            overview: { type: Sequelize.STRING, isRequired: true },
+            joiningDate: { type: Sequelize.DATE, allowNull: false },
+            leavingDate: { type: Sequelize.DATE, allowNull: false },
+            company: { type: Sequelize.STRING, allowNull: false },
+            position: { type: Sequelize.INTEGER, allowNull: false },
+            overview: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

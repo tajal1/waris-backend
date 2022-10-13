@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            email: { type: Sequelize.STRING, isRequired: true },
-            isEmailVerified: { type: Sequelize.BOOLEAN, isRequired: false, defaultValue: false },
-            isAgreedTerms: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
-            isAgreedPDSTerms: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
+            email: { type: Sequelize.STRING, allowNull: false },
+            isEmailVerified: { type: Sequelize.BOOLEAN, allowNull: true, defaultValue: false },
+            isAgreedTerms: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
+            isAgreedPDSTerms: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,
