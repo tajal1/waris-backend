@@ -57,7 +57,7 @@ nodeServer.use(authRouter);
 nodeServer.use(authenticate);
 
 // validate request
-nodeServer.use(validate);
+// nodeServer.use(validate);
 
 // private routes
 nodeServer.use(authPrivateRouter);
