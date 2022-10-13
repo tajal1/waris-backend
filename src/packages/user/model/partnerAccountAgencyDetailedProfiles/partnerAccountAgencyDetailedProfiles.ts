@@ -30,7 +30,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
 
         //validation
-        const validation = await new AgencySchemas().validateAgencySchema(data);
+        const validation = await new AgencySchemas().validateAgencySchema(data,'PartnerDetailsDocSchema');
 
         if (!validation) {
             const errors: [CodedError] = [
@@ -96,7 +96,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
 
         // validate
-        const validation = await new AgencySchemas().validateAgencySchema(data);
+        const validation = await new AgencySchemas().validateAgencySchema(data,'PartnerDetailsDocSchema');
 
         if (!validation) {
             const errors: [CodedError] = [
@@ -150,7 +150,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
 
         // validate
-        const validation = await new AgencySchemas().validateAgencySchema(data);
+        const validation = await new AgencySchemas().validateAgencySchema(data,'PartnerDetailsDocSchema');
 
         if (!validation) {
             const errors: [CodedError] = [

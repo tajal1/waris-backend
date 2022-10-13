@@ -11,7 +11,6 @@ module.exports = {
             agencyClientId: { type: Sequelize.INTEGER, isRequired: true },
             noSqlId: { type: Sequelize.STRING, isRequired: false },
             authorAgentAccountAgencyId: { type: Sequelize.INTEGER, isRequired: true },
-            updatedAt: { type: Sequelize.DATE, isRequired: true },
             lastUpdateAgentAccountAgencyId: { type: Sequelize.STRING, isRequired: true },
             jobUID: { type: Sequelize.STRING, isRequired: true },
             createdAt: {

@@ -16,6 +16,7 @@ module.exports = (sequelize, DataTypes) => {
     Job.init(
         {
             agencyClientId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER,
             noSqlId: DataTypes.STRING,
             authorAgentAccountAgencyId: DataTypes.INTEGER,
             updatedAt: DataTypes.DATE,
@@ -39,6 +40,7 @@ module.exports = (sequelize, DataTypes) => {
     Job.createJob = (data) => {
         const model = {};
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.noSqlId) model.noSqlId = data.noSqlId;
         if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
         if (data.updatedAt) model.updatedAt = data.updatedAt;
@@ -50,6 +52,7 @@ module.exports = (sequelize, DataTypes) => {
     };
     Job.updateJob = (model, data) => {
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.noSqlId) model.noSqlId = data.noSqlId;
         if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
         if (data.updatedAt) model.updatedAt = data.updatedAt;
