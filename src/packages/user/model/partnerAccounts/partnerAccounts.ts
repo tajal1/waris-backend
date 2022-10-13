@@ -17,6 +17,7 @@ export class PartnerAccounts {
     }
     public async getPartnerAccounts(req: any) {
         const query = await queryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccount.getPartnerAccounts(query);
     }
 
