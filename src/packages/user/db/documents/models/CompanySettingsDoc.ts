@@ -15,8 +15,8 @@ class CompanySettingsDoc {
     }
 
     createCompanySettingsDoc(data: any) {
-        const agencySchema = new CompanySettingsDocs(data);
-        return agencySchema.save();
+        const companySettingsDoc = new CompanySettingsDocs(data);
+        return companySettingsDoc.save();
     }
 
     updateCompanySettingsDoc(id: Schema.Types.ObjectId, data: any) {
