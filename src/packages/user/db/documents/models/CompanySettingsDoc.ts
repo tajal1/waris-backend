@@ -1,33 +1,33 @@
 import mongoose, { Schema } from 'mongoose';
-import PartnerDetails from '../schemas/PartnerDetailSchema';
+import CompanySettingsDocs from '../schemas/CompanySettingsDocSchema';
 
-class PartnerDetail {
-    getPartnerDetailById(id: Schema.Types.ObjectId) {
-        return PartnerDetails.findById(id);
+class CompanySettingsDoc {
+    getCompanySettingsDocById(id: Schema.Types.ObjectId) {
+        return CompanySettingsDocs.findById(id);
     }
 
-    getPartnerDetail(query: any) {
-        return PartnerDetails.findOne(query);
+    getCompanySettingsDoc(query: any) {
+        return CompanySettingsDocs.findOne(query);
     }
 
-    getPartnerDetails(query: any) {
-        return PartnerDetails.find(query);
+    getCompanySettingsDocs(query: any) {
+        return CompanySettingsDocs.find(query);
     }
 
-    createPartnerDetail(data: any) {
-        const agencySchema = new PartnerDetails(data);
+    createCompanySettingsDoc(data: any) {
+        const agencySchema = new CompanySettingsDocs(data);
         return agencySchema.save();
     }
 
-    updatePartnerDetail(id: Schema.Types.ObjectId, data: any) {
-        return PartnerDetails.findByIdAndUpdate(id, data, {
+    updateCompanySettingsDoc(id: Schema.Types.ObjectId, data: any) {
+        return CompanySettingsDocs.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deletePartnerDetail(id: Schema.Types.ObjectId) {
-        return PartnerDetails.findByIdAndRemove(id);
+    deleteCompanySettingsDoc(id: Schema.Types.ObjectId) {
+        return CompanySettingsDocs.findByIdAndRemove(id);
     }
 }
 
-export const partnerDetail = new PartnerDetail();
+export const companySettingsDoc = new CompanySettingsDoc();
