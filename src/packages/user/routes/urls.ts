@@ -336,3 +336,11 @@ export const agencyClientContactMemos = {
     GET_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
     DELETE_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id'
 };
+export const agencyCompanySettings = {
+    POST_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings',
+    PUT_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:id',
+    PATCH_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:id',
+    GET_AGENCYCOMPANYSETTINGS: '/api/agencies/:agencyId/company_settings',
+    GET_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:id',
+    DELETE_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:id'
+};
