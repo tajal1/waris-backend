@@ -11,7 +11,6 @@ module.exports = {
             agencyClientId: { type: Sequelize.INTEGER, allowNull: false },
             noSqlId: { type: Sequelize.STRING, allowNull: true },
             authorAgentAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
-            updatedAt: { type: Sequelize.DATE, allowNull: false },
             lastUpdateAgentAccountAgencyId: { type: Sequelize.STRING, allowNull: false },
             jobUID: { type: Sequelize.STRING, allowNull: false },
             createdAt: {

@@ -1,4 +1,5 @@
 import { agencySchemas } from '../../db/model/AgencySchema';
+
 const mongooseQueryParser = require('lib-mongoose-query');
 
 export class AgencySchemas {
@@ -36,13 +37,13 @@ export class AgencySchemas {
         return await agencySchemas.deleteAgencySchema(req?.params?._id);
     }
 
-    public async validateAgencySchema(data: any) {
-        const query = { agencyId: data?.agencyId };
-        const model = await agencySchemas.getAgencySchemas(query);
-        if (model === null) return Promise.resolve(null);
+    public async validateAgencySchema(data: any, schemaName: string) {
+        const query = { agencyId: String(data?.agencyId) };
+        const model: any = await agencySchemas.getAgencySchemas(query);
+        if (!model.length) return Promise.resolve(null);
 
         const keys = Object.keys(data);
-        const schemas = model[0].PartnerDetailsDocSchema.map((d: { name: any }) => d.name);
+        const schemas = model[0][schemaName].map((d: { name: any }) => d.name);
 
         for (const schema of schemas) {
             if (!keys.includes(schema)) {
