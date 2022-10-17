@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "13.231.205.225/:8000/",
+    "host": "13.231.205.225:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {
@@ -4217,6 +4217,75 @@
                     { "in": "path", "name": "id" }
                 ]
             }
+        },
+        "/api/agencies/{agencyId}/company_settings": {
+            "post": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyCompanySetting" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/company_settings/{id}": {
+            "put": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyCompanySetting" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyCompanySetting" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
         }
     },
     "securityDefinitions": {
@@ -4256,7 +4325,7 @@
         "PartnerAccountAgency": {
             "type": "object",
             "properties": {
-                "partnerAccountId": { "type": "string", "description": "Reuired:true" },
+                "partnerAccountId": { "type": "number", "description": "Reuired:true" },
                 "partnerUID": { "type": "string", "description": "Reuired:true" },
                 "dateOfRegistration": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "isFavorite": { "type": "boolean", "description": "Reuired:true" },
@@ -4524,11 +4593,10 @@
             "type": "object",
             "properties": {
                 "agencyClientId": { "type": "number", "description": "Reuired:true" },
-                "noSqlId": { "type": "string", "description": "Reuired:false" },
+                "agencyId": { "type": "number", "description": "Reuired:true" },
                 "authorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
-                "updatedAt": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "lastUpdateAgentAccountAgencyId": { "type": "string", "description": "Reuired:true" },
-                "jobUID": { "type": "string", "description": "Reuired:true" }
+                "dynamicSchemaAttributeName": { "type": "string" }
             }
         },
         "JobSalesAgent": {
@@ -4970,6 +5038,12 @@
                         }
                     }
                 }
+            }
+        },
+        "AgencyCompanySetting": {
+            "type": "object",
+            "properties": {
+                "dynamicSchemaAttributeName": { "type": "string" }
             }
         }
     }
