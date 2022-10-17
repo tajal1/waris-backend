@@ -30,7 +30,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
 
         //validation
-        const validation = await new AgencySchemas().validateAgencySchema(data);
+        const validation = await new AgencySchemas().validateAgencySchema(data, 'PartnerDetailsDocSchema');
 
         if (!validation) {
             const errors: [CodedError] = [
@@ -43,7 +43,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
             throw new CustomError(errors);
         }
-        //..
+
         const noSqlData = await partnerDetail.createPartnerDetail(validation);
         if (partnerAccountAgencyDetailedProfile) {
             const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(
@@ -57,7 +57,7 @@ export class PartnerAccountAgencyDetailedProfiles {
                 agencyId,
                 noSQLId: String(noSqlData._id)
             };
-            console.log('sqlData---', sqlData);
+
             const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.createPartnerAccountAgencyDetailedProfile(
                 sqlData
             );
@@ -68,10 +68,13 @@ export class PartnerAccountAgencyDetailedProfiles {
     public async updatePartnerAccountAgencyDetailedProfile(req: any) {
         const data = { ...req.body, ...req.params };
 
-        const partnerAccountAgencyDetailedProfile =
+        let partnerAccountAgencyDetailedProfile =
             await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
                 where: { [Op.and]: [{ partnerAccountId: data.partnerAccountId }, { agencyId: data.agencyId }] }
             });
+
+        partnerAccountAgencyDetailedProfile = JSON.parse(JSON.stringify(partnerAccountAgencyDetailedProfile));
+
         if (!partnerAccountAgencyDetailedProfile) {
             const errors: [CodedError] = [
                 {
@@ -83,7 +86,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
             throw new CustomError(errors);
         }
-        if (!partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
+        if (!partnerAccountAgencyDetailedProfile?.noSQLId) {
             const errors: [CodedError] = [
                 {
                     msg: 'Partner Account Agency Detailed  Profile noSQLId Not Found',
@@ -96,7 +99,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
 
         // validate
-        const validation = await new AgencySchemas().validateAgencySchema(data);
+        const validation = await new AgencySchemas().validateAgencySchema(data, 'PartnerDetailsDocSchema');
 
         if (!validation) {
             const errors: [CodedError] = [
@@ -111,21 +114,23 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
         // update nosql data => merge old and new sent data
         const noSqlData = await partnerDetail.updatePartnerDetail(
-            partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId,
+            partnerAccountAgencyDetailedProfile?.noSQLId,
             validation
         );
 
-        // const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(model, req.body);
-        return { partnerDetails: noSqlData };
+        return { ...partnerAccountAgencyDetailedProfile, partnerDetails: noSqlData };
     }
 
     public async patchPartnerAccountAgencyDetailedProfile(req: any) {
         const data = { ...req.body, ...req.params };
 
-        const partnerAccountAgencyDetailedProfile =
+        let partnerAccountAgencyDetailedProfile =
             await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile({
                 where: { [Op.and]: [{ partnerAccountId: data.partnerAccountId }, { agencyId: data.agencyId }] }
             });
+
+        partnerAccountAgencyDetailedProfile = JSON.parse(JSON.stringify(partnerAccountAgencyDetailedProfile));
+
         if (!partnerAccountAgencyDetailedProfile) {
             const errors: [CodedError] = [
                 {
@@ -137,7 +142,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
             throw new CustomError(errors);
         }
-        if (!partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId) {
+        if (!partnerAccountAgencyDetailedProfile?.noSQLId) {
             const errors: [CodedError] = [
                 {
                     msg: 'Partner Account Agency Detailed  Profile noSQLId Not Found',
@@ -150,7 +155,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         }
 
         // validate
-        const validation = await new AgencySchemas().validateAgencySchema(data);
+        const validation = await new AgencySchemas().validateAgencySchema(data, 'PartnerDetailsDocSchema');
 
         if (!validation) {
             const errors: [CodedError] = [
@@ -163,14 +168,14 @@ export class PartnerAccountAgencyDetailedProfiles {
 
             throw new CustomError(errors);
         }
+
         // update nosql data => merge old and new sent data
         const noSqlData = await partnerDetail.updatePartnerDetail(
-            partnerAccountAgencyDetailedProfile?.dataValues?.noSQLId,
+            partnerAccountAgencyDetailedProfile?.noSQLId,
             validation
         );
 
-        // const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.updatePartnerAccountAgencyDetailedProfile(model, req.body);
-        return { partnerDetails: noSqlData };
+        return { ...partnerAccountAgencyDetailedProfile, partnerDetails: noSqlData };
     }
 
     public async getPartnerAccountAgencyDetailedProfiles(req: any) {
