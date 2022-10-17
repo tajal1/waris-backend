@@ -2,7 +2,7 @@ import { CodedError, CustomError } from '../../../user/validation/error/customEr
 import { AgencySchemas } from '../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas';
 import { jobDetailsDoc } from '../../db/documents/models/JobDetailsDoc';
 import { partnerDetail } from '../../../user/db/documents/models/PartnerDetail';
-
+import { v4 as uuidv4 } from 'uuid';
 const mongooseTransform = require('lib-transform-to-mongoose-query');
 const db = require('../../db/models');
 const jobQueryParser = require('../../queryParser/queryParser');
@@ -28,13 +28,14 @@ export class Jobs {
         }
 
         const noSqlData = await jobDetailsDoc.createJobDetailsDoc(validation);
+
         const sqlData = {
             noSqlId: String(noSqlData._id),
             agencyId,
             agencyClientId,
             authorAgentAccountAgencyId,
             lastUpdateAgentAccountAgencyId,
-            jobUID: '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d'
+            jobUID: uuidv4()
         };
 
         const mySqlReturn = await db.Job.createJob(sqlData);
