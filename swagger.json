@@ -4346,7 +4346,7 @@
                 },
                 "dateOfBirth": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "sex": { "type": "string", "description": "Reuired:true" },
-                "zipCode": { "type": "number", "description": "Reuired:true" },
+                "zipCode": { "type": "string", "description": "Reuired:true" },
                 "prefecture": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
                 "address": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
                 "nearestStation": { "type": "string", "description": "Reuired:true" },
@@ -4369,7 +4369,12 @@
                 "isDisabled": { "type": "number", "description": "Reuired:true" }
             }
         },
-        "AgentAccountAgency": { "type": "object", "properties": {} },
+        "AgentAccountAgency": {
+            "type": "object",
+            "properties": {
+                "agentAccountId": { "type": "string", "description": "Reuired:true" }
+            }
+        },
         "AgentAccountProfile": {
             "type": "object",
             "properties": {

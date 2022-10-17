@@ -8,20 +8,20 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            jobProgressId: { type: Sequelize.INTEGER, isRequired: true },
+            jobProgressId: { type: Sequelize.INTEGER, allowNull: false },
             quotationId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Quotations',
                     key: 'id'
                 }
             },
-            purchaseOrderUID: { type: Sequelize.STRING, isRequired: true },
-            price: { type: Sequelize.STRING, isRequired: true },
-            issueDate: { type: Sequelize.DATE, isRequired: true },
-            reviewStatus: { type: Sequelize.STRING, isRequired: true, defaultValue: 'unconfirmed' },
-            isIssued: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
+            purchaseOrderUID: { type: Sequelize.STRING, allowNull: false },
+            price: { type: Sequelize.STRING, allowNull: false },
+            issueDate: { type: Sequelize.DATE, allowNull: false },
+            reviewStatus: { type: Sequelize.STRING, allowNull: false, defaultValue: 'unconfirmed' },
+            isIssued: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

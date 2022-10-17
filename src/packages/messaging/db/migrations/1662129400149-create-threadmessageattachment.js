@@ -8,9 +8,9 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            threadMessageId: { type: Sequelize.INTEGER, isRequired: true },
-            attachmentURL: { type: Sequelize.STRING, isRequired: true },
-            isDeleted: { type: Sequelize.BOOLEAN, isRequired: true },
+            threadMessageId: { type: Sequelize.INTEGER, allowNull: false },
+            attachmentURL: { type: Sequelize.STRING, allowNull: false },
+            isDeleted: { type: Sequelize.BOOLEAN, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

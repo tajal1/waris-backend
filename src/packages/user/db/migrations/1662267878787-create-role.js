@@ -8,9 +8,9 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            name: { type: Sequelize.STRING, isRequired: true },
-            group: { type: Sequelize.STRING, isRequired: true },
-            tag: { type: Sequelize.STRING, isRequired: true },
+            name: { type: Sequelize.STRING, allowNull: false },
+            group: { type: Sequelize.STRING, allowNull: false },
+            tag: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

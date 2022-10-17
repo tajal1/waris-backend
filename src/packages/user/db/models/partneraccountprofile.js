@@ -38,7 +38,7 @@ module.exports = (sequelize, DataTypes) => {
             corporateName: DataTypes.STRING,
             dateOfBirth: DataTypes.DATE,
             sex: DataTypes.STRING,
-            zipCode: DataTypes.INTEGER,
+            zipCode: DataTypes.STRING,
             prefecture: DataTypes.STRING,
             address: DataTypes.STRING,
             nearestStation: DataTypes.STRING,
@@ -70,7 +70,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.corporateName) model.corporateName = data.corporateName;
         if (data.dateOfBirth) model.dateOfBirth = data.dateOfBirth;
         if (data.sex) model.sex = data.sex;
-        if (data.zipCode) model.zipCode = +data.zipCode;
+        if (data.zipCode) model.zipCode = data.zipCode;
         if (data.prefecture) model.prefecture = data.prefecture;
         if (data.address) model.address = data.address;
         if (data.nearestStation) model.nearestStation = data.nearestStation;
@@ -90,7 +90,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.corporateName) model.corporateName = data.corporateName;
         if (data.dateOfBirth) model.dateOfBirth = data.dateOfBirth;
         if (data.sex) model.sex = data.sex;
-        if (data.zipCode) model.zipCode = +data.zipCode;
+        if (data.zipCode) model.zipCode = data.zipCode;
         if (data.prefecture) model.prefecture = data.prefecture;
         if (data.address) model.address = data.address;
         if (data.nearestStation) model.nearestStation = data.nearestStation;

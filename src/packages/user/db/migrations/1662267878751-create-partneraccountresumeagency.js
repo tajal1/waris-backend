@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            partnerAccountResumeId: { type: Sequelize.INTEGER, isRequired: true },
+            partnerAccountResumeId: { type: Sequelize.INTEGER, allowNull: false },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'

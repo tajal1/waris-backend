@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerInvoiceId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerInvoices',
                     key: 'id'
@@ -18,7 +18,7 @@ module.exports = {
             },
             operationBillId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'OperationBills',
                     key: 'id'

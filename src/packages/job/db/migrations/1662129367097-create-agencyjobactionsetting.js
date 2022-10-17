@@ -8,9 +8,9 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            srcJobProgressStageStateId: { type: Sequelize.INTEGER, isRequired: true },
-            jobActionSettingGroupId: { type: Sequelize.INTEGER, isRequired: true },
-            actionType: { type: Sequelize.STRING, isRequired: true },
+            srcJobProgressStageStateId: { type: Sequelize.INTEGER, allowNull: false },
+            jobActionSettingGroupId: { type: Sequelize.INTEGER, allowNull: false },
+            actionType: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

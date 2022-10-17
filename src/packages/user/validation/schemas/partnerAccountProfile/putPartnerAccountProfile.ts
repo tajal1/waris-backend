@@ -100,9 +100,9 @@ export const putPartnerAccountProfileValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                zipCode: Yup.number()
+                zipCode: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {

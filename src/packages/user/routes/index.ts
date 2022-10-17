@@ -1,6 +1,9 @@
 import { NodeServer } from 'lib-node-server';
 const nodeServer = NodeServer.server();
 
+import { authenticate } from '../controller/auth/middleware/auth.middleware';
+import { validate } from '../validation/validationMiddleware';
+
 import authRouter from './api/auth/auth';
 import authPrivateRouter from './api/auth/authPrivate';
 import partnersRouter from './api/partners/partners';
@@ -14,7 +17,6 @@ import agentAccountAgenciesRouter from './api/agent-account-agencies/agent-accou
 import agentAccountProfilesRouter from './api/agent-account-profiles/agent-account-profiles';
 import agencyClientsRouter from './api/agency-clients/agency-clients';
 import agencyClientContactsRouter from './api/agency-client-contacts/agency-client-contacts';
-import { authenticate } from '../controller/auth/middleware/auth.middleware';
 import partnerAccountProfileEducationsRouter from './api/partner-account-profile-educations/partner-account-profile-educations';
 import educationalDegreesRouter from './api/educational-degrees/educational-degrees';
 import partnerAccountProfileWorksRouter from './api/partner-account-profile-works/partner-account-profile-works';
@@ -40,6 +42,7 @@ import agentAccountAgencyRolePermissionsRouter from './api/agent-account-agency-
 import agencyClientMemosRouter from './api/agency-client-memos/agency-client-memos';
 import agentAccountProfileSharingsRouter from './api/agent-account-profile-sharings/agent-account-profile-sharings';
 import agencyClientContactMemosRouter from './api/agency-client-contact-memos/agency-client-contact-memos';
+import agencyCompanySettingsRouter from './api/agency-company-settings/agency-company-settings';
 // add new route
 
 // temporarily public
@@ -53,6 +56,9 @@ nodeServer.use(authRouter);
 
 // auth middlewares
 nodeServer.use(authenticate);
+
+// validate request
+// nodeServer.use(validate);
 
 // private routes
 nodeServer.use(authPrivateRouter);
@@ -88,4 +94,5 @@ nodeServer.use(agentAccountAgencyRolePermissionsRouter);
 nodeServer.use(agencyClientMemosRouter);
 nodeServer.use(agentAccountProfileSharingsRouter);
 nodeServer.use(agencyClientContactMemosRouter);
+nodeServer.use(agencyCompanySettingsRouter);
 // use new route

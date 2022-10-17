@@ -10,13 +10,13 @@ module.exports = {
             },
             partnerAccountId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccounts',
                     key: 'id'
                 }
             },
-            jobId: { type: Sequelize.INTEGER, isRequired: true },
+            jobId: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,
