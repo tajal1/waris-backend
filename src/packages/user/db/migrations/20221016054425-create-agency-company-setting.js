@@ -11,6 +11,7 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'

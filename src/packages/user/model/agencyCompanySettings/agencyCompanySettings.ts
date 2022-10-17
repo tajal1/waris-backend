@@ -51,7 +51,7 @@ export class AgencyCompanySettings {
             return { ...mySqlReturn.dataValues, partnerDetails: noSqlData };
         } else {
             const sqlData = {
-                agencyId: data.agencyId,
+                agencyId: req.params.agencyId,
                 noSqlId: String(noSqlData._id)
             };
 

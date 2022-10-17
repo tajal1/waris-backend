@@ -12,6 +12,8 @@ export class Jobs {
         const data = { ...req.body, ...req.params };
         const agencyId = data.agencyId;
         const agencyClientId = data.agencyClientId;
+        const authorAgentAccountAgencyId = data.authorAgentAccountAgencyId;
+        const lastUpdateAgentAccountAgencyId = data.lastUpdateAgentAccountAgencyId;
         const validation = await new AgencySchemas().validateAgencySchema(data, 'JobDetailsDocSchema');
 
         if (!validation) {
@@ -29,7 +31,10 @@ export class Jobs {
         const sqlData = {
             noSqlId: String(noSqlData._id),
             agencyId,
-            agencyClientId
+            agencyClientId,
+            authorAgentAccountAgencyId,
+            lastUpdateAgentAccountAgencyId,
+            jobUID: '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d'
         };
 
         const mySqlReturn = await db.Job.createJob(sqlData);
