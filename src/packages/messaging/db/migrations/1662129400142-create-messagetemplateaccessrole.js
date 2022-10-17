@@ -8,8 +8,8 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            messageTemplateId: { type: Sequelize.INTEGER, isRequired: true },
-            roleId: { type: Sequelize.INTEGER, isRequired: true },
+            messageTemplateId: { type: Sequelize.INTEGER, allowNull: false },
+            roleId: { type: Sequelize.INTEGER, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

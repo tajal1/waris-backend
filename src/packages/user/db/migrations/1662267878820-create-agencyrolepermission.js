@@ -10,7 +10,7 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'
@@ -18,8 +18,8 @@ module.exports = {
             },
             rolePermissionId: {
                 type: Sequelize.INTEGER,
-                isRequired: false,
-                unique: 'true',
+                allowNull: true,
+                unique: true,
                 references: {
                     model: 'RolePermissions',
                     key: 'id'
@@ -27,13 +27,13 @@ module.exports = {
             },
             roleId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Roles',
                     key: 'id'
                 }
             },
-            isDisabled: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
+            isDisabled: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

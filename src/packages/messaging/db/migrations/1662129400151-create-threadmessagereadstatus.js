@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            threadMessageId: { type: Sequelize.INTEGER, isRequired: true },
-            userId: { type: Sequelize.INTEGER, isRequired: true },
-            group: { type: Sequelize.STRING, isRequired: true },
-            isRead: { type: Sequelize.BOOLEAN, isRequired: true },
+            threadMessageId: { type: Sequelize.INTEGER, allowNull: false },
+            userId: { type: Sequelize.INTEGER, allowNull: false },
+            group: { type: Sequelize.STRING, allowNull: false },
+            isRead: { type: Sequelize.BOOLEAN, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

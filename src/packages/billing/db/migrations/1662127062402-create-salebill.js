@@ -8,21 +8,21 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            jobProgressId: { type: Sequelize.INTEGER, isRequired: true },
+            jobProgressId: { type: Sequelize.INTEGER, allowNull: false },
             quotationId: {
                 type: Sequelize.INTEGER,
-                isRequired: false,
+                allowNull: true,
                 references: {
                     model: 'Quotations',
                     key: 'id'
                 }
             },
-            saleBillUID: { type: Sequelize.STRING, isRequired: true },
-            issueDate: { type: Sequelize.DATE, isRequired: true },
-            isMonthConfirmed: { type: Sequelize.BOOLEAN, isRequired: true },
-            isProcessed: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
-            isReviewed: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
-            remarks: { type: Sequelize.STRING, isRequired: false },
+            saleBillUID: { type: Sequelize.STRING, allowNull: false },
+            issueDate: { type: Sequelize.DATE, allowNull: false },
+            isMonthConfirmed: { type: Sequelize.BOOLEAN, allowNull: false },
+            isProcessed: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
+            isReviewed: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
+            remarks: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

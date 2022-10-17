@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerAccountProfileId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccountProfiles',
                     key: 'id'
@@ -18,7 +18,7 @@ module.exports = {
             },
             agencyProfessionalSkillId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'AgencyProfessionalSkills',
                     key: 'id'
@@ -26,7 +26,7 @@ module.exports = {
             },
             agencySkillLevelId: {
                 type: Sequelize.INTEGER,
-                isRequired: false,
+                allowNull: true,
                 references: {
                     model: 'AgencySkillLevels',
                     key: 'id'

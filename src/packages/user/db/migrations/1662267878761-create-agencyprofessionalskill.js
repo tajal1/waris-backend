@@ -10,7 +10,7 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'
@@ -18,7 +18,7 @@ module.exports = {
             },
             agencyProfessionalSkillId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccountProfileProfessionalSkills',
                     key: 'id'
@@ -36,8 +36,8 @@ module.exports = {
                     key: 'id'
                 }
             },
-            name: { type: Sequelize.STRING, isRequired: false },
-            tag: { type: Sequelize.STRING, isRequired: true },
+            name: { type: Sequelize.STRING, allowNull: true },
+            tag: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,
