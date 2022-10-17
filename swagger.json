@@ -4264,7 +4264,7 @@
                     {
                         "in": "body",
                         "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
+                        "schema": { "$ref": "#/definitions/AgencyCompanySetting" }
                     }
                 ]
             },
