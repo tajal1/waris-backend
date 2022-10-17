@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "13.231.205.225/:8000/",
+    "host": "localhost:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {
@@ -4593,11 +4593,10 @@
             "type": "object",
             "properties": {
                 "agencyClientId": { "type": "number", "description": "Reuired:true" },
-                "noSqlId": { "type": "string", "description": "Reuired:false" },
+                "agencyId": { "type": "number", "description": "Reuired:true" },
                 "authorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
-                "updatedAt": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "lastUpdateAgentAccountAgencyId": { "type": "string", "description": "Reuired:true" },
-                "jobUID": { "type": "string", "description": "Reuired:true" }
+                "dynamicSchemaAttributeName": { "type": "string" }
             }
         },
         "JobSalesAgent": {
@@ -5044,7 +5043,7 @@
         "AgencyCompanySetting": {
             "type": "object",
             "properties": {
-                "noSqlId": { "type": "string" }
+                "dynamicSchemaAttributeName": { "type": "string" }
             }
         }
     }
