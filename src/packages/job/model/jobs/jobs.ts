@@ -1,54 +1,70 @@
-import {CodedError, CustomError} from "../../../user/validation/error/customError.service";
-import {AgencySchemas} from "../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas";
-import {jobDetailsDoc} from "../../db/documents/models/JobDetailsDoc";
-import {partnerDetail} from "../../../user/db/documents/models/PartnerDetail";
+import { CodedError, CustomError } from '../../../user/validation/error/customError.service';
+import { AgencySchemas } from '../../../dynamicAttributeSchema/model/agencySchemas/agencySchemas';
+import { jobDetailsDoc } from '../../db/documents/models/JobDetailsDoc';
+import { partnerDetail } from '../../../user/db/documents/models/PartnerDetail';
 
 const mongooseTransform = require('lib-transform-to-mongoose-query');
-
 const db = require('../../db/models');
 const jobQueryParser = require('../../queryParser/queryParser');
 
 export class Jobs {
     public async createJob(req: any) {
-        const data = {...req.body, ...req.params};
+        const data = { ...req.body, ...req.params };
         const agencyId = data.agencyId;
         const agencyClientId = data.agencyClientId;
-        //validation
         const validation = await new AgencySchemas().validateAgencySchema(data, 'JobDetailsDocSchema');
 
         if (!validation) {
-            const errors: [CodedError] = [{
-                msg: 'Validation failed', code: '4000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'Validation failed',
+                    code: '4000',
+                    attribute: null
+                }
+            ];
             throw new CustomError(errors);
         }
-        //..
+
         const noSqlData = await jobDetailsDoc.createJobDetailsDoc(validation);
         const sqlData = {
-            noSqlId: String(noSqlData._id), agencyId, agencyClientId
+            noSqlId: String(noSqlData._id),
+            agencyId,
+            agencyClientId
         };
-        console.log('sqlData---', sqlData);
+
         const mySqlReturn = await db.Job.createJob(sqlData);
-        return {...mySqlReturn.dataValues, JobDetailsDocs: noSqlData};
+        return { ...mySqlReturn.dataValues, JobDetailsDocs: noSqlData };
     }
 
     public async updateJob(req: any) {
-        const data = {...req.body, ...req.params};
+        const data = { ...req.body, ...req.params };
         const id = data.id;
-        const job = await db.Job.getJob({
-            where: {id},
+        let job = await db.Job.getJob({
+            where: { id }
         });
+
+        job = JSON.parse(JSON.stringify(job));
+
         if (!job) {
-            const errors: [CodedError] = [{
-                msg: 'job Not Found', code: '5000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'job Not Found',
+                    code: '5000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
+
         if (!job?.dataValues?.noSqlId) {
-            const errors: [CodedError] = [{
-                msg: 'job noSqlId Not Found', code: '5000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'job noSqlId Not Found',
+                    code: '5000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
@@ -57,35 +73,52 @@ export class Jobs {
         const validation = await new AgencySchemas().validateAgencySchema(data, 'JobDetailsDocSchema');
 
         if (!validation) {
-            const errors: [CodedError] = [{
-                msg: 'Validation failed', code: '4000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'Validation failed',
+                    code: '4000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
+
         // update nosql data => merge old and new sent data
         const noSqlData = await jobDetailsDoc.updateJobDetailsDoc(job?.dataValues?.noSqlId, validation);
 
-        return {jobDetailsDocs: noSqlData};
+        return { ...job, jobDetailsDocs: noSqlData };
     }
 
     public async patchJob(req: any) {
-        const data = {...req.body, ...req.params};
+        const data = { ...req.body, ...req.params };
         const id = data.id;
-        const job = await db.Job.getJob({
-            where: {id},
+        let job = await db.Job.getJob({
+            where: { id }
         });
+
+        job = JSON.parse(JSON.stringify(job));
+
         if (!job) {
-            const errors: [CodedError] = [{
-                msg: 'job Not Found', code: '5000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'job Not Found',
+                    code: '5000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
+
         if (!job?.dataValues?.noSqlId) {
-            const errors: [CodedError] = [{
-                msg: 'job noSqlId Not Found', code: '5000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'job noSqlId Not Found',
+                    code: '5000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
@@ -94,21 +127,24 @@ export class Jobs {
         const validation = await new AgencySchemas().validateAgencySchema(data, 'JobDetailsDocSchema');
 
         if (!validation) {
-            const errors: [CodedError] = [{
-                msg: 'Validation failed', code: '4000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'Validation failed',
+                    code: '4000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
         // update nosql data => merge old and new sent data
         const noSqlData = await jobDetailsDoc.updateJobDetailsDoc(job?.dataValues?.noSqlId, validation);
 
-        return {jobDetailsDocs: noSqlData};
+        return { ...job, jobDetailsDocs: noSqlData };
     }
 
     public async getJobs(req: any) {
         const query = await jobQueryParser.parse(req);
-        console.log("query---", query);
 
         // TODO: set in static config
         const noSqlModels = {
@@ -116,9 +152,9 @@ export class Jobs {
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
-        console.log("noSqlTransformed---",noSqlTransformed);
+        console.log('noSqlTransformed---', noSqlTransformed);
 
-        query.where = {...query.where, ...req.params};
+        query.where = { ...query.where, ...req.params };
         let models = await db.Job.getJobs(query); //query
 
         if (Object.keys(noSqlTransformed).length > 0) {
@@ -127,11 +163,11 @@ export class Jobs {
             for (let index = 0; index < models.rows.length; index++) {
                 const model = models.rows[index];
                 const noSqlData = await noSqlTransformed.modelFunction({
-                    _id: model.noSqlId, ...noSqlTransformed.query
+                    _id: model.noSqlId,
+                    ...noSqlTransformed.query
                 });
-                console.log("noSqlData---",noSqlData);
 
-                models.rows[index] = {...models.rows[index], [noSqlTransformed.as]: noSqlData};
+                models.rows[index] = { ...models.rows[index], [noSqlTransformed.as]: noSqlData };
             }
         }
 
@@ -148,31 +184,37 @@ export class Jobs {
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
 
-        query.where = {...query.where, ...req.params};
+        query.where = { ...query.where, ...req.params };
         let model = await db.Job.getJob(query);
 
         if (Object.keys(noSqlTransformed).length > 0) {
             model = JSON.parse(JSON.stringify(model));
 
             const noSqlData = await noSqlTransformed.modelFunction({
-                _id: model.noSqlId, ...noSqlTransformed.query
+                _id: model.noSqlId,
+                ...noSqlTransformed.query
             });
-            model = {...model, [noSqlTransformed.as]: noSqlData};
+            model = { ...model, [noSqlTransformed.as]: noSqlData };
         }
 
         return model;
     }
 
     public async deleteJob(req: any) {
-        const data = {...req.body, ...req.params};
+        const data = { ...req.body, ...req.params };
         const id = data.id;
         const job = await db.Job.getJob({
-            where: {id},
+            where: { id }
         });
+
         if (!job) {
-            const errors: [CodedError] = [{
-                msg: 'job Not Found', code: '5000', attribute: null
-            }];
+            const errors: [CodedError] = [
+                {
+                    msg: 'job Not Found',
+                    code: '5000',
+                    attribute: null
+                }
+            ];
 
             throw new CustomError(errors);
         }
@@ -182,6 +224,6 @@ export class Jobs {
         }
         const mySqlReturn = await db.Job.deleteJob(req.params);
 
-        return {...mySqlReturn};
+        return { ...mySqlReturn };
     }
 }
