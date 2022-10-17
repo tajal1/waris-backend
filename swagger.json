@@ -4217,6 +4217,75 @@
                     { "in": "path", "name": "id" }
                 ]
             }
+        },
+        "/api/agencies/{agencyId}/company_settings": {
+            "post": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyCompanySetting" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [{ "in": "path", "name": "agencyId" }]
+            }
+        },
+        "/api/agencies/{agencyId}/company_settings/{id}": {
+            "put": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyCompanySetting" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [{ "bearerAuth": [] }],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
         }
     },
     "securityDefinitions": {
@@ -4965,6 +5034,12 @@
                         }
                     }
                 }
+            }
+        },
+        "AgencyCompanySetting": {
+            "type": "object",
+            "properties": {
+                "noSqlId": { "type": "string" }
             }
         }
     }
