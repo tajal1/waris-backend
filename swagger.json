@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "13.231.205.225/:8000/",
+    "host": "localhost:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {
@@ -4325,7 +4325,7 @@
         "PartnerAccountAgency": {
             "type": "object",
             "properties": {
-                "partnerAccountId": { "type": "string", "description": "Reuired:true" },
+                "partnerAccountId": { "type": "number", "description": "Reuired:true" },
                 "partnerUID": { "type": "string", "description": "Reuired:true" },
                 "dateOfRegistration": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "isFavorite": { "type": "boolean", "description": "Reuired:true" },
