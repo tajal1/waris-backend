@@ -3,6 +3,7 @@ import { AgencySchemas } from '../../../dynamicAttributeSchema/model/agencySchem
 import { jobDetailsDoc } from '../../db/documents/models/JobDetailsDoc';
 import { partnerDetail } from '../../../user/db/documents/models/PartnerDetail';
 import { v4 as uuidv4 } from 'uuid';
+const mongoose = require('mongoose');
 const mongooseTransform = require('lib-transform-to-mongoose-query');
 const db = require('../../db/models');
 const jobQueryParser = require('../../queryParser/queryParser');
@@ -154,27 +155,31 @@ export class Jobs {
 
         // TODO: set in static config
         const noSqlModels = {
-            JobDetailsDoc: (query: any) => jobDetailsDoc.getJobDetailsDocs(query)
+            JobDetailsDoc: (query: any) => jobDetailsDoc.getJobDetailsDoc(query)
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
-        console.log('noSqlTransformed---', noSqlTransformed);
-
         query.where = { ...query.where, ...req.params };
         let models = await db.Job.getJobs(query); //query
 
         if (Object.keys(noSqlTransformed).length > 0) {
+            const data: any = {count: 0, rows: []};
             models = JSON.parse(JSON.stringify(models));
 
             for (let index = 0; index < models.rows.length; index++) {
                 const model = models.rows[index];
                 const noSqlData = await noSqlTransformed.modelFunction({
-                    _id: model.noSqlId,
+                    _id: mongoose.Types.ObjectId(model.noSqlId),
                     ...noSqlTransformed.query
                 });
 
-                models.rows[index] = { ...models.rows[index], [noSqlTransformed.as]: noSqlData };
+                if (noSqlData !== null) {
+                    data.rows[data.count] = {...models.rows[index], [noSqlTransformed.as]: noSqlData};
+                    data.count += 1;
+                }
             }
+
+            return data;
         }
 
         return models;
@@ -185,21 +190,25 @@ export class Jobs {
 
         // TODO: set in static config
         const noSqlModels = {
-            JobDetailsDoc: (query: any) => partnerDetail.getPartnerDetails(query)
+            JobDetailsDoc: (query: any) => jobDetailsDoc.getJobDetailsDoc(query)
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
-
         query.where = { ...query.where, ...req.params };
         let model = await db.Job.getJob(query);
 
         if (Object.keys(noSqlTransformed).length > 0) {
             model = JSON.parse(JSON.stringify(model));
-
+            
             const noSqlData = await noSqlTransformed.modelFunction({
-                _id: model.noSqlId,
+                _id: mongoose.Types.ObjectId(model.noSqlId),
                 ...noSqlTransformed.query
             });
+
+            if (!noSqlData) {
+                return {};
+            }
+
             model = { ...model, [noSqlTransformed.as]: noSqlData };
         }
 

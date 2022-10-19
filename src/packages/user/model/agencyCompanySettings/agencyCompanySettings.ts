@@ -173,15 +173,15 @@ export class AgencyCompanySettings {
 
         // TODO: set in static config
         const noSqlModels = {
-            CompanySettingsDoc: (query: any) => companySettingsDoc.getCompanySettingsDocs(query)
+            CompanySettingsDoc: (query: any) => companySettingsDoc.getCompanySettingsDoc(query)
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
-
         query.where = { ...query.where, ...req.params };
         let models = await db.AgencyCompanySetting.getAgencyCompanySettings(query);
 
         if (Object.keys(noSqlTransformed).length > 0) {
+            const data: any = {count: 0, rows: []};
             models = JSON.parse(JSON.stringify(models));
 
             for (let index = 0; index < models.rows.length; index++) {
@@ -190,8 +190,14 @@ export class AgencyCompanySettings {
                     _id: model.noSqlId,
                     ...noSqlTransformed.query
                 });
-                models.rows[index] = { ...models.rows[index], [noSqlTransformed.as]: noSqlData };
+
+                if (noSqlData !== null) {
+                    data.rows[data.count] = {...models.rows[index], [noSqlTransformed.as]: noSqlData};
+                    data.count += 1;
+                }
             }
+
+            return data;
         }
 
         return models;
@@ -202,11 +208,10 @@ export class AgencyCompanySettings {
 
         // TODO: set in static config
         const noSqlModels = {
-            CompanySettingsDoc: (query: any) => companySettingsDoc.getCompanySettingsDocs(query)
+            CompanySettingsDoc: (query: any) => companySettingsDoc.getCompanySettingsDoc(query)
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
-
         query.where = { ...query.where, ...req.params };
         let model = await db.AgencyCompanySetting.getAgencyCompanySetting(query);
 
@@ -217,6 +222,11 @@ export class AgencyCompanySettings {
                 _id: model.noSqlId,
                 ...noSqlTransformed.query
             });
+
+            if (!noSqlData) {
+                return {};
+            }
+
             model = { ...model, [noSqlTransformed.as]: noSqlData };
         }
 
