@@ -47,7 +47,10 @@ export class PartnerAccountAgencies {
 
                     if (noSqlData !== null) {
                         data.rows[data.count] = { ...models.rows[i] };
-                        data.rows[data.count].agency.partnerAccountAgencyDetailedProfiles[index] = {...data.rows[data.count].agency.partnerAccountAgencyDetailedProfiles[index], [noSqlTransformed.as]: noSqlData};
+                        data.rows[data.count].agency.partnerAccountAgencyDetailedProfiles[index] = {
+                            ...data.rows[data.count].agency.partnerAccountAgencyDetailedProfiles[index],
+                            [noSqlTransformed.as]: noSqlData
+                        };
                         counter += 1;
                     }
                 }
@@ -86,6 +89,10 @@ export class PartnerAccountAgencies {
                     _id: noSQLId,
                     ...noSqlTransformed.query
                 });
+
+                if (!noSqlData) {
+                    return {};
+                }
 
                 model.agency.partnerAccountAgencyDetailedProfiles[index] = {
                     ...model?.agency?.partnerAccountAgencyDetailedProfiles[index],
