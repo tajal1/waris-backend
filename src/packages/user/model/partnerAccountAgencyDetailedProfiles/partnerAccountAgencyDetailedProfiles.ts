@@ -183,7 +183,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
         // TODO: set in static config
         const noSqlModels = {
-            PartnerDetailsDoc: (query: any) => partnerDetail.getPartnerDetails(query)
+            PartnerDetailsDoc: (query: any) => partnerDetail.getPartnerDetail(query)
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
@@ -192,6 +192,7 @@ export class PartnerAccountAgencyDetailedProfiles {
         let models = await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfiles(query); //query
 
         if (Object.keys(noSqlTransformed).length > 0) {
+            const data: any = { count: 0, rows: [] };
             models = JSON.parse(JSON.stringify(models));
 
             for (let index = 0; index < models.rows.length; index++) {
@@ -200,8 +201,14 @@ export class PartnerAccountAgencyDetailedProfiles {
                     _id: model.noSQLId,
                     ...noSqlTransformed.query
                 });
-                models.rows[index] = { ...models.rows[index], [noSqlTransformed.as]: noSqlData };
+
+                if (noSqlData !== null) {
+                    data.rows[data.count] = { ...models.rows[index], [noSqlTransformed.as]: noSqlData };
+                    data.count += 1;
+                }
             }
+
+            return data;
         }
 
         return models;
@@ -212,7 +219,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
         // TODO: set in static config
         const noSqlModels = {
-            PartnerDetailsDoc: (query: any) => partnerDetail.getPartnerDetails(query)
+            PartnerDetailsDoc: (query: any) => partnerDetail.getPartnerDetail(query)
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
@@ -227,6 +234,11 @@ export class PartnerAccountAgencyDetailedProfiles {
                 _id: model.noSQLId,
                 ...noSqlTransformed.query
             });
+
+            if (!noSqlData) {
+                return {};
+            }
+
             model = { ...model, [noSqlTransformed.as]: noSqlData };
         }
 
