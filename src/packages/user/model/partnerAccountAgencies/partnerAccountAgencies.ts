@@ -51,7 +51,7 @@ export class PartnerAccountAgencies {
                             ...data.rows[data.count].agency.partnerAccountAgencyDetailedProfiles[index],
                             [noSqlTransformed.as]: noSqlData
                         };
-                        counter += 1;
+                        counter++;
                     }
                 }
 
@@ -91,7 +91,7 @@ export class PartnerAccountAgencies {
                 });
 
                 if (!noSqlData) {
-                    return {};
+                    return Promise.resolve(null);
                 }
 
                 model.agency.partnerAccountAgencyDetailedProfiles[index] = {

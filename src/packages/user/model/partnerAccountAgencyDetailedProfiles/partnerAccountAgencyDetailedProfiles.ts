@@ -29,7 +29,6 @@ export class PartnerAccountAgencyDetailedProfiles {
             throw new CustomError(errors);
         }
 
-        //validation
         const validation = await new AgencySchemas().validateAgencySchema(data, 'PartnerDetailsDocSchema');
 
         if (!validation) {
@@ -51,18 +50,18 @@ export class PartnerAccountAgencyDetailedProfiles {
                 { noSQLId: String(noSqlData._id) }
             );
             return { ...mySqlReturn.dataValues, partnerDetails: noSqlData };
-        } else {
-            const sqlData = {
-                partnerAccountId,
-                agencyId,
-                noSQLId: String(noSqlData._id)
-            };
-
-            const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.createPartnerAccountAgencyDetailedProfile(
-                sqlData
-            );
-            return { ...mySqlReturn.dataValues, partnerDetails: noSqlData };
         }
+
+        const sqlData = {
+            partnerAccountId,
+            agencyId,
+            noSQLId: String(noSqlData._id)
+        };
+
+        const mySqlReturn = await db.PartnerAccountAgencyDetailedProfile.createPartnerAccountAgencyDetailedProfile(
+            sqlData
+        );
+        return { ...mySqlReturn.dataValues, partnerDetails: noSqlData };
     }
 
     public async updatePartnerAccountAgencyDetailedProfile(req: any) {
@@ -98,7 +97,6 @@ export class PartnerAccountAgencyDetailedProfiles {
             throw new CustomError(errors);
         }
 
-        // validate
         const validation = await new AgencySchemas().validateAgencySchema(data, 'PartnerDetailsDocSchema');
 
         if (!validation) {
@@ -112,7 +110,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
             throw new CustomError(errors);
         }
-        // update nosql data => merge old and new sent data
+
         const noSqlData = await partnerDetail.updatePartnerDetail(
             partnerAccountAgencyDetailedProfile?.noSQLId,
             validation
@@ -154,7 +152,6 @@ export class PartnerAccountAgencyDetailedProfiles {
             throw new CustomError(errors);
         }
 
-        // validate
         const validation = await new AgencySchemas().validateAgencySchema(data, 'PartnerDetailsDocSchema');
 
         if (!validation) {
@@ -169,7 +166,6 @@ export class PartnerAccountAgencyDetailedProfiles {
             throw new CustomError(errors);
         }
 
-        // update nosql data => merge old and new sent data
         const noSqlData = await partnerDetail.updatePartnerDetail(
             partnerAccountAgencyDetailedProfile?.noSQLId,
             validation
@@ -195,15 +191,14 @@ export class PartnerAccountAgencyDetailedProfiles {
             const data: any = { count: 0, rows: [] };
             models = JSON.parse(JSON.stringify(models));
 
-            for (let index = 0; index < models.rows.length; index++) {
-                const model = models.rows[index];
+            for (const model of models.rows) {
                 const noSqlData = await noSqlTransformed.modelFunction({
                     _id: model.noSQLId,
                     ...noSqlTransformed.query
                 });
 
                 if (noSqlData !== null) {
-                    data.rows[data.count] = { ...models.rows[index], [noSqlTransformed.as]: noSqlData };
+                    data.rows[data.count] = { ...model, [noSqlTransformed.as]: noSqlData };
                     data.count += 1;
                 }
             }
@@ -236,10 +231,10 @@ export class PartnerAccountAgencyDetailedProfiles {
             });
 
             if (!noSqlData) {
-                return {};
+                return Promise.resolve(null);
             }
 
-            model = { ...model, [noSqlTransformed.as]: noSqlData };
+            return { ...model, [noSqlTransformed.as]: noSqlData };
         }
 
         return model;
