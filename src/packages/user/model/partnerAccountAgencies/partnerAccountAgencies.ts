@@ -77,6 +77,7 @@ export class PartnerAccountAgencies {
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
         let model = await db.PartnerAccountAgency.getPartnerAccountAgency(query);
+        if (model === null) return Promise.resolve(null);
 
         if (Object.keys(noSqlTransformed).length > 0) {
             model = JSON.parse(JSON.stringify(model));

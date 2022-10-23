@@ -221,6 +221,7 @@ export class PartnerAccountAgencyDetailedProfiles {
 
         query.where = { ...query.where, ...req.params };
         let model = await db.PartnerAccountAgencyDetailedProfile.getPartnerAccountAgencyDetailedProfile(query);
+        if (model === null) return Promise.resolve(null);
 
         if (Object.keys(noSqlTransformed).length > 0) {
             model = JSON.parse(JSON.stringify(model));
