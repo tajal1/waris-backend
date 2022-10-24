@@ -51,7 +51,7 @@ export class PartnerAccountAgencies {
                             ...data.rows[data.count].agency.partnerAccountAgencyDetailedProfiles[index],
                             [noSqlTransformed.as]: noSqlData
                         };
-                        counter += 1;
+                        counter++;
                     }
                 }
 
@@ -77,6 +77,7 @@ export class PartnerAccountAgencies {
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
         let model = await db.PartnerAccountAgency.getPartnerAccountAgency(query);
+        if (model === null) return Promise.resolve(null);
 
         if (Object.keys(noSqlTransformed).length > 0) {
             model = JSON.parse(JSON.stringify(model));
@@ -91,7 +92,7 @@ export class PartnerAccountAgencies {
                 });
 
                 if (!noSqlData) {
-                    return {};
+                    return Promise.resolve(null);
                 }
 
                 model.agency.partnerAccountAgencyDetailedProfiles[index] = {
