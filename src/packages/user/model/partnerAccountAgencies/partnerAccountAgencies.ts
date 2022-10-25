@@ -1,4 +1,5 @@
 import { partnerDetail } from '../../db/documents/models/PartnerDetail';
+
 const db = require('../../db/models');
 const queryParser = require('../../queryParser/queryParser');
 const mongooseTransform = require('lib-transform-to-mongoose-query');
@@ -27,6 +28,7 @@ export class PartnerAccountAgencies {
         };
 
         const noSqlTransformed = await mongooseTransform.transform(query, noSqlModels);
+        query.where = { ...query.where, ...req.params };
         let models = await db.PartnerAccountAgency.getPartnerAccountAgencies(query);
 
         if (Object.keys(noSqlTransformed).length > 0) {
