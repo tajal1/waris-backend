@@ -1,33 +1,36 @@
-const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const {partnerAccountProfile} = require('../../db/documents/models/PartnerAccountProfile');
+const mongooseQueryParser = require('lib-mongoose-query');
 export class PartnerAccountProfiles {
     public createPartnerAccountProfile(req: any) {
         const data = { ...req.body, ...req.params };
-        return db.PartnerAccountProfile.createPartnerAccountProfile(data);
+        return partnerAccountProfile.createPartnerAccountProfile(data);
     }
     public async updatePartnerAccountProfile(req: any) {
         const model = await this.getPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
-        return db.PartnerAccountProfile.updatePartnerAccountProfile(model, req.body);
+        return partnerAccountProfile.updatePartnerAccountProfile(req?.params?._id, req?.body);
     }
     public async patchPartnerAccountProfile(req: any) {
         const model = await this.getPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
-        return db.PartnerAccountProfile.updatePartnerAccountProfile(model, req.body);
+        return partnerAccountProfile.updatePartnerAccountProfile(req?.params?._id, req?.body);
     }
     public async getPartnerAccountProfiles(req: any) {
-        const query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.PartnerAccountProfile.getPartnerAccountProfiles(query);
+        let mongooseQuery = await mongooseQueryParser.parse(req);
+        // mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let include= req.query.include? JSON.parse(req.query.include):[{model:'',where:{}}];
+        mongooseQuery = include[0].where;
+        console.log('mongooseQuery----2-', mongooseQuery);
+        return partnerAccountProfile.getPartnerAccountProfiles(mongooseQuery, include[0].model);
     }
 
     public async getPartnerAccountProfile(req: any) {
-        const query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.PartnerAccountProfile.getPartnerAccountProfile(query);
+        let mongooseQuery = await mongooseQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        return partnerAccountProfile.getPartnerAccountProfile(mongooseQuery);
     }
 
     public deletePartnerAccountProfile(req: any) {
-        return db.PartnerAccountProfile.deletePartnerAccountProfile(req.params);
+        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?._id);
     }
 }
