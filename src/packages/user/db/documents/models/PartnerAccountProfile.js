@@ -3,16 +3,16 @@ import mongoose from 'mongoose';
 import PartnerAccountProfiles from '../schemas/PartnerAccountProfileSchema';
 
 class PartnerAccountProfile {
-    getPartnerAccountProfileById(id) {
-        return PartnerAccountProfiles.findById(id);
+    getPartnerAccountProfileById(_id) {
+        return PartnerAccountProfiles.findById(_id);
     }
 
     getPartnerAccountProfile(partnerAccountId, _id, document) {
-        console.log(_id, '---getPartnerAccountProfile  _id',document);
-        return PartnerAccountProfiles.findOne({partnerAccountId}, {[document]: { $elemMatch: {  } }});
+        console.log(_id, '---getPartnerAccountProfile  _id', document);
+        return PartnerAccountProfiles.find({partnerAccountId}, {[document]: {$elemMatch: {_id: mongoose.Types.ObjectId(_id)}}});
     }
 
-    getPartnerAccountProfiles(query, modelName,partnerAccountId) {
+    getPartnerAccountProfiles(query, modelName, partnerAccountId) {
         if (modelName === '') return PartnerAccountProfiles.find({}, {_id: 1});
         console.log(partnerAccountId, '---partnerAccountId');
         return PartnerAccountProfiles.find({partnerAccountId}, {[modelName]: {$elemMatch: query}});
@@ -36,27 +36,25 @@ class PartnerAccountProfile {
         const partnerAccountProfile = await PartnerAccountProfiles.findOne({partnerAccountId});
         if (!partnerAccountProfile) {
             const agencySchema = new PartnerAccountProfiles({
-                partnerAccountId,
-                partnerAccountBasicProfiles: [],
-                partnerAccountAgencyDetailedProfiles: [],
+                partnerAccountId, partnerAccountBasicProfiles: [], partnerAccountAgencyDetailedProfiles: [],
             });
-            await agencySchema.save(); 
+            await agencySchema.save();
         }
         data._id = new mongoose.Types.ObjectId();
-        return PartnerAccountProfiles.updateOne({partnerAccountId}, {$push: {[data.document]: data}}).exec((err,data)=>{
+        return PartnerAccountProfiles.updateOne({partnerAccountId}, {$push: {[data.document]: data}}).exec((err, data) => {
             console.log(data, '---data');
         });
     }
 
-    updatePartnerAccountProfile(id, data) {
-        data._id = new mongoose.Types.ObjectId(id);
-        return PartnerAccountProfiles.update({}, {$set: {"partnerAccountBasicProfiles.$[elem]": data}}, {arrayFilters: [{"elem._id": mongoose.Types.ObjectId(id)}]});
+    updatePartnerAccountProfile(_id, data) {
+        data._id = new mongoose.Types.ObjectId(_id);
+        return PartnerAccountProfiles.update({}, {$set: {[data.document + ".$[elem]"]: data}}, {arrayFilters: [{"elem._id": mongoose.Types.ObjectId(_id)}]});
     }
 
-    deletePartnerAccountProfile(id, document) {
-        console.log(id, '-id -PartnerAccountProfile-  document-',document);
+    deletePartnerAccountProfile(_id, document) {
+        console.log(_id, '_id -PartnerAccountProfile-  document-', document);
 
-        return PartnerAccountProfiles.update({}, {$pull: {[document]: {_id: mongoose.Types.ObjectId(id)}}});
+        return PartnerAccountProfiles.update({}, {$pull: {[document]: {_id: mongoose.Types.ObjectId(_id)}}});
     }
 }
 

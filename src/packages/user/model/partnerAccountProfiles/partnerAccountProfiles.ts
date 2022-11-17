@@ -1,24 +1,28 @@
-const { partnerAccountProfile } = require('../../db/documents/models/PartnerAccountProfile');
+const {partnerAccountProfile} = require('../../db/documents/models/PartnerAccountProfile');
 const mongooseQueryParser = require('lib-mongoose-query');
+
 export class PartnerAccountProfiles {
     public createPartnerAccountProfile(req: any) {
-        const data = { ...req.body, ...req.params };
+        const data = {...req.body, ...req.params};
         return partnerAccountProfile.createPartnerAccountProfile(data);
     }
+
     public async updatePartnerAccountProfile(req: any) {
         const model = await this.getPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
         return partnerAccountProfile.updatePartnerAccountProfile(req?.params?._id, req?.body);
     }
+
     public async patchPartnerAccountProfile(req: any) {
         const model = await this.getPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
         return partnerAccountProfile.updatePartnerAccountProfile(req?.params?._id, req?.body);
     }
+
     public async getPartnerAccountProfiles(req: any) {
         let mongooseQuery = await mongooseQueryParser.parse(req);
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        let include = req.query.include ? JSON.parse(req.query.include) : [{ model: '', where: {} }];
+        let include = req.query.include ? JSON.parse(req.query.include) : [{model: '', where: {}}];
         mongooseQuery = include[0].where;
         let partnerAccountId = req.params.partnerAccountId;
         console.log('mongooseQuery----2-', mongooseQuery);
@@ -29,13 +33,13 @@ export class PartnerAccountProfiles {
         // let mongooseQuery = await mongooseQueryParser.parse(req);
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
         let partnerAccountId = req.params?.partnerAccountId;
-        let _id = req.params?.id;
+        let _id = req.params?._id;
         let document = req.body?.document;
 
         return partnerAccountProfile.getPartnerAccountProfile(partnerAccountId, _id, document);
     }
 
     public deletePartnerAccountProfile(req: any) {
-        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?.id, req.body?.document);
+        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?._id, req.body?.document);
     }
 }
