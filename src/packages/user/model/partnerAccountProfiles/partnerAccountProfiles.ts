@@ -1,4 +1,4 @@
-const {partnerAccountProfile} = require('../../db/documents/models/PartnerAccountProfile');
+const { partnerAccountProfile } = require('../../db/documents/models/PartnerAccountProfile');
 const mongooseQueryParser = require('lib-mongoose-query');
 export class PartnerAccountProfiles {
     public createPartnerAccountProfile(req: any) {
@@ -18,20 +18,24 @@ export class PartnerAccountProfiles {
     public async getPartnerAccountProfiles(req: any) {
         let mongooseQuery = await mongooseQueryParser.parse(req);
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        let include= req.query.include? JSON.parse(req.query.include):[{model:'',where:{}}];
+        let include = req.query.include ? JSON.parse(req.query.include) : [{ model: '', where: {} }];
         mongooseQuery = include[0].where;
         let partnerAccountId = req.params.partnerAccountId;
         console.log('mongooseQuery----2-', mongooseQuery);
-        return partnerAccountProfile.getPartnerAccountProfiles(mongooseQuery, include[0].model,partnerAccountId);
+        return partnerAccountProfile.getPartnerAccountProfiles(mongooseQuery, include[0].model, partnerAccountId);
     }
 
     public async getPartnerAccountProfile(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        return partnerAccountProfile.getPartnerAccountProfile(mongooseQuery);
+        // let mongooseQuery = await mongooseQueryParser.parse(req);
+        // mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let partnerAccountId = req.params?.partnerAccountId;
+        let _id = req.params?.id;
+        let document = req.body?.document;
+
+        return partnerAccountProfile.getPartnerAccountProfile(partnerAccountId, _id, document);
     }
 
     public deletePartnerAccountProfile(req: any) {
-        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?._id);
+        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?.id, req.body?.document);
     }
 }
