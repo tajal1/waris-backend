@@ -13,7 +13,7 @@ class PartnerAccountProfile {
     }
 
     getPartnerAccountProfiles(query, modelName, partnerAccountId) {
-        if (modelName === '') return PartnerAccountProfiles.find({}, {_id: 1});
+        if (modelName === '') return PartnerAccountProfiles.find({partnerAccountId}, {partnerAccountId: 1});
         console.log(partnerAccountId, '---partnerAccountId');
         return PartnerAccountProfiles.find({partnerAccountId}, {[modelName]: {$elemMatch: query}});
         // return PartnerAccountProfiles.aggregate([

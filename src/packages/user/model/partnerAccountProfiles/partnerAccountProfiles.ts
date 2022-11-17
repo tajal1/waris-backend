@@ -34,12 +34,12 @@ export class PartnerAccountProfiles {
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
         let partnerAccountId = req.params?.partnerAccountId;
         let _id = req.params?._id;
-        let document = req.body?.document;
+        let document = req.query.document;
 
         return partnerAccountProfile.getPartnerAccountProfile(partnerAccountId, _id, document);
     }
 
     public deletePartnerAccountProfile(req: any) {
-        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?._id, req.body?.document);
+        return partnerAccountProfile.deletePartnerAccountProfile(req?.params?._id, req.query.document);
     }
 }

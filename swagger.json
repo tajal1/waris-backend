@@ -295,7 +295,12 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "id" }
+                    { "in": "path", "name": "id" },
+                    { "in": "query", "name": "document" , "explode": "true", "schema": {
+                        "type": "string",
+                        "required": "true",
+                        "example": "partnerAccountBasicProfiles"
+                    }}
                 ]
             },
             "delete": {
@@ -304,7 +309,12 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "id" }
+                    { "in": "path", "name": "id" },
+                    { "in": "query", "name": "document" , "explode": "true", "schema": {
+                        "type": "string",
+                        "required": "true",
+                        "example": "partnerAccountBasicProfiles"
+                    }}
                 ]
             }
         },
@@ -477,7 +487,9 @@
                 "tags": ["AgentAccountProfile"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agentAccountId" }]
+                "parameters": [
+                    { "in": "path", "name": "agentAccountId" }
+                ]
             }
         },
         "/api/agent_accounts/{agentAccountId}/profiles/{id}": {
@@ -508,6 +520,7 @@
                 "parameters": [
                     { "in": "path", "name": "agentAccountId" },
                     { "in": "path", "name": "id" }
+
                 ]
             },
             "delete": {
