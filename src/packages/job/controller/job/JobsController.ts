@@ -1,5 +1,6 @@
 import { Jobs } from '../../model/jobs/jobs';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
+
 export const createJob = (req: any, res: any) => {
     return new Jobs()
         .createJob(req)
@@ -18,6 +19,7 @@ export const createJob = (req: any, res: any) => {
             });
         });
 };
+
 export const updateJob = (req: any, res: any) => {
     return new Jobs()
         .updateJob(req)
@@ -43,6 +45,7 @@ export const updateJob = (req: any, res: any) => {
             });
         });
 };
+
 export const patchJob = (req: any, res: any) => {
     return new Jobs()
         .patchJob(req)
@@ -68,6 +71,7 @@ export const patchJob = (req: any, res: any) => {
             });
         });
 };
+
 export const getJobs = (req: any, res: any) => {
     return new Jobs()
         .getJobs(req)
@@ -112,19 +116,20 @@ export const getJob = (req: any, res: any) => {
             });
         });
 };
+
 export const deleteJob = (req: any, res: any) => {
     return new Jobs()
         .deleteJob(req)
-        .then((deleted: boolean) => {
-            if (deleted == false) {
-                res.status(404).send({
-                    success: false,
-                    message: 'Job reference not found.'
-                });
-            } else {
+        .then((deleted: any) => {
+            if (deleted) {
                 res.status(200).send({
                     success: true,
                     message: 'Job delete succeeded.'
+                });
+            } else {
+                res.status(404).send({
+                    success: false,
+                    message: 'Job reference not found.'
                 });
             }
         })
