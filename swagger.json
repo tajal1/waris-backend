@@ -268,14 +268,14 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/profiles/{id}": {
+        "/api/partner_accounts/{partnerAccountId}/profiles/{_id}": {
             "put": {
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "_id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
                 ]
             },
@@ -285,7 +285,7 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "_id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
                 ]
             },
@@ -295,7 +295,7 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "_id" },
                     { "in": "query", "name": "document" , "explode": "true", "schema": {
                         "type": "string",
                         "required": "true",
@@ -309,7 +309,7 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "_id" },
                     { "in": "query", "name": "document" , "explode": "true", "schema": {
                         "type": "string",
                         "required": "true",
@@ -1277,22 +1277,29 @@
                 ]
             }
         },
-        "/api/jobs": {
+        "/api/agencies/{agencyId}/jobs": {
             "post": {
                 "tags": ["Job"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }]
+                "parameters": [
+                    { "in": "path", "name": "agencyId" ,"example": "1"},
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }]
             },
-            "get": { "tags": ["Job"], "responses": {}, "security": [{ "bearerAuth": [] }] }
+            "get": { "tags": ["Job"], "responses": {}, "security": [{ "bearerAuth": [] }],
+              "parameters": [
+                { "in": "path", "name": "agencyId" ,"example": "1"}
+            ]
+        }
         },
-        "/api/jobs/{id}": {
+        "/api/agencies/{agencyId}/jobs/{_id}": {
             "put": {
                 "tags": ["Job"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "agencyId" ,"example": "1"},
+                    { "in": "path", "name": "_id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }
                 ]
             },
@@ -1301,7 +1308,8 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "agencyId" ,"example": "1"},
+                    { "in": "path", "name": "_id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Job" } }
                 ]
             },
@@ -1309,13 +1317,19 @@
                 "tags": ["Job"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
+                "parameters": [
+                    { "in": "path", "name": "agencyId" ,"example": "1"},
+                    { "in": "path", "name": "_id" }
+                ]
             },
             "delete": {
                 "tags": ["Job"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
+                "parameters": [
+                    { "in": "path", "name": "agencyId" ,"example": "1"},
+                    { "in": "path", "name": "_id" }
+                ]
             }
         },
         "/api/jobs/{jobId}/sales_agents": {
@@ -4266,14 +4280,14 @@
                 "parameters": [{ "in": "path", "name": "agencyId" }]
             }
         },
-        "/api/agencies/{agencyId}/company_settings/{id}": {
+        "/api/agencies/{agencyId}/company_settings/{_id}": {
             "put": {
                 "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "_id" },
                     {
                         "in": "body",
                         "name": "body",
@@ -4287,7 +4301,7 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
+                    { "in": "path", "name": "_id" },
                     {
                         "in": "body",
                         "name": "body",
@@ -4301,7 +4315,7 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
+                    { "in": "path", "name": "_id" }
                 ]
             },
             "delete": {
@@ -4310,7 +4324,7 @@
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
                     { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
+                    { "in": "path", "name": "_id" }
                 ]
             }
         }
@@ -4327,9 +4341,9 @@
         "Auth": {
             "type": "object",
             "properties": {
-                "username": { "type": "string" },
-                "password": { "type": "string" },
-                "rememberme": { "type": "boolean" }
+                "username": { "type": "string", "example":"partner@gmail.com" },
+                "password": { "type": "string", "example":"Aa123123"},
+                "rememberme": { "type": "boolean" ,"example":"true"}
             }
         },
         "Partner": {
@@ -4611,11 +4625,10 @@
         "Job": {
             "type": "object",
             "properties": {
-                "agencyClientId": { "type": "number", "description": "Reuired:true" },
-                "agencyId": { "type": "number", "description": "Reuired:true" },
-                "authorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
-                "lastUpdateAgentAccountAgencyId": { "type": "string", "description": "Reuired:true" },
-                "dynamicSchemaAttributeName": { "type": "string" }
+                "agencyClientId": { "type": "number", "example": "1" },
+                "authorAgentAccountAgencyId": { "type": "number", "example": "1" },
+                "lastUpdateAgentAccountAgencyId": { "type": "string", "example": "1" },
+                "dynamicSchemaAttributeName": { "type": "string", "example": "jobSchema"}
             }
         },
         "JobSalesAgent": {

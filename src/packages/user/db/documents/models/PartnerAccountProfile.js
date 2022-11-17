@@ -41,9 +41,7 @@ class PartnerAccountProfile {
             await agencySchema.save();
         }
         data._id = new mongoose.Types.ObjectId();
-        return PartnerAccountProfiles.updateOne({partnerAccountId}, {$push: {[data.document]: data}}).exec((err, data) => {
-            console.log(data, '---data');
-        });
+        return PartnerAccountProfiles.updateOne({partnerAccountId}, {$push: {[data.document]: data}});
     }
 
     updatePartnerAccountProfile(_id, data) {
