@@ -2,7 +2,7 @@ import mongoose, { Schema } from 'mongoose';
 
 export const PartnerAccountProfileSchema: Schema = new Schema(
     {
-        partnerId: { type: Number, required: true, unique: true },
+        partnerAccountId: { type: Number, required: true, unique: true },
         partnerAccountBasicProfiles: [],
         partnerAccountAgencyDetailedProfiles: [],
     },

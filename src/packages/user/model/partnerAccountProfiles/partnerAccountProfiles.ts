@@ -20,8 +20,9 @@ export class PartnerAccountProfiles {
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
         let include= req.query.include? JSON.parse(req.query.include):[{model:'',where:{}}];
         mongooseQuery = include[0].where;
+        let partnerAccountId = req.params.partnerAccountId;
         console.log('mongooseQuery----2-', mongooseQuery);
-        return partnerAccountProfile.getPartnerAccountProfiles(mongooseQuery, include[0].model);
+        return partnerAccountProfile.getPartnerAccountProfiles(mongooseQuery, include[0].model,partnerAccountId);
     }
 
     public async getPartnerAccountProfile(req: any) {

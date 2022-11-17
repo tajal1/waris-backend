@@ -4351,7 +4351,6 @@
             "type": "object",
             "properties": {
                 "document": { "type": "string", "example": "partnerAccountBasicProfiles" },
-                "partnerAccountProfileId": { "type": "string", "example": "636b8a8fa8843c44365b9616" },
                 "agencyId": { "type": "array", "example": [1, 2] },
                 "corporateName": { "type": "string", "example": "shakil" },
                 "firstName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
