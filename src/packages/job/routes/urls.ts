@@ -1,10 +1,10 @@
 export const jobs = {
-    POST_JOB: '/api/jobs',
-    PUT_JOB: '/api/jobs/:id',
-    PATCH_JOB: '/api/jobs/:id',
-    GET_JOBS: '/api/jobs',
-    GET_JOB: '/api/jobs/:id',
-    DELETE_JOB: '/api/jobs/:id'
+    POST_JOB: '/api/agencies/:agencyId/jobs',
+    PUT_JOB: '/api/agencies/:agencyId/jobs/:_id',
+    PATCH_JOB: '/api/agencies/:agencyId/jobs/:_id',
+    GET_JOBS: '/api/agencies/:agencyId/jobs',
+    GET_JOB: '/api/agencies/:agencyId/jobs/:_id',
+    DELETE_JOB: '/api/agencies/:agencyId/jobs/:_id'
 };
 export const jobSalesAgents = {
     POST_JOBSALESAGENT: '/api/jobs/:jobId/sales_agents',
