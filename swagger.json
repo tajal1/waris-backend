@@ -251,7 +251,21 @@
                 "tags": ["PartnerAccountProfile"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "partnerAccountId" }]
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {}
+                                }
+                            }
+                        }
+                    }
+                ]
             }
         },
         "/api/partner_accounts/{partnerAccountId}/profiles/{id}": {
@@ -4336,23 +4350,16 @@
         "PartnerAccountProfile": {
             "type": "object",
             "properties": {
+                "document": { "type": "string", "example": "partnerAccountBasicProfiles" },
+                "partnerAccount_id": { "type": "string", "example": "636b8a8fa8843c44365b9616" },
+                "agencyId": { "type": "array", "example": [1, 2] },
+                "corporateName": { "type": "string", "example": "shakil" },
                 "firstName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
                 "lastName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
-                "firstNameFurigana": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
-                "lastNameFurigana": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
-                "corporateName": {
-                    "type": "string",
-                    "description": "Reuired:true,minChar:3,maxChar:32,isNullAble:false"
-                },
-                "dateOfBirth": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "sex": { "type": "string", "description": "Reuired:true" },
-                "zipCode": { "type": "string", "description": "Reuired:true" },
-                "prefecture": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
                 "address": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
-                "nearestStation": { "type": "string", "description": "Reuired:true" },
-                "phone": { "type": "string", "description": "Reuired:true" },
-                "profileImageURL": { "type": "string", "description": "Reuired:true" },
-                "counselorAgentAccountAgencyId": { "type": "number", "description": "Reuired:true" }
+                "zipCode": { "type": "string", "description": "Reuired:true" },
+                "sex": { "type": "string", "description": "Reuired:true" },
+                "phone": { "type": "string", "description": "Reuired:true" }
             }
         },
         "Agent": {
