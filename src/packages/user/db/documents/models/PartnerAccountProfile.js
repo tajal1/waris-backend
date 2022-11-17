@@ -30,7 +30,7 @@ class PartnerAccountProfile {
 
     createPartnerAccountProfile(data) {
         data._id = new mongoose.Types.ObjectId();
-        return PartnerAccountProfiles.updateOne({_id: data.partnerAccount_id}, {$push: {[data.document]: data}});
+        return PartnerAccountProfiles.updateOne({_id: data.partnerAccountProfileId}, {$push: {[data.document]: data}});
     }
 
     updatePartnerAccountProfile(id, data) {
