@@ -8,8 +8,22 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agentAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
-            partnerAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
+            agentAccountAgencyId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'AgentAccountAgencies',
+                    key: 'id'
+                }
+            },
+            partnerAccountAgencyId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'PartnerAccountAgencies',
+                    key: 'id'
+                }
+            },
             type: { type: Sequelize.STRING, allowNull: false },
             startTime: { type: Sequelize.DATE, allowNull: false },
             timeStamp: { type: Sequelize.INTEGER, allowNull: false },

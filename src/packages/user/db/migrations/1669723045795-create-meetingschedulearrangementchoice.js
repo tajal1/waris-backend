@@ -8,7 +8,14 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            meetupScheduleArrangementId: { type: Sequelize.INTEGER, allowNull: false },
+            meetupScheduleArrangementId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'MeetingScheduleArrangements',
+                    key: 'id'
+                }
+            },
             party: { type: Sequelize.STRING, allowNull: false },
             startTime: { type: Sequelize.DATE, allowNull: false },
             timeStamp: { type: Sequelize.INTEGER, allowNull: false },

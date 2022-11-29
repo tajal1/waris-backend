@@ -2,7 +2,19 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class MeetingScheduleArrangement extends Model {
-        static associate(models) {}
+        static associate(models) {
+            MeetingScheduleArrangement.hasMany(models.MeetingScheduleArrangementChoice, {
+                as: 'meetingScheduleArrangementChoices',
+                sourceKey: 'id',
+                foreignKey: 'meetupScheduleArrangementId'
+            });
+            MeetingScheduleArrangement.belongsTo(models.AgentAccountAgency, {
+                as: 'agentAccountAgency'
+            });
+            MeetingScheduleArrangement.belongsTo(models.PartnerAccountAgency, {
+                as: 'partnerAccountAgency'
+            });
+        }
     }
     MeetingScheduleArrangement.init(
         {

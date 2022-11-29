@@ -2,7 +2,14 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class MeetingSchedule extends Model {
-        static associate(models) {}
+        static associate(models) {
+            MeetingSchedule.belongsTo(models.AgentAccountAgency, {
+                as: 'agentAccountAgency'
+            });
+            MeetingSchedule.belongsTo(models.PartnerAccountAgency, {
+                as: 'partnerAccountAgency'
+            });
+        }
     }
     MeetingSchedule.init(
         {
