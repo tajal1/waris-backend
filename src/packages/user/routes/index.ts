@@ -43,6 +43,10 @@ import agencyClientMemosRouter from './api/agency-client-memos/agency-client-mem
 import agentAccountProfileSharingsRouter from './api/agent-account-profile-sharings/agent-account-profile-sharings';
 import agencyClientContactMemosRouter from './api/agency-client-contact-memos/agency-client-contact-memos';
 import agencyCompanySettingsRouter from './api/agency-company-settings/agency-company-settings';
+import agentAccountAgencyCounselingTimesSlotsRouter from './api/agent-account-agency-counseling-times-slots/agent-account-agency-counseling-times-slots';
+import meetingSchedulesRouter from './api/meeting-schedules/meeting-schedules';
+import meetingScheduleArrangementsRouter from './api/meeting-schedule-arrangements/meeting-schedule-arrangements';
+import meetingScheduleArrangementChoicesRouter from './api/meeting-schedule-arrangement-choices/meeting-schedule-arrangement-choices';
 // add new route
 
 // temporarily public
@@ -55,7 +59,7 @@ nodeServer.use(agentAccountsRouter);
 nodeServer.use(authRouter);
 
 // auth middlewares
-nodeServer.use(authenticate);
+// nodeServer.use(authenticate);
 
 // validate request
 // nodeServer.use(validate);
@@ -95,4 +99,8 @@ nodeServer.use(agencyClientMemosRouter);
 nodeServer.use(agentAccountProfileSharingsRouter);
 nodeServer.use(agencyClientContactMemosRouter);
 nodeServer.use(agencyCompanySettingsRouter);
+nodeServer.use(agentAccountAgencyCounselingTimesSlotsRouter);
+nodeServer.use(meetingSchedulesRouter);
+nodeServer.use(meetingScheduleArrangementsRouter);
+nodeServer.use(meetingScheduleArrangementChoicesRouter);
 // use new route

@@ -2,8 +2,9 @@
 module.exports = {
     async up(queryInterface, Sequelize) {
         await queryInterface.addColumn('Jobs', 'agencyId', {
-            type: Sequelize.INTEGER, isRequired: true,
-        },)
+            type: Sequelize.INTEGER,
+            isRequired: true
+        });
     },
 
     async down(queryInterface, Sequelize) {
