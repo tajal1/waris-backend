@@ -375,12 +375,14 @@ export const meetingScheduleArrangements = {
     DELETE_MEETINGSCHEDULEARRANGEMENT: '/api/meeting_schedule_arrangements/:id'
 };
 export const meetingScheduleArrangementChoices = {
-    POST_MEETINGSCHEDULEARRANGEMENTCHOICE: '/api/meeting_schedule_arrangements/:meetupScheduleArrangementId/choices',
-    PUT_MEETINGSCHEDULEARRANGEMENTCHOICE: '/api/meeting_schedule_arrangements/:meetupScheduleArrangementId/choices/:id',
+    POST_MEETINGSCHEDULEARRANGEMENTCHOICE: '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices',
+    PUT_MEETINGSCHEDULEARRANGEMENTCHOICE:
+        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
     PATCH_MEETINGSCHEDULEARRANGEMENTCHOICE:
-        '/api/meeting_schedule_arrangements/:meetupScheduleArrangementId/choices/:id',
-    GET_MEETINGSCHEDULEARRANGEMENTCHOICES: '/api/meeting_schedule_arrangements/:meetupScheduleArrangementId/choices',
-    GET_MEETINGSCHEDULEARRANGEMENTCHOICE: '/api/meeting_schedule_arrangements/:meetupScheduleArrangementId/choices/:id',
+        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
+    GET_MEETINGSCHEDULEARRANGEMENTCHOICES: '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices',
+    GET_MEETINGSCHEDULEARRANGEMENTCHOICE:
+        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
     DELETE_MEETINGSCHEDULEARRANGEMENTCHOICE:
-        '/api/meeting_schedule_arrangements/:meetupScheduleArrangementId/choices/:id'
+        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id'
 };

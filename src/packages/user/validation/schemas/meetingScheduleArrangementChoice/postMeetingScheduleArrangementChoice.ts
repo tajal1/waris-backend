@@ -6,7 +6,7 @@ export const postMeetingScheduleArrangementChoiceValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                meetupScheduleArrangementId: Yup.number()
+                meetingScheduleArrangementId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

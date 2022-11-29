@@ -10,7 +10,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     MeetingScheduleArrangementChoice.init(
         {
-            meetupScheduleArrangementId: DataTypes.INTEGER,
+            meetingScheduleArrangementId: DataTypes.INTEGER,
             party: DataTypes.STRING,
             startTime: DataTypes.DATE,
             timeStamp: DataTypes.INTEGER,
@@ -32,7 +32,7 @@ module.exports = (sequelize, DataTypes) => {
     };
     MeetingScheduleArrangementChoice.createMeetingScheduleArrangementChoice = (data) => {
         const model = {};
-        if (data.meetupScheduleArrangementId) model.meetupScheduleArrangementId = +data.meetupScheduleArrangementId;
+        if (data.meetingScheduleArrangementId) model.meetingScheduleArrangementId = +data.meetingScheduleArrangementId;
         if (data.party) model.party = data.party;
         if (data.startTime) model.startTime = data.startTime;
         if (data.timeStamp) model.timeStamp = +data.timeStamp;
@@ -41,7 +41,7 @@ module.exports = (sequelize, DataTypes) => {
         return MeetingScheduleArrangementChoice.create(model);
     };
     MeetingScheduleArrangementChoice.updateMeetingScheduleArrangementChoice = (model, data) => {
-        if (data.meetupScheduleArrangementId) model.meetupScheduleArrangementId = +data.meetupScheduleArrangementId;
+        if (data.meetingScheduleArrangementId) model.meetingScheduleArrangementId = +data.meetingScheduleArrangementId;
         if (data.party) model.party = data.party;
         if (data.startTime) model.startTime = data.startTime;
         if (data.timeStamp) model.timeStamp = +data.timeStamp;

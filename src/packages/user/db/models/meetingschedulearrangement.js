@@ -6,7 +6,7 @@ module.exports = (sequelize, DataTypes) => {
             MeetingScheduleArrangement.hasMany(models.MeetingScheduleArrangementChoice, {
                 as: 'meetingScheduleArrangementChoices',
                 sourceKey: 'id',
-                foreignKey: 'meetupScheduleArrangementId'
+                foreignKey: 'meetingScheduleArrangementId'
             });
             MeetingScheduleArrangement.belongsTo(models.AgentAccountAgency, {
                 as: 'agentAccountAgency'

@@ -4439,12 +4439,12 @@
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
-        "/api/meeting_schedule_arrangements/{meetupScheduleArrangementId}/choices": {
+        "/api/meeting_schedule_arrangements/{meetingScheduleArrangementId}/choices": {
             "post": {
                 "tags": ["MeetingScheduleArrangementChoice"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetupScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleArrangementId" },
                     {
                         "in": "body",
                         "name": "body",
@@ -4455,15 +4455,15 @@
             "get": {
                 "tags": ["MeetingScheduleArrangementChoice"],
                 "responses": {},
-                "parameters": [{ "in": "path", "name": "meetupScheduleArrangementId" }]
+                "parameters": [{ "in": "path", "name": "meetingScheduleArrangementId" }]
             }
         },
-        "/api/meeting_schedule_arrangements/{meetupScheduleArrangementId}/choices/{id}": {
+        "/api/meeting_schedule_arrangements/{meetingScheduleArrangementId}/choices/{id}": {
             "put": {
                 "tags": ["MeetingScheduleArrangementChoice"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetupScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleArrangementId" },
                     { "in": "path", "name": "id" },
                     {
                         "in": "body",
@@ -4476,7 +4476,7 @@
                 "tags": ["MeetingScheduleArrangementChoice"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetupScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleArrangementId" },
                     { "in": "path", "name": "id" },
                     {
                         "in": "body",
@@ -4489,7 +4489,7 @@
                 "tags": ["MeetingScheduleArrangementChoice"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetupScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleArrangementId" },
                     { "in": "path", "name": "id" }
                 ]
             },
@@ -4497,7 +4497,7 @@
                 "tags": ["MeetingScheduleArrangementChoice"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetupScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleArrangementId" },
                     { "in": "path", "name": "id" }
                 ]
             }
