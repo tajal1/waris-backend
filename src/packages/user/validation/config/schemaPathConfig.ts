@@ -36,9 +36,9 @@ import { agencyClientMemos } from '../../routes/urls';
 import { agentAccountProfileSharings } from '../../routes/urls';
 import { agencyClientContactMemos } from '../../routes/urls';
 import { agentAccountAgencyCounselingTimesSlots } from '../../routes/urls';
-import { meetingSchedules } from '../../routes/urls';
-import { meetingScheduleArrangements } from '../../routes/urls';
 import { meetingScheduleArrangementChoices } from '../../routes/urls';
+import { meetingSchedules } from '../../routes/urls';
+import { meetingScheduleCoordinations } from '../../routes/urls';
 //import-urls
 
 import { postPartnerLoginValidator } from '../schemas/auth/postPartnerLogin';
@@ -154,15 +154,15 @@ import { patchAgencyClientContactMemoValidator } from '../schemas/agencyClientCo
 import { postAgentAccountAgencyCounselingTimesSlotValidator } from '../schemas/agentAccountAgencyCounselingTimesSlot/postAgentAccountAgencyCounselingTimesSlot';
 import { putAgentAccountAgencyCounselingTimesSlotValidator } from '../schemas/agentAccountAgencyCounselingTimesSlot/putAgentAccountAgencyCounselingTimesSlot';
 import { patchAgentAccountAgencyCounselingTimesSlotValidator } from '../schemas/agentAccountAgencyCounselingTimesSlot/patchAgentAccountAgencyCounselingTimesSlot';
-import { postMeetingScheduleValidator } from '../schemas/meetingSchedule/postMeetingSchedule';
-import { putMeetingScheduleValidator } from '../schemas/meetingSchedule/putMeetingSchedule';
-import { patchMeetingScheduleValidator } from '../schemas/meetingSchedule/patchMeetingSchedule';
-import { postMeetingScheduleArrangementValidator } from '../schemas/meetingScheduleArrangement/postMeetingScheduleArrangement';
-import { putMeetingScheduleArrangementValidator } from '../schemas/meetingScheduleArrangement/putMeetingScheduleArrangement';
-import { patchMeetingScheduleArrangementValidator } from '../schemas/meetingScheduleArrangement/patchMeetingScheduleArrangement';
 import { postMeetingScheduleArrangementChoiceValidator } from '../schemas/meetingScheduleArrangementChoice/postMeetingScheduleArrangementChoice';
 import { putMeetingScheduleArrangementChoiceValidator } from '../schemas/meetingScheduleArrangementChoice/putMeetingScheduleArrangementChoice';
 import { patchMeetingScheduleArrangementChoiceValidator } from '../schemas/meetingScheduleArrangementChoice/patchMeetingScheduleArrangementChoice';
+import { postMeetingScheduleValidator } from '../schemas/meetingSchedule/postMeetingSchedule';
+import { putMeetingScheduleValidator } from '../schemas/meetingSchedule/putMeetingSchedule';
+import { patchMeetingScheduleValidator } from '../schemas/meetingSchedule/patchMeetingSchedule';
+import { postMeetingScheduleCoordinationValidator } from '../schemas/meetingScheduleCoordination/postMeetingScheduleCoordination';
+import { putMeetingScheduleCoordinationValidator } from '../schemas/meetingScheduleCoordination/putMeetingScheduleCoordination';
+import { patchMeetingScheduleCoordinationValidator } from '../schemas/meetingScheduleCoordination/patchMeetingScheduleCoordination';
 //import-schema
 
 export const schemaConfig = {
@@ -340,17 +340,18 @@ export const schemaConfig = {
         putAgentAccountAgencyCounselingTimesSlotValidator,
     [`PATCH_${agentAccountAgencyCounselingTimesSlots.PATCH_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT}`]:
         patchAgentAccountAgencyCounselingTimesSlotValidator,
-    [`POST_${meetingSchedules.POST_MEETINGSCHEDULE}`]: postMeetingScheduleValidator,
-    [`PUT_${meetingSchedules.PUT_MEETINGSCHEDULE}`]: putMeetingScheduleValidator,
-    [`PATCH_${meetingSchedules.PATCH_MEETINGSCHEDULE}`]: patchMeetingScheduleValidator,
-    [`POST_${meetingScheduleArrangements.POST_MEETINGSCHEDULEARRANGEMENT}`]: postMeetingScheduleArrangementValidator,
-    [`PUT_${meetingScheduleArrangements.PUT_MEETINGSCHEDULEARRANGEMENT}`]: putMeetingScheduleArrangementValidator,
-    [`PATCH_${meetingScheduleArrangements.PATCH_MEETINGSCHEDULEARRANGEMENT}`]: patchMeetingScheduleArrangementValidator,
     [`POST_${meetingScheduleArrangementChoices.POST_MEETINGSCHEDULEARRANGEMENTCHOICE}`]:
         postMeetingScheduleArrangementChoiceValidator,
     [`PUT_${meetingScheduleArrangementChoices.PUT_MEETINGSCHEDULEARRANGEMENTCHOICE}`]:
         putMeetingScheduleArrangementChoiceValidator,
     [`PATCH_${meetingScheduleArrangementChoices.PATCH_MEETINGSCHEDULEARRANGEMENTCHOICE}`]:
-        patchMeetingScheduleArrangementChoiceValidator
+        patchMeetingScheduleArrangementChoiceValidator,
+    [`POST_${meetingSchedules.POST_MEETINGSCHEDULE}`]: postMeetingScheduleValidator,
+    [`PUT_${meetingSchedules.PUT_MEETINGSCHEDULE}`]: putMeetingScheduleValidator,
+    [`PATCH_${meetingSchedules.PATCH_MEETINGSCHEDULE}`]: patchMeetingScheduleValidator,
+    [`POST_${meetingScheduleCoordinations.POST_MEETINGSCHEDULECOORDINATION}`]: postMeetingScheduleCoordinationValidator,
+    [`PUT_${meetingScheduleCoordinations.PUT_MEETINGSCHEDULECOORDINATION}`]: putMeetingScheduleCoordinationValidator,
+    [`PATCH_${meetingScheduleCoordinations.PATCH_MEETINGSCHEDULECOORDINATION}`]:
+        patchMeetingScheduleCoordinationValidator
     //import-path-configuration
 };

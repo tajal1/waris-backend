@@ -358,22 +358,7 @@ export const agentAccountAgencyCounselingTimesSlots = {
     DELETE_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
         '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id'
 };
-export const meetingSchedules = {
-    POST_MEETINGSCHEDULE: '/api/meeting_schedules',
-    PUT_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
-    PATCH_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
-    GET_MEETINGSCHEDULES: '/api/meeting_schedules',
-    GET_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
-    DELETE_MEETINGSCHEDULE: '/api/meeting_schedules/:id'
-};
-export const meetingScheduleArrangements = {
-    POST_MEETINGSCHEDULEARRANGEMENT: '/api/meeting_schedule_arrangements',
-    PUT_MEETINGSCHEDULEARRANGEMENT: '/api/meeting_schedule_arrangements/:id',
-    PATCH_MEETINGSCHEDULEARRANGEMENT: '/api/meeting_schedule_arrangements/:id',
-    GET_MEETINGSCHEDULEARRANGEMENTS: '/api/meeting_schedule_arrangements',
-    GET_MEETINGSCHEDULEARRANGEMENT: '/api/meeting_schedule_arrangements/:id',
-    DELETE_MEETINGSCHEDULEARRANGEMENT: '/api/meeting_schedule_arrangements/:id'
-};
+
 export const meetingScheduleArrangementChoices = {
     POST_MEETINGSCHEDULEARRANGEMENTCHOICE: '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices',
     PUT_MEETINGSCHEDULEARRANGEMENTCHOICE:
@@ -385,4 +370,20 @@ export const meetingScheduleArrangementChoices = {
         '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
     DELETE_MEETINGSCHEDULEARRANGEMENTCHOICE:
         '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id'
+};
+export const meetingSchedules = {
+    POST_MEETINGSCHEDULE: '/api/meeting_schedules',
+    PUT_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
+    PATCH_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
+    GET_MEETINGSCHEDULES: '/api/meeting_schedules',
+    GET_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
+    DELETE_MEETINGSCHEDULE: '/api/meeting_schedules/:id'
+};
+export const meetingScheduleCoordinations = {
+    POST_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations',
+    PUT_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
+    PATCH_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
+    GET_MEETINGSCHEDULECOORDINATIONS: '/api/meeting_schedules/:meetingScheduleId/coordinations',
+    GET_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
+    DELETE_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id'
 };

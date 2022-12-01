@@ -1,36 +1,25 @@
 'use strict';
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.createTable('MeetingSchedules', {
+        await queryInterface.createTable('MeetingScheduleCoordinations', {
             id: {
                 allowNull: false,
                 autoIncrement: true,
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agentAccountAgencyId: {
+            meetingScheduleId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'AgentAccountAgencies',
+                    model: 'MeetingSchedules',
                     key: 'id'
                 }
             },
-            partnerAccountAgencyId: {
-                type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'PartnerAccountAgencies',
-                    key: 'id'
-                }
-            },
-            type: { type: Sequelize.STRING, allowNull: false },
+            party: { type: Sequelize.STRING, allowNull: false },
             startTime: { type: Sequelize.DATE, allowNull: false },
             timeStamp: { type: Sequelize.INTEGER, allowNull: false },
-            minuteDuration: { type: Sequelize.INTEGER, allowNull: false },
-            prepMinuteDuration: { type: Sequelize.INTEGER, allowNull: false },
-            reviewMinuteDuration: { type: Sequelize.INTEGER, allowNull: false },
-            status: { type: Sequelize.STRING, allowNull: false },
+            remarks: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,
@@ -44,6 +33,6 @@ module.exports = {
         });
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.dropTable('MeetingSchedules');
+        await queryInterface.dropTable('MeetingScheduleCoordinations');
     }
 };

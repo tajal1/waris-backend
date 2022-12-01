@@ -45,8 +45,7 @@ import agencyClientContactMemosRouter from './api/agency-client-contact-memos/ag
 import agencyCompanySettingsRouter from './api/agency-company-settings/agency-company-settings';
 import agentAccountAgencyCounselingTimesSlotsRouter from './api/agent-account-agency-counseling-times-slots/agent-account-agency-counseling-times-slots';
 import meetingSchedulesRouter from './api/meeting-schedules/meeting-schedules';
-import meetingScheduleArrangementsRouter from './api/meeting-schedule-arrangements/meeting-schedule-arrangements';
-import meetingScheduleArrangementChoicesRouter from './api/meeting-schedule-arrangement-choices/meeting-schedule-arrangement-choices';
+import meetingScheduleCoordinationsRouter from './api/meeting-schedule-coordinations/meeting-schedule-coordinations';
 // add new route
 
 // temporarily public
@@ -101,6 +100,5 @@ nodeServer.use(agencyClientContactMemosRouter);
 nodeServer.use(agencyCompanySettingsRouter);
 nodeServer.use(agentAccountAgencyCounselingTimesSlotsRouter);
 nodeServer.use(meetingSchedulesRouter);
-nodeServer.use(meetingScheduleArrangementsRouter);
-nodeServer.use(meetingScheduleArrangementChoicesRouter);
+nodeServer.use(meetingScheduleCoordinationsRouter);
 // use new route

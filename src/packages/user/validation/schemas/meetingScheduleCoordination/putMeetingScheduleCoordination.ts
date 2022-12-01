@@ -2,11 +2,11 @@ import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
 import dayjs from 'dayjs';
 import * as Yup from 'yup';
 
-export const patchMeetingScheduleArrangementValidator = {
+export const putMeetingScheduleCoordinationValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agentAccountAgencyId: Yup.number()
+                meetingScheduleId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -14,15 +14,7 @@ export const patchMeetingScheduleArrangementValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                partnerAccountAgencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                type: Yup.string()
+                party: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
@@ -30,7 +22,15 @@ export const patchMeetingScheduleArrangementValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                minuteDuration: Yup.number()
+                startTime: Yup.date()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.DATE, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                timeStamp: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -38,9 +38,9 @@ export const patchMeetingScheduleArrangementValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isConfirmed: Yup.number()
+                remarks: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {
@@ -49,5 +49,5 @@ export const patchMeetingScheduleArrangementValidator = {
             })
         }
     },
-    method: 'PATCH'
+    method: 'PUT'
 };

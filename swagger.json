@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "13.231.205.225:8000/",
+    "host": "localhost:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {
@@ -4401,103 +4401,53 @@
             "get": { "tags": ["MeetingSchedule"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
             "delete": { "tags": ["MeetingSchedule"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
         },
-        "/api/meeting_schedule_arrangements": {
+        "/api/meeting_schedules/{meetingScheduleId}/coordinations": {
             "post": {
-                "tags": ["MeetingScheduleArrangement"],
+                "tags": ["MeetingScheduleCoordination"],
                 "responses": {},
                 "parameters": [
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MeetingScheduleArrangement" } }
+                    { "in": "path", "name": "meetingScheduleId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MeetingScheduleCoordination" } }
                 ]
             },
-            "get": { "tags": ["MeetingScheduleArrangement"], "responses": {} }
+            "get": {
+                "tags": ["MeetingScheduleCoordination"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "meetingScheduleId" }]
+            }
         },
-        "/api/meeting_schedule_arrangements/{id}": {
+        "/api/meeting_schedules/{meetingScheduleId}/coordinations/{id}": {
             "put": {
-                "tags": ["MeetingScheduleArrangement"],
+                "tags": ["MeetingScheduleCoordination"],
                 "responses": {},
                 "parameters": [
+                    { "in": "path", "name": "meetingScheduleId" },
                     { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MeetingScheduleArrangement" } }
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MeetingScheduleCoordination" } }
                 ]
             },
             "patch": {
-                "tags": ["MeetingScheduleArrangement"],
+                "tags": ["MeetingScheduleCoordination"],
                 "responses": {},
                 "parameters": [
+                    { "in": "path", "name": "meetingScheduleId" },
                     { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MeetingScheduleArrangement" } }
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/MeetingScheduleCoordination" } }
                 ]
             },
             "get": {
-                "tags": ["MeetingScheduleArrangement"],
-                "responses": {},
-                "parameters": [{ "in": "path", "name": "id" }]
-            },
-            "delete": {
-                "tags": ["MeetingScheduleArrangement"],
-                "responses": {},
-                "parameters": [{ "in": "path", "name": "id" }]
-            }
-        },
-        "/api/meeting_schedule_arrangements/{meetingScheduleArrangementId}/choices": {
-            "post": {
-                "tags": ["MeetingScheduleArrangementChoice"],
+                "tags": ["MeetingScheduleCoordination"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetingScheduleArrangementId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/MeetingScheduleArrangementChoice" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["MeetingScheduleArrangementChoice"],
-                "responses": {},
-                "parameters": [{ "in": "path", "name": "meetingScheduleArrangementId" }]
-            }
-        },
-        "/api/meeting_schedule_arrangements/{meetingScheduleArrangementId}/choices/{id}": {
-            "put": {
-                "tags": ["MeetingScheduleArrangementChoice"],
-                "responses": {},
-                "parameters": [
-                    { "in": "path", "name": "meetingScheduleArrangementId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/MeetingScheduleArrangementChoice" }
-                    }
-                ]
-            },
-            "patch": {
-                "tags": ["MeetingScheduleArrangementChoice"],
-                "responses": {},
-                "parameters": [
-                    { "in": "path", "name": "meetingScheduleArrangementId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/MeetingScheduleArrangementChoice" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["MeetingScheduleArrangementChoice"],
-                "responses": {},
-                "parameters": [
-                    { "in": "path", "name": "meetingScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleId" },
                     { "in": "path", "name": "id" }
                 ]
             },
             "delete": {
-                "tags": ["MeetingScheduleArrangementChoice"],
+                "tags": ["MeetingScheduleCoordination"],
                 "responses": {},
                 "parameters": [
-                    { "in": "path", "name": "meetingScheduleArrangementId" },
+                    { "in": "path", "name": "meetingScheduleId" },
                     { "in": "path", "name": "id" }
                 ]
             }
@@ -5260,26 +5210,31 @@
             "properties": {
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
                 "partnerAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
+                "agencyClientId": { "type": "number", "description": "Reuired:undefined" },
+                "agencyId": { "type": "number", "description": "Reuired:undefined" },
+                "jobId": { "type": "number", "description": "Reuired:undefined" },
+                "jobProgressID": { "type": "number", "description": "Reuired:undefined" },
+                "meetingUId": { "type": "string", "description": "Reuired:undefined" },
                 "type": { "type": "enum", "description": "Reuired:undefined" },
+                "format": { "type": "enum", "description": "Reuired:undefined" },
                 "startTime": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
                 "timeStamp": { "type": "number", "description": "Reuired:undefined" },
                 "minuteDuration": { "type": "number", "description": "Reuired:undefined" },
                 "prepMinuteDuration": { "type": "number", "description": "Reuired:undefined" },
                 "reviewMinuteDuration": { "type": "number", "description": "Reuired:undefined" },
-                "status": { "type": "enum", "description": "Reuired:undefined" }
+                "status": { "type": "enum", "description": "Reuired:undefined" },
+                "publicAccessPassword": { "type": "string", "description": "Reuired:undefined" },
+                "interviewInfo": { "type": "string", "description": "Reuired:undefined" },
+                "clientContactName": { "type": "string", "description": "Reuired:undefined" },
+                "emergencyContactDetails": { "type": "string", "description": "Reuired:undefined" },
+                "remarks": { "type": "string", "description": "Reuired:undefined" },
+                "clientCoordinationStatus": { "type": "enum", "description": "Reuired:undefined" },
+                "partnerCoordinationStatus": { "type": "enum", "description": "Reuired:undefined" },
+                "clientDeclineReason": { "type": "enum", "description": "Reuired:undefined" },
+                "partnerDeclineReason": { "type": "enum", "description": "Reuired:undefined" }
             }
         },
-        "MeetingScheduleArrangement": {
-            "type": "object",
-            "properties": {
-                "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
-                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
-                "type": { "type": "enum", "description": "Reuired:undefined" },
-                "minuteDuration": { "type": "number", "description": "Reuired:undefined" },
-                "isConfirmed": { "type": "number", "description": "Reuired:undefined" }
-            }
-        },
-        "MeetingScheduleArrangementChoice": {
+        "MeetingScheduleCoordination": {
             "type": "object",
             "properties": {
                 "party": { "type": "enum", "description": "Reuired:undefined" },
