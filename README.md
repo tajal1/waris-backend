@@ -57,3 +57,23 @@
     - build app newly `npm install` (if needed) and `npm run build`
     - go to system root `cd ~`
     - start and serve with pm2 `pm2 start waris-backend/dist/src/app.js`
+
+```js
+            jobId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'Jobs',
+                    key: 'id'
+                }
+            },
+
+                 jobProgressId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'JobProgresses',
+                    key: 'id'
+                }
+            },
+```
