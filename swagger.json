@@ -3728,6 +3728,523 @@
                     { "in": "path", "name": "id" }
                 ]
             }
+        },
+        "/api/jobs/{jobId}/sales_agents": {
+            "post": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
+                ]
+            },
+            "get": { "tags": ["JobSalesAgent"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/sales_agents/{id}": {
+            "put": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobSalesAgent" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobSalesAgent"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/contacts": {
+            "post": {
+                "tags": ["Contact"],
+                "responses": {},
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contact" } }]
+            },
+            "get": { "tags": ["Contact"], "responses": {} }
+        },
+        "/api/contacts/{id}": {
+            "put": {
+                "tags": ["Contact"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contact" } }
+                ]
+            },
+            "patch": {
+                "tags": ["Contact"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contact" } }
+                ]
+            },
+            "get": { "tags": ["Contact"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Contact"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/agency_job_progress_stages": {
+            "post": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
+                ]
+            },
+            "get": { "tags": ["AgencyJobProgressStage"], "responses": {} }
+        },
+        "/api/agency_job_progress_stages/{id}": {
+            "put": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStage" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyJobProgressStage"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/agency_job_action_settings": {
+            "post": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
+                ]
+            },
+            "get": { "tags": ["AgencyJobActionSetting"], "responses": {} }
+        },
+        "/api/agency_job_action_settings/{id}": {
+            "put": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSetting" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyJobActionSetting"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
+        },
+        "/api/agency_job_progress_stages/{agencyJobProgressStageId}/states": {
+            "post": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyJobProgressStageId" }]
+            }
+        },
+        "/api/agency_job_progress_stages/{agencyJobProgressStageId}/states/{id}": {
+            "put": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobProgressStageState" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyJobProgressStageState"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobProgressStageId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/jobs/{jobId}/progresses": {
+            "post": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
+                ]
+            },
+            "get": { "tags": ["JobProgress"], "responses": {}, "parameters": [{ "in": "path", "name": "jobId" }] }
+        },
+        "/api/jobs/{jobId}/progresses/{id}": {
+            "put": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobProgress"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/JobProgress/{JobProgressId}/evalutions": {
+            "post": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "JobProgressId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressEvalution" } }
+                ]
+            }
+        },
+        "/api/JobProgress/{JobProgressId}/evalutions/{id}": {
+            "put": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "JobProgressId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressEvalution" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "JobProgressId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressEvalution" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "JobProgressId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "JobProgressId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/JobProgress/{JobProgressId}/evalutions/progresses": {
+            "get": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "JobProgressId" }]
+            }
+        },
+        "/api/job_progresses/{jobProgressId}/flows": {
+            "post": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "jobProgressId" }]
+            }
+        },
+        "/api/job_progresses/{jobProgressId}/flows/{id}": {
+            "put": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
+                ]
+            },
+            "patch": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressFlow" } }
+                ]
+            },
+            "get": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobProgressFlow"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobProgressId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_job_action_settings/{agencyJobActionSettingId}/action_transitions": {
+            "post": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyJobActionSettingActionTransition" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "agencyJobActionSettingId" }]
+            }
+        },
+        "/api/agency_job_action_settings/{agencyJobActionSettingId}/action_transitions/{id}": {
+            "put": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyJobActionSettingActionTransition" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgencyJobActionSettingActionTransition" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyJobActionSettingActionTransition"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyJobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/job_action_settings/{jobActionSettingId}/permission_agency_roles": {
+            "post": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/JobActionSettingPermissionAgencyRole" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "jobActionSettingId" }]
+            }
+        },
+        "/api/job_action_settings/{jobActionSettingId}/permission_agency_roles/{id}": {
+            "put": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/JobActionSettingPermissionAgencyRole" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/JobActionSettingPermissionAgencyRole" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["JobActionSettingPermissionAgencyRole"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agency_job_action_setting_groups": {
+            "post": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
+                ]
+            },
+            "get": { "tags": ["AgencyJobActionSettingGroup"], "responses": {} }
+        },
+        "/api/agency_job_action_setting_groups/{id}": {
+            "put": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyJobActionSettingGroup" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            },
+            "delete": {
+                "tags": ["AgencyJobActionSettingGroup"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "id" }]
+            }
         }
     },
     "securityDefinitions": {
@@ -4432,6 +4949,119 @@
                 "startTime": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
                 "timeStamp": { "type": "number", "description": "Reuired:undefined" },
                 "remarks": { "type": "string", "description": "Reuired:undefined" }
+            }
+        },
+        "JobSalesAgent": {
+            "type": "object",
+            "properties": { "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" } }
+        },
+        "Contact": {
+            "type": "object",
+            "properties": {
+                "jobProgressId": { "type": "number", "description": "Reuired:undefined" },
+                "contactType": { "type": "string", "description": "Reuired:undefined" },
+                "contactOpsType": { "type": "string", "description": "Reuired:undefined" },
+                "contactDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
+                "opsPeriodStart": { "type": "number", "description": "Reuired:undefined" },
+                "opsPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
+                "isFortyDayPriorAlert": { "type": "number", "description": "Reuired:undefined" },
+                "alertDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
+                "rewordUnit": { "type": "string", "description": "Reuired:undefined" },
+                "rewordUnitRemarks": { "type": "string", "description": "Reuired:undefined" },
+                "rewardPrice": { "type": "float", "description": "Reuired:undefined" },
+                "manHours": { "type": "number", "description": "Reuired:undefined" },
+                "opsDetails": { "type": "string", "description": "Reuired:undefined" },
+                "isExpensePayment": { "type": "number", "description": "Reuired:undefined" },
+                "businessMemo": { "type": "string", "description": "Reuired:undefined" },
+                "shouldCheckOpsReport": { "type": "number", "description": "Reuired:undefined" },
+                "isNoWithholdingTax": { "type": "number", "description": "Reuired:undefined" },
+                "isDirectEmployment": { "type": "number", "description": "Reuired:undefined" },
+                "isPhysicallyEmployment": { "type": "number", "description": "Reuired:undefined" },
+                "billingMemo": { "type": "string", "description": "Reuired:undefined" },
+                "isBelowSixMonthWork": { "type": "number", "description": "Reuired:undefined" },
+                "canNotRetirUnitDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
+                "retirementDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" }
+            }
+        },
+        "AgencyJobProgressStage": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:undefined" },
+                "name": { "type": "string", "description": "Reuired:undefined" },
+                "tag": { "type": "string", "description": "Reuired:undefined" },
+                "isDefault": { "type": "boolean", "description": "Reuired:undefined" },
+                "isDeletable": { "type": "boolean", "description": "Reuired:undefined" }
+            }
+        },
+        "AgencyJobActionSetting": {
+            "type": "object",
+            "properties": {
+                "srcJobProgressStageStateId": { "type": "number", "description": "Reuired:undefined" },
+                "jobActionSettingGroupId": { "type": "number", "description": "Reuired:undefined" },
+                "name": { "type": "string", "description": "Reuired:undefined" },
+                "type": { "type": "enum", "description": "Reuired:undefined" },
+                "description": { "type": "string", "description": "Reuired:undefined" },
+                "isNotChoiseble": { "type": "number", "description": "Reuired:undefined" }
+            }
+        },
+        "AgencyJobProgressStageState": {
+            "type": "object",
+            "properties": {
+                "jobProgressStageId": { "type": "number", "description": "Reuired:undefined" },
+                "name": { "type": "string", "description": "Reuired:undefined" },
+                "tag": { "type": "string", "description": "Reuired:undefined" },
+                "isDefault": { "type": "boolean", "description": "Reuired:undefined" },
+                "isDeletable": { "type": "boolean", "description": "Reuired:undefined" }
+            }
+        },
+        "JobProgress": {
+            "type": "object",
+            "properties": {
+                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
+                "latestJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" },
+                "count": { "type": "number", "description": "Reuired:undefined" }
+            }
+        },
+        "JobProgressEvalution": {
+            "type": "object",
+            "properties": {
+                "jobProgressId": { "type": "number", "description": "Reuired:undefined" },
+                "date": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
+                "filter": { "type": "string", "description": "Reuired:undefined" },
+                "evalution": { "type": "number", "description": "Reuired:undefined" }
+            }
+        },
+        "JobProgressFlow": {
+            "type": "object",
+            "properties": {
+                "jobActionSettingId": { "type": "number", "description": "Reuired:undefined" },
+                "previousJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" },
+                "action": { "type": "string", "description": "Reuired:undefined" },
+                "choise": { "type": "string", "description": "Reuired:undefined" },
+                "comments": { "type": "string", "description": "Reuired:undefined" },
+                "authorAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
+                "lastUpdateAgentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" }
+            }
+        },
+        "AgencyJobActionSettingActionTransition": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "description": "Reuired:undefined" },
+                "destJobProgressStageStateId": { "type": "number", "description": "Reuired:undefined" },
+                "actions": { "type": "string", "description": "Reuired:undefined" },
+                "choise": { "type": "string", "description": "Reuired:undefined" },
+                "agencyMessageTemplateId": { "type": "number", "description": "Reuired:undefined" }
+            }
+        },
+        "JobActionSettingPermissionAgencyRole": {
+            "type": "object",
+            "properties": { "agencyRoleId": { "type": "number", "description": "Reuired:undefined" } }
+        },
+        "AgencyJobActionSettingGroup": {
+            "type": "object",
+            "properties": {
+                "agencyId": { "type": "number", "description": "Reuired:undefined" },
+                "name": { "type": "string", "description": "Reuired:undefined" }
             }
         }
     }

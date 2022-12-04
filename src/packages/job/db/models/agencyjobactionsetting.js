@@ -1,0 +1,73 @@
+'use strict';
+const { Model } = require('sequelize');
+module.exports = (sequelize, DataTypes) => {
+    class AgencyJobActionSetting extends Model {
+        static associate(models) {
+            AgencyJobActionSetting.belongsTo(models.AgencyJobProgressStageState, { as: 'agencyJobProgressStageState' });
+            AgencyJobActionSetting.belongsTo(models.AgencyJobActionSettingGroup, { as: 'agencyJobActionSettingGroup' });
+            AgencyJobActionSetting.hasOne(models.JobProgressFlow, {
+                as: 'jobProgressFlow',
+                sourceKey: 'id',
+                foreignKey: 'agencyJobActionSettingId'
+            });
+            AgencyJobActionSetting.hasMany(models.AgencyJobActionSettingActionTransition, {
+                as: 'agencyJobActionSettingActionTransitions',
+                sourceKey: 'id',
+                foreignKey: 'agencyJobActionSettingId'
+            });
+            AgencyJobActionSetting.hasMany(models.JobActionSettingPermissionAgencyRole, {
+                as: 'jobActionSettingPermissionAgencyRoles',
+                sourceKey: 'id',
+                foreignKey: 'jobActionSettingId'
+            });
+        }
+    }
+    AgencyJobActionSetting.init(
+        {
+            srcJobProgressStageStateId: DataTypes.INTEGER,
+            jobActionSettingGroupId: DataTypes.INTEGER,
+            name: DataTypes.STRING,
+            type: DataTypes.STRING,
+            description: DataTypes.STRING,
+            isNotChoiseble: DataTypes.INTEGER
+        },
+        {
+            sequelize,
+            modelName: 'AgencyJobActionSetting'
+        }
+    );
+    AgencyJobActionSetting.getAgencyJobActionSettingById = (id, include = null) => {
+        return AgencyJobActionSetting.findByPk(id, { include });
+    };
+    AgencyJobActionSetting.getAgencyJobActionSetting = (query) => {
+        return AgencyJobActionSetting.findOne(query);
+    };
+    AgencyJobActionSetting.getAgencyJobActionSettings = (query) => {
+        return AgencyJobActionSetting.findAndCountAll(query);
+    };
+    AgencyJobActionSetting.createAgencyJobActionSetting = (data) => {
+        const model = {};
+        if (data.srcJobProgressStageStateId) model.srcJobProgressStageStateId = +data.srcJobProgressStageStateId;
+        if (data.jobActionSettingGroupId) model.jobActionSettingGroupId = +data.jobActionSettingGroupId;
+        if (data.name) model.name = data.name;
+        if (data.type) model.type = data.type;
+        if (data.description) model.description = data.description;
+        if (data.isNotChoiseble) model.isNotChoiseble = +data.isNotChoiseble;
+
+        return AgencyJobActionSetting.create(model);
+    };
+    AgencyJobActionSetting.updateAgencyJobActionSetting = (model, data) => {
+        if (data.srcJobProgressStageStateId) model.srcJobProgressStageStateId = +data.srcJobProgressStageStateId;
+        if (data.jobActionSettingGroupId) model.jobActionSettingGroupId = +data.jobActionSettingGroupId;
+        if (data.name) model.name = data.name;
+        if (data.type) model.type = data.type;
+        if (data.description) model.description = data.description;
+        if (data.isNotChoiseble) model.isNotChoiseble = +data.isNotChoiseble;
+
+        return model.save();
+    };
+    AgencyJobActionSetting.deleteAgencyJobActionSetting = (where) => {
+        return AgencyJobActionSetting.destroy({ where });
+    };
+    return AgencyJobActionSetting;
+};
