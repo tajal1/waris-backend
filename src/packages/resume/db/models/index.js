@@ -5,7 +5,7 @@ const path = require('path');
 const Sequelize = require('sequelize');
 const basename = path.basename(__filename);
 const env = process.env.NODE_ENV || 'development';
-import dbConfigPath from '../config/config.json';
+import dbConfigPath from '../config/config';
 const config = dbConfigPath[env];
 const db = {};
 
