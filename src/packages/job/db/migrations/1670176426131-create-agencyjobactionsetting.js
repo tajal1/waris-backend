@@ -10,76 +10,36 @@ module.exports = {
             },
             srcJobProgressStageStateId: {
                 type: Sequelize.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStageStates',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettingGroups',
-                    key: 'id'
-                }
+                allowNull: false
+                // references: {
+                //     model: 'AgencyJobProgressStageStates',
+                //     key: 'id'
+                // }
             },
             jobActionSettingGroupId: {
                 type: Sequelize.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStageStates',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettingGroups',
-                    key: 'id'
-                }
+                allowNull: false
+                // references: {
+                //     model: 'AgencyJobActionSettingGroups',
+                //     key: 'id'
+                // }
             },
             name: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStageStates',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettingGroups',
-                    key: 'id'
-                }
+                allowNull: true
             },
             type: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStageStates',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettingGroups',
-                    key: 'id'
-                }
+                allowNull: true
             },
             description: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStageStates',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettingGroups',
-                    key: 'id'
-                }
+                allowNull: true
             },
             isNotChoiseble: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
-                references: {
-                    model: 'AgencyJobProgressStageStates',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettingGroups',
-                    key: 'id'
-                },
-                defaultValue: 'false'
+                defaultValue: false
             },
             createdAt: {
                 allowNull: false,

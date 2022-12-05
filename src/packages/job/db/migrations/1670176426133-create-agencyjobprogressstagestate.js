@@ -18,35 +18,19 @@ module.exports = {
             },
             name: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStages',
-                    key: 'id'
-                }
+                allowNull: true
             },
             tag: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobProgressStages',
-                    key: 'id'
-                }
+                allowNull: true
             },
             isDefault: {
                 type: Sequelize.BOOLEAN,
-                allowNull: false,
-                references: {
-                    model: 'AgencyJobProgressStages',
-                    key: 'id'
-                }
+                allowNull: false
             },
             isDeletable: {
                 type: Sequelize.BOOLEAN,
-                allowNull: false,
-                references: {
-                    model: 'AgencyJobProgressStages',
-                    key: 'id'
-                }
+                allowNull: false
             },
             createdAt: {
                 allowNull: false,

@@ -14,19 +14,11 @@ module.exports = {
                 references: {
                     model: 'JobProgresses',
                     key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
                 }
             },
             jobActionSettingId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
                 references: {
                     model: 'AgencyJobActionSettings',
                     key: 'id'
@@ -34,59 +26,27 @@ module.exports = {
             },
             previousJobProgressFlowId: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
-                }
+                allowNull: false
+                // references: {
+                //     model: 'PreviousJobProgressFlows',
+                //     key: 'id'
+                // }
             },
             action: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
-                }
+                allowNull: true
             },
             choise: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
-                }
+                allowNull: true
             },
             comments: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
-                }
+                allowNull: true
             },
             authorAccountAgencyId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
                 references: {
                     model: 'AgencyJobActionSettings',
                     key: 'id'
@@ -96,11 +56,7 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
-                references: {
-                    model: 'AgencyJobActionSettings',
+                    model: 'AgentAccountAgencies',
                     key: 'id'
                 }
             },

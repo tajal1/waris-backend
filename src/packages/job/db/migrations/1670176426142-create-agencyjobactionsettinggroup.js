@@ -12,17 +12,13 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: true,
                 references: {
-                    model: 'AgencyJobActionSettings',
+                    model: 'Agencies',
                     key: 'id'
                 }
             },
             name: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
-                }
+                allowNull: true
             },
             createdAt: {
                 allowNull: false,

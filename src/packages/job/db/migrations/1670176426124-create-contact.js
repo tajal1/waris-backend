@@ -10,188 +10,96 @@ module.exports = {
             },
             jobProgressId: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             contactType: {
                 type: Sequelize.STRING,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             contactOpsType: {
                 type: Sequelize.STRING,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             contactDate: {
                 type: Sequelize.DATE,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             opsPeriodStart: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             opsPeriodEnd: {
                 type: Sequelize.DATE,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             isFortyDayPriorAlert: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                },
-                defaultValue: 'false'
+                defaultValue: false
             },
             alertDate: {
                 type: Sequelize.DATE,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             rewordUnit: {
                 type: Sequelize.STRING,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             rewordUnitRemarks: {
                 type: Sequelize.STRING,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             rewardPrice: {
                 type: Sequelize.STRING,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             manHours: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             opsDetails: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             isExpensePayment: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             businessMemo: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             shouldCheckOpsReport: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             isNoWithholdingTax: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             isDirectEmployment: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             isPhysicallyEmployment: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             billingMemo: {
                 type: Sequelize.STRING,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             isBelowSixMonthWork: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             canNotRetirUnitDate: {
                 type: Sequelize.DATE,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             retirementDate: {
                 type: Sequelize.DATE,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             createdAt: {
                 allowNull: false,

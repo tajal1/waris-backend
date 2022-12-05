@@ -8,7 +8,14 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyJobActionSettingId: { type: Sequelize.INTEGER, allowNull: false },
+            agencyJobActionSettingId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'AgencyJobActionSettings',
+                    key: 'id'
+                }
+            },
             name: { type: Sequelize.STRING, allowNull: false },
             destJobProgressStageStateId: { type: Sequelize.INTEGER, allowNull: true },
             actions: { type: Sequelize.STRING, allowNull: true },

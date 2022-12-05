@@ -10,51 +10,27 @@ module.exports = {
             },
             jobId: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'Jobs',
-                    key: 'id'
-                },
-                references: {
-                    model: 'JobProgressFlows',
-                    key: 'id'
-                }
+                allowNull: false
             },
             partnerAccountAgencyId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'Jobs',
-                    key: 'id'
-                },
-                references: {
-                    model: 'JobProgressFlows',
+                    model: 'PartnerAccountAgencies',
                     key: 'id'
                 }
             },
             latestJobProgressFlowId: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'Jobs',
-                    key: 'id'
-                },
-                references: {
-                    model: 'JobProgressFlows',
-                    key: 'id'
-                }
+                // references: {
+                //     model: 'JobProgressFlows',
+                //     key: 'id'
+                // },
+                allowNull: false
             },
             count: {
                 type: Sequelize.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'Jobs',
-                    key: 'id'
-                },
-                references: {
-                    model: 'JobProgressFlows',
-                    key: 'id'
-                }
+                allowNull: true
             },
             createdAt: {
                 allowNull: false,

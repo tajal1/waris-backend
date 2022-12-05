@@ -8,7 +8,14 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            jobActionSettingId: { type: Sequelize.INTEGER, allowNull: true },
+            jobActionSettingId: {
+                type: Sequelize.INTEGER,
+                allowNull: true
+                // references: {
+                //     model: 'JobActionSettings',
+                //     key: 'id'
+                // }
+            },
             agencyRoleId: { type: Sequelize.INTEGER, allowNull: true },
             createdAt: {
                 allowNull: false,

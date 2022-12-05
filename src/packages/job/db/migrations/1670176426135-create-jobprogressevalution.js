@@ -18,27 +18,15 @@ module.exports = {
             },
             date: {
                 type: Sequelize.DATE,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             filter: {
                 type: Sequelize.STRING,
-                allowNull: false,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: false
             },
             evalution: {
                 type: Sequelize.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'JobProgresses',
-                    key: 'id'
-                }
+                allowNull: true
             },
             createdAt: {
                 allowNull: false,
