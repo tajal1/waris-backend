@@ -1,64 +1,45 @@
 'use strict';
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.createTable('JobProgressFlows', {
+        await queryInterface.createTable('AgencyJobActionSettings', {
             id: {
                 allowNull: false,
                 autoIncrement: true,
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            jobProgressId: {
+            srcJobProgressStageStateId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'JobProgresses',
+                    model: 'AgencyJobProgressStageStates',
                     key: 'id'
                 }
             },
-            jobActionSettingId: {
+            jobActionSettingGroupId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'AgencyJobActionSettings',
+                    model: 'AgencyJobActionSettingGroups',
                     key: 'id'
                 }
             },
-            previousJobProgressFlowId: {
-                type: Sequelize.INTEGER,
-                allowNull: false
-                // references: {
-                //     model: 'PreviousJobProgressFlows',
-                //     key: 'id'
-                // }
-            },
-            action: {
+            name: {
                 type: Sequelize.STRING,
                 allowNull: true
             },
-            choise: {
+            type: {
                 type: Sequelize.STRING,
                 allowNull: true
             },
-            comments: {
+            description: {
                 type: Sequelize.STRING,
                 allowNull: true
             },
-            authorAccountAgencyId: {
+            isNotChoiseble: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
-                references: {
-                    model: 'AgencyJobActionSettings',
-                    key: 'id'
-                }
-            },
-            lastUpdateAgentAccountAgencyId: {
-                type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'AgentAccountAgencies',
-                    key: 'id'
-                }
+                defaultValue: false
             },
             createdAt: {
                 allowNull: false,
@@ -73,6 +54,6 @@ module.exports = {
         });
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.dropTable('JobProgressFlows');
+        await queryInterface.dropTable('AgencyJobActionSettings');
     }
 };

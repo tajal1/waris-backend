@@ -10,11 +10,11 @@ module.exports = {
             },
             jobActionSettingId: {
                 type: Sequelize.INTEGER,
-                allowNull: true
-                // references: {
-                //     model: 'JobActionSettings',
-                //     key: 'id'
-                // }
+                allowNull: true,
+                references: {
+                    model: 'AgencyJobActionSettings',
+                    key: 'id'
+                }
             },
             agencyRoleId: { type: Sequelize.INTEGER, allowNull: true },
             createdAt: {
