@@ -40,7 +40,7 @@ module.exports = {
                 type: Sequelize.STRING,
                 allowNull: true
             },
-            comments: {
+            comment: {
                 type: Sequelize.STRING,
                 allowNull: true
             },

@@ -4969,7 +4969,7 @@
                 "previousJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" },
                 "action": { "type": "string", "description": "Reuired:undefined" },
                 "choices": { "type": "string", "description": "Reuired:undefined" },
-                "comments": { "type": "string", "description": "Reuired:undefined" },
+                "comment": { "type": "string", "description": "Reuired:undefined" },
                 "authorAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
                 "lastUpdateAgentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" }
             }
