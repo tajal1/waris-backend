@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "localhost:8000/",
+    "host": "13.231.205.225:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {

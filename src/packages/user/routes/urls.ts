@@ -358,19 +358,6 @@ export const agentAccountAgencyCounselingTimesSlots = {
     DELETE_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
         '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id'
 };
-
-export const meetingScheduleArrangementChoices = {
-    POST_MEETINGSCHEDULEARRANGEMENTCHOICE: '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices',
-    PUT_MEETINGSCHEDULEARRANGEMENTCHOICE:
-        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
-    PATCH_MEETINGSCHEDULEARRANGEMENTCHOICE:
-        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
-    GET_MEETINGSCHEDULEARRANGEMENTCHOICES: '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices',
-    GET_MEETINGSCHEDULEARRANGEMENTCHOICE:
-        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id',
-    DELETE_MEETINGSCHEDULEARRANGEMENTCHOICE:
-        '/api/meeting_schedule_arrangements/:meetingScheduleArrangementId/choices/:id'
-};
 export const meetingSchedules = {
     POST_MEETINGSCHEDULE: '/api/meeting_schedules',
     PUT_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
