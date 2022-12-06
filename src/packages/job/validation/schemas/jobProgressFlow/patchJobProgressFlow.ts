@@ -38,7 +38,7 @@ export const patchJobProgressFlowValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                choise: Yup.string()
+                choices: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })

@@ -36,7 +36,7 @@ module.exports = {
                 type: Sequelize.STRING,
                 allowNull: true
             },
-            choise: {
+            choices: {
                 type: Sequelize.STRING,
                 allowNull: true
             },

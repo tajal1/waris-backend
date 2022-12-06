@@ -4968,7 +4968,7 @@
                 "jobActionSettingId": { "type": "number", "description": "Reuired:undefined" },
                 "previousJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" },
                 "action": { "type": "string", "description": "Reuired:undefined" },
-                "choise": { "type": "string", "description": "Reuired:undefined" },
+                "choices": { "type": "string", "description": "Reuired:undefined" },
                 "comments": { "type": "string", "description": "Reuired:undefined" },
                 "authorAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
                 "lastUpdateAgentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" }
@@ -4980,7 +4980,7 @@
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "destJobProgressStageStateId": { "type": "number", "description": "Reuired:undefined" },
                 "actions": { "type": "string", "description": "Reuired:undefined" },
-                "choise": { "type": "string", "description": "Reuired:undefined" },
+                "choices": { "type": "string", "description": "Reuired:undefined" },
                 "agencyMessageTemplateId": { "type": "number", "description": "Reuired:undefined" }
             }
         },

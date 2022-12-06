@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
             jobActionSettingId: DataTypes.INTEGER,
             previousJobProgressFlowId: DataTypes.INTEGER,
             action: DataTypes.STRING,
-            choise: DataTypes.STRING,
+            choices: DataTypes.STRING,
             comments: DataTypes.STRING,
             authorAccountAgencyId: DataTypes.INTEGER,
             lastUpdateAgentAccountAgencyId: DataTypes.INTEGER
@@ -43,7 +43,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
         if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
         if (data.action) model.action = data.action;
-        if (data.choise) model.choise = data.choise;
+        if (data.choices) model.choices = data.choices;
         if (data.comments) model.comments = data.comments;
         if (data.authorAccountAgencyId) model.authorAccountAgencyId = +data.authorAccountAgencyId;
         if (data.lastUpdateAgentAccountAgencyId)
@@ -56,7 +56,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
         if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
         if (data.action) model.action = data.action;
-        if (data.choise) model.choise = data.choise;
+        if (data.choices) model.choices = data.choices;
         if (data.comments) model.comments = data.comments;
         if (data.authorAccountAgencyId) model.authorAccountAgencyId = +data.authorAccountAgencyId;
         if (data.lastUpdateAgentAccountAgencyId)
