@@ -41,7 +41,7 @@ export const postAgencyJobActionSettingValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isNotChoiseble: Yup.number()
+                isNotCloseable: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

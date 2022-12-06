@@ -4932,7 +4932,7 @@
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "type": { "type": "enum", "description": "Reuired:undefined" },
                 "description": { "type": "string", "description": "Reuired:undefined" },
-                "isNotChoiseble": { "type": "number", "description": "Reuired:undefined" }
+                "isNotCloseable": { "type": "number", "description": "Reuired:undefined" }
             }
         },
         "AgencyJobProgressStageState": {

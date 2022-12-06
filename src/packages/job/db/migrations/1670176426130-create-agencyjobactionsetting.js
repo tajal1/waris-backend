@@ -36,7 +36,7 @@ module.exports = {
                 type: Sequelize.STRING,
                 allowNull: true
             },
-            isNotChoiseble: {
+            isNotCloseable: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 defaultValue: false

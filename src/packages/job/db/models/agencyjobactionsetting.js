@@ -29,7 +29,7 @@ module.exports = (sequelize, DataTypes) => {
             name: DataTypes.STRING,
             type: DataTypes.STRING,
             description: DataTypes.STRING,
-            isNotChoiseble: DataTypes.INTEGER
+            isNotCloseable: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -52,7 +52,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.name) model.name = data.name;
         if (data.type) model.type = data.type;
         if (data.description) model.description = data.description;
-        if (data.isNotChoiseble) model.isNotChoiseble = +data.isNotChoiseble;
+        if (data.isNotCloseable) model.isNotCloseable = +data.isNotCloseable;
 
         return AgencyJobActionSetting.create(model);
     };
@@ -62,7 +62,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.name) model.name = data.name;
         if (data.type) model.type = data.type;
         if (data.description) model.description = data.description;
-        if (data.isNotChoiseble) model.isNotChoiseble = +data.isNotChoiseble;
+        if (data.isNotCloseable) model.isNotCloseable = +data.isNotCloseable;
 
         return model.save();
     };
