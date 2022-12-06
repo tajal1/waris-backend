@@ -1,8 +1,6 @@
 // Important for loading environment variables
 // when running migrations and seeders
 
-console.log(process.env.NODE_ENV);
-
 // TODO: this restricts us from changing folder structure! Should solve this.
 require('dotenv-flow').config({ path: `${process.cwd()}/../../../../` });
 
@@ -14,8 +12,6 @@ const DB_CONFIG = Object.freeze({
     DB_PORT: process.env.DB_PORT ?? '3306',
     DB_CONNECTION: process.env.DB_CONNECTION ?? 'mysql'
 });
-
-console.log(DB_CONFIG);
 
 module.exports = {
     development: {
