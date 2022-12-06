@@ -17,7 +17,14 @@ module.exports = {
                 }
             },
             name: { type: Sequelize.STRING, allowNull: false },
-            destJobProgressStageStateId: { type: Sequelize.INTEGER, allowNull: true },
+            destJobProgressStageStateId: {
+                type: Sequelize.INTEGER,
+                allowNull: true,
+                references: {
+                    model: 'AgencyJobProgressStageStates',
+                    key: 'id'
+                }
+            },
             comment: { type: Sequelize.STRING, allowNull: true },
             choices: { type: Sequelize.STRING, allowNull: true },
             agencyMessageTemplateId: { type: Sequelize.INTEGER, allowNull: true },

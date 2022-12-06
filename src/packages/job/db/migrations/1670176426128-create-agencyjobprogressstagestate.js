@@ -8,7 +8,7 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            jobProgressStageId: {
+            agencyJobProgressStageId: {
                 type: Sequelize.INTEGER,
                 allowNull: true,
                 references: {

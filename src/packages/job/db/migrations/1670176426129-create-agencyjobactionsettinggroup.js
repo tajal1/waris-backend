@@ -10,11 +10,7 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'Agencies',
-                    key: 'id'
-                }
+                allowNull: true
             },
             name: {
                 type: Sequelize.STRING,

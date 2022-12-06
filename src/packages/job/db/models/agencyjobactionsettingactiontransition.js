@@ -6,7 +6,7 @@ module.exports = (sequelize, DataTypes) => {
             AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobActionSetting, {
                 as: 'agencyJobActionSetting'
             });
-            AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobActionSettingGroup, {
+            AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobProgressStageState, {
                 as: 'agencyJobProgressStageState'
             });
         }

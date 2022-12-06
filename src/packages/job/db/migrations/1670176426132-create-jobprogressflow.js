@@ -26,11 +26,11 @@ module.exports = {
             },
             previousJobProgressFlowId: {
                 type: Sequelize.INTEGER,
-                allowNull: false
-                // references: {
-                //     model: 'JobProgressFlows',
-                //     key: 'id'
-                // }
+                allowNull: false,
+                references: {
+                    model: 'JobProgressFlows',
+                    key: 'id'
+                }
             },
             action: {
                 type: Sequelize.STRING,

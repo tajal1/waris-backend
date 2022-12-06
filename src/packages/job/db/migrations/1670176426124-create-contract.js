@@ -10,7 +10,11 @@ module.exports = {
             },
             jobProgressId: {
                 type: Sequelize.INTEGER,
-                allowNull: false
+                allowNull: false,
+                references: {
+                    model: 'JobProgresses',
+                    key: 'id'
+                }
             },
             contractType: {
                 type: Sequelize.STRING,

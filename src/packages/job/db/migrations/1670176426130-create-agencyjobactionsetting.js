@@ -16,7 +16,7 @@ module.exports = {
                     key: 'id'
                 }
             },
-            jobActionSettingGroupId: {
+            agencyJobActionSettingGroupId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {

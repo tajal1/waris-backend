@@ -14,19 +14,11 @@ module.exports = {
             },
             partnerAccountAgencyId: {
                 type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'PartnerAccountAgencies',
-                    key: 'id'
-                }
+                allowNull: false
             },
             latestJobProgressFlowId: {
                 type: Sequelize.INTEGER,
-                // references: {
-                //     model: 'JobProgressFlows',
-                //     key: 'id'
-                // },
-                allowNull: false
+                allowNull: true
             },
             count: {
                 type: Sequelize.INTEGER,
