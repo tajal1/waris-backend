@@ -13,7 +13,7 @@ export const postAgencyJobActionSettingValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                jobActionSettingGroupId: Yup.number()
+                agencyJobActionSettingGroupId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
