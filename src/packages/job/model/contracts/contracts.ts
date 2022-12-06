@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const jobQueryParser = require('../../queryParser/queryParser');
 export class Contracts {
     public createContract(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class Contracts {
         return db.Contract.updateContract(model, req.body);
     }
     public async getContracts(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         return db.Contract.getContracts(query);
     }
 
     public async getContract(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         return db.Contract.getContractById(req?.params?.id, 'include' in query ? query.include : null);
     }
 

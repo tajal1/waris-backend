@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const jobQueryParser = require('../../queryParser/queryParser');
 export class JobProgressEvalutions {
     public createJobProgressEvalution(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class JobProgressEvalutions {
         return db.JobProgressEvalution.updateJobProgressEvalution(model, req.body);
     }
     public async getJobProgressEvalutions(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         return db.JobProgressEvalution.getJobProgressEvalutions(query);
     }
 
     public async getJobProgressEvalution(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         return db.JobProgressEvalution.getJobProgressEvalution(query);
     }

@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const jobQueryParser = require('../../queryParser/queryParser');
 export class AgencyJobActionSettings {
     public createAgencyJobActionSetting(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class AgencyJobActionSettings {
         return db.AgencyJobActionSetting.updateAgencyJobActionSetting(model, req.body);
     }
     public async getAgencyJobActionSettings(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         return db.AgencyJobActionSetting.getAgencyJobActionSettings(query);
     }
 
     public async getAgencyJobActionSetting(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         return db.AgencyJobActionSetting.getAgencyJobActionSettingById(
             req?.params?.id,
             'include' in query ? query.include : null

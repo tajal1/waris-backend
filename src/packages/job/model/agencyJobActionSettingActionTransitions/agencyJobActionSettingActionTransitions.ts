@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const jobQueryParser = require('../../queryParser/queryParser');
 export class AgencyJobActionSettingActionTransitions {
     public createAgencyJobActionSettingActionTransition(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class AgencyJobActionSettingActionTransitions {
         return db.AgencyJobActionSettingActionTransition.updateAgencyJobActionSettingActionTransition(model, req.body);
     }
     public async getAgencyJobActionSettingActionTransitions(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         return db.AgencyJobActionSettingActionTransition.getAgencyJobActionSettingActionTransitions(query);
     }
 
     public async getAgencyJobActionSettingActionTransition(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await jobQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         return db.AgencyJobActionSettingActionTransition.getAgencyJobActionSettingActionTransition(query);
     }
