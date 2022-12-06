@@ -1,6 +1,6 @@
 // Important for loading environment variables
 // when running migrations and seeders
-require('dotenv-flow').config({ silent: true });
+require('dotenv-flow').config({ path: `${process.cwd()}/../../../../` });
 
 const DB_CONFIG = Object.freeze({
     DB_USERNAME: process.env.DB_USERNAME,
