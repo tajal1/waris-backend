@@ -4912,7 +4912,10 @@
         },
         "JobSalesAgent": {
             "type": "object",
-            "properties": { "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" } }
+            "properties": {
+                "jobId": { "type": "number", "description": "Reuired:undefined" },
+                "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" }
+            }
         },
         "AgencyJobProgressStage": {
             "type": "object",
@@ -4928,7 +4931,7 @@
             "type": "object",
             "properties": {
                 "srcJobProgressStageStateId": { "type": "number", "description": "Reuired:undefined" },
-                "jobActionSettingGroupId": { "type": "number", "description": "Reuired:undefined" },
+                "agencyJobActionSettingGroupId": { "type": "number", "description": "Reuired:undefined" },
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "type": { "type": "enum", "description": "Reuired:undefined" },
                 "description": { "type": "string", "description": "Reuired:undefined" },
@@ -4938,7 +4941,7 @@
         "AgencyJobProgressStageState": {
             "type": "object",
             "properties": {
-                "jobProgressStageId": { "type": "number", "description": "Reuired:undefined" },
+                "agencyId": { "type": "string", "description": "Reuired:undefined" },
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "tag": { "type": "string", "description": "Reuired:undefined" },
                 "isDefault": { "type": "boolean", "description": "Reuired:undefined" },
@@ -4948,9 +4951,12 @@
         "JobProgress": {
             "type": "object",
             "properties": {
+                "jobId": { "type": "string", "description": "Reuired:undefined" },
+                "quotationId": { "type": "string", "description": "Reuired:undefined" },
+                "agencyId": { "type": "string", "description": "Reuired:undefined" },
+                "agencyClientId": { "type": "string", "description": "Reuired:undefined" },
                 "partnerAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
-                "latestJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" },
-                "count": { "type": "number", "description": "Reuired:undefined" }
+                "latestJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" }
             }
         },
         "JobProgressEvalution": {
@@ -4965,7 +4971,8 @@
         "JobProgressFlow": {
             "type": "object",
             "properties": {
-                "jobActionSettingId": { "type": "number", "description": "Reuired:undefined" },
+                "jobProgressId": { "type": "number", "description": "Reuired" },
+                "agencyJobActionSettingId": { "type": "number", "description": "Reuired:undefined" },
                 "previousJobProgressFlowId": { "type": "number", "description": "Reuired:undefined" },
                 "action": { "type": "string", "description": "Reuired:undefined" },
                 "choices": { "type": "string", "description": "Reuired:undefined" },
@@ -4977,16 +4984,20 @@
         "AgencyJobActionSettingActionTransition": {
             "type": "object",
             "properties": {
+                "agencyJobActionSettingId": { "type": "number", "description": "Reuired" },
                 "name": { "type": "string", "description": "Reuired:undefined" },
-                "destJobProgressStageStateId": { "type": "number", "description": "Reuired:undefined" },
-                "comment": { "type": "string", "description": "Reuired:undefined" },
+                "destJobProgressStageStateId": { "type": "number", "description": "Reuired" },
                 "choices": { "type": "string", "description": "Reuired:undefined" },
+                "comment": { "type": "string", "description": "Reuired:undefined" },
                 "agencyMessageTemplateId": { "type": "number", "description": "Reuired:undefined" }
             }
         },
         "JobActionSettingPermissionAgencyRole": {
             "type": "object",
-            "properties": { "agencyRoleId": { "type": "number", "description": "Reuired:undefined" } }
+            "properties": {
+                "agencyRoleId": { "type": "number", "description": "Reuired:undefined" },
+                "jobActionSettingId": { "type": "number", "description": "Reuired:undefined" }
+            }
         },
         "AgencyJobActionSettingGroup": {
             "type": "object",
