@@ -4,7 +4,7 @@
 module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.addColumn('Quotations', 'agentAccountAgencyId', {type: Sequelize.INTEGER, allowNull: false});
-    await queryInterface.addColumn('Quotations', 'partnerAccountAgencyIds', {type: Sequelize.JSON, allowNull: false});
+    await queryInterface.addColumn('Quotations', 'partnerAccountAgencyIds', {type: Sequelize.STRING, allowNull: false});
     await queryInterface.addColumn('Quotations', 'clientName', {type: Sequelize.STRING, allowNull: false});
     await queryInterface.addColumn('Quotations', 'unitTerm', {type: Sequelize.STRING, allowNull: false});
     await queryInterface.addColumn('Quotations', 'costingRemarks', {type: Sequelize.STRING, allowNull: false});

@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
         {
             partnerAccountAgencyId: DataTypes.INTEGER,
             agentAccountAgencyId: DataTypes.INTEGER,
-            partnerAccountAgencyIds: DataTypes.JSON,
+            partnerAccountAgencyIds: DataTypes.STRING,
             clientName: DataTypes.STRING,
             unitTerm: DataTypes.STRING,
             costingRemarks: DataTypes.STRING,

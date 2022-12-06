@@ -20,7 +20,7 @@ module.exports = (sequelize, DataTypes) => {
             partnerAccountAgencyId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
-            withholdingTaxRates: DataTypes.JSON,
+            withholdingTaxRates: DataTypes.STRING,
             isDraft: DataTypes.BOOLEAN,
             opsReportFileURL: DataTypes.STRING,
             filingDate: DataTypes.DATE,
