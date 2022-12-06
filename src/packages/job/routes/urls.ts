@@ -14,13 +14,13 @@ export const jobSalesAgents = {
     GET_JOBSALESAGENT: '/api/jobs/:jobId/sales_agents/:id',
     DELETE_JOBSALESAGENT: '/api/jobs/:jobId/sales_agents/:id'
 };
-export const jobRequiredProfessionalSkills = {
-    POST_JOBREQUIREDPROFESSIONALSKILL: '/api/jobs/:jobId/required_professional_skills',
-    PUT_JOBREQUIREDPROFESSIONALSKILL: '/api/jobs/:jobId/required_professional_skills/:id',
-    PATCH_JOBREQUIREDPROFESSIONALSKILL: '/api/jobs/:jobId/required_professional_skills/:id',
-    GET_JOBREQUIREDPROFESSIONALSKILLS: '/api/jobs/:jobId/required_professional_skills',
-    GET_JOBREQUIREDPROFESSIONALSKILL: '/api/jobs/:jobId/required_professional_skills/:id',
-    DELETE_JOBREQUIREDPROFESSIONALSKILL: '/api/jobs/:jobId/required_professional_skills/:id'
+export const contracts = {
+    POST_CONTRACT: '/api/contracts',
+    PUT_CONTRACT: '/api/contracts/:id',
+    PATCH_CONTRACT: '/api/contracts/:id',
+    GET_CONTRACTS: '/api/contracts',
+    GET_CONTRACT: '/api/contracts/:id',
+    DELETE_CONTRACT: '/api/contracts/:id'
 };
 export const agencyJobProgressStages = {
     POST_AGENCYJOBPROGRESSSTAGE: '/api/agency_job_progress_stages',
@@ -54,6 +54,14 @@ export const jobProgresses = {
     GET_JOBPROGRESS: '/api/jobs/:jobId/progresses/:id',
     DELETE_JOBPROGRESS: '/api/jobs/:jobId/progresses/:id'
 };
+export const jobProgressEvalutions = {
+    POST_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions',
+    PUT_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id',
+    PATCH_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id',
+    GET_JOBPROGRESSEVALUTIONS: '/api/JobProgress/:JobProgressId/evalutions/progresses',
+    GET_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id',
+    DELETE_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id'
+};
 export const jobProgressFlows = {
     POST_JOBPROGRESSFLOW: '/api/job_progresses/:jobProgressId/flows',
     PUT_JOBPROGRESSFLOW: '/api/job_progresses/:jobProgressId/flows/:id',
@@ -75,30 +83,6 @@ export const agencyJobActionSettingActionTransitions = {
         '/api/agency_job_action_settings/:agencyJobActionSettingId/action_transitions/:id',
     DELETE_AGENCYJOBACTIONSETTINGACTIONTRANSITION:
         '/api/agency_job_action_settings/:agencyJobActionSettingId/action_transitions/:id'
-};
-export const jobContractTypes = {
-    POST_JOBCONTRACTTYPE: '/api/jobs/:jobId/contract_types',
-    PUT_JOBCONTRACTTYPE: '/api/jobs/:jobId/contract_types/:id',
-    PATCH_JOBCONTRACTTYPE: '/api/jobs/:jobId/contract_types/:id',
-    GET_JOBCONTRACTTYPES: '/api/jobs/:jobId/contract_types',
-    GET_JOBCONTRACTTYPE: '/api/jobs/:jobId/contract_types/:id',
-    DELETE_JOBCONTRACTTYPE: '/api/jobs/:jobId/contract_types/:id'
-};
-export const jobWorkStyles = {
-    POST_JOBWORKSTYLE: '/api/jobs/:jobId/work_styles',
-    PUT_JOBWORKSTYLE: '/api/jobs/:jobId/work_styles/:id',
-    PATCH_JOBWORKSTYLE: '/api/jobs/:jobId/work_styles/:id',
-    GET_JOBWORKSTYLES: '/api/jobs/:jobId/work_styles',
-    GET_JOBWORKSTYLE: '/api/jobs/:jobId/work_styles/:id',
-    DELETE_JOBWORKSTYLE: '/api/jobs/:jobId/work_styles/:id'
-};
-export const jobProfessionTypes = {
-    POST_JOBPROFESSIONTYPE: '/api/jobs/:jobId/profession_types',
-    PUT_JOBPROFESSIONTYPE: '/api/jobs/:jobId/profession_types/:id',
-    PATCH_JOBPROFESSIONTYPE: '/api/jobs/:jobId/profession_types/:id',
-    GET_JOBPROFESSIONTYPES: '/api/jobs/:jobId/profession_types',
-    GET_JOBPROFESSIONTYPE: '/api/jobs/:jobId/profession_types/:id',
-    DELETE_JOBPROFESSIONTYPE: '/api/jobs/:jobId/profession_types/:id'
 };
 export const jobActionSettingPermissionAgencyRoles = {
     POST_JOBACTIONSETTINGPERMISSIONAGENCYROLE: '/api/job_action_settings/:jobActionSettingId/permission_agency_roles',

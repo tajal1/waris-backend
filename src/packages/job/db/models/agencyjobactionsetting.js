@@ -3,21 +3,22 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class AgencyJobActionSetting extends Model {
         static associate(models) {
-            AgencyJobActionSetting.hasOne(models.JobProgressFlow, { as: 'jobProgressFlow', sourceKey: 'id' });
+            AgencyJobActionSetting.belongsTo(models.AgencyJobProgressStageState, { as: 'agencyJobProgressStageState' });
+            AgencyJobActionSetting.belongsTo(models.AgencyJobActionSettingGroup, { as: 'agencyJobActionSettingGroup' });
+            AgencyJobActionSetting.hasOne(models.JobProgressFlow, {
+                as: 'jobProgressFlow',
+                sourceKey: 'id',
+                foreignKey: 'agencyJobActionSettingId'
+            });
             AgencyJobActionSetting.hasMany(models.AgencyJobActionSettingActionTransition, {
                 as: 'agencyJobActionSettingActionTransitions',
-                sourceKey: 'id'
-            });
-            AgencyJobActionSetting.belongsTo(models.AgencyJobProgressStageState, {
-                as: 'agencyJobProgressStageState'
+                sourceKey: 'id',
+                foreignKey: 'agencyJobActionSettingId'
             });
             AgencyJobActionSetting.hasMany(models.JobActionSettingPermissionAgencyRole, {
                 as: 'jobActionSettingPermissionAgencyRoles',
-                sourceKey: 'id'
-            });
-            AgencyJobActionSetting.hasOne(models.AgencyJobActionSettingGroup, {
-                as: 'agencyJobActionSettingGroup',
-                sourceKey: 'id'
+                sourceKey: 'id',
+                foreignKey: 'jobActionSettingId'
             });
         }
     }
@@ -25,7 +26,10 @@ module.exports = (sequelize, DataTypes) => {
         {
             srcJobProgressStageStateId: DataTypes.INTEGER,
             jobActionSettingGroupId: DataTypes.INTEGER,
-            actionType: DataTypes.STRING
+            name: DataTypes.STRING,
+            type: DataTypes.STRING,
+            description: DataTypes.STRING,
+            isNotCloseable: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -45,14 +49,20 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.srcJobProgressStageStateId) model.srcJobProgressStageStateId = +data.srcJobProgressStageStateId;
         if (data.jobActionSettingGroupId) model.jobActionSettingGroupId = +data.jobActionSettingGroupId;
-        if (data.actionType) model.actionType = data.actionType;
+        if (data.name) model.name = data.name;
+        if (data.type) model.type = data.type;
+        if (data.description) model.description = data.description;
+        if (data.isNotCloseable) model.isNotCloseable = +data.isNotCloseable;
 
         return AgencyJobActionSetting.create(model);
     };
     AgencyJobActionSetting.updateAgencyJobActionSetting = (model, data) => {
         if (data.srcJobProgressStageStateId) model.srcJobProgressStageStateId = +data.srcJobProgressStageStateId;
         if (data.jobActionSettingGroupId) model.jobActionSettingGroupId = +data.jobActionSettingGroupId;
-        if (data.actionType) model.actionType = data.actionType;
+        if (data.name) model.name = data.name;
+        if (data.type) model.type = data.type;
+        if (data.description) model.description = data.description;
+        if (data.isNotCloseable) model.isNotCloseable = +data.isNotCloseable;
 
         return model.save();
     };

@@ -1,7 +1,7 @@
 import { partnerDetail } from '../../db/documents/models/PartnerDetail';
 
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 const mongooseTransform = require('lib-transform-to-mongoose-query');
 
 export class PartnerAccountAgencies {
@@ -20,7 +20,7 @@ export class PartnerAccountAgencies {
         return db.PartnerAccountAgency.updatePartnerAccountAgency(model, req.body);
     }
     public async getPartnerAccountAgencies(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
 
         // TODO: set in static config
         const noSqlModels = {
@@ -69,7 +69,7 @@ export class PartnerAccountAgencies {
     }
 
     public async getPartnerAccountAgency(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
 
         // TODO: set in static config

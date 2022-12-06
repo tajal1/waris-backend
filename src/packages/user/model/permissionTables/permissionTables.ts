@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class PermissionTables {
     public createPermissionTable(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class PermissionTables {
         return db.PermissionTable.updatePermissionTable(model, req.body);
     }
     public async getPermissionTables(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.PermissionTable.getPermissionTables(query);
     }
 
     public async getPermissionTable(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.PermissionTable.getPermissionTableById(req?.params?.id, 'include' in query ? query.include : null);
     }
 

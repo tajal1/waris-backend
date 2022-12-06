@@ -1,9 +1,9 @@
-const {agencyCompanySetting} = require('../../db/documents/models/AgencyCompanySetting');
-const mongooseQueryParser = require('lib-mongoose-query');
+const { agencyCompanySetting } = require('../../db/documents/models/AgencyCompanySetting');
+const mongooseuserQueryParser = require('lib-mongoose-query');
 
 export class AgencyCompanySettings {
     public async createAgencyCompanySetting(req: any) {
-        const data = {...req.body, ...req.params};
+        const data = { ...req.body, ...req.params };
         return agencyCompanySetting.createAgencyCompanySetting(data);
     }
 
@@ -20,14 +20,14 @@ export class AgencyCompanySettings {
     }
 
     public async getAgencyCompanySettings(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
-        mongooseQuery = {$and: [mongooseQuery, req?.params]};
+        let mongooseQuery = await mongooseuserQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
         return agencyCompanySetting.getAgencyCompanySettings(mongooseQuery);
     }
 
     public async getAgencyCompanySetting(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
-        mongooseQuery = {$and: [mongooseQuery, req?.params]};
+        let mongooseQuery = await mongooseuserQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
         return agencyCompanySetting.getAgencyCompanySetting(mongooseQuery);
     }
 

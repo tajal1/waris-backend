@@ -4,7 +4,7 @@ import { CodedError, CustomError } from '../../validation/error/customError.serv
 import { Op } from 'sequelize';
 const mongooseTransform = require('lib-transform-to-mongoose-query');
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 
 export class PartnerAccountAgencyDetailedProfiles {
     public async createPartnerAccountAgencyDetailedProfile(req: any) {
@@ -175,7 +175,7 @@ export class PartnerAccountAgencyDetailedProfiles {
     }
 
     public async getPartnerAccountAgencyDetailedProfiles(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
 
         // TODO: set in static config
         const noSqlModels = {
@@ -210,7 +210,7 @@ export class PartnerAccountAgencyDetailedProfiles {
     }
 
     public async getPartnerAccountAgencyDetailedProfile(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
 
         // TODO: set in static config
         const noSqlModels = {

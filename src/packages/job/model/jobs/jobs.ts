@@ -1,6 +1,6 @@
 import { job } from '../../db/documents/models/Job';
 
-const mongooseQueryParser = require('lib-mongoose-query');
+const mongoosejobQueryParser = require('lib-mongoose-query');
 
 export class Jobs {
     public async createJob(req: any) {
@@ -22,13 +22,13 @@ export class Jobs {
     }
 
     public async getJobs(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
+        let mongooseQuery = await mongoosejobQueryParser.parse(req);
         mongooseQuery = { $and: [mongooseQuery, req?.params] };
         return await job.getJobs(mongooseQuery);
     }
 
     public async getJob(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
+        let mongooseQuery = await mongoosejobQueryParser.parse(req);
         mongooseQuery = { $and: [mongooseQuery, req?.params] };
         return await job.getJob(mongooseQuery);
     }

@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class AgencyProfessionalSkillAgencySkillLevels {
     public createAgencyProfessionalSkillAgencySkillLevel(req: any) {
         const data = { ...req.body, ...req.params };
@@ -22,12 +22,12 @@ export class AgencyProfessionalSkillAgencySkillLevels {
         );
     }
     public async getAgencyProfessionalSkillAgencySkillLevels(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.AgencyProfessionalSkillAgencySkillLevel.getAgencyProfessionalSkillAgencySkillLevels(query);
     }
 
     public async getAgencyProfessionalSkillAgencySkillLevel(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         return db.AgencyProfessionalSkillAgencySkillLevel.getAgencyProfessionalSkillAgencySkillLevel(query);
     }

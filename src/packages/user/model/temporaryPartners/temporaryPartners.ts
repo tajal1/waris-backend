@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class TemporaryPartners {
     public createTemporaryPartner(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class TemporaryPartners {
         return db.TemporaryPartner.updateTemporaryPartner(model, req.body);
     }
     public async getTemporaryPartners(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.TemporaryPartner.getTemporaryPartners(query);
     }
 
     public async getTemporaryPartner(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.TemporaryPartner.getTemporaryPartnerById(req?.params?.id, 'include' in query ? query.include : null);
     }
 

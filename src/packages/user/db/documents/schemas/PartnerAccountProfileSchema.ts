@@ -4,7 +4,7 @@ export const PartnerAccountProfileSchema: Schema = new Schema(
     {
         partnerAccountId: { type: Number, required: true, unique: true },
         partnerAccountBasicProfiles: [],
-        partnerAccountAgencyDetailedProfiles: [],
+        partnerAccountAgencyDetailedProfiles: []
     },
     { strict: false, timestamps: true }
 );

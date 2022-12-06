@@ -1,9 +1,9 @@
-const {partnerAccountProfile} = require('../../db/documents/models/PartnerAccountProfile');
-const mongooseQueryParser = require('lib-mongoose-query');
+const { partnerAccountProfile } = require('../../db/documents/models/PartnerAccountProfile');
+const mongooseuserQueryParser = require('lib-mongoose-query');
 
 export class PartnerAccountProfiles {
     public createPartnerAccountProfile(req: any) {
-        const data = {...req.body, ...req.params};
+        const data = { ...req.body, ...req.params };
         return partnerAccountProfile.createPartnerAccountProfile(data);
     }
 
@@ -20,9 +20,9 @@ export class PartnerAccountProfiles {
     }
 
     public async getPartnerAccountProfiles(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
+        let mongooseQuery = await mongooseuserQueryParser.parse(req);
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        let include = req.query.include ? JSON.parse(req.query.include) : [{model: '', where: {}}];
+        let include = req.query.include ? JSON.parse(req.query.include) : [{ model: '', where: {} }];
         mongooseQuery = include[0].where;
         let partnerAccountId = req.params.partnerAccountId;
         console.log('mongooseQuery----2-', mongooseQuery);
@@ -30,7 +30,7 @@ export class PartnerAccountProfiles {
     }
 
     public async getPartnerAccountProfile(req: any) {
-        // let mongooseQuery = await mongooseQueryParser.parse(req);
+        // let mongooseQuery = await mongooseuserQueryParser.parse(req);
         // mongooseQuery = { $and: [mongooseQuery, req?.params] };
         let partnerAccountId = req.params?.partnerAccountId;
         let _id = req.params?._id;

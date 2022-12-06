@@ -2,9 +2,7 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class JobSalesAgent extends Model {
-        static associate(models) {
-            JobSalesAgent.belongsTo(models.Job, { as: 'job' });
-        }
+        static associate(models) {}
     }
     JobSalesAgent.init(
         {
