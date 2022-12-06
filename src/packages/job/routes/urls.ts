@@ -14,13 +14,13 @@ export const jobSalesAgents = {
     GET_JOBSALESAGENT: '/api/jobs/:jobId/sales_agents/:id',
     DELETE_JOBSALESAGENT: '/api/jobs/:jobId/sales_agents/:id'
 };
-export const contacts = {
-    POST_CONTACT: '/api/contacts',
-    PUT_CONTACT: '/api/contacts/:id',
-    PATCH_CONTACT: '/api/contacts/:id',
-    GET_CONTACTS: '/api/contacts',
-    GET_CONTACT: '/api/contacts/:id',
-    DELETE_CONTACT: '/api/contacts/:id'
+export const contracts = {
+    POST_CONTRACT: '/api/contracts',
+    PUT_CONTRACT: '/api/contracts/:id',
+    PATCH_CONTRACT: '/api/contracts/:id',
+    GET_CONTRACTS: '/api/contracts',
+    GET_CONTRACT: '/api/contracts/:id',
+    DELETE_CONTRACT: '/api/contracts/:id'
 };
 export const agencyJobProgressStages = {
     POST_AGENCYJOBPROGRESSSTAGE: '/api/agency_job_progress_stages',

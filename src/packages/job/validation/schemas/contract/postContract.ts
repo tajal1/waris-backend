@@ -2,7 +2,7 @@ import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
 import dayjs from 'dayjs';
 import * as Yup from 'yup';
 
-export const postContactValidator = {
+export const postContractValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
@@ -13,21 +13,21 @@ export const postContactValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                contactType: Yup.string()
+                contractType: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                contactOpsType: Yup.string()
+                contractOpsType: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                contactDate: Yup.date()
+                contractDate: Yup.date()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })

@@ -1,17 +1,17 @@
 'use strict';
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-    class Contact extends Model {
+    class Contract extends Model {
         static associate(models) {
-            Contact.belongsTo(models.JobProgress, { as: 'jobProgress' });
+            Contract.belongsTo(models.JobProgress, { as: 'jobProgress' });
         }
     }
-    Contact.init(
+    Contract.init(
         {
             jobProgressId: DataTypes.INTEGER,
-            contactType: DataTypes.STRING,
-            contactOpsType: DataTypes.STRING,
-            contactDate: DataTypes.DATE,
+            contractType: DataTypes.STRING,
+            contractOpsType: DataTypes.STRING,
+            contractDate: DataTypes.DATE,
             opsPeriodStart: DataTypes.INTEGER,
             opsPeriodEnd: DataTypes.DATE,
             isFortyDayPriorAlert: DataTypes.INTEGER,
@@ -34,24 +34,24 @@ module.exports = (sequelize, DataTypes) => {
         },
         {
             sequelize,
-            modelName: 'Contact'
+            modelName: 'Contract'
         }
     );
-    Contact.getContactById = (id, include = null) => {
-        return Contact.findByPk(id, { include });
+    Contract.getContractById = (id, include = null) => {
+        return Contract.findByPk(id, { include });
     };
-    Contact.getContact = (query) => {
-        return Contact.findOne(query);
+    Contract.getContract = (query) => {
+        return Contract.findOne(query);
     };
-    Contact.getContacts = (query) => {
-        return Contact.findAndCountAll(query);
+    Contract.getContracts = (query) => {
+        return Contract.findAndCountAll(query);
     };
-    Contact.createContact = (data) => {
+    Contract.createContract = (data) => {
         const model = {};
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-        if (data.contactType) model.contactType = data.contactType;
-        if (data.contactOpsType) model.contactOpsType = data.contactOpsType;
-        if (data.contactDate) model.contactDate = data.contactDate;
+        if (data.contractType) model.contractType = data.contractType;
+        if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
+        if (data.contractDate) model.contractDate = data.contractDate;
         if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
         if (data.opsPeriodEnd) model.opsPeriodEnd = data.opsPeriodEnd;
         if (data.isFortyDayPriorAlert) model.isFortyDayPriorAlert = +data.isFortyDayPriorAlert;
@@ -72,13 +72,13 @@ module.exports = (sequelize, DataTypes) => {
         if (data.canNotRetirUnitDate) model.canNotRetirUnitDate = data.canNotRetirUnitDate;
         if (data.retirementDate) model.retirementDate = data.retirementDate;
 
-        return Contact.create(model);
+        return Contract.create(model);
     };
-    Contact.updateContact = (model, data) => {
+    Contract.updateContract = (model, data) => {
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-        if (data.contactType) model.contactType = data.contactType;
-        if (data.contactOpsType) model.contactOpsType = data.contactOpsType;
-        if (data.contactDate) model.contactDate = data.contactDate;
+        if (data.contractType) model.contractType = data.contractType;
+        if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
+        if (data.contractDate) model.contractDate = data.contractDate;
         if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
         if (data.opsPeriodEnd) model.opsPeriodEnd = data.opsPeriodEnd;
         if (data.isFortyDayPriorAlert) model.isFortyDayPriorAlert = +data.isFortyDayPriorAlert;
@@ -101,8 +101,8 @@ module.exports = (sequelize, DataTypes) => {
 
         return model.save();
     };
-    Contact.deleteContact = (where) => {
-        return Contact.destroy({ where });
+    Contract.deleteContract = (where) => {
+        return Contract.destroy({ where });
     };
-    return Contact;
+    return Contract;
 };

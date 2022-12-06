@@ -1,7 +1,7 @@
 'use strict';
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.createTable('Contacts', {
+        await queryInterface.createTable('Contracts', {
             id: {
                 allowNull: false,
                 autoIncrement: true,
@@ -12,15 +12,15 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: false
             },
-            contactType: {
+            contractType: {
                 type: Sequelize.STRING,
                 allowNull: false
             },
-            contactOpsType: {
+            contractOpsType: {
                 type: Sequelize.STRING,
                 allowNull: false
             },
-            contactDate: {
+            contractDate: {
                 type: Sequelize.DATE,
                 allowNull: false
             },
@@ -114,6 +114,6 @@ module.exports = {
         });
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.dropTable('Contacts');
+        await queryInterface.dropTable('Contracts');
     }
 };

@@ -1,6 +1,6 @@
 import { jobs } from '../../routes/urls';
 import { jobSalesAgents } from '../../routes/urls';
-import { contacts } from '../../routes/urls';
+import { contracts } from '../../routes/urls';
 import { agencyJobProgressStages } from '../../routes/urls';
 import { agencyJobActionSettings } from '../../routes/urls';
 import { agencyJobProgressStageStates } from '../../routes/urls';
@@ -18,9 +18,9 @@ import { patchJobValidator } from '../schemas/job/patchJob';
 import { postJobSalesAgentValidator } from '../schemas/jobSalesAgent/postJobSalesAgent';
 import { putJobSalesAgentValidator } from '../schemas/jobSalesAgent/putJobSalesAgent';
 import { patchJobSalesAgentValidator } from '../schemas/jobSalesAgent/patchJobSalesAgent';
-import { postContactValidator } from '../schemas/contact/postContact';
-import { putContactValidator } from '../schemas/contact/putContact';
-import { patchContactValidator } from '../schemas/contact/patchContact';
+import { postContractValidator } from '../schemas/contract/postContract';
+import { putContractValidator } from '../schemas/contract/putContract';
+import { patchContractValidator } from '../schemas/contract/patchContract';
 import { postAgencyJobProgressStageValidator } from '../schemas/agencyJobProgressStage/postAgencyJobProgressStage';
 import { putAgencyJobProgressStageValidator } from '../schemas/agencyJobProgressStage/putAgencyJobProgressStage';
 import { patchAgencyJobProgressStageValidator } from '../schemas/agencyJobProgressStage/patchAgencyJobProgressStage';
@@ -57,9 +57,9 @@ export const schemaConfig = {
     [`POST_${jobSalesAgents.POST_JOBSALESAGENT}`]: postJobSalesAgentValidator,
     [`PUT_${jobSalesAgents.PUT_JOBSALESAGENT}`]: putJobSalesAgentValidator,
     [`PATCH_${jobSalesAgents.PATCH_JOBSALESAGENT}`]: patchJobSalesAgentValidator,
-    [`POST_${contacts.POST_CONTACT}`]: postContactValidator,
-    [`PUT_${contacts.PUT_CONTACT}`]: putContactValidator,
-    [`PATCH_${contacts.PATCH_CONTACT}`]: patchContactValidator,
+    [`POST_${contracts.POST_CONTRACT}`]: postContractValidator,
+    [`PUT_${contracts.PUT_CONTRACT}`]: putContractValidator,
+    [`PATCH_${contracts.PATCH_CONTRACT}`]: patchContractValidator,
     [`POST_${agencyJobProgressStages.POST_AGENCYJOBPROGRESSSTAGE}`]: postAgencyJobProgressStageValidator,
     [`PUT_${agencyJobProgressStages.PUT_AGENCYJOBPROGRESSSTAGE}`]: putAgencyJobProgressStageValidator,
     [`PATCH_${agencyJobProgressStages.PATCH_AGENCYJOBPROGRESSSTAGE}`]: patchAgencyJobProgressStageValidator,

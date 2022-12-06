@@ -1,137 +1,137 @@
-import { Contacts } from '../../model/contacts/contacts';
+import { Contracts } from '../../model/contracts/contracts';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createContact = (req: any, res: any) => {
-    return new Contacts()
-        .createContact(req)
-        .then((contact: any) => {
+export const createContract = (req: any, res: any) => {
+    return new Contracts()
+        .createContract(req)
+        .then((contract: any) => {
             res.status(200).send({
                 success: true,
-                message: 'Contact creation succeeded.',
-                data: contact
+                message: 'Contract creation succeeded.',
+                data: contract
             });
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Contact creation failed.',
+                message: 'Contract creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const updateContact = (req: any, res: any) => {
-    return new Contacts()
-        .updateContact(req)
-        .then((contact: any) => {
-            if (contact === null) {
+export const updateContract = (req: any, res: any) => {
+    return new Contracts()
+        .updateContract(req)
+        .then((contract: any) => {
+            if (contract === null) {
                 res.status(404).send({
                     success: false,
-                    message: 'Contact reference not found.'
+                    message: 'Contract reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'Contact update succeeded.',
-                    data: contact
+                    message: 'Contract update succeeded.',
+                    data: contract
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Contact update failed.',
+                message: 'Contract update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const patchContact = (req: any, res: any) => {
-    return new Contacts()
-        .patchContact(req)
-        .then((contact: any) => {
-            if (contact === null) {
+export const patchContract = (req: any, res: any) => {
+    return new Contracts()
+        .patchContract(req)
+        .then((contract: any) => {
+            if (contract === null) {
                 res.status(404).send({
                     success: false,
-                    message: 'Contact reference not found.'
+                    message: 'Contract reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'Contact patch succeeded.',
-                    data: contact
+                    message: 'Contract patch succeeded.',
+                    data: contract
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Contact patch failed.',
+                message: 'Contract patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const getContacts = (req: any, res: any) => {
-    return new Contacts()
-        .getContacts(req)
-        .then((contacts: any) => {
+export const getContracts = (req: any, res: any) => {
+    return new Contracts()
+        .getContracts(req)
+        .then((contracts: any) => {
             res.status(200).send({
                 success: true,
-                message: 'Contacts fetch succeeded.',
-                data: contacts
+                message: 'Contracts fetch succeeded.',
+                data: contracts
             });
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Contacts fetch failed.',
+                message: 'Contracts fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
 
-export const getContact = (req: any, res: any) => {
-    return new Contacts()
-        .getContact(req)
-        .then((contact: any) => {
-            if (contact === null) {
+export const getContract = (req: any, res: any) => {
+    return new Contracts()
+        .getContract(req)
+        .then((contract: any) => {
+            if (contract === null) {
                 res.status(404).send({
                     success: false,
-                    message: 'Contact reference not found.'
+                    message: 'Contract reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'Contact fetch succeeded.',
-                    data: contact
+                    message: 'Contract fetch succeeded.',
+                    data: contract
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Contact fetch failed.',
+                message: 'Contract fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const deleteContact = (req: any, res: any) => {
-    return new Contacts()
-        .deleteContact(req)
+export const deleteContract = (req: any, res: any) => {
+    return new Contracts()
+        .deleteContract(req)
         .then((deleted: boolean) => {
             if (deleted == false) {
                 res.status(404).send({
                     success: false,
-                    message: 'Contact reference not found.'
+                    message: 'Contract reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'Contact delete succeeded.'
+                    message: 'Contract delete succeeded.'
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Contact delete failed.',
+                message: 'Contract delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

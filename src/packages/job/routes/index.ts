@@ -3,7 +3,7 @@ const nodeServer = NodeServer.server();
 
 import jobsRouter from './api/jobs/jobs';
 import jobSalesAgentsRouter from './api/job-sales-agents/job-sales-agents';
-import contactsRouter from './api/contacts/contacts';
+import contractsRouter from './api/contracts/contracts';
 import agencyJobProgressStagesRouter from './api/agency-job-progress-stages/agency-job-progress-stages';
 import agencyJobActionSettingsRouter from './api/agency-job-action-settings/agency-job-action-settings';
 import agencyJobProgressStageStatesRouter from './api/agency-job-progress-stage-states/agency-job-progress-stage-states';
@@ -17,7 +17,7 @@ import agencyJobActionSettingGroupsRouter from './api/agency-job-action-setting-
 
 nodeServer.use(jobsRouter);
 nodeServer.use(jobSalesAgentsRouter);
-nodeServer.use(contactsRouter);
+nodeServer.use(contractsRouter);
 nodeServer.use(agencyJobProgressStagesRouter);
 nodeServer.use(agencyJobActionSettingsRouter);
 nodeServer.use(agencyJobProgressStageStatesRouter);

@@ -639,47 +639,6 @@
                 ]
             }
         },
-        "/api/contracts": {
-            "post": {
-                "tags": ["Contract"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }]
-            },
-            "get": { "tags": ["Contract"], "responses": {}, "security": [{ "bearerAuth": [] }] }
-        },
-        "/api/contracts/{id}": {
-            "put": {
-                "tags": ["Contract"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
-                ]
-            },
-            "patch": {
-                "tags": ["Contract"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
-                ]
-            },
-            "get": {
-                "tags": ["Contract"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            },
-            "delete": {
-                "tags": ["Contract"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "id" }]
-            }
-        },
         "/api/quotations": {
             "post": {
                 "tags": ["Quotation"],
@@ -3776,33 +3735,33 @@
                 ]
             }
         },
-        "/api/contacts": {
+        "/api/contracts": {
             "post": {
-                "tags": ["Contact"],
+                "tags": ["Contract"],
                 "responses": {},
-                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contact" } }]
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }]
             },
-            "get": { "tags": ["Contact"], "responses": {} }
+            "get": { "tags": ["Contract"], "responses": {} }
         },
-        "/api/contacts/{id}": {
+        "/api/contracts/{id}": {
             "put": {
-                "tags": ["Contact"],
+                "tags": ["Contract"],
                 "responses": {},
                 "parameters": [
                     { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contact" } }
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
                 ]
             },
             "patch": {
-                "tags": ["Contact"],
+                "tags": ["Contract"],
                 "responses": {},
                 "parameters": [
                     { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contact" } }
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/Contract" } }
                 ]
             },
-            "get": { "tags": ["Contact"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["Contact"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": { "tags": ["Contract"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["Contract"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
         },
         "/api/agency_job_progress_stages": {
             "post": {
@@ -4954,34 +4913,6 @@
         "JobSalesAgent": {
             "type": "object",
             "properties": { "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" } }
-        },
-        "Contact": {
-            "type": "object",
-            "properties": {
-                "jobProgressId": { "type": "number", "description": "Reuired:undefined" },
-                "contactType": { "type": "string", "description": "Reuired:undefined" },
-                "contactOpsType": { "type": "string", "description": "Reuired:undefined" },
-                "contactDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
-                "opsPeriodStart": { "type": "number", "description": "Reuired:undefined" },
-                "opsPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
-                "isFortyDayPriorAlert": { "type": "number", "description": "Reuired:undefined" },
-                "alertDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
-                "rewordUnit": { "type": "string", "description": "Reuired:undefined" },
-                "rewordUnitRemarks": { "type": "string", "description": "Reuired:undefined" },
-                "rewardPrice": { "type": "float", "description": "Reuired:undefined" },
-                "manHours": { "type": "number", "description": "Reuired:undefined" },
-                "opsDetails": { "type": "string", "description": "Reuired:undefined" },
-                "isExpensePayment": { "type": "number", "description": "Reuired:undefined" },
-                "businessMemo": { "type": "string", "description": "Reuired:undefined" },
-                "shouldCheckOpsReport": { "type": "number", "description": "Reuired:undefined" },
-                "isNoWithholdingTax": { "type": "number", "description": "Reuired:undefined" },
-                "isDirectEmployment": { "type": "number", "description": "Reuired:undefined" },
-                "isPhysicallyEmployment": { "type": "number", "description": "Reuired:undefined" },
-                "billingMemo": { "type": "string", "description": "Reuired:undefined" },
-                "isBelowSixMonthWork": { "type": "number", "description": "Reuired:undefined" },
-                "canNotRetirUnitDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" },
-                "retirementDate": { "type": "string", "format": "date-time", "description": "Reuired:undefined" }
-            }
         },
         "AgencyJobProgressStage": {
             "type": "object",
