@@ -19,9 +19,11 @@ module.exports = (sequelize, DataTypes) => {
     JobProgress.init(
         {
             jobId: DataTypes.INTEGER,
+            quotationId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER,
+            agencyClientId: DataTypes.INTEGER,
             partnerAccountAgencyId: DataTypes.INTEGER,
-            latestJobProgressFlowId: DataTypes.INTEGER,
-            count: DataTypes.INTEGER
+            latestJobProgressFlowId: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -40,17 +42,21 @@ module.exports = (sequelize, DataTypes) => {
     JobProgress.createJobProgress = (data) => {
         const model = {};
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.quotationId) model.quotationId = +data.quotationId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.latestJobProgressFlowId) model.latestJobProgressFlowId = +data.latestJobProgressFlowId;
-        if (data.count) model.count = +data.count;
 
         return JobProgress.create(model);
     };
     JobProgress.updateJobProgress = (model, data) => {
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.quotationId) model.quotationId = +data.quotationId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.latestJobProgressFlowId) model.latestJobProgressFlowId = +data.latestJobProgressFlowId;
-        if (data.count) model.count = +data.count;
 
         return model.save();
     };
