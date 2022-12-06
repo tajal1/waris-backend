@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class MeetingSchedules {
     public createMeetingSchedule(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class MeetingSchedules {
         return db.MeetingSchedule.updateMeetingSchedule(model, req.body);
     }
     public async getMeetingSchedules(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.MeetingSchedule.getMeetingSchedules(query);
     }
 
     public async getMeetingSchedule(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.MeetingSchedule.getMeetingScheduleById(req?.params?.id, 'include' in query ? query.include : null);
     }
 

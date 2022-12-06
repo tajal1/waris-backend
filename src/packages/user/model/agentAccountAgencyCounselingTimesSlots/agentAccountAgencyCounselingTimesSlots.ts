@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class AgentAccountAgencyCounselingTimesSlots {
     public createAgentAccountAgencyCounselingTimesSlot(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class AgentAccountAgencyCounselingTimesSlots {
         return db.AgentAccountAgencyCounselingTimesSlot.updateAgentAccountAgencyCounselingTimesSlot(model, req.body);
     }
     public async getAgentAccountAgencyCounselingTimesSlots(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.AgentAccountAgencyCounselingTimesSlot.getAgentAccountAgencyCounselingTimesSlots(query);
     }
 
     public async getAgentAccountAgencyCounselingTimesSlot(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         return db.AgentAccountAgencyCounselingTimesSlot.getAgentAccountAgencyCounselingTimesSlot(query);
     }
