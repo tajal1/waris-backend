@@ -5,11 +5,12 @@ module.exports = (sequelize, DataTypes) => {
         static associate(models) {
             JobProgressFlow.belongsTo(models.JobProgress, { as: 'jobProgress' });
             JobProgressFlow.belongsTo(models.AgencyJobActionSetting, { as: 'agencyJobActionSetting' });
-            JobProgressFlow.hasOne(models.JobProgress, {
-                as: 'JobProgresses',
+            JobProgressFlow.hasOne(models.JobProgressFlow, {
+                as: 'childJobProgressFlow',
                 sourceKey: 'id',
-                foreignKey: 'latestJobProgressFlowId'
+                foreignKey: 'previousJobProgressFlowId'
             });
+            JobProgressFlow.belongsTo(models.JobProgressFlow, { as: 'parentJobProgressFlow' });
         }
     }
     JobProgressFlow.init(
