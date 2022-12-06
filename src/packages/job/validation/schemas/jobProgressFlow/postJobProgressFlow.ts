@@ -13,7 +13,7 @@ export const postJobProgressFlowValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                jobActionSettingId: Yup.number()
+                agencyJobActionSettingId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
