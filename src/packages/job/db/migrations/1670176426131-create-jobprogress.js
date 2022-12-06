@@ -12,6 +12,19 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: false
             },
+            quotationId: {
+                type: Sequelize.INTEGER,
+                allowNull: true
+            },
+            agencyId: {
+                type: Sequelize.INTEGER,
+                allowNull: false
+            },
+            agencyClientId: {
+                type: Sequelize.INTEGER,
+                allowNull: false
+            },
+
             partnerAccountAgencyId: {
                 type: Sequelize.INTEGER,
                 allowNull: false
@@ -20,10 +33,7 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: true
             },
-            count: {
-                type: Sequelize.INTEGER,
-                allowNull: true
-            },
+
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

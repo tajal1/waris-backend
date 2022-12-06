@@ -3,7 +3,11 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class JobProgress extends Model {
         static associate(models) {
-            JobProgress.belongsTo(models.JobProgressFlow, { as: 'jobProgressFlow' });
+            JobProgress.hasMany(models.JobProgressFlow, {
+                as: 'jobProgressFlows',
+                sourceKey: 'id',
+                foreignKey: 'jobProgressId'
+            });
             JobProgress.hasMany(models.Contract, { as: 'contracts', sourceKey: 'id', foreignKey: 'jobProgressId' });
             JobProgress.hasMany(models.JobProgressEvalution, {
                 as: 'jobProgressEvalutions',
