@@ -18,7 +18,7 @@ module.exports = {
             },
             name: { type: Sequelize.STRING, allowNull: false },
             destJobProgressStageStateId: { type: Sequelize.INTEGER, allowNull: true },
-            actions: { type: Sequelize.STRING, allowNull: true },
+            comment: { type: Sequelize.STRING, allowNull: true },
             choices: { type: Sequelize.STRING, allowNull: true },
             agencyMessageTemplateId: { type: Sequelize.INTEGER, allowNull: true },
             createdAt: {

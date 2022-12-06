@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
             agencyJobActionSettingId: DataTypes.INTEGER,
             name: DataTypes.STRING,
             destJobProgressStageStateId: DataTypes.INTEGER,
-            actions: DataTypes.STRING,
+            comment: DataTypes.STRING,
             choices: DataTypes.STRING,
             agencyMessageTemplateId: DataTypes.INTEGER
         },
@@ -39,7 +39,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
         if (data.name) model.name = data.name;
         if (data.destJobProgressStageStateId) model.destJobProgressStageStateId = +data.destJobProgressStageStateId;
-        if (data.actions) model.actions = data.actions;
+        if (data.comment) model.comment = data.comment;
         if (data.choices) model.choices = data.choices;
         if (data.agencyMessageTemplateId) model.agencyMessageTemplateId = +data.agencyMessageTemplateId;
 
@@ -49,7 +49,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
         if (data.name) model.name = data.name;
         if (data.destJobProgressStageStateId) model.destJobProgressStageStateId = +data.destJobProgressStageStateId;
-        if (data.actions) model.actions = data.actions;
+        if (data.comment) model.comment = data.comment;
         if (data.choices) model.choices = data.choices;
         if (data.agencyMessageTemplateId) model.agencyMessageTemplateId = +data.agencyMessageTemplateId;
 

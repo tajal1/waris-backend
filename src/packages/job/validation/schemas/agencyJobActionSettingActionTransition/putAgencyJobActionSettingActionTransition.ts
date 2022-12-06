@@ -30,7 +30,7 @@ export const putAgencyJobActionSettingActionTransitionValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                actions: Yup.string()
+                comment: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })

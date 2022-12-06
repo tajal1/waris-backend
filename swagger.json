@@ -4979,7 +4979,7 @@
             "properties": {
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "destJobProgressStageStateId": { "type": "number", "description": "Reuired:undefined" },
-                "actions": { "type": "string", "description": "Reuired:undefined" },
+                "comment": { "type": "string", "description": "Reuired:undefined" },
                 "choices": { "type": "string", "description": "Reuired:undefined" },
                 "agencyMessageTemplateId": { "type": "number", "description": "Reuired:undefined" }
             }
