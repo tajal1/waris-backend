@@ -4,9 +4,13 @@ module.exports = (sequelize, DataTypes) => {
     class JobProgressFlow extends Model {
         static associate(models) {
             JobProgressFlow.belongsTo(models.JobProgress, { as: 'jobProgress' });
-            JobProgressFlow.belongsTo(models.AgencyJobActionSetting, {
-                as: 'agencyJobActionSetting'
+            JobProgressFlow.belongsTo(models.AgencyJobActionSetting, { as: 'agencyJobActionSetting' });
+            JobProgressFlow.hasOne(models.JobProgressFlow, {
+                as: 'childJobProgressFlow',
+                sourceKey: 'id',
+                foreignKey: 'previousJobProgressFlowId'
             });
+            JobProgressFlow.belongsTo(models.JobProgressFlow, { as: 'parentJobProgressFlow' });
         }
     }
     JobProgressFlow.init(
@@ -15,7 +19,10 @@ module.exports = (sequelize, DataTypes) => {
             jobActionSettingId: DataTypes.INTEGER,
             previousJobProgressFlowId: DataTypes.INTEGER,
             action: DataTypes.STRING,
-            comments: DataTypes.STRING
+            choices: DataTypes.STRING,
+            comment: DataTypes.STRING,
+            authorAccountAgencyId: DataTypes.INTEGER,
+            lastUpdateAgentAccountAgencyId: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -37,7 +44,11 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
         if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
         if (data.action) model.action = data.action;
-        if (data.comments) model.comments = data.comments;
+        if (data.choices) model.choices = data.choices;
+        if (data.comment) model.comment = data.comment;
+        if (data.authorAccountAgencyId) model.authorAccountAgencyId = +data.authorAccountAgencyId;
+        if (data.lastUpdateAgentAccountAgencyId)
+            model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
         return JobProgressFlow.create(model);
     };
@@ -46,7 +57,11 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
         if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
         if (data.action) model.action = data.action;
-        if (data.comments) model.comments = data.comments;
+        if (data.choices) model.choices = data.choices;
+        if (data.comment) model.comment = data.comment;
+        if (data.authorAccountAgencyId) model.authorAccountAgencyId = +data.authorAccountAgencyId;
+        if (data.lastUpdateAgentAccountAgencyId)
+            model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
         return model.save();
     };

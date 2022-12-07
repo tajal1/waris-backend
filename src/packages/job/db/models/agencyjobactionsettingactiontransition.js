@@ -6,7 +6,7 @@ module.exports = (sequelize, DataTypes) => {
             AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobActionSetting, {
                 as: 'agencyJobActionSetting'
             });
-            AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobActionSettingGroup, {
+            AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobProgressStageState, {
                 as: 'agencyJobProgressStageState'
             });
         }
@@ -14,8 +14,10 @@ module.exports = (sequelize, DataTypes) => {
     AgencyJobActionSettingActionTransition.init(
         {
             agencyJobActionSettingId: DataTypes.INTEGER,
+            name: DataTypes.STRING,
             destJobProgressStageStateId: DataTypes.INTEGER,
-            actions: DataTypes.STRING,
+            comment: DataTypes.STRING,
+            choices: DataTypes.STRING,
             agencyMessageTemplateId: DataTypes.INTEGER
         },
         {
@@ -35,16 +37,20 @@ module.exports = (sequelize, DataTypes) => {
     AgencyJobActionSettingActionTransition.createAgencyJobActionSettingActionTransition = (data) => {
         const model = {};
         if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
+        if (data.name) model.name = data.name;
         if (data.destJobProgressStageStateId) model.destJobProgressStageStateId = +data.destJobProgressStageStateId;
-        if (data.actions) model.actions = data.actions;
+        if (data.comment) model.comment = data.comment;
+        if (data.choices) model.choices = data.choices;
         if (data.agencyMessageTemplateId) model.agencyMessageTemplateId = +data.agencyMessageTemplateId;
 
         return AgencyJobActionSettingActionTransition.create(model);
     };
     AgencyJobActionSettingActionTransition.updateAgencyJobActionSettingActionTransition = (model, data) => {
         if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
+        if (data.name) model.name = data.name;
         if (data.destJobProgressStageStateId) model.destJobProgressStageStateId = +data.destJobProgressStageStateId;
-        if (data.actions) model.actions = data.actions;
+        if (data.comment) model.comment = data.comment;
+        if (data.choices) model.choices = data.choices;
         if (data.agencyMessageTemplateId) model.agencyMessageTemplateId = +data.agencyMessageTemplateId;
 
         return model.save();

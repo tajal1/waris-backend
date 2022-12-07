@@ -5,7 +5,8 @@ module.exports = (sequelize, DataTypes) => {
         static associate(models) {
             AgencyJobProgressStage.hasMany(models.AgencyJobProgressStageState, {
                 as: 'agencyJobProgressStageStates',
-                sourceKey: 'id'
+                sourceKey: 'id',
+                foreignKey: 'agencyJobProgressStageId'
             });
         }
     }

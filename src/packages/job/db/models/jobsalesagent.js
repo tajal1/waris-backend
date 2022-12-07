@@ -2,13 +2,11 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class JobSalesAgent extends Model {
-        static associate(models) {
-            JobSalesAgent.belongsTo(models.Job, { as: 'job' });
-        }
+        static associate(models) {}
     }
     JobSalesAgent.init(
         {
-            jobId: DataTypes.INTEGER,
+            jobId: DataTypes.STRING,
             agentAccountAgencyId: DataTypes.INTEGER
         },
         {
@@ -27,13 +25,13 @@ module.exports = (sequelize, DataTypes) => {
     };
     JobSalesAgent.createJobSalesAgent = (data) => {
         const model = {};
-        if (data.jobId) model.jobId = +data.jobId;
+        if (data.jobId) model.jobId = data.jobId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
 
         return JobSalesAgent.create(model);
     };
     JobSalesAgent.updateJobSalesAgent = (model, data) => {
-        if (data.jobId) model.jobId = +data.jobId;
+        if (data.jobId) model.jobId = data.jobId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
 
         return model.save();

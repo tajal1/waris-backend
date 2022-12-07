@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class PermissionGroups {
     public createPermissionGroup(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class PermissionGroups {
         return db.PermissionGroup.updatePermissionGroup(model, req.body);
     }
     public async getPermissionGroups(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.PermissionGroup.getPermissionGroups(query);
     }
 
     public async getPermissionGroup(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.PermissionGroup.getPermissionGroupById(req?.params?.id, 'include' in query ? query.include : null);
     }
 

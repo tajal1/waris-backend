@@ -30,17 +30,14 @@ const uri =
         ? env.MONGODB_CLOUD_URL
         : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`;
 
-console.log('uri');
-console.log(uri);
-
 export const connectWithMongoDB = async () => {
     try {
         const options = {
             maxIdleTimeMS: 80000,
             serverSelectionTimeoutMS: 80000,
             socketTimeoutMS: 0,
-            ssl: true,
-            sslValidate: false,
+            // ssl: true,
+            // sslValidate: false,
             connectTimeoutMS: 100000,
             keepAlive: true
         };

@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class EducationalDegrees {
     public createEducationalDegree(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class EducationalDegrees {
         return db.EducationalDegree.updateEducationalDegree(model, req.body);
     }
     public async getEducationalDegrees(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.EducationalDegree.getEducationalDegrees(query);
     }
 
     public async getEducationalDegree(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.EducationalDegree.getEducationalDegreeById(
             req?.params?.id,
             'include' in query ? query.include : null
