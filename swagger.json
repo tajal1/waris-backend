@@ -4911,7 +4911,7 @@
         "JobSalesAgent": {
             "type": "object",
             "properties": {
-                "jobId": { "type": "number", "description": "Reuired:undefined" },
+                "jobId": { "type": "string", "description": "Reuired:undefined" },
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" }
             }
         },
@@ -4949,7 +4949,7 @@
         "JobProgress": {
             "type": "object",
             "properties": {
-                "jobId": { "type": "number", "description": "Reuired:undefined" },
+                "jobId": { "type": "string", "description": "Reuired:undefined" },
                 "quotationId": { "type": "number", "description": "Reuired:undefined" },
                 "agencyId": { "type": "number", "description": "Reuired:undefined" },
                 "agencyClientId": { "type": "number", "description": "Reuired:undefined" },
