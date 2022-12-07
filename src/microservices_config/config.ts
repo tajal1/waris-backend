@@ -2,6 +2,10 @@ import { connectWithMongoDB } from '../packages/dynamicAttributeSchema/db/config
 
 const initServices = [
     {
+        name: 'User',
+        routePath: '../packages/user/routes'
+    },
+    {
         name: 'Billing',
         routePath: '../packages/billing/routes'
     },
@@ -20,10 +24,6 @@ const initServices = [
     {
         name: 'Resume',
         routePath: '../packages/resume/routes'
-    },
-    {
-        name: 'User',
-        routePath: '../packages/user/routes'
     },
     {
         name: 'DynamicAttributeSchema',

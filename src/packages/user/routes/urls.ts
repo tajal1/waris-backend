@@ -131,20 +131,6 @@ export const partnerAccountProfileWorks = {
     GET_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
     DELETE_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id'
 };
-export const partnerAccountAgencyDetailedProfiles = {
-    POST_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles',
-    PUT_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id',
-    PATCH_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id',
-    GET_PARTNERACCOUNTAGENCYDETAILEDPROFILES:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles',
-    GET_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id',
-    DELETE_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id'
-};
 export const partnerAccountJobRecommendations = {
     POST_PARTNERACCOUNTJOBRECOMMENDATION: '/api/partner_accounts/:partnerAccountId/job_recommendations',
     PUT_PARTNERACCOUNTJOBRECOMMENDATION: '/api/partner_accounts/:partnerAccountId/job_recommendations/:id',

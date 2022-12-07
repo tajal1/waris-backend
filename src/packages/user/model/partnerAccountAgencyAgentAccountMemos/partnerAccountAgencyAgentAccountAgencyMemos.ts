@@ -23,6 +23,7 @@ export class PartnerAccountAgencyAgentAccountAgencyMemos {
     }
     public async getPartnerAccountAgencyAgentAccountAgencyMemos(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccountAgencyAgentAccountAgencyMemo.getPartnerAccountAgencyAgentAccountAgencyMemos(query);
     }
 

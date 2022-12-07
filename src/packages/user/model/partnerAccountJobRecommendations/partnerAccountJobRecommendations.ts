@@ -17,6 +17,7 @@ export class PartnerAccountJobRecommendations {
     }
     public async getPartnerAccountJobRecommendations(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccountJobRecommendation.getPartnerAccountJobRecommendations(query);
     }
 

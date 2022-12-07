@@ -20,7 +20,6 @@ import agencyClientContactsRouter from './api/agency-client-contacts/agency-clie
 import partnerAccountProfileEducationsRouter from './api/partner-account-profile-educations/partner-account-profile-educations';
 import educationalDegreesRouter from './api/educational-degrees/educational-degrees';
 import partnerAccountProfileWorksRouter from './api/partner-account-profile-works/partner-account-profile-works';
-import partnerAccountAgencyDetailedProfilesRouter from './api/partner-account-agency-detailed-profiles/partner-account-agency-detailed-profiles';
 import partnerAccountJobRecommendationsRouter from './api/partner-account-job-recommendations/partner-account-job-recommendations';
 import partnerAccountJobFavoritesRouter from './api/partner-account-job-favorites/partner-account-job-favorites';
 import partnerAccountResumeAgenciesRouter from './api/partner-account-resume-agencies/partner-account-resume-agencies';
@@ -58,7 +57,7 @@ nodeServer.use(agentAccountsRouter);
 nodeServer.use(authRouter);
 
 // auth middlewares
-// nodeServer.use(authenticate);
+nodeServer.use(authenticate);
 
 // validate request
 // nodeServer.use(validate);
@@ -75,7 +74,6 @@ nodeServer.use(agencyClientContactsRouter);
 nodeServer.use(partnerAccountProfileEducationsRouter);
 nodeServer.use(educationalDegreesRouter);
 nodeServer.use(partnerAccountProfileWorksRouter);
-nodeServer.use(partnerAccountAgencyDetailedProfilesRouter);
 nodeServer.use(partnerAccountJobRecommendationsRouter);
 nodeServer.use(partnerAccountJobFavoritesRouter);
 nodeServer.use(partnerAccountResumeAgenciesRouter);

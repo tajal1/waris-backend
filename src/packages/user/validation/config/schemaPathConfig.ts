@@ -13,7 +13,6 @@ import { agencyClientContacts } from '../../routes/urls';
 import { partnerAccountProfileEducations } from '../../routes/urls';
 import { educationalDegrees } from '../../routes/urls';
 import { partnerAccountProfileWorks } from '../../routes/urls';
-import { partnerAccountAgencyDetailedProfiles } from '../../routes/urls';
 import { partnerAccountJobRecommendations } from '../../routes/urls';
 import { partnerAccountJobFavorites } from '../../routes/urls';
 import { partnerAccountResumeAgencies } from '../../routes/urls';
@@ -84,9 +83,6 @@ import { patchEducationalDegreeValidator } from '../schemas/educationalDegree/pa
 import { postPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/postPartnerAccountProfileWork';
 import { putPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/putPartnerAccountProfileWork';
 import { patchPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/patchPartnerAccountProfileWork';
-import { postPartnerAccountAgencyDetailedProfileValidator } from '../schemas/partnerAccountAgencyDetailedProfile/postPartnerAccountAgencyDetailedProfile';
-import { putPartnerAccountAgencyDetailedProfileValidator } from '../schemas/partnerAccountAgencyDetailedProfile/putPartnerAccountAgencyDetailedProfile';
-import { patchPartnerAccountAgencyDetailedProfileValidator } from '../schemas/partnerAccountAgencyDetailedProfile/patchPartnerAccountAgencyDetailedProfile';
 import { postPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/postPartnerAccountJobRecommendation';
 import { putPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/putPartnerAccountJobRecommendation';
 import { patchPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/patchPartnerAccountJobRecommendation';
@@ -243,12 +239,6 @@ export const schemaConfig = {
     [`POST_${partnerAccountProfileWorks.POST_PARTNERACCOUNTPROFILEWORK}`]: postPartnerAccountProfileWorkValidator,
     [`PUT_${partnerAccountProfileWorks.PUT_PARTNERACCOUNTPROFILEWORK}`]: putPartnerAccountProfileWorkValidator,
     [`PATCH_${partnerAccountProfileWorks.PATCH_PARTNERACCOUNTPROFILEWORK}`]: patchPartnerAccountProfileWorkValidator,
-    [`POST_${partnerAccountAgencyDetailedProfiles.POST_PARTNERACCOUNTAGENCYDETAILEDPROFILE}`]:
-        postPartnerAccountAgencyDetailedProfileValidator,
-    [`PUT_${partnerAccountAgencyDetailedProfiles.PUT_PARTNERACCOUNTAGENCYDETAILEDPROFILE}`]:
-        putPartnerAccountAgencyDetailedProfileValidator,
-    [`PATCH_${partnerAccountAgencyDetailedProfiles.PATCH_PARTNERACCOUNTAGENCYDETAILEDPROFILE}`]:
-        patchPartnerAccountAgencyDetailedProfileValidator,
     [`POST_${partnerAccountJobRecommendations.POST_PARTNERACCOUNTJOBRECOMMENDATION}`]:
         postPartnerAccountJobRecommendationValidator,
     [`PUT_${partnerAccountJobRecommendations.PUT_PARTNERACCOUNTJOBRECOMMENDATION}`]:
