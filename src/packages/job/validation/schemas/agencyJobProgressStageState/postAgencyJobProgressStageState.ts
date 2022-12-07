@@ -6,7 +6,7 @@ export const postAgencyJobProgressStageStateValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressStageId: Yup.number()
+                agencyJobProgressStageId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

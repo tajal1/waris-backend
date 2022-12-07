@@ -1,4 +1,10 @@
+import { connectWithMongoDB } from '../packages/dynamicAttributeSchema/db/config/config';
+
 const initServices = [
+    {
+        name: 'User',
+        routePath: '../packages/user/routes'
+    },
     {
         name: 'Billing',
         routePath: '../packages/billing/routes'
@@ -20,15 +26,20 @@ const initServices = [
         routePath: '../packages/resume/routes'
     },
     {
-        name: 'User',
-        routePath: '../packages/user/routes'
+        name: 'DynamicAttributeSchema',
+        routePath: '../packages/dynamicAttributeSchema/routes'
     }
 ];
 
 const importServicesPackagesRoutes = () => {
     initServices.forEach((services: any) => {
-        const routePath = services.routePath;
+        const { routePath, name } = services;
+
         import(routePath);
+
+        if (name === 'DynamicAttributeSchema') {
+            connectWithMongoDB();
+        }
     });
 };
 

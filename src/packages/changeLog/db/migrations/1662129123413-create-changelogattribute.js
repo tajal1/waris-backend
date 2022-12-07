@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            changeLogDetailId: { type: Sequelize.INTEGER, isRequired: true },
-            attribute: { type: Sequelize.STRING, isRequired: true },
-            oldData: { type: Sequelize.STRING, isRequired: true },
-            newData: { type: Sequelize.STRING, isRequired: true },
+            changeLogDetailId: { type: Sequelize.INTEGER, allowNull: false },
+            attribute: { type: Sequelize.STRING, allowNull: false },
+            oldData: { type: Sequelize.STRING, allowNull: false },
+            newData: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

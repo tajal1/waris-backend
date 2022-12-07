@@ -10,16 +10,16 @@ module.exports = {
             },
             jobProgressId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'JobProgresses',
                     key: 'id'
                 }
             },
-            jobActionSettingId: { type: Sequelize.INTEGER, isRequired: true },
-            previousJobProgressFlowId: { type: Sequelize.INTEGER, isRequired: false },
-            action: { type: Sequelize.STRING, isRequired: true },
-            comments: { type: Sequelize.STRING, isRequired: true },
+            jobActionSettingId: { type: Sequelize.INTEGER, allowNull: false },
+            previousJobProgressFlowId: { type: Sequelize.INTEGER, allowNull: true },
+            action: { type: Sequelize.STRING, allowNull: false },
+            comments: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

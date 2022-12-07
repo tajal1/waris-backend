@@ -10,17 +10,17 @@ module.exports = {
             },
             partnerAccountProfileId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccountProfiles',
                     key: 'id'
                 }
             },
-            degree: { type: Sequelize.STRING, isRequired: true },
-            enrollmentYear: { type: Sequelize.DATE, isRequired: true },
-            passingYear: { type: Sequelize.DATE, isRequired: true },
-            school: { type: Sequelize.STRING, isRequired: true },
-            department: { type: Sequelize.STRING, isRequired: true },
+            degree: { type: Sequelize.STRING, allowNull: false },
+            enrollmentYear: { type: Sequelize.DATE, allowNull: false },
+            passingYear: { type: Sequelize.DATE, allowNull: false },
+            school: { type: Sequelize.STRING, allowNull: false },
+            department: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

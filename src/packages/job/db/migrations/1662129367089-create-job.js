@@ -8,12 +8,11 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyClientId: { type: Sequelize.INTEGER, isRequired: true },
-            noSqlId: { type: Sequelize.STRING, isRequired: false },
-            authorAgentAccountAgencyId: { type: Sequelize.INTEGER, isRequired: true },
-            updatedAt: { type: Sequelize.DATE, isRequired: true },
-            lastUpdateAgentAccountAgencyId: { type: Sequelize.STRING, isRequired: true },
-            jobUID: { type: Sequelize.STRING, isRequired: true },
+            agencyClientId: { type: Sequelize.INTEGER, allowNull: false },
+            noSqlId: { type: Sequelize.STRING, allowNull: true },
+            authorAgentAccountAgencyId: { type: Sequelize.INTEGER, allowNull: false },
+            lastUpdateAgentAccountAgencyId: { type: Sequelize.STRING, allowNull: false },
+            jobUID: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

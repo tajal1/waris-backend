@@ -3,8 +3,16 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class AgencyJobProgressStageState extends Model {
         static associate(models) {
-            AgencyJobProgressStageState.belongsTo(models.AgencyJobProgressStage, {
-                as: 'agencyJobProgressStage'
+            AgencyJobProgressStageState.belongsTo(models.AgencyJobProgressStage, { as: 'agencyJobProgressStage' });
+            AgencyJobProgressStageState.hasOne(models.AgencyJobActionSetting, {
+                as: 'agencyJobActionSetting',
+                sourceKey: 'id',
+                foreignKey: 'srcJobProgressStageStateId'
+            });
+            AgencyJobProgressStageState.hasOne(models.AgencyJobActionSettingActionTransition, {
+                as: 'agencyJobActionSettingActionTransition',
+                sourceKey: 'id',
+                foreignKey: 'destJobProgressStageStateId'
             });
         }
     }

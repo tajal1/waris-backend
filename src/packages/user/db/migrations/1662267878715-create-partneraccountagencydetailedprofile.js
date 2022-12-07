@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerAccountId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccounts',
                     key: 'id'
@@ -18,13 +18,13 @@ module.exports = {
             },
             agencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Agencies',
                     key: 'id'
                 }
             },
-            noSQLId: { type: Sequelize.STRING, isRequired: false },
+            noSQLId: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

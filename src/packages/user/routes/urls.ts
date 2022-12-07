@@ -53,11 +53,11 @@ export const partnerAccountAgencies = {
 };
 export const partnerAccountProfiles = {
     POST_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
-    PUT_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:id',
-    PATCH_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:id',
+    PUT_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
+    PATCH_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
     GET_PARTNERACCOUNTPROFILES: '/api/partner_accounts/:partnerAccountId/profiles',
-    GET_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:id',
-    DELETE_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:id'
+    GET_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
+    DELETE_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id'
 };
 export const agents = {
     POST_AGENT: '/api/agents',
@@ -130,20 +130,6 @@ export const partnerAccountProfileWorks = {
     GET_PARTNERACCOUNTPROFILEWORKS: '/api/partner_account_profiles/:partnerAccountProfileId/works',
     GET_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
     DELETE_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id'
-};
-export const partnerAccountAgencyDetailedProfiles = {
-    POST_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles',
-    PUT_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id',
-    PATCH_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id',
-    GET_PARTNERACCOUNTAGENCYDETAILEDPROFILES:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles',
-    GET_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id',
-    DELETE_PARTNERACCOUNTAGENCYDETAILEDPROFILE:
-        '/api/partner_accounts/:partnerAccountId/agencies/:agencyId/detailed_profiles/:id'
 };
 export const partnerAccountJobRecommendations = {
     POST_PARTNERACCOUNTJOBRECOMMENDATION: '/api/partner_accounts/:partnerAccountId/job_recommendations',
@@ -335,4 +321,42 @@ export const agencyClientContactMemos = {
     GET_AGENCYCLIENTCONTACTMEMOS: '/api/agency_client_contacts/:agencyClientContactId/memos',
     GET_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
     DELETE_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id'
+};
+export const agencyCompanySettings = {
+    POST_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings',
+    PUT_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
+    PATCH_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
+    GET_AGENCYCOMPANYSETTINGS: '/api/agencies/:agencyId/company_settings',
+    GET_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
+    DELETE_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id'
+};
+export const agentAccountAgencyCounselingTimesSlots = {
+    POST_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
+        '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots',
+    PUT_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
+        '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id',
+    PATCH_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
+        '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id',
+    GET_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOTS:
+        '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots',
+    GET_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
+        '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id',
+    DELETE_AGENTACCOUNTAGENCYCOUNSELINGTIMESSLOT:
+        '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id'
+};
+export const meetingSchedules = {
+    POST_MEETINGSCHEDULE: '/api/meeting_schedules',
+    PUT_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
+    PATCH_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
+    GET_MEETINGSCHEDULES: '/api/meeting_schedules',
+    GET_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
+    DELETE_MEETINGSCHEDULE: '/api/meeting_schedules/:id'
+};
+export const meetingScheduleCoordinations = {
+    POST_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations',
+    PUT_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
+    PATCH_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
+    GET_MEETINGSCHEDULECOORDINATIONS: '/api/meeting_schedules/:meetingScheduleId/coordinations',
+    GET_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
+    DELETE_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id'
 };

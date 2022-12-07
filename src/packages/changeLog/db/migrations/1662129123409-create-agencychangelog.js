@@ -8,10 +8,10 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agencyId: { type: Sequelize.INTEGER, isRequired: true },
-            userId: { type: Sequelize.INTEGER, isRequired: true },
-            group: { type: Sequelize.STRING, isRequired: true },
-            actions: { type: Sequelize.STRING, isRequired: true },
+            agencyId: { type: Sequelize.INTEGER, allowNull: false },
+            userId: { type: Sequelize.INTEGER, allowNull: false },
+            group: { type: Sequelize.STRING, allowNull: false },
+            actions: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

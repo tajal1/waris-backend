@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class Roles {
     public createRole(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class Roles {
         return db.Role.updateRole(model, req.body);
     }
     public async getRoles(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.Role.getRoles(query);
     }
 
     public async getRole(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.Role.getRoleById(req?.params?.id, 'include' in query ? query.include : null);
     }
 

@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class PartnerAccountJobFavorites {
     public createPartnerAccountJobFavorite(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,12 @@ export class PartnerAccountJobFavorites {
         return db.PartnerAccountJobFavorite.updatePartnerAccountJobFavorite(model, req.body);
     }
     public async getPartnerAccountJobFavorites(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         return db.PartnerAccountJobFavorite.getPartnerAccountJobFavorites(query);
     }
 
     public async getPartnerAccountJobFavorite(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         return db.PartnerAccountJobFavorite.getPartnerAccountJobFavorite(query);
     }

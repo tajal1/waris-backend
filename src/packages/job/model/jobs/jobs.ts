@@ -1,31 +1,39 @@
-const db = require('../../db/models');
-const jobQueryParser = require('../../queryParser/queryParser');
+import { job } from '../../db/documents/models/Job';
+
+const mongoosejobQueryParser = require('lib-mongoose-query');
+
 export class Jobs {
-    public createJob(req: any) {
+    public async createJob(req: any) {
         const data = { ...req.body, ...req.params };
-        return db.Job.createJob(data);
+        return await job.createJob(data);
     }
+
     public async updateJob(req: any) {
         const model = await this.getJob(req);
         if (model === null) return Promise.resolve(null);
-        return db.Job.updateJob(model, req.body);
+
+        return await job.updateJob(req?.params?._id, req?.body);
     }
+
     public async patchJob(req: any) {
         const model = await this.getJob(req);
         if (model === null) return Promise.resolve(null);
-        return db.Job.updateJob(model, req.body);
+        return await job.updateJob(req?.params?._id, req?.body);
     }
+
     public async getJobs(req: any) {
-        const query = await jobQueryParser.parse(req);
-        return db.Job.getJobs(query);
+        let mongooseQuery = await mongoosejobQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        return await job.getJobs(mongooseQuery);
     }
 
     public async getJob(req: any) {
-        const query = await jobQueryParser.parse(req);
-        return db.Job.getJobById(req?.params?.id, 'include' in query ? query.include : null);
+        let mongooseQuery = await mongoosejobQueryParser.parse(req);
+        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        return await job.getJob(mongooseQuery);
     }
 
-    public deleteJob(req: any) {
-        return db.Job.deleteJob(req.params);
+    public async deleteJob(req: any) {
+        return await job.deleteJob(req?.params?._id);
     }
 }

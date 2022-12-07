@@ -8,8 +8,8 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            email: { type: Sequelize.STRING, isRequired: true },
-            isEmailVerified: { type: Sequelize.BOOLEAN, isRequired: true, defaultValue: false },
+            email: { type: Sequelize.STRING, allowNull: false },
+            isEmailVerified: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

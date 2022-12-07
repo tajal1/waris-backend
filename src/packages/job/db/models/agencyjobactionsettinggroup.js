@@ -3,9 +3,7 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class AgencyJobActionSettingGroup extends Model {
         static associate(models) {
-            AgencyJobActionSettingGroup.belongsTo(models.AgencyJobActionSetting, {
-                as: 'agencyJobActionSetting'
-            });
+            AgencyJobActionSettingGroup.belongsTo(models.AgencyJobActionSetting, { as: 'agencyJobActionSetting' });
         }
     }
     AgencyJobActionSettingGroup.init(

@@ -1,4 +1,4 @@
-import { PartnerAccountProfileWorks } from '../../model/partnerAccountProfileWorks/partnerAccountProfileWorks';
+import { PartnerAccountProfileWorks } from '../../model/PartnerAccountProfileWorks/partnerAccountProfileWorks';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
 export const createPartnerAccountProfileWork = (req: any, res: any) => {
     return new PartnerAccountProfileWorks()

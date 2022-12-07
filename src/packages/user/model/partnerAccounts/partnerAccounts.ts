@@ -1,5 +1,5 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
+const userQueryParser = require('../../queryParser/queryParser');
 export class PartnerAccounts {
     public createPartnerAccount(req: any) {
         const data = { ...req.body, ...req.params };
@@ -16,12 +16,13 @@ export class PartnerAccounts {
         return db.PartnerAccount.updatePartnerAccount(model, req.body);
     }
     public async getPartnerAccounts(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccount.getPartnerAccounts(query);
     }
 
     public async getPartnerAccount(req: any) {
-        const query = await queryParser.parse(req);
+        const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         return db.PartnerAccount.getPartnerAccount(query);
     }

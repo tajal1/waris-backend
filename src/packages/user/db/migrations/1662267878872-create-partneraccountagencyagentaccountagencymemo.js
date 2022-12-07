@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerAccountAgencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccountAgencies',
                     key: 'id'
@@ -18,14 +18,14 @@ module.exports = {
             },
             agentAccountAgencyId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'AgentAccountAgencies',
                     key: 'id'
                 }
             },
-            timestamp: { type: Sequelize.INTEGER, isRequired: true },
-            note: { type: Sequelize.STRING, isRequired: true },
+            timestamp: { type: Sequelize.INTEGER, allowNull: false },
+            note: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

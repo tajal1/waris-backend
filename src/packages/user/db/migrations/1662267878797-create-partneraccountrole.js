@@ -10,7 +10,7 @@ module.exports = {
             },
             partnerAccountId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'Roles',
                     key: 'id'
@@ -18,7 +18,7 @@ module.exports = {
             },
             roleId: {
                 type: Sequelize.INTEGER,
-                isRequired: true,
+                allowNull: false,
                 references: {
                     model: 'PartnerAccounts',
                     key: 'id'
