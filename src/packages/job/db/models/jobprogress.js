@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     JobProgress.init(
         {
-            jobId: DataTypes.INTEGER,
+            jobId: DataTypes.STRING,
             quotationId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             agencyClientId: DataTypes.INTEGER,
@@ -41,7 +41,7 @@ module.exports = (sequelize, DataTypes) => {
     };
     JobProgress.createJobProgress = (data) => {
         const model = {};
-        if (data.jobId) model.jobId = +data.jobId;
+        if (data.jobId) model.jobId = data.jobId;
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
@@ -51,7 +51,7 @@ module.exports = (sequelize, DataTypes) => {
         return JobProgress.create(model);
     };
     JobProgress.updateJobProgress = (model, data) => {
-        if (data.jobId) model.jobId = +data.jobId;
+        if (data.jobId) model.jobId = data.jobId;
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;

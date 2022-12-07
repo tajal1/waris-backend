@@ -6,7 +6,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     JobSalesAgent.init(
         {
-            jobId: DataTypes.INTEGER,
+            jobId: DataTypes.STRING,
             agentAccountAgencyId: DataTypes.INTEGER
         },
         {
@@ -25,13 +25,13 @@ module.exports = (sequelize, DataTypes) => {
     };
     JobSalesAgent.createJobSalesAgent = (data) => {
         const model = {};
-        if (data.jobId) model.jobId = +data.jobId;
+        if (data.jobId) model.jobId = data.jobId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
 
         return JobSalesAgent.create(model);
     };
     JobSalesAgent.updateJobSalesAgent = (model, data) => {
-        if (data.jobId) model.jobId = +data.jobId;
+        if (data.jobId) model.jobId = data.jobId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
 
         return model.save();
