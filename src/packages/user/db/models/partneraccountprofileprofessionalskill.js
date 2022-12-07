@@ -3,9 +3,6 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class PartnerAccountProfileProfessionalSkill extends Model {
         static associate(models) {
-            PartnerAccountProfileProfessionalSkill.belongsTo(models.PartnerAccountProfile, {
-                as: 'partnerAccountProfile'
-            });
             PartnerAccountProfileProfessionalSkill.belongsTo(models.AgencyProfessionalSkill, {
                 as: 'agencyProfessionalSkill'
             });
@@ -16,7 +13,6 @@ module.exports = (sequelize, DataTypes) => {
     }
     PartnerAccountProfileProfessionalSkill.init(
         {
-            partnerAccountProfileId: DataTypes.INTEGER,
             agencyProfessionalSkillId: DataTypes.INTEGER,
             agencySkillLevelId: DataTypes.INTEGER
         },
@@ -36,14 +32,12 @@ module.exports = (sequelize, DataTypes) => {
     };
     PartnerAccountProfileProfessionalSkill.createPartnerAccountProfileProfessionalSkill = (data) => {
         const model = {};
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.agencyProfessionalSkillId) model.agencyProfessionalSkillId = +data.agencyProfessionalSkillId;
         if (data.agencySkillLevelId) model.agencySkillLevelId = +data.agencySkillLevelId;
 
         return PartnerAccountProfileProfessionalSkill.create(model);
     };
     PartnerAccountProfileProfessionalSkill.updatePartnerAccountProfileProfessionalSkill = (model, data) => {
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.agencyProfessionalSkillId) model.agencyProfessionalSkillId = +data.agencyProfessionalSkillId;
         if (data.agencySkillLevelId) model.agencySkillLevelId = +data.agencySkillLevelId;
 

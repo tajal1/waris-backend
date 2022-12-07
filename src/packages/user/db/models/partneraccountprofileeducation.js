@@ -2,15 +2,10 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class PartnerAccountProfileEducation extends Model {
-        static associate(models) {
-            PartnerAccountProfileEducation.belongsTo(models.PartnerAccountProfile, {
-                as: 'partnerAccountProfile'
-            });
-        }
+        static associate(models) {}
     }
     PartnerAccountProfileEducation.init(
         {
-            partnerAccountProfileId: DataTypes.INTEGER,
             degree: DataTypes.STRING,
             enrollmentYear: DataTypes.DATE,
             passingYear: DataTypes.DATE,
@@ -33,7 +28,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     PartnerAccountProfileEducation.createPartnerAccountProfileEducation = (data) => {
         const model = {};
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.degree) model.degree = data.degree;
         if (data.enrollmentYear) model.enrollmentYear = data.enrollmentYear;
         if (data.passingYear) model.passingYear = data.passingYear;
@@ -43,7 +37,6 @@ module.exports = (sequelize, DataTypes) => {
         return PartnerAccountProfileEducation.create(model);
     };
     PartnerAccountProfileEducation.updatePartnerAccountProfileEducation = (model, data) => {
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.degree) model.degree = data.degree;
         if (data.enrollmentYear) model.enrollmentYear = data.enrollmentYear;
         if (data.passingYear) model.passingYear = data.passingYear;

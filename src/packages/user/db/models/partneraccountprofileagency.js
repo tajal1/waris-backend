@@ -3,9 +3,6 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class PartnerAccountProfileAgency extends Model {
         static associate(models) {
-            PartnerAccountProfileAgency.belongsTo(models.PartnerAccountProfile, {
-                as: 'partnerAccountProfile'
-            });
             PartnerAccountProfileAgency.belongsTo(models.Agency, {
                 as: 'agency'
             });
@@ -13,7 +10,6 @@ module.exports = (sequelize, DataTypes) => {
     }
     PartnerAccountProfileAgency.init(
         {
-            partnerAccountProfileId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             profilePrivacy: DataTypes.STRING,
             isNotShared: DataTypes.BOOLEAN
@@ -34,7 +30,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     PartnerAccountProfileAgency.createPartnerAccountProfileAgency = (data) => {
         const model = {};
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.profilePrivacy) model.profilePrivacy = data.profilePrivacy;
         if (data.isNotShared) model.isNotShared = data.isNotShared;
@@ -42,7 +37,6 @@ module.exports = (sequelize, DataTypes) => {
         return PartnerAccountProfileAgency.create(model);
     };
     PartnerAccountProfileAgency.updatePartnerAccountProfileAgency = (model, data) => {
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.profilePrivacy) model.profilePrivacy = data.profilePrivacy;
         if (data.isNotShared) model.isNotShared = data.isNotShared;

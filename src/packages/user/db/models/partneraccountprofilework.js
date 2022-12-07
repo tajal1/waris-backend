@@ -2,15 +2,10 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class PartnerAccountProfileWork extends Model {
-        static associate(models) {
-            PartnerAccountProfileWork.belongsTo(models.PartnerAccountProfile, {
-                as: 'partnerAccountProfile'
-            });
-        }
+        static associate(models) {}
     }
     PartnerAccountProfileWork.init(
         {
-            partnerAccountProfileId: DataTypes.INTEGER,
             joiningDate: DataTypes.DATE,
             leavingDate: DataTypes.DATE,
             company: DataTypes.STRING,
@@ -33,7 +28,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     PartnerAccountProfileWork.createPartnerAccountProfileWork = (data) => {
         const model = {};
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.joiningDate) model.joiningDate = data.joiningDate;
         if (data.leavingDate) model.leavingDate = data.leavingDate;
         if (data.company) model.company = data.company;
@@ -43,7 +37,6 @@ module.exports = (sequelize, DataTypes) => {
         return PartnerAccountProfileWork.create(model);
     };
     PartnerAccountProfileWork.updatePartnerAccountProfileWork = (model, data) => {
-        if (data.partnerAccountProfileId) model.partnerAccountProfileId = +data.partnerAccountProfileId;
         if (data.joiningDate) model.joiningDate = data.joiningDate;
         if (data.leavingDate) model.leavingDate = data.leavingDate;
         if (data.company) model.company = data.company;

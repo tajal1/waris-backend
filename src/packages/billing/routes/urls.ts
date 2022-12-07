@@ -1,11 +1,3 @@
-export const contracts = {
-    POST_CONTRACT: '/api/contracts',
-    PUT_CONTRACT: '/api/contracts/:id',
-    PATCH_CONTRACT: '/api/contracts/:id',
-    GET_CONTRACTS: '/api/contracts',
-    GET_CONTRACT: '/api/contracts/:id',
-    DELETE_CONTRACT: '/api/contracts/:id'
-};
 export const quotations = {
     POST_QUOTATION: '/api/quotations',
     PUT_QUOTATION: '/api/quotations/:id',

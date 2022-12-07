@@ -1,4 +1,3 @@
-import { contracts } from '../../routes/urls';
 import { quotations } from '../../routes/urls';
 import { quotationItems } from '../../routes/urls';
 import { saleBills } from '../../routes/urls';
@@ -10,9 +9,6 @@ import { partnerInvoices } from '../../routes/urls';
 import { partnerInvoiceOperationBills } from '../../routes/urls';
 //import-urls
 
-import { postContractValidator } from '../schemas/contract/postContract';
-import { putContractValidator } from '../schemas/contract/putContract';
-import { patchContractValidator } from '../schemas/contract/patchContract';
 import { postQuotationValidator } from '../schemas/quotation/postQuotation';
 import { putQuotationValidator } from '../schemas/quotation/putQuotation';
 import { patchQuotationValidator } from '../schemas/quotation/patchQuotation';
@@ -43,9 +39,6 @@ import { patchPartnerInvoiceOperationBillValidator } from '../schemas/partnerInv
 //import-schema
 
 export const schemaConfig = {
-    [`POST_${contracts.POST_CONTRACT}`]: postContractValidator,
-    [`PUT_${contracts.PUT_CONTRACT}`]: putContractValidator,
-    [`PATCH_${contracts.PATCH_CONTRACT}`]: patchContractValidator,
     [`POST_${quotations.POST_QUOTATION}`]: postQuotationValidator,
     [`PUT_${quotations.PUT_QUOTATION}`]: putQuotationValidator,
     [`PATCH_${quotations.PATCH_QUOTATION}`]: patchQuotationValidator,

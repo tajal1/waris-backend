@@ -1,7 +1,6 @@
 import { NodeServer } from 'lib-node-server';
 const nodeServer = NodeServer.server();
 
-import contractsRouter from './api/contracts/contracts';
 import quotationsRouter from './api/quotations/quotations';
 import quotationItemsRouter from './api/quotation-items/quotation-items';
 import saleBillsRouter from './api/sale-bills/sale-bills';
@@ -13,7 +12,6 @@ import partnerInvoicesRouter from './api/partner-invoices/partner-invoices';
 import partnerInvoiceOperationBillsRouter from './api/partner-invoice-operation-bills/partner-invoice-operation-bills';
 // add new route
 
-nodeServer.use(contractsRouter);
 nodeServer.use(quotationsRouter);
 nodeServer.use(quotationItemsRouter);
 nodeServer.use(saleBillsRouter);

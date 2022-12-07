@@ -3,13 +3,12 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class OperationBill extends Model {
         static associate(models) {
-            OperationBill.belongsTo(models.Contract, { as: 'contract' });
             OperationBill.hasMany(models.OperationBillItem, {
                 as: 'operationBillItems',
                 sourceKey: 'id',
                 foreignKey: 'operationBillId'
             });
-            OperationBill.hasMany(models.OperationBillItem, {
+            OperationBill.hasMany(models.PartnerInvoiceOperationBill, {
                 as: 'partnerInvoiceOperationBills',
                 sourceKey: 'id',
                 foreignKey: 'operationBillId'
@@ -18,7 +17,6 @@ module.exports = (sequelize, DataTypes) => {
     }
     OperationBill.init(
         {
-            contractId: DataTypes.INTEGER,
             partnerAccountAgencyId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
@@ -48,7 +46,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     OperationBill.createOperationBill = (data) => {
         const model = {};
-        if (data.contractId) model.contractId = +data.contractId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
@@ -65,7 +62,6 @@ module.exports = (sequelize, DataTypes) => {
         return OperationBill.create(model);
     };
     OperationBill.updateOperationBill = (model, data) => {
-        if (data.contractId) model.contractId = +data.contractId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;

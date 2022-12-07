@@ -10,12 +10,10 @@ module.exports = (sequelize, DataTypes) => {
                 sourceKey: 'id',
                 foreignKey: 'quotationId'
             });
-            Quotation.belongsTo(models.Contract, { as: 'contract' });
         }
     }
     Quotation.init(
         {
-            contractId: DataTypes.INTEGER,
             partnerAccountAgencyId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
@@ -49,7 +47,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     Quotation.createQuotation = (data) => {
         const model = {};
-        if (data.contractId) model.contractId = +data.contractId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
@@ -70,7 +67,6 @@ module.exports = (sequelize, DataTypes) => {
         return Quotation.create(model);
     };
     Quotation.updateQuotation = (model, data) => {
-        if (data.contractId) model.contractId = +data.contractId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
