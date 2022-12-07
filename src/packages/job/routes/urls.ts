@@ -56,9 +56,9 @@ export const jobProgresses = {
 };
 export const jobProgressEvalutions = {
     POST_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions',
+    GET_JOBPROGRESSEVALUTIONS: '/api/JobProgress/:JobProgressId/evalutions',
     PUT_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id',
     PATCH_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id',
-    GET_JOBPROGRESSEVALUTIONS: '/api/JobProgress/:JobProgressId/evalutions/progresses',
     GET_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id',
     DELETE_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions/:id'
 };

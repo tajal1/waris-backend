@@ -6,7 +6,7 @@
         "title": "Waris",
         "contact": { "email": "info@groots.co.jp" }
     },
-    "host": "13.231.205.225:8000/",
+    "host": "localhost:8000/",
     "schemes": ["http"],
     "paths": {
         "/api/auth/partner/login": {
@@ -3945,6 +3945,11 @@
                     { "in": "path", "name": "JobProgressId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgressEvalution" } }
                 ]
+            },
+            "get": {
+                "tags": ["JobProgressEvalution"],
+                "responses": {},
+                "parameters": [{ "in": "path", "name": "JobProgressId" }]
             }
         },
         "/api/JobProgress/{JobProgressId}/evalutions/{id}": {
@@ -3981,13 +3986,6 @@
                     { "in": "path", "name": "JobProgressId" },
                     { "in": "path", "name": "id" }
                 ]
-            }
-        },
-        "/api/JobProgress/{JobProgressId}/evalutions/progresses": {
-            "get": {
-                "tags": ["JobProgressEvalution"],
-                "responses": {},
-                "parameters": [{ "in": "path", "name": "JobProgressId" }]
             }
         },
         "/api/job_progresses/{jobProgressId}/flows": {
