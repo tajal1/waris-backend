@@ -3613,6 +3613,108 @@
                 "responses": {},
                 "parameters": [{ "in": "path", "name": "id" }]
             }
+        },
+        "/api/partner_accounts/{partnerAccountId}/profiles": {
+            "post": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountBasicProfile" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }],
+                "responses": {}
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/profiles/{_id}": {
+            "put": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountBasicProfile" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountBasicProfile" } }
+                ]
+            },
+            "get": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_profiles": {
+            "post": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyPartnerAccountProfile" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "responses": {}
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_profiles/{_id}": {
+            "put": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyPartnerAccountProfile" } }
+                ]
+            },
+            "patch": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyPartnerAccountProfile" } }
+                ]
+            },
+            "get": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            }
         }
     },
     "securityDefinitions": {
@@ -4341,6 +4443,53 @@
             "properties": {
                 "agencyId": { "type": "number", "description": "Reuired:undefined" },
                 "name": { "type": "string", "description": "Reuired:undefined" }
+            }
+        },
+        "PartnerAccountBasicProfile": {
+            "type": "object",
+            "properties": {
+                "partnerAccountId": { "type": "string", "description": "Reuired" },
+                "partnerAccountAgencyProfileIds": { "type": "array", "description": "Reuired:undefined" },
+                "firstName": { "type": "string", "description": "Reuired" },
+                "lastName": { "type": "string", "description": "Reuired" },
+                "firstNameFurigana": { "type": "string", "description": "Reuired" },
+                "lastNameFurigana": { "type": "string", "description": "Reuired" },
+                "corporateIdentity": { "type": "string", "description": "Reuired" },
+                "dateOfBirth": { "type": "date", "description": "Reuired" },
+                "sex": { "type": "string", "description": "Reuired" },
+                "zipCode": { "type": "string", "description": "Reuired" },
+                "prefecture": { "type": "string", "description": "Reuired" },
+                "address": { "type": "string", "description": "Reuired" },
+                "nearestStation": { "type": "string", "description": "Reuired" },
+                "phone": { "type": "string", "description": "Reuired" },
+                "portfolioURL": { "type": "string", "description": "Reuired" },
+                "qualifications": { "type": "string", "description": "Reuired" },
+                "eductions": {
+                    "type": "object",
+                    "properties": {
+                        "degree": { "type": "string", "description": "Reuired" },
+                        "enrollmentYear": { "type": "string", "description": "Reuired" },
+                        "passingYear": { "type": "string", "description": "Reuired" },
+                        "school": { "type": "string", "description": "Reuired" },
+                        "department": { "type": "string", "description": "Reuired" }
+                    }
+                },
+                "workExperiences": {
+                    "type": "object",
+                    "properties": {
+                        "joiningDate": { "type": "date", "description": "Reuired" },
+                        "leavingDate": { "type": "string", "description": "Reuired" },
+                        "company": { "type": "string", "description": "Reuired" },
+                        "position": { "type": "string", "description": "Reuired" },
+                        "overview": { "type": "string", "description": "Reuired" }
+                    }
+                }
+            }
+        },
+        "AgencyPartnerAccountProfile": {
+            "type": "object",
+            "properties": {
+                "dynamicAttributeSchema": { "type": "string", "description": "Reuired:undefined" }
             }
         }
     }
