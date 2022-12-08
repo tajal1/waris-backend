@@ -51,14 +51,6 @@ export const partnerAccountAgencies = {
     GET_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId',
     DELETE_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId'
 };
-export const partnerAccountProfiles = {
-    POST_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
-    PUT_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    PATCH_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    GET_PARTNERACCOUNTPROFILES: '/api/partner_accounts/:partnerAccountId/profiles',
-    GET_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    DELETE_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id'
-};
 export const agents = {
     POST_AGENT: '/api/agents',
     PUT_AGENT: '/api/agents/:id',

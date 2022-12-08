@@ -3,7 +3,6 @@ import { partners } from '../../routes/urls';
 import { partnerAccounts } from '../../routes/urls';
 import { agencies } from '../../routes/urls';
 import { partnerAccountAgencies } from '../../routes/urls';
-import { partnerAccountProfiles } from '../../routes/urls';
 import { agents } from '../../routes/urls';
 import { agentAccounts } from '../../routes/urls';
 import { agentAccountAgencies } from '../../routes/urls';
@@ -67,9 +66,6 @@ import { patchPartnerAccountValidator } from '../schemas/partnerAccount/patchPar
 import { postPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/postPartnerAccountAgency';
 import { putPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/putPartnerAccountAgency';
 import { patchPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/patchPartnerAccountAgency';
-import { postPartnerAccountProfileValidator } from '../schemas/partnerAccountProfile/postPartnerAccountProfile';
-import { putPartnerAccountProfileValidator } from '../schemas/partnerAccountProfile/putPartnerAccountProfile';
-import { patchPartnerAccountProfileValidator } from '../schemas/partnerAccountProfile/patchPartnerAccountProfile';
 import { postPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/postPartnerAccountProfileEducation';
 import { putPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/putPartnerAccountProfileEducation';
 import { patchPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/patchPartnerAccountProfileEducation';
@@ -156,9 +152,6 @@ export const schemaConfig = {
     [`POST_${partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY}`]: postPartnerAccountAgencyValidator,
     [`PUT_${partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY}`]: putPartnerAccountAgencyValidator,
     [`PATCH_${partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY}`]: patchPartnerAccountAgencyValidator,
-    [`POST_${partnerAccountProfiles.POST_PARTNERACCOUNTPROFILE}`]: postPartnerAccountProfileValidator,
-    [`PUT_${partnerAccountProfiles.PUT_PARTNERACCOUNTPROFILE}`]: putPartnerAccountProfileValidator,
-    [`PATCH_${partnerAccountProfiles.PATCH_PARTNERACCOUNTPROFILE}`]: patchPartnerAccountProfileValidator,
     [`POST_${agents.POST_AGENT}`]: postAgentValidator,
     [`PUT_${agents.PUT_AGENT}`]: putAgentValidator,
     [`PATCH_${agents.PATCH_AGENT}`]: patchAgentValidator,
@@ -207,9 +200,6 @@ export const schemaConfig = {
     [`POST_${partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY}`]: postPartnerAccountAgencyValidator,
     [`PUT_${partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY}`]: putPartnerAccountAgencyValidator,
     [`PATCH_${partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY}`]: patchPartnerAccountAgencyValidator,
-    [`POST_${partnerAccountProfiles.POST_PARTNERACCOUNTPROFILE}`]: postPartnerAccountProfileValidator,
-    [`PUT_${partnerAccountProfiles.PUT_PARTNERACCOUNTPROFILE}`]: putPartnerAccountProfileValidator,
-    [`PATCH_${partnerAccountProfiles.PATCH_PARTNERACCOUNTPROFILE}`]: patchPartnerAccountProfileValidator,
     [`POST_${partnerAccountProfileEducations.POST_PARTNERACCOUNTPROFILEEDUCATION}`]:
         postPartnerAccountProfileEducationValidator,
     [`PUT_${partnerAccountProfileEducations.PUT_PARTNERACCOUNTPROFILEEDUCATION}`]:
