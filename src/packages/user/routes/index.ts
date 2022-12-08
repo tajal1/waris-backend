@@ -38,6 +38,8 @@ import agentAccountAgencyCounselingTimesSlotsRouter from './api/agent-account-ag
 import meetingSchedulesRouter from './api/meeting-schedules/meeting-schedules';
 import meetingScheduleCoordinationsRouter from './api/meeting-schedule-coordinations/meeting-schedule-coordinations';
 import agentAccountAgencyPartnerAccountAgencyFavoritesRouter from './api/agent-account-agency-partner-account-agency-favorites/agent-account-agency-partner-account-agency-favorites';
+import partnerAccountBasicProfilesRouter from './api/partner-account-basic-profiles/partner-account-basic-profiles';
+import agencyPartnerAccountProfilesRouter from './api/agency-partner-account-profiles/agency-partner-account-profiles';
 // add new route
 
 // temporarily public
@@ -85,4 +87,6 @@ nodeServer.use(agentAccountAgencyCounselingTimesSlotsRouter);
 nodeServer.use(meetingSchedulesRouter);
 nodeServer.use(meetingScheduleCoordinationsRouter);
 nodeServer.use(agentAccountAgencyPartnerAccountAgencyFavoritesRouter);
+nodeServer.use(partnerAccountBasicProfilesRouter);
+nodeServer.use(agencyPartnerAccountProfilesRouter);
 // use new route
