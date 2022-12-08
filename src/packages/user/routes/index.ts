@@ -51,7 +51,7 @@ nodeServer.use(agentAccountsRouter);
 nodeServer.use(authRouter);
 
 // auth middlewares
-// nodeServer.use(authenticate);
+nodeServer.use(authenticate);
 
 // validate request
 // nodeServer.use(validate);
