@@ -10,6 +10,7 @@ module.exports = (sequelize, DataTypes) => {
         {
             saleBillId: DataTypes.INTEGER,
             expectedBillingDate: DataTypes.DATE,
+            expAmount: DataTypes.FLOAT,
             billAmount: DataTypes.STRING,
             memo: DataTypes.STRING,
             isSaleRequestConfirmed: DataTypes.BOOLEAN
@@ -33,6 +34,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.saleBillId) model.saleBillId = +data.saleBillId;
         if (data.expectedBillingDate) model.expectedBillingDate = data.expectedBillingDate;
         if (data.billAmount) model.billAmount = data.billAmount;
+        if (data.expAmount) model.expAmount = data.expAmount;
         if (data.memo) model.memo = data.memo;
         if (data.isSaleRequestConfirmed) model.isSaleRequestConfirmed = data.isSaleRequestConfirmed;
 
@@ -42,6 +44,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.saleBillId) model.saleBillId = +data.saleBillId;
         if (data.expectedBillingDate) model.expectedBillingDate = data.expectedBillingDate;
         if (data.billAmount) model.billAmount = data.billAmount;
+        if (data.expAmount) model.expAmount = data.expAmount;
         if (data.memo) model.memo = data.memo;
         if (data.isSaleRequestConfirmed) model.isSaleRequestConfirmed = data.isSaleRequestConfirmed;
 

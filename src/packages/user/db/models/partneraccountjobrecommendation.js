@@ -11,7 +11,8 @@ module.exports = (sequelize, DataTypes) => {
     PartnerAccountJobRecommendation.init(
         {
             partnerAccountId: DataTypes.INTEGER,
-            jobId: DataTypes.INTEGER
+            jobId: DataTypes.INTEGER,
+            expiry_date: DataTypes.DATE
         },
         {
             sequelize,

@@ -10,6 +10,10 @@ module.exports = (sequelize, DataTypes) => {
         {
             jobProgressId: DataTypes.INTEGER,
             contractType: DataTypes.STRING,
+            rewardUnitRemarks: DataTypes.STRING,
+            isPhysicalWork: DataTypes.INTEGER,
+            isBelowSixMonthsWork: DataTypes.INTEGER,
+            cannotRetireUntilDate: DataTypes.DATE,
             contractOpsType: DataTypes.STRING,
             contractDate: DataTypes.DATE,
             opsPeriodStart: DataTypes.INTEGER,
@@ -50,6 +54,10 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.contractType) model.contractType = data.contractType;
+        if (data.rewardUnitRemarks) model.rewardUnitRemarks = data.rewardUnitRemarks;
+        if (data.isPhysicalWork) model.isPhysicalWork = data.isPhysicalWork;
+        if (data.isBelowSixMonthsWork) model.isBelowSixMonthsWork = data.isBelowSixMonthsWork;
+        if (data.cannotRetireUntilDate) model.cannotRetireUntilDate = data.cannotRetireUntilDate;
         if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
         if (data.contractDate) model.contractDate = data.contractDate;
         if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
@@ -77,6 +85,10 @@ module.exports = (sequelize, DataTypes) => {
     Contract.updateContract = (model, data) => {
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.contractType) model.contractType = data.contractType;
+        if (data.rewardUnitRemarks) model.rewardUnitRemarks = data.rewardUnitRemarks;
+        if (data.isPhysicalWork) model.isPhysicalWork = data.isPhysicalWork;
+        if (data.isBelowSixMonthsWork) model.isBelowSixMonthsWork = data.isBelowSixMonthsWork;
+        if (data.cannotRetireUntilDate) model.cannotRetireUntilDate = data.cannotRetireUntilDate;
         if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
         if (data.contractDate) model.contractDate = data.contractDate;
         if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;

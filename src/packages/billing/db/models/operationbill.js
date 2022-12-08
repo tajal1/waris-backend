@@ -20,6 +20,7 @@ module.exports = (sequelize, DataTypes) => {
             partnerAccountAgencyId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
+            withholdingTaxRates: DataTypes.JSON,
             isDraft: DataTypes.BOOLEAN,
             opsReportFileURL: DataTypes.STRING,
             filingDate: DataTypes.DATE,
@@ -50,6 +51,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.isDraft) model.isDraft = data.isDraft;
+        if (data.withholdingTaxRates) model.withholdingTaxRates = data.withholdingTaxRates;
         if (data.opsReportFileURL) model.opsReportFileURL = data.opsReportFileURL;
         if (data.filingDate) model.filingDate = data.filingDate;
         if (data.opsPeriodStart) model.opsPeriodStart = data.opsPeriodStart;
@@ -64,6 +66,7 @@ module.exports = (sequelize, DataTypes) => {
     OperationBill.updateOperationBill = (model, data) => {
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.withholdingTaxRates) model.withholdingTaxRates = data.withholdingTaxRates;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.isDraft) model.isDraft = data.isDraft;
         if (data.opsReportFileURL) model.opsReportFileURL = data.opsReportFileURL;

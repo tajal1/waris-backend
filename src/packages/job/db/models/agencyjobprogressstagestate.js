@@ -19,6 +19,7 @@ module.exports = (sequelize, DataTypes) => {
     AgencyJobProgressStageState.init(
         {
             jobProgressStageId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER,
             name: DataTypes.STRING,
             tag: DataTypes.STRING,
             isDefault: DataTypes.BOOLEAN,
@@ -41,6 +42,7 @@ module.exports = (sequelize, DataTypes) => {
     AgencyJobProgressStageState.createAgencyJobProgressStageState = (data) => {
         const model = {};
         if (data.jobProgressStageId) model.jobProgressStageId = +data.jobProgressStageId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.name) model.name = data.name;
         if (data.tag) model.tag = data.tag;
         if (data.isDefault) model.isDefault = data.isDefault;
@@ -50,6 +52,7 @@ module.exports = (sequelize, DataTypes) => {
     };
     AgencyJobProgressStageState.updateAgencyJobProgressStageState = (model, data) => {
         if (data.jobProgressStageId) model.jobProgressStageId = +data.jobProgressStageId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.name) model.name = data.name;
         if (data.tag) model.tag = data.tag;
         if (data.isDefault) model.isDefault = data.isDefault;
