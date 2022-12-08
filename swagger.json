@@ -3614,21 +3614,27 @@
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
-        "/api/purchase_order_items": {
+        "/api/purchase_orders/{purchaseOrderId}/items": {
             "post": {
                 "tags": ["PurchaseOrderItem"],
                 "responses": {},
                 "parameters": [
+                    { "in": "path", "name": "purchaseOrderId" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrderItem" } }
                 ]
             },
-            "get": { "tags": ["PurchaseOrderItem"], "responses": {} }
+            "get": {
+                "tags": ["PurchaseOrderItem"],
+                "parameters": [{ "in": "path", "name": "purchaseOrderId" }],
+                "responses": {}
+            }
         },
-        "/api/purchase_order_items/{id}": {
+        "/api/purchase_orders/{purchaseOrderId}/items/{id}": {
             "put": {
                 "tags": ["PurchaseOrderItem"],
                 "responses": {},
                 "parameters": [
+                    { "in": "path", "name": "purchaseOrderId" },
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrderItem" } }
                 ]
@@ -3637,12 +3643,27 @@
                 "tags": ["PurchaseOrderItem"],
                 "responses": {},
                 "parameters": [
+                    { "in": "path", "name": "purchaseOrderId" },
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrderItem" } }
                 ]
             },
-            "get": { "tags": ["PurchaseOrderItem"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
-            "delete": { "tags": ["PurchaseOrderItem"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+            "get": {
+                "tags": ["PurchaseOrderItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "purchaseOrderId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["PurchaseOrderItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "purchaseOrderId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
         },
         "/api/agent_account_agency/{agentAccountAgencyPartnerId}/partner_account_agency/{partnerAccountAgencyId}/favorites": {
             "post": {
@@ -4454,6 +4475,7 @@
                 "unit": { "type": "enum", "description": "Reuired:undefined" },
                 "price": { "type": "number", "description": "Reuired:undefined" },
                 "isTaxed": { "type": "number", "description": "Reuired:undefined" },
+                "taxRate": { "type": "number", "description": "Reuired" },
                 "tax": { "type": "number", "description": "Reuired:undefined" },
                 "remarks": { "type": "string", "description": "Reuired:undefined" }
             }
@@ -4462,7 +4484,7 @@
             "type": "object",
             "properties": {
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
-                "isFavorite": { "type": "number", "description": "Reuired:undefined" }
+                "isFavorite": { "type": "boolean", "description": "Reuired:undefined" }
             }
         }
     }

@@ -22,6 +22,7 @@ module.exports = {
             unit: { type: Sequelize.STRING, allowNull: false },
             price: { type: Sequelize.INTEGER, allowNull: false },
             isTaxed: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
+            taxRate: { type: Sequelize.INTEGER, allowNull: false },
             tax: { type: Sequelize.INTEGER, allowNull: false },
             remarks: { type: Sequelize.STRING, allowNull: false },
             createdAt: {
