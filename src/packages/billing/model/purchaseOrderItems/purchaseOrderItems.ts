@@ -17,11 +17,13 @@ export class PurchaseOrderItems {
     }
     public async getPurchaseOrderItems(req: any) {
         const query = await queryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PurchaseOrderItem.getPurchaseOrderItems(query);
     }
 
     public async getPurchaseOrderItem(req: any) {
         const query = await queryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PurchaseOrderItem.getPurchaseOrderItemById(
             req?.params?.id,
             'include' in query ? query.include : null
