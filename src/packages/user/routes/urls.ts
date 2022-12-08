@@ -285,6 +285,21 @@ export const meetingScheduleCoordinations = {
     DELETE_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id'
 };
 
+export const agentAccountAgencyPartnerAccountAgencyFavorites = {
+    POST_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE:
+        '/api/agent_account_agency/:agentAccountAgencyId/partner_account_agency/:partnerAccountAgencyId/favorites',
+    PUT_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE:
+        '/api/agent_account_agency/:agentAccountAgencyId/partner_account_agency/:partnerAccountAgencyId/favorites/:id',
+    PATCH_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE:
+        '/api/agent_account_agency/:agentAccountAgencyId/partner_account_agency/:partnerAccountAgencyId/favorites/:id',
+    GET_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITES:
+        '/api/agent_account_agency/:agentAccountAgencyId/partner_account_agency/:partnerAccountAgencyId/favorites',
+    GET_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE:
+        '/api/agent_account_agency/:agentAccountAgencyId/partner_account_agency/:partnerAccountAgencyId/favorites/:id',
+    DELETE_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE:
+        '/api/agent_account_agency/:agentAccountAgencyId/partner_account_agency/:partnerAccountAgencyId/favorites/:id'
+};
+
 export const partnerAccountBasicProfiles = {
     POST_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
     PUT_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
