@@ -8,11 +8,6 @@ module.exports = (sequelize, DataTypes) => {
                 sourceKey: 'id',
                 foreignKey: 'agencySkillLevelId'
             });
-            AgencySkillLevel.hasMany(models.PartnerAccountProfileProfessionalSkill, {
-                as: 'partnerAccountProfileProfessionalSkills',
-                sourceKey: 'id',
-                foreignKey: 'agencySkillLevelId'
-            });
             AgencySkillLevel.belongsTo(models.Agency, { as: 'agency' });
         }
     }

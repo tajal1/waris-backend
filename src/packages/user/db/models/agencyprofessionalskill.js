@@ -3,11 +3,6 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class AgencyProfessionalSkill extends Model {
         static associate(models) {
-            AgencyProfessionalSkill.hasMany(models.PartnerAccountProfileProfessionalSkill, {
-                as: 'partnerAccountProfileProfessionalSkills',
-                sourceKey: 'id',
-                foreignKey: 'agencyProfessionalSkillId'
-            });
             AgencyProfessionalSkill.hasMany(models.AgencyProfessionalSkillAgencySkillLevel, {
                 as: 'agencyProfessionalSkillAgencySkillLevels',
                 sourceKey: 'id',
