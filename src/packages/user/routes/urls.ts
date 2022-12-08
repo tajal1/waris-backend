@@ -284,3 +284,21 @@ export const meetingScheduleCoordinations = {
     GET_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
     DELETE_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id'
 };
+
+export const partnerAccountBasicProfiles = {
+    POST_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
+    PUT_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
+    PATCH_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
+    GET_PARTNERACCOUNTBASICPROFILES: '/api/partner_accounts/:partnerAccountId/profiles',
+    GET_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
+    DELETE_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id'
+};
+
+export const agencyPartnerAccountProfiles = {
+    POST_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles',
+    PUT_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id',
+    PATCH_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id',
+    GET_AGENCYPARTNERACCOUNTPROFILES: '/api/agencies/:agencyId/partner_account_profiles',
+    GET_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id',
+    DELETE_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id'
+};
