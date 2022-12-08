@@ -3,32 +3,24 @@ import { partners } from '../../routes/urls';
 import { partnerAccounts } from '../../routes/urls';
 import { agencies } from '../../routes/urls';
 import { partnerAccountAgencies } from '../../routes/urls';
-import { partnerAccountProfiles } from '../../routes/urls';
 import { agents } from '../../routes/urls';
 import { agentAccounts } from '../../routes/urls';
 import { agentAccountAgencies } from '../../routes/urls';
 import { agentAccountProfiles } from '../../routes/urls';
 import { agencyClients } from '../../routes/urls';
 import { agencyClientContacts } from '../../routes/urls';
-import { partnerAccountProfileEducations } from '../../routes/urls';
 import { educationalDegrees } from '../../routes/urls';
-import { partnerAccountProfileWorks } from '../../routes/urls';
 import { partnerAccountJobRecommendations } from '../../routes/urls';
 import { partnerAccountJobFavorites } from '../../routes/urls';
 import { partnerAccountResumeAgencies } from '../../routes/urls';
-import { partnerAccountProfileProfessionalSkills } from '../../routes/urls';
 import { temporaryPartners } from '../../routes/urls';
-import { partnerAccountProfileAgencies } from '../../routes/urls';
 import { permissionGroups } from '../../routes/urls';
 import { roles } from '../../routes/urls';
 import { partnerAccountRoles } from '../../routes/urls';
 import { permissionTables } from '../../routes/urls';
 import { permissionGroupTables } from '../../routes/urls';
 import { rolePermissions } from '../../routes/urls';
-import { agencyProfessionalSkills } from '../../routes/urls';
-import { agencySkillLevels } from '../../routes/urls';
 import { partnerAccountAgencyAgentAccountAgencyMemos } from '../../routes/urls';
-import { agencyProfessionalSkillAgencySkillLevels } from '../../routes/urls';
 import { agencyRolePermissions } from '../../routes/urls';
 import { agentAccountAgencyRolePermissions } from '../../routes/urls';
 import { agencyClientMemos } from '../../routes/urls';
@@ -71,18 +63,9 @@ import { patchPartnerAccountValidator } from '../schemas/partnerAccount/patchPar
 import { postPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/postPartnerAccountAgency';
 import { putPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/putPartnerAccountAgency';
 import { patchPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/patchPartnerAccountAgency';
-import { postPartnerAccountProfileValidator } from '../schemas/partnerAccountProfile/postPartnerAccountProfile';
-import { putPartnerAccountProfileValidator } from '../schemas/partnerAccountProfile/putPartnerAccountProfile';
-import { patchPartnerAccountProfileValidator } from '../schemas/partnerAccountProfile/patchPartnerAccountProfile';
-import { postPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/postPartnerAccountProfileEducation';
-import { putPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/putPartnerAccountProfileEducation';
-import { patchPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/patchPartnerAccountProfileEducation';
 import { postEducationalDegreeValidator } from '../schemas/educationalDegree/postEducationalDegree';
 import { putEducationalDegreeValidator } from '../schemas/educationalDegree/putEducationalDegree';
 import { patchEducationalDegreeValidator } from '../schemas/educationalDegree/patchEducationalDegree';
-import { postPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/postPartnerAccountProfileWork';
-import { putPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/putPartnerAccountProfileWork';
-import { patchPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/patchPartnerAccountProfileWork';
 import { postPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/postPartnerAccountJobRecommendation';
 import { putPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/putPartnerAccountJobRecommendation';
 import { patchPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/patchPartnerAccountJobRecommendation';
@@ -92,15 +75,9 @@ import { patchPartnerAccountJobFavoriteValidator } from '../schemas/partnerAccou
 import { postPartnerAccountResumeAgencyValidator } from '../schemas/partnerAccountResumeAgency/postPartnerAccountResumeAgency';
 import { putPartnerAccountResumeAgencyValidator } from '../schemas/partnerAccountResumeAgency/putPartnerAccountResumeAgency';
 import { patchPartnerAccountResumeAgencyValidator } from '../schemas/partnerAccountResumeAgency/patchPartnerAccountResumeAgency';
-import { postPartnerAccountProfileProfessionalSkillValidator } from '../schemas/partnerAccountProfileProfessionalSkill/postPartnerAccountProfileProfessionalSkill';
-import { putPartnerAccountProfileProfessionalSkillValidator } from '../schemas/partnerAccountProfileProfessionalSkill/putPartnerAccountProfileProfessionalSkill';
-import { patchPartnerAccountProfileProfessionalSkillValidator } from '../schemas/partnerAccountProfileProfessionalSkill/patchPartnerAccountProfileProfessionalSkill';
 import { postTemporaryPartnerValidator } from '../schemas/temporaryPartner/postTemporaryPartner';
 import { putTemporaryPartnerValidator } from '../schemas/temporaryPartner/putTemporaryPartner';
 import { patchTemporaryPartnerValidator } from '../schemas/temporaryPartner/patchTemporaryPartner';
-import { postPartnerAccountProfileAgencyValidator } from '../schemas/partnerAccountProfileAgency/postPartnerAccountProfileAgency';
-import { putPartnerAccountProfileAgencyValidator } from '../schemas/partnerAccountProfileAgency/putPartnerAccountProfileAgency';
-import { patchPartnerAccountProfileAgencyValidator } from '../schemas/partnerAccountProfileAgency/patchPartnerAccountProfileAgency';
 import { postPermissionGroupValidator } from '../schemas/permissionGroup/postPermissionGroup';
 import { putPermissionGroupValidator } from '../schemas/permissionGroup/putPermissionGroup';
 import { patchPermissionGroupValidator } from '../schemas/permissionGroup/patchPermissionGroup';
@@ -119,18 +96,9 @@ import { patchPermissionGroupTableValidator } from '../schemas/permissionGroupTa
 import { postRolePermissionValidator } from '../schemas/rolePermission/postRolePermission';
 import { putRolePermissionValidator } from '../schemas/rolePermission/putRolePermission';
 import { patchRolePermissionValidator } from '../schemas/rolePermission/patchRolePermission';
-import { postAgencyProfessionalSkillValidator } from '../schemas/agencyProfessionalSkill/postAgencyProfessionalSkill';
-import { putAgencyProfessionalSkillValidator } from '../schemas/agencyProfessionalSkill/putAgencyProfessionalSkill';
-import { patchAgencyProfessionalSkillValidator } from '../schemas/agencyProfessionalSkill/patchAgencyProfessionalSkill';
-import { postAgencySkillLevelValidator } from '../schemas/agencySkillLevel/postAgencySkillLevel';
-import { putAgencySkillLevelValidator } from '../schemas/agencySkillLevel/putAgencySkillLevel';
-import { patchAgencySkillLevelValidator } from '../schemas/agencySkillLevel/patchAgencySkillLevel';
 import { postPartnerAccountAgencyAgentAccountAgencyMemoValidator } from '../schemas/partnerAccountAgencyAgentAccountAgencyMemo/postPartnerAccountAgencyAgentAccountAgencyMemo';
 import { putPartnerAccountAgencyAgentAccountAgencyMemoValidator } from '../schemas/partnerAccountAgencyAgentAccountAgencyMemo/putPartnerAccountAgencyAgentAccountAgencyMemo';
 import { patchPartnerAccountAgencyAgentAccountAgencyMemoValidator } from '../schemas/partnerAccountAgencyAgentAccountAgencyMemo/patchPartnerAccountAgencyAgentAccountAgencyMemo';
-import { postAgencyProfessionalSkillAgencySkillLevelValidator } from '../schemas/agencyProfessionalSkillAgencySkillLevel/postAgencyProfessionalSkillAgencySkillLevel';
-import { putAgencyProfessionalSkillAgencySkillLevelValidator } from '../schemas/agencyProfessionalSkillAgencySkillLevel/putAgencyProfessionalSkillAgencySkillLevel';
-import { patchAgencyProfessionalSkillAgencySkillLevelValidator } from '../schemas/agencyProfessionalSkillAgencySkillLevel/patchAgencyProfessionalSkillAgencySkillLevel';
 import { postAgencyRolePermissionValidator } from '../schemas/agencyRolePermission/postAgencyRolePermission';
 import { putAgencyRolePermissionValidator } from '../schemas/agencyRolePermission/putAgencyRolePermission';
 import { patchAgencyRolePermissionValidator } from '../schemas/agencyRolePermission/patchAgencyRolePermission';
@@ -160,7 +128,6 @@ import { patchMeetingScheduleCoordinationValidator } from '../schemas/meetingSch
 export const schemaConfig = {
     [`POST_${auth.PARTNER_LOGIN}`]: postPartnerLoginValidator,
     [`POST_${auth.AGENCY_LOGIN}`]: postAgentLoginValidator,
-
     [`POST_${partners.POST_PARTNER}`]: postPartnerValidator,
     [`PUT_${partners.PUT_PARTNER}`]: putPartnerValidator,
     [`PATCH_${partners.PATCH_PARTNER}`]: patchPartnerValidator,
@@ -173,9 +140,6 @@ export const schemaConfig = {
     [`POST_${partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY}`]: postPartnerAccountAgencyValidator,
     [`PUT_${partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY}`]: putPartnerAccountAgencyValidator,
     [`PATCH_${partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY}`]: patchPartnerAccountAgencyValidator,
-    [`POST_${partnerAccountProfiles.POST_PARTNERACCOUNTPROFILE}`]: postPartnerAccountProfileValidator,
-    [`PUT_${partnerAccountProfiles.PUT_PARTNERACCOUNTPROFILE}`]: putPartnerAccountProfileValidator,
-    [`PATCH_${partnerAccountProfiles.PATCH_PARTNERACCOUNTPROFILE}`]: patchPartnerAccountProfileValidator,
     [`POST_${agents.POST_AGENT}`]: postAgentValidator,
     [`PUT_${agents.PUT_AGENT}`]: putAgentValidator,
     [`PATCH_${agents.PATCH_AGENT}`]: patchAgentValidator,
@@ -224,21 +188,9 @@ export const schemaConfig = {
     [`POST_${partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY}`]: postPartnerAccountAgencyValidator,
     [`PUT_${partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY}`]: putPartnerAccountAgencyValidator,
     [`PATCH_${partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY}`]: patchPartnerAccountAgencyValidator,
-    [`POST_${partnerAccountProfiles.POST_PARTNERACCOUNTPROFILE}`]: postPartnerAccountProfileValidator,
-    [`PUT_${partnerAccountProfiles.PUT_PARTNERACCOUNTPROFILE}`]: putPartnerAccountProfileValidator,
-    [`PATCH_${partnerAccountProfiles.PATCH_PARTNERACCOUNTPROFILE}`]: patchPartnerAccountProfileValidator,
-    [`POST_${partnerAccountProfileEducations.POST_PARTNERACCOUNTPROFILEEDUCATION}`]:
-        postPartnerAccountProfileEducationValidator,
-    [`PUT_${partnerAccountProfileEducations.PUT_PARTNERACCOUNTPROFILEEDUCATION}`]:
-        putPartnerAccountProfileEducationValidator,
-    [`PATCH_${partnerAccountProfileEducations.PATCH_PARTNERACCOUNTPROFILEEDUCATION}`]:
-        patchPartnerAccountProfileEducationValidator,
     [`POST_${educationalDegrees.POST_EDUCATIONALDEGREE}`]: postEducationalDegreeValidator,
     [`PUT_${educationalDegrees.PUT_EDUCATIONALDEGREE}`]: putEducationalDegreeValidator,
     [`PATCH_${educationalDegrees.PATCH_EDUCATIONALDEGREE}`]: patchEducationalDegreeValidator,
-    [`POST_${partnerAccountProfileWorks.POST_PARTNERACCOUNTPROFILEWORK}`]: postPartnerAccountProfileWorkValidator,
-    [`PUT_${partnerAccountProfileWorks.PUT_PARTNERACCOUNTPROFILEWORK}`]: putPartnerAccountProfileWorkValidator,
-    [`PATCH_${partnerAccountProfileWorks.PATCH_PARTNERACCOUNTPROFILEWORK}`]: patchPartnerAccountProfileWorkValidator,
     [`POST_${partnerAccountJobRecommendations.POST_PARTNERACCOUNTJOBRECOMMENDATION}`]:
         postPartnerAccountJobRecommendationValidator,
     [`PUT_${partnerAccountJobRecommendations.PUT_PARTNERACCOUNTJOBRECOMMENDATION}`]:
@@ -252,20 +204,9 @@ export const schemaConfig = {
     [`PUT_${partnerAccountResumeAgencies.PUT_PARTNERACCOUNTRESUMEAGENCY}`]: putPartnerAccountResumeAgencyValidator,
     [`PATCH_${partnerAccountResumeAgencies.PATCH_PARTNERACCOUNTRESUMEAGENCY}`]:
         patchPartnerAccountResumeAgencyValidator,
-    [`POST_${partnerAccountProfileProfessionalSkills.POST_PARTNERACCOUNTPROFILEPROFESSIONALSKILL}`]:
-        postPartnerAccountProfileProfessionalSkillValidator,
-    [`PUT_${partnerAccountProfileProfessionalSkills.PUT_PARTNERACCOUNTPROFILEPROFESSIONALSKILL}`]:
-        putPartnerAccountProfileProfessionalSkillValidator,
-    [`PATCH_${partnerAccountProfileProfessionalSkills.PATCH_PARTNERACCOUNTPROFILEPROFESSIONALSKILL}`]:
-        patchPartnerAccountProfileProfessionalSkillValidator,
     [`POST_${temporaryPartners.POST_TEMPORARYPARTNER}`]: postTemporaryPartnerValidator,
     [`PUT_${temporaryPartners.PUT_TEMPORARYPARTNER}`]: putTemporaryPartnerValidator,
     [`PATCH_${temporaryPartners.PATCH_TEMPORARYPARTNER}`]: patchTemporaryPartnerValidator,
-    [`POST_${partnerAccountProfileAgencies.POST_PARTNERACCOUNTPROFILEAGENCY}`]:
-        postPartnerAccountProfileAgencyValidator,
-    [`PUT_${partnerAccountProfileAgencies.PUT_PARTNERACCOUNTPROFILEAGENCY}`]: putPartnerAccountProfileAgencyValidator,
-    [`PATCH_${partnerAccountProfileAgencies.PATCH_PARTNERACCOUNTPROFILEAGENCY}`]:
-        patchPartnerAccountProfileAgencyValidator,
     [`POST_${permissionGroups.POST_PERMISSIONGROUP}`]: postPermissionGroupValidator,
     [`PUT_${permissionGroups.PUT_PERMISSIONGROUP}`]: putPermissionGroupValidator,
     [`PATCH_${permissionGroups.PATCH_PERMISSIONGROUP}`]: patchPermissionGroupValidator,
@@ -284,24 +225,12 @@ export const schemaConfig = {
     [`POST_${rolePermissions.POST_ROLEPERMISSION}`]: postRolePermissionValidator,
     [`PUT_${rolePermissions.PUT_ROLEPERMISSION}`]: putRolePermissionValidator,
     [`PATCH_${rolePermissions.PATCH_ROLEPERMISSION}`]: patchRolePermissionValidator,
-    [`POST_${agencyProfessionalSkills.POST_AGENCYPROFESSIONALSKILL}`]: postAgencyProfessionalSkillValidator,
-    [`PUT_${agencyProfessionalSkills.PUT_AGENCYPROFESSIONALSKILL}`]: putAgencyProfessionalSkillValidator,
-    [`PATCH_${agencyProfessionalSkills.PATCH_AGENCYPROFESSIONALSKILL}`]: patchAgencyProfessionalSkillValidator,
-    [`POST_${agencySkillLevels.POST_AGENCYSKILLLEVEL}`]: postAgencySkillLevelValidator,
-    [`PUT_${agencySkillLevels.PUT_AGENCYSKILLLEVEL}`]: putAgencySkillLevelValidator,
-    [`PATCH_${agencySkillLevels.PATCH_AGENCYSKILLLEVEL}`]: patchAgencySkillLevelValidator,
     [`POST_${partnerAccountAgencyAgentAccountAgencyMemos.POST_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO}`]:
         postPartnerAccountAgencyAgentAccountAgencyMemoValidator,
     [`PUT_${partnerAccountAgencyAgentAccountAgencyMemos.PUT_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO}`]:
         putPartnerAccountAgencyAgentAccountAgencyMemoValidator,
     [`PATCH_${partnerAccountAgencyAgentAccountAgencyMemos.PATCH_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO}`]:
         patchPartnerAccountAgencyAgentAccountAgencyMemoValidator,
-    [`POST_${agencyProfessionalSkillAgencySkillLevels.POST_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL}`]:
-        postAgencyProfessionalSkillAgencySkillLevelValidator,
-    [`PUT_${agencyProfessionalSkillAgencySkillLevels.PUT_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL}`]:
-        putAgencyProfessionalSkillAgencySkillLevelValidator,
-    [`PATCH_${agencyProfessionalSkillAgencySkillLevels.PATCH_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL}`]:
-        patchAgencyProfessionalSkillAgencySkillLevelValidator,
     [`POST_${agencyRolePermissions.POST_AGENCYROLEPERMISSION}`]: postAgencyRolePermissionValidator,
     [`PUT_${agencyRolePermissions.PUT_AGENCYROLEPERMISSION}`]: putAgencyRolePermissionValidator,
     [`PATCH_${agencyRolePermissions.PATCH_AGENCYROLEPERMISSION}`]: patchAgencyRolePermissionValidator,
