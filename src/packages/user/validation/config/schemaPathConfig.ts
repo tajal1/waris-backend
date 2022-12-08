@@ -9,13 +9,10 @@ import { agentAccountAgencies } from '../../routes/urls';
 import { agentAccountProfiles } from '../../routes/urls';
 import { agencyClients } from '../../routes/urls';
 import { agencyClientContacts } from '../../routes/urls';
-import { partnerAccountProfileEducations } from '../../routes/urls';
 import { educationalDegrees } from '../../routes/urls';
-import { partnerAccountProfileWorks } from '../../routes/urls';
 import { partnerAccountJobRecommendations } from '../../routes/urls';
 import { partnerAccountJobFavorites } from '../../routes/urls';
 import { partnerAccountResumeAgencies } from '../../routes/urls';
-import { partnerAccountProfileProfessionalSkills } from '../../routes/urls';
 import { temporaryPartners } from '../../routes/urls';
 import { permissionGroups } from '../../routes/urls';
 import { roles } from '../../routes/urls';
@@ -66,15 +63,9 @@ import { patchPartnerAccountValidator } from '../schemas/partnerAccount/patchPar
 import { postPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/postPartnerAccountAgency';
 import { putPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/putPartnerAccountAgency';
 import { patchPartnerAccountAgencyValidator } from '../schemas/partnerAccountAgency/patchPartnerAccountAgency';
-import { postPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/postPartnerAccountProfileEducation';
-import { putPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/putPartnerAccountProfileEducation';
-import { patchPartnerAccountProfileEducationValidator } from '../schemas/partnerAccountProfileEducation/patchPartnerAccountProfileEducation';
 import { postEducationalDegreeValidator } from '../schemas/educationalDegree/postEducationalDegree';
 import { putEducationalDegreeValidator } from '../schemas/educationalDegree/putEducationalDegree';
 import { patchEducationalDegreeValidator } from '../schemas/educationalDegree/patchEducationalDegree';
-import { postPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/postPartnerAccountProfileWork';
-import { putPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/putPartnerAccountProfileWork';
-import { patchPartnerAccountProfileWorkValidator } from '../schemas/partnerAccountProfileWork/patchPartnerAccountProfileWork';
 import { postPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/postPartnerAccountJobRecommendation';
 import { putPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/putPartnerAccountJobRecommendation';
 import { patchPartnerAccountJobRecommendationValidator } from '../schemas/partnerAccountJobRecommendation/patchPartnerAccountJobRecommendation';
@@ -84,9 +75,6 @@ import { patchPartnerAccountJobFavoriteValidator } from '../schemas/partnerAccou
 import { postPartnerAccountResumeAgencyValidator } from '../schemas/partnerAccountResumeAgency/postPartnerAccountResumeAgency';
 import { putPartnerAccountResumeAgencyValidator } from '../schemas/partnerAccountResumeAgency/putPartnerAccountResumeAgency';
 import { patchPartnerAccountResumeAgencyValidator } from '../schemas/partnerAccountResumeAgency/patchPartnerAccountResumeAgency';
-import { postPartnerAccountProfileProfessionalSkillValidator } from '../schemas/partnerAccountProfileProfessionalSkill/postPartnerAccountProfileProfessionalSkill';
-import { putPartnerAccountProfileProfessionalSkillValidator } from '../schemas/partnerAccountProfileProfessionalSkill/putPartnerAccountProfileProfessionalSkill';
-import { patchPartnerAccountProfileProfessionalSkillValidator } from '../schemas/partnerAccountProfileProfessionalSkill/patchPartnerAccountProfileProfessionalSkill';
 import { postTemporaryPartnerValidator } from '../schemas/temporaryPartner/postTemporaryPartner';
 import { putTemporaryPartnerValidator } from '../schemas/temporaryPartner/putTemporaryPartner';
 import { patchTemporaryPartnerValidator } from '../schemas/temporaryPartner/patchTemporaryPartner';
@@ -200,18 +188,9 @@ export const schemaConfig = {
     [`POST_${partnerAccountAgencies.POST_PARTNERACCOUNTAGENCY}`]: postPartnerAccountAgencyValidator,
     [`PUT_${partnerAccountAgencies.PUT_PARTNERACCOUNTAGENCY}`]: putPartnerAccountAgencyValidator,
     [`PATCH_${partnerAccountAgencies.PATCH_PARTNERACCOUNTAGENCY}`]: patchPartnerAccountAgencyValidator,
-    [`POST_${partnerAccountProfileEducations.POST_PARTNERACCOUNTPROFILEEDUCATION}`]:
-        postPartnerAccountProfileEducationValidator,
-    [`PUT_${partnerAccountProfileEducations.PUT_PARTNERACCOUNTPROFILEEDUCATION}`]:
-        putPartnerAccountProfileEducationValidator,
-    [`PATCH_${partnerAccountProfileEducations.PATCH_PARTNERACCOUNTPROFILEEDUCATION}`]:
-        patchPartnerAccountProfileEducationValidator,
     [`POST_${educationalDegrees.POST_EDUCATIONALDEGREE}`]: postEducationalDegreeValidator,
     [`PUT_${educationalDegrees.PUT_EDUCATIONALDEGREE}`]: putEducationalDegreeValidator,
     [`PATCH_${educationalDegrees.PATCH_EDUCATIONALDEGREE}`]: patchEducationalDegreeValidator,
-    [`POST_${partnerAccountProfileWorks.POST_PARTNERACCOUNTPROFILEWORK}`]: postPartnerAccountProfileWorkValidator,
-    [`PUT_${partnerAccountProfileWorks.PUT_PARTNERACCOUNTPROFILEWORK}`]: putPartnerAccountProfileWorkValidator,
-    [`PATCH_${partnerAccountProfileWorks.PATCH_PARTNERACCOUNTPROFILEWORK}`]: patchPartnerAccountProfileWorkValidator,
     [`POST_${partnerAccountJobRecommendations.POST_PARTNERACCOUNTJOBRECOMMENDATION}`]:
         postPartnerAccountJobRecommendationValidator,
     [`PUT_${partnerAccountJobRecommendations.PUT_PARTNERACCOUNTJOBRECOMMENDATION}`]:
@@ -225,12 +204,6 @@ export const schemaConfig = {
     [`PUT_${partnerAccountResumeAgencies.PUT_PARTNERACCOUNTRESUMEAGENCY}`]: putPartnerAccountResumeAgencyValidator,
     [`PATCH_${partnerAccountResumeAgencies.PATCH_PARTNERACCOUNTRESUMEAGENCY}`]:
         patchPartnerAccountResumeAgencyValidator,
-    [`POST_${partnerAccountProfileProfessionalSkills.POST_PARTNERACCOUNTPROFILEPROFESSIONALSKILL}`]:
-        postPartnerAccountProfileProfessionalSkillValidator,
-    [`PUT_${partnerAccountProfileProfessionalSkills.PUT_PARTNERACCOUNTPROFILEPROFESSIONALSKILL}`]:
-        putPartnerAccountProfileProfessionalSkillValidator,
-    [`PATCH_${partnerAccountProfileProfessionalSkills.PATCH_PARTNERACCOUNTPROFILEPROFESSIONALSKILL}`]:
-        patchPartnerAccountProfileProfessionalSkillValidator,
     [`POST_${temporaryPartners.POST_TEMPORARYPARTNER}`]: postTemporaryPartnerValidator,
     [`PUT_${temporaryPartners.PUT_TEMPORARYPARTNER}`]: putTemporaryPartnerValidator,
     [`PATCH_${temporaryPartners.PATCH_TEMPORARYPARTNER}`]: patchTemporaryPartnerValidator,

@@ -99,14 +99,6 @@ export const agencyClientContacts = {
     GET_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id',
     DELETE_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id'
 };
-export const partnerAccountProfileEducations = {
-    POST_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations',
-    PUT_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id',
-    PATCH_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id',
-    GET_PARTNERACCOUNTPROFILEEDUCATIONS: '/api/partner_account_profiles/:partnerAccountProfileId/educations',
-    GET_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id',
-    DELETE_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id'
-};
 export const educationalDegrees = {
     POST_EDUCATIONALDEGREE: '/api/educational_degrees',
     PUT_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
@@ -114,14 +106,6 @@ export const educationalDegrees = {
     GET_EDUCATIONALDEGREES: '/api/educational_degrees',
     GET_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
     DELETE_EDUCATIONALDEGREE: '/api/educational_degrees/:id'
-};
-export const partnerAccountProfileWorks = {
-    POST_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works',
-    PUT_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
-    PATCH_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
-    GET_PARTNERACCOUNTPROFILEWORKS: '/api/partner_account_profiles/:partnerAccountProfileId/works',
-    GET_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
-    DELETE_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id'
 };
 export const partnerAccountJobRecommendations = {
     POST_PARTNERACCOUNTJOBRECOMMENDATION: '/api/partner_accounts/:partnerAccountId/job_recommendations',
@@ -146,20 +130,6 @@ export const partnerAccountResumeAgencies = {
     GET_PARTNERACCOUNTRESUMEAGENCIES: '/api/agencies/:agencyId/partner_account_resumes',
     GET_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id',
     DELETE_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id'
-};
-export const partnerAccountProfileProfessionalSkills = {
-    POST_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills',
-    PUT_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id',
-    PATCH_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id',
-    GET_PARTNERACCOUNTPROFILEPROFESSIONALSKILLS:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills',
-    GET_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id',
-    DELETE_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id'
 };
 export const temporaryPartners = {
     POST_TEMPORARYPARTNER: '/api/temporary_partners',
