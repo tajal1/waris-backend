@@ -25,7 +25,6 @@ import partnerAccountJobFavoritesRouter from './api/partner-account-job-favorite
 import partnerAccountResumeAgenciesRouter from './api/partner-account-resume-agencies/partner-account-resume-agencies';
 import partnerAccountProfileProfessionalSkillsRouter from './api/partner-account-profile-professional-skills/partner-account-profile-professional-skills';
 import temporaryPartnersRouter from './api/temporary-partners/temporary-partners';
-import partnerAccountProfileAgenciesRouter from './api/partner-account-profile-agencies/partner-account-profile-agencies';
 import permissionGroupsRouter from './api/permission-groups/permission-groups';
 import rolesRouter from './api/roles/roles';
 import partnerAccountRolesRouter from './api/partner-account-roles/partner-account-roles';
@@ -76,7 +75,6 @@ nodeServer.use(partnerAccountJobFavoritesRouter);
 nodeServer.use(partnerAccountResumeAgenciesRouter);
 nodeServer.use(partnerAccountProfileProfessionalSkillsRouter);
 nodeServer.use(temporaryPartnersRouter);
-nodeServer.use(partnerAccountProfileAgenciesRouter);
 nodeServer.use(permissionGroupsRouter);
 nodeServer.use(rolesRouter);
 nodeServer.use(partnerAccountRolesRouter);

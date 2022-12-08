@@ -177,14 +177,6 @@ export const temporaryPartners = {
     GET_TEMPORARYPARTNER: '/api/temporary_partners/:id',
     DELETE_TEMPORARYPARTNER: '/api/temporary_partners/:id'
 };
-export const partnerAccountProfileAgencies = {
-    POST_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles',
-    PUT_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id',
-    PATCH_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id',
-    GET_PARTNERACCOUNTPROFILEAGENCIES: '/api/agencies/:agencyId/partner_account_profiles',
-    GET_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id',
-    DELETE_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id'
-};
 export const permissionGroups = {
     POST_PERMISSIONGROUP: '/api/permission_groups',
     PUT_PERMISSIONGROUP: '/api/permission_groups/:id',

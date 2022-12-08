@@ -18,7 +18,6 @@ import { partnerAccountJobFavorites } from '../../routes/urls';
 import { partnerAccountResumeAgencies } from '../../routes/urls';
 import { partnerAccountProfileProfessionalSkills } from '../../routes/urls';
 import { temporaryPartners } from '../../routes/urls';
-import { partnerAccountProfileAgencies } from '../../routes/urls';
 import { permissionGroups } from '../../routes/urls';
 import { roles } from '../../routes/urls';
 import { partnerAccountRoles } from '../../routes/urls';
@@ -95,9 +94,6 @@ import { patchPartnerAccountProfileProfessionalSkillValidator } from '../schemas
 import { postTemporaryPartnerValidator } from '../schemas/temporaryPartner/postTemporaryPartner';
 import { putTemporaryPartnerValidator } from '../schemas/temporaryPartner/putTemporaryPartner';
 import { patchTemporaryPartnerValidator } from '../schemas/temporaryPartner/patchTemporaryPartner';
-import { postPartnerAccountProfileAgencyValidator } from '../schemas/partnerAccountProfileAgency/postPartnerAccountProfileAgency';
-import { putPartnerAccountProfileAgencyValidator } from '../schemas/partnerAccountProfileAgency/putPartnerAccountProfileAgency';
-import { patchPartnerAccountProfileAgencyValidator } from '../schemas/partnerAccountProfileAgency/patchPartnerAccountProfileAgency';
 import { postPermissionGroupValidator } from '../schemas/permissionGroup/postPermissionGroup';
 import { putPermissionGroupValidator } from '../schemas/permissionGroup/putPermissionGroup';
 import { patchPermissionGroupValidator } from '../schemas/permissionGroup/patchPermissionGroup';
@@ -248,11 +244,6 @@ export const schemaConfig = {
     [`POST_${temporaryPartners.POST_TEMPORARYPARTNER}`]: postTemporaryPartnerValidator,
     [`PUT_${temporaryPartners.PUT_TEMPORARYPARTNER}`]: putTemporaryPartnerValidator,
     [`PATCH_${temporaryPartners.PATCH_TEMPORARYPARTNER}`]: patchTemporaryPartnerValidator,
-    [`POST_${partnerAccountProfileAgencies.POST_PARTNERACCOUNTPROFILEAGENCY}`]:
-        postPartnerAccountProfileAgencyValidator,
-    [`PUT_${partnerAccountProfileAgencies.PUT_PARTNERACCOUNTPROFILEAGENCY}`]: putPartnerAccountProfileAgencyValidator,
-    [`PATCH_${partnerAccountProfileAgencies.PATCH_PARTNERACCOUNTPROFILEAGENCY}`]:
-        patchPartnerAccountProfileAgencyValidator,
     [`POST_${permissionGroups.POST_PERMISSIONGROUP}`]: postPermissionGroupValidator,
     [`PUT_${permissionGroups.PUT_PERMISSIONGROUP}`]: putPermissionGroupValidator,
     [`PATCH_${permissionGroups.PATCH_PERMISSIONGROUP}`]: patchPermissionGroupValidator,
