@@ -51,14 +51,6 @@ export const partnerAccountAgencies = {
     GET_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId',
     DELETE_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId'
 };
-export const partnerAccountProfiles = {
-    POST_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
-    PUT_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    PATCH_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    GET_PARTNERACCOUNTPROFILES: '/api/partner_accounts/:partnerAccountId/profiles',
-    GET_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    DELETE_PARTNERACCOUNTPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id'
-};
 export const agents = {
     POST_AGENT: '/api/agents',
     PUT_AGENT: '/api/agents/:id',
@@ -107,14 +99,6 @@ export const agencyClientContacts = {
     GET_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id',
     DELETE_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id'
 };
-export const partnerAccountProfileEducations = {
-    POST_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations',
-    PUT_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id',
-    PATCH_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id',
-    GET_PARTNERACCOUNTPROFILEEDUCATIONS: '/api/partner_account_profiles/:partnerAccountProfileId/educations',
-    GET_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id',
-    DELETE_PARTNERACCOUNTPROFILEEDUCATION: '/api/partner_account_profiles/:partnerAccountProfileId/educations/:id'
-};
 export const educationalDegrees = {
     POST_EDUCATIONALDEGREE: '/api/educational_degrees',
     PUT_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
@@ -122,14 +106,6 @@ export const educationalDegrees = {
     GET_EDUCATIONALDEGREES: '/api/educational_degrees',
     GET_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
     DELETE_EDUCATIONALDEGREE: '/api/educational_degrees/:id'
-};
-export const partnerAccountProfileWorks = {
-    POST_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works',
-    PUT_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
-    PATCH_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
-    GET_PARTNERACCOUNTPROFILEWORKS: '/api/partner_account_profiles/:partnerAccountProfileId/works',
-    GET_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id',
-    DELETE_PARTNERACCOUNTPROFILEWORK: '/api/partner_account_profiles/:partnerAccountProfileId/works/:id'
 };
 export const partnerAccountJobRecommendations = {
     POST_PARTNERACCOUNTJOBRECOMMENDATION: '/api/partner_accounts/:partnerAccountId/job_recommendations',
@@ -155,20 +131,6 @@ export const partnerAccountResumeAgencies = {
     GET_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id',
     DELETE_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id'
 };
-export const partnerAccountProfileProfessionalSkills = {
-    POST_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills',
-    PUT_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id',
-    PATCH_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id',
-    GET_PARTNERACCOUNTPROFILEPROFESSIONALSKILLS:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills',
-    GET_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id',
-    DELETE_PARTNERACCOUNTPROFILEPROFESSIONALSKILL:
-        '/api/partner_account_profiles/:partnerAccountProfileId/professional_skills/:id'
-};
 export const temporaryPartners = {
     POST_TEMPORARYPARTNER: '/api/temporary_partners',
     PUT_TEMPORARYPARTNER: '/api/temporary_partners/:id',
@@ -176,14 +138,6 @@ export const temporaryPartners = {
     GET_TEMPORARYPARTNERS: '/api/temporary_partners',
     GET_TEMPORARYPARTNER: '/api/temporary_partners/:id',
     DELETE_TEMPORARYPARTNER: '/api/temporary_partners/:id'
-};
-export const partnerAccountProfileAgencies = {
-    POST_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles',
-    PUT_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id',
-    PATCH_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id',
-    GET_PARTNERACCOUNTPROFILEAGENCIES: '/api/agencies/:agencyId/partner_account_profiles',
-    GET_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id',
-    DELETE_PARTNERACCOUNTPROFILEAGENCY: '/api/agencies/:agencyId/partner_account_profiles/:id'
 };
 export const permissionGroups = {
     POST_PERMISSIONGROUP: '/api/permission_groups',
@@ -233,22 +187,6 @@ export const rolePermissions = {
     GET_ROLEPERMISSION: '/api/roles/:roleId/permissions/:id',
     DELETE_ROLEPERMISSION: '/api/roles/:roleId/permissions/:id'
 };
-export const agencyProfessionalSkills = {
-    POST_AGENCYPROFESSIONALSKILL: '/api/agencies/:agencyId/professional_skills',
-    PUT_AGENCYPROFESSIONALSKILL: '/api/agencies/:agencyId/professional_skills/:id',
-    PATCH_AGENCYPROFESSIONALSKILL: '/api/agencies/:agencyId/professional_skills/:id',
-    GET_AGENCYPROFESSIONALSKILLS: '/api/agencies/:agencyId/professional_skills',
-    GET_AGENCYPROFESSIONALSKILL: '/api/agencies/:agencyId/professional_skills/:id',
-    DELETE_AGENCYPROFESSIONALSKILL: '/api/agencies/:agencyId/professional_skills/:id'
-};
-export const agencySkillLevels = {
-    POST_AGENCYSKILLLEVEL: '/api/agencies/:agencyId/skill_levels',
-    PUT_AGENCYSKILLLEVEL: '/api/agencies/:agencyId/skill_levels/:id',
-    PATCH_AGENCYSKILLLEVEL: '/api/agencies/:agencyId/skill_levels/:id',
-    GET_AGENCYSKILLLEVELS: '/api/agencies/:agencyId/skill_levels',
-    GET_AGENCYSKILLLEVEL: '/api/agencies/:agencyId/skill_levels/:id',
-    DELETE_AGENCYSKILLLEVEL: '/api/agencies/:agencyId/skill_levels/:id'
-};
 export const partnerAccountAgencyAgentAccountAgencyMemos = {
     POST_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO:
         '/api/partner_account_agencies/:partnerAccountAgencyId/agent_account_agency_memos',
@@ -262,20 +200,6 @@ export const partnerAccountAgencyAgentAccountAgencyMemos = {
         '/api/partner_account_agencies/:partnerAccountAgencyId/agent_account_agency_memos/:id',
     DELETE_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO:
         '/api/partner_account_agencies/:partnerAccountAgencyId/agent_account_agency_memos/:id'
-};
-export const agencyProfessionalSkillAgencySkillLevels = {
-    POST_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL:
-        '/api/agency_professional_skills/:agencyProfessionalSkillId/agency_skill_levels/:agencySkillLevelId',
-    PUT_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL:
-        '/api/agency_professional_skills/:agencyProfessionalSkillId/agency_skill_levels/:agencySkillLevelId',
-    PATCH_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL:
-        '/api/agency_professional_skills/:agencyProfessionalSkillId/agency_skill_levels/:agencySkillLevelId',
-    GET_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVELS:
-        '/api/agency_professional_skills/:agencyProfessionalSkillId/agency_skill_levels',
-    GET_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL:
-        '/api/agency_professional_skills/:agencyProfessionalSkillId/agency_skill_levels/:agencySkillLevelId',
-    DELETE_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL:
-        '/api/agency_professional_skills/:agencyProfessionalSkillId/agency_skill_levels/:agencySkillLevelId'
 };
 export const agencyRolePermissions = {
     POST_AGENCYROLEPERMISSION: '/api/agencies/:agencyId/role_permissions',

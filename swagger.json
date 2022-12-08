@@ -237,82 +237,6 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/profiles": {
-            "post": {
-                "tags": ["PartnerAccountProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "content": { "application/json": { "schema": { "type": "object", "properties": {} } } }
-                    }
-                ]
-            }
-        },
-        "/api/partner_accounts/{partnerAccountId}/profiles/{_id}": {
-            "put": {
-                "tags": ["PartnerAccountProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
-                ]
-            },
-            "patch": {
-                "tags": ["PartnerAccountProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfile" } }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" },
-                    {
-                        "in": "query",
-                        "name": "document",
-                        "explode": "true",
-                        "schema": { "type": "string", "required": "true", "example": "partnerAccountBasicProfiles" }
-                    }
-                ]
-            },
-            "delete": {
-                "tags": ["PartnerAccountProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" },
-                    {
-                        "in": "query",
-                        "name": "document",
-                        "explode": "true",
-                        "schema": { "type": "string", "required": "true", "example": "partnerAccountBasicProfiles" }
-                    }
-                ]
-            }
-        },
         "/api/agents": {
             "post": {
                 "tags": ["Agent"],
@@ -2007,75 +1931,6 @@
                 "parameters": [{ "in": "path", "name": "id" }]
             }
         },
-        "/api/partner_account_profiles/{partnerAccountProfileId}/educations": {
-            "post": {
-                "tags": ["PartnerAccountProfileEducation"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountProfileEducation" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileEducation"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
-            }
-        },
-        "/api/partner_account_profiles/{partnerAccountProfileId}/educations/{id}": {
-            "put": {
-                "tags": ["PartnerAccountProfileEducation"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountProfileEducation" }
-                    }
-                ]
-            },
-            "patch": {
-                "tags": ["PartnerAccountProfileEducation"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountProfileEducation" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileEducation"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["PartnerAccountProfileEducation"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" }
-                ]
-            }
-        },
         "/api/educational_degrees": {
             "post": {
                 "tags": ["EducationalDegree"],
@@ -2117,140 +1972,6 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
-            }
-        },
-        "/api/partner_account_profiles/{partnerAccountProfileId}/works": {
-            "post": {
-                "tags": ["PartnerAccountProfileWork"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileWork"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
-            }
-        },
-        "/api/partner_account_profiles/{partnerAccountProfileId}/works/{id}": {
-            "put": {
-                "tags": ["PartnerAccountProfileWork"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
-                ]
-            },
-            "patch": {
-                "tags": ["PartnerAccountProfileWork"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileWork" } }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileWork"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["PartnerAccountProfileWork"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" }
-                ]
-            }
-        },
-        "/api/partner_accounts/{partnerAccountId}/agencies/{agencyId}/detailed_profiles": {
-            "post": {
-                "tags": ["PartnerAccountAgencyDetailedProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "agencyId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountAgencyDetailedProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "agencyId" }
-                ]
-            }
-        },
-        "/api/partner_accounts/{partnerAccountId}/agencies/{agencyId}/detailed_profiles/{id}": {
-            "put": {
-                "tags": ["PartnerAccountAgencyDetailedProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
-                    }
-                ]
-            },
-            "patch": {
-                "tags": ["PartnerAccountAgencyDetailedProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountAgencyDetailedProfile" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountAgencyDetailedProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["PartnerAccountAgencyDetailedProfile"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
             }
         },
         "/api/partner_accounts/{partnerAccountId}/job_recommendations": {
@@ -2436,75 +2157,6 @@
                 ]
             }
         },
-        "/api/partner_account_profiles/{partnerAccountProfileId}/professional_skills": {
-            "post": {
-                "tags": ["PartnerAccountProfileProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountProfileProfessionalSkill" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "partnerAccountProfileId" }]
-            }
-        },
-        "/api/partner_account_profiles/{partnerAccountProfileId}/professional_skills/{id}": {
-            "put": {
-                "tags": ["PartnerAccountProfileProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountProfileProfessionalSkill" }
-                    }
-                ]
-            },
-            "patch": {
-                "tags": ["PartnerAccountProfileProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/PartnerAccountProfileProfessionalSkill" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["PartnerAccountProfileProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "partnerAccountProfileId" },
-                    { "in": "path", "name": "id" }
-                ]
-            }
-        },
         "/api/temporary_partners": {
             "post": {
                 "tags": ["TemporaryPartner"],
@@ -2544,63 +2196,6 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [{ "in": "path", "name": "id" }]
-            }
-        },
-        "/api/agencies/{agencyId}/partner_account_profiles": {
-            "post": {
-                "tags": ["PartnerAccountProfileAgency"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileAgency"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agencyId" }]
-            }
-        },
-        "/api/agencies/{agencyId}/partner_account_profiles/{id}": {
-            "put": {
-                "tags": ["PartnerAccountProfileAgency"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
-                ]
-            },
-            "patch": {
-                "tags": ["PartnerAccountProfileAgency"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PartnerAccountProfileAgency" } }
-                ]
-            },
-            "get": {
-                "tags": ["PartnerAccountProfileAgency"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["PartnerAccountProfileAgency"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
             }
         },
         "/api/permission_groups": {
@@ -2881,120 +2476,6 @@
                 ]
             }
         },
-        "/api/agencies/{agencyId}/professional_skills": {
-            "post": {
-                "tags": ["AgencyProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
-                ]
-            },
-            "get": {
-                "tags": ["AgencyProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agencyId" }]
-            }
-        },
-        "/api/agencies/{agencyId}/professional_skills/{id}": {
-            "put": {
-                "tags": ["AgencyProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
-                ]
-            },
-            "patch": {
-                "tags": ["AgencyProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencyProfessionalSkill" } }
-                ]
-            },
-            "get": {
-                "tags": ["AgencyProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["AgencyProfessionalSkill"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
-            }
-        },
-        "/api/agencies/{agencyId}/skill_levels": {
-            "post": {
-                "tags": ["AgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
-                ]
-            },
-            "get": {
-                "tags": ["AgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agencyId" }]
-            }
-        },
-        "/api/agencies/{agencyId}/skill_levels/{id}": {
-            "put": {
-                "tags": ["AgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
-                ]
-            },
-            "patch": {
-                "tags": ["AgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/AgencySkillLevel" } }
-                ]
-            },
-            "get": {
-                "tags": ["AgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
-            },
-            "delete": {
-                "tags": ["AgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
-                ]
-            }
-        },
         "/api/partner_account_agencies/{partnerAccountAgencyId}/agent_account_agency_memos": {
             "post": {
                 "tags": ["PartnerAccountAgencyAgentAccountAgencyMemo"],
@@ -3062,76 +2543,6 @@
                     { "in": "path", "name": "partnerAccountAgencyId" },
                     { "in": "path", "name": "id" }
                 ]
-            }
-        },
-        "/api/agency_professional_skills/{agencyProfessionalSkillId}/agency_skill_levels/{agencySkillLevelId}": {
-            "post": {
-                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyProfessionalSkillId" },
-                    { "in": "path", "name": "agencySkillLevelId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/AgencyProfessionalSkillAgencySkillLevel" }
-                    }
-                ]
-            },
-            "put": {
-                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyProfessionalSkillId" },
-                    { "in": "path", "name": "agencySkillLevelId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/AgencyProfessionalSkillAgencySkillLevel" }
-                    }
-                ]
-            },
-            "patch": {
-                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyProfessionalSkillId" },
-                    { "in": "path", "name": "agencySkillLevelId" },
-                    {
-                        "in": "body",
-                        "name": "body",
-                        "schema": { "$ref": "#/definitions/AgencyProfessionalSkillAgencySkillLevel" }
-                    }
-                ]
-            },
-            "get": {
-                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyProfessionalSkillId" },
-                    { "in": "path", "name": "agencySkillLevelId" }
-                ]
-            },
-            "delete": {
-                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "agencyProfessionalSkillId" },
-                    { "in": "path", "name": "agencySkillLevelId" }
-                ]
-            }
-        },
-        "/api/agency_professional_skills/{agencyProfessionalSkillId}/agency_skill_levels": {
-            "get": {
-                "tags": ["AgencyProfessionalSkillAgencySkillLevel"],
-                "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "agencyProfessionalSkillId" }]
             }
         },
         "/api/agencies/{agencyId}/role_permissions": {
@@ -4249,20 +3660,6 @@
                 "lastUpdateTimestamp": { "type": "number", "description": "Reuired:false" }
             }
         },
-        "PartnerAccountProfile": {
-            "type": "object",
-            "properties": {
-                "document": { "type": "string", "example": "partnerAccountBasicProfiles" },
-                "agencyId": { "type": "array", "example": [1, 2] },
-                "corporateName": { "type": "string", "example": "shakil" },
-                "firstName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
-                "lastName": { "type": "string", "description": "Reuired:true,minChar:2,maxChar:32" },
-                "address": { "type": "string", "description": "Reuired:true,minChar:3,maxChar:35,isNullAble:true" },
-                "zipCode": { "type": "string", "description": "Reuired:true" },
-                "sex": { "type": "string", "description": "Reuired:true" },
-                "phone": { "type": "string", "description": "Reuired:true" }
-            }
-        },
         "Agent": {
             "type": "object",
             "properties": {
@@ -4621,33 +4018,9 @@
                 "agency": { "type": "string", "description": "Reuired:false" }
             }
         },
-        "PartnerAccountProfileEducation": {
-            "type": "object",
-            "properties": {
-                "degree": { "type": "enum", "description": "Reuired:true" },
-                "enrollmentYear": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "passingYear": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "school": { "type": "string", "description": "Reuired:true" },
-                "department": { "type": "string", "description": "Reuired:true" }
-            }
-        },
         "EducationalDegree": {
             "type": "object",
             "properties": { "name": { "type": "string", "description": "Reuired:true" } }
-        },
-        "PartnerAccountProfileWork": {
-            "type": "object",
-            "properties": {
-                "joiningDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "leavingDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "company": { "type": "string", "description": "Reuired:true" },
-                "position ": { "type": "number", "description": "Reuired:true" },
-                "overview ": { "type": "string", "description": "Reuired:true" }
-            }
-        },
-        "PartnerAccountAgencyDetailedProfile": {
-            "type": "object",
-            "properties": { "dynamicSchemaAttributeName": { "type": "string" } }
         },
         "PartnerAccountJobRecommendation": {
             "type": "object",
@@ -4661,13 +4034,6 @@
             "type": "object",
             "properties": { "partnerAccountResumeId": { "type": "number", "description": "Reuired:true" } }
         },
-        "PartnerAccountProfileProfessionalSkill": {
-            "type": "object",
-            "properties": {
-                "agencyProfessionalSkillId": { "type": "number", "description": "Reuired:true" },
-                "agencySkillLevelId": { "type": "number", "description": "Reuired:false" }
-            }
-        },
         "TemporaryPartner": {
             "type": "object",
             "properties": {
@@ -4675,14 +4041,6 @@
                 "isEmailVerified": { "type": "boolean", "description": "Reuired:false" },
                 "isAgreedTerms": { "type": "boolean", "description": "Reuired:true" },
                 "isAgreedPDSTerms": { "type": "boolean", "description": "Reuired:true" }
-            }
-        },
-        "PartnerAccountProfileAgency": {
-            "type": "object",
-            "properties": {
-                "partnerAccountProfileId": { "type": "number", "description": "Reuired:true" },
-                "profilePrivacy": { "type": "enum", "description": "Reuired:true" },
-                "isNotShared": { "type": "boolean", "description": "Reuired:true" }
             }
         },
         "PermissionGroup": {
@@ -4724,21 +4082,6 @@
                 "attributes": { "type": "json", "description": "Reuired:false" }
             }
         },
-        "AgencyProfessionalSkill": {
-            "type": "object",
-            "properties": {
-                "agencyProfessionalSkillId": { "type": "number", "description": "Reuired:true" },
-                "name": { "type": "string", "description": "Reuired:false" },
-                "tag": { "type": "string", "description": "Reuired:true" }
-            }
-        },
-        "AgencySkillLevel": {
-            "type": "object",
-            "properties": {
-                "name": { "type": "string", "description": "Reuired:true" },
-                "tag": { "type": "string", "description": "Reuired:false" }
-            }
-        },
         "PartnerAccountAgencyAgentAccountAgencyMemo": {
             "type": "object",
             "properties": {
@@ -4746,10 +4089,6 @@
                 "timestamp": { "type": "number", "description": "Reuired:true" },
                 "note": { "type": "string", "description": "Reuired:true" }
             }
-        },
-        "AgencyProfessionalSkillAgencySkillLevel": {
-            "type": "object",
-            "properties": { "agencySkillLevelId ": { "type": "number", "description": "Reuired:true" } }
         },
         "AgencyRolePermission": {
             "type": "object",

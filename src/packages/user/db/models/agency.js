@@ -19,23 +19,8 @@ module.exports = (sequelize, DataTypes) => {
                 sourceKey: 'id',
                 foreignKey: 'agencyId'
             });
-            Agency.hasMany(models.PartnerAccountProfileAgency, {
-                as: 'partnerAccountProfileAgencies',
-                sourceKey: 'id',
-                foreignKey: 'agencyId'
-            });
             Agency.hasMany(models.AgencyRolePermission, {
                 as: 'agencyRolePermissions',
-                sourceKey: 'id',
-                foreignKey: 'agencyId'
-            });
-            Agency.hasMany(models.AgencyProfessionalSkill, {
-                as: 'agencyProfessionalSkills',
-                sourceKey: 'id',
-                foreignKey: 'agencyId'
-            });
-            Agency.hasMany(models.AgencySkillLevel, {
-                as: 'agencySkillLevels',
                 sourceKey: 'id',
                 foreignKey: 'agencyId'
             });
