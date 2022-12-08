@@ -3613,6 +3613,36 @@
                 "responses": {},
                 "parameters": [{ "in": "path", "name": "id" }]
             }
+        },
+        "/api/purchase_order_items": {
+            "post": {
+                "tags": ["PurchaseOrderItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrderItem" } }
+                ]
+            },
+            "get": { "tags": ["PurchaseOrderItem"], "responses": {} }
+        },
+        "/api/purchase_order_items/{id}": {
+            "put": {
+                "tags": ["PurchaseOrderItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrderItem" } }
+                ]
+            },
+            "patch": {
+                "tags": ["PurchaseOrderItem"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "id" },
+                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/PurchaseOrderItem" } }
+                ]
+            },
+            "get": { "tags": ["PurchaseOrderItem"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
+            "delete": { "tags": ["PurchaseOrderItem"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
         }
     },
     "securityDefinitions": {
@@ -4341,6 +4371,20 @@
             "properties": {
                 "agencyId": { "type": "number", "description": "Reuired:undefined" },
                 "name": { "type": "string", "description": "Reuired:undefined" }
+            }
+        },
+        "PurchaseOrderItem": {
+            "type": "object",
+            "properties": {
+                "purchaseOrderId": { "type": "number", "description": "Reuired:undefined" },
+                "name": { "type": "string", "description": "Reuired:undefined" },
+                "unitPrice": { "type": "number", "description": "Reuired:undefined" },
+                "quantity": { "type": "number", "description": "Reuired:undefined" },
+                "unit": { "type": "enum", "description": "Reuired:undefined" },
+                "price": { "type": "number", "description": "Reuired:undefined" },
+                "isTaxed": { "type": "number", "description": "Reuired:undefined" },
+                "tax": { "type": "number", "description": "Reuired:undefined" },
+                "remarks": { "type": "string", "description": "Reuired:undefined" }
             }
         }
     }

@@ -10,6 +10,7 @@ import operationBillsRouter from './api/operation-bills/operation-bills';
 import operationBillItemsRouter from './api/operation-bill-items/operation-bill-items';
 import partnerInvoicesRouter from './api/partner-invoices/partner-invoices';
 import partnerInvoiceOperationBillsRouter from './api/partner-invoice-operation-bills/partner-invoice-operation-bills';
+import purchaseOrderItemsRouter from './api/purchase-order-items/purchase-order-items';
 // add new route
 
 nodeServer.use(quotationsRouter);
@@ -21,4 +22,5 @@ nodeServer.use(operationBillsRouter);
 nodeServer.use(operationBillItemsRouter);
 nodeServer.use(partnerInvoicesRouter);
 nodeServer.use(partnerInvoiceOperationBillsRouter);
+nodeServer.use(purchaseOrderItemsRouter);
 // use new route

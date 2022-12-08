@@ -70,3 +70,11 @@ export const partnerInvoiceOperationBills = {
     GET_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:operationBillId',
     DELETE_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:operationBillId'
 };
+export const purchaseOrderItems = {
+    POST_PURCHASEORDERITEM: '/api/purchase_order_items',
+    PUT_PURCHASEORDERITEM: '/api/purchase_order_items/:id',
+    PATCH_PURCHASEORDERITEM: '/api/purchase_order_items/:id',
+    GET_PURCHASEORDERITEMS: '/api/purchase_order_items',
+    GET_PURCHASEORDERITEM: '/api/purchase_order_items/:id',
+    DELETE_PURCHASEORDERITEM: '/api/purchase_order_items/:id'
+};
