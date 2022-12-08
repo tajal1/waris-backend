@@ -2,14 +2,7 @@
 const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
     class PartnerAccountProfileProfessionalSkill extends Model {
-        static associate(models) {
-            PartnerAccountProfileProfessionalSkill.belongsTo(models.AgencyProfessionalSkill, {
-                as: 'agencyProfessionalSkill'
-            });
-            PartnerAccountProfileProfessionalSkill.belongsTo(models.AgencySkillLevel, {
-                as: 'agencySkillLevel'
-            });
-        }
+        static associate(models) {}
     }
     PartnerAccountProfileProfessionalSkill.init(
         {

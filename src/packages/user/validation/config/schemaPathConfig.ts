@@ -25,10 +25,7 @@ import { partnerAccountRoles } from '../../routes/urls';
 import { permissionTables } from '../../routes/urls';
 import { permissionGroupTables } from '../../routes/urls';
 import { rolePermissions } from '../../routes/urls';
-import { agencyProfessionalSkills } from '../../routes/urls';
-import { agencySkillLevels } from '../../routes/urls';
 import { partnerAccountAgencyAgentAccountAgencyMemos } from '../../routes/urls';
-import { agencyProfessionalSkillAgencySkillLevels } from '../../routes/urls';
 import { agencyRolePermissions } from '../../routes/urls';
 import { agentAccountAgencyRolePermissions } from '../../routes/urls';
 import { agencyClientMemos } from '../../routes/urls';
@@ -119,18 +116,9 @@ import { patchPermissionGroupTableValidator } from '../schemas/permissionGroupTa
 import { postRolePermissionValidator } from '../schemas/rolePermission/postRolePermission';
 import { putRolePermissionValidator } from '../schemas/rolePermission/putRolePermission';
 import { patchRolePermissionValidator } from '../schemas/rolePermission/patchRolePermission';
-import { postAgencyProfessionalSkillValidator } from '../schemas/agencyProfessionalSkill/postAgencyProfessionalSkill';
-import { putAgencyProfessionalSkillValidator } from '../schemas/agencyProfessionalSkill/putAgencyProfessionalSkill';
-import { patchAgencyProfessionalSkillValidator } from '../schemas/agencyProfessionalSkill/patchAgencyProfessionalSkill';
-import { postAgencySkillLevelValidator } from '../schemas/agencySkillLevel/postAgencySkillLevel';
-import { putAgencySkillLevelValidator } from '../schemas/agencySkillLevel/putAgencySkillLevel';
-import { patchAgencySkillLevelValidator } from '../schemas/agencySkillLevel/patchAgencySkillLevel';
 import { postPartnerAccountAgencyAgentAccountAgencyMemoValidator } from '../schemas/partnerAccountAgencyAgentAccountAgencyMemo/postPartnerAccountAgencyAgentAccountAgencyMemo';
 import { putPartnerAccountAgencyAgentAccountAgencyMemoValidator } from '../schemas/partnerAccountAgencyAgentAccountAgencyMemo/putPartnerAccountAgencyAgentAccountAgencyMemo';
 import { patchPartnerAccountAgencyAgentAccountAgencyMemoValidator } from '../schemas/partnerAccountAgencyAgentAccountAgencyMemo/patchPartnerAccountAgencyAgentAccountAgencyMemo';
-import { postAgencyProfessionalSkillAgencySkillLevelValidator } from '../schemas/agencyProfessionalSkillAgencySkillLevel/postAgencyProfessionalSkillAgencySkillLevel';
-import { putAgencyProfessionalSkillAgencySkillLevelValidator } from '../schemas/agencyProfessionalSkillAgencySkillLevel/putAgencyProfessionalSkillAgencySkillLevel';
-import { patchAgencyProfessionalSkillAgencySkillLevelValidator } from '../schemas/agencyProfessionalSkillAgencySkillLevel/patchAgencyProfessionalSkillAgencySkillLevel';
 import { postAgencyRolePermissionValidator } from '../schemas/agencyRolePermission/postAgencyRolePermission';
 import { putAgencyRolePermissionValidator } from '../schemas/agencyRolePermission/putAgencyRolePermission';
 import { patchAgencyRolePermissionValidator } from '../schemas/agencyRolePermission/patchAgencyRolePermission';
@@ -160,7 +148,6 @@ import { patchMeetingScheduleCoordinationValidator } from '../schemas/meetingSch
 export const schemaConfig = {
     [`POST_${auth.PARTNER_LOGIN}`]: postPartnerLoginValidator,
     [`POST_${auth.AGENCY_LOGIN}`]: postAgentLoginValidator,
-
     [`POST_${partners.POST_PARTNER}`]: postPartnerValidator,
     [`PUT_${partners.PUT_PARTNER}`]: putPartnerValidator,
     [`PATCH_${partners.PATCH_PARTNER}`]: patchPartnerValidator,
@@ -284,24 +271,12 @@ export const schemaConfig = {
     [`POST_${rolePermissions.POST_ROLEPERMISSION}`]: postRolePermissionValidator,
     [`PUT_${rolePermissions.PUT_ROLEPERMISSION}`]: putRolePermissionValidator,
     [`PATCH_${rolePermissions.PATCH_ROLEPERMISSION}`]: patchRolePermissionValidator,
-    [`POST_${agencyProfessionalSkills.POST_AGENCYPROFESSIONALSKILL}`]: postAgencyProfessionalSkillValidator,
-    [`PUT_${agencyProfessionalSkills.PUT_AGENCYPROFESSIONALSKILL}`]: putAgencyProfessionalSkillValidator,
-    [`PATCH_${agencyProfessionalSkills.PATCH_AGENCYPROFESSIONALSKILL}`]: patchAgencyProfessionalSkillValidator,
-    [`POST_${agencySkillLevels.POST_AGENCYSKILLLEVEL}`]: postAgencySkillLevelValidator,
-    [`PUT_${agencySkillLevels.PUT_AGENCYSKILLLEVEL}`]: putAgencySkillLevelValidator,
-    [`PATCH_${agencySkillLevels.PATCH_AGENCYSKILLLEVEL}`]: patchAgencySkillLevelValidator,
     [`POST_${partnerAccountAgencyAgentAccountAgencyMemos.POST_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO}`]:
         postPartnerAccountAgencyAgentAccountAgencyMemoValidator,
     [`PUT_${partnerAccountAgencyAgentAccountAgencyMemos.PUT_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO}`]:
         putPartnerAccountAgencyAgentAccountAgencyMemoValidator,
     [`PATCH_${partnerAccountAgencyAgentAccountAgencyMemos.PATCH_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO}`]:
         patchPartnerAccountAgencyAgentAccountAgencyMemoValidator,
-    [`POST_${agencyProfessionalSkillAgencySkillLevels.POST_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL}`]:
-        postAgencyProfessionalSkillAgencySkillLevelValidator,
-    [`PUT_${agencyProfessionalSkillAgencySkillLevels.PUT_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL}`]:
-        putAgencyProfessionalSkillAgencySkillLevelValidator,
-    [`PATCH_${agencyProfessionalSkillAgencySkillLevels.PATCH_AGENCYPROFESSIONALSKILLAGENCYSKILLLEVEL}`]:
-        patchAgencyProfessionalSkillAgencySkillLevelValidator,
     [`POST_${agencyRolePermissions.POST_AGENCYROLEPERMISSION}`]: postAgencyRolePermissionValidator,
     [`PUT_${agencyRolePermissions.PUT_AGENCYROLEPERMISSION}`]: putAgencyRolePermissionValidator,
     [`PATCH_${agencyRolePermissions.PATCH_AGENCYROLEPERMISSION}`]: patchAgencyRolePermissionValidator,
