@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
         {
             agentAccountAgencyId: DataTypes.INTEGER,
             partnerAccountAgencyId: DataTypes.INTEGER,
-            isFavorite: DataTypes.INTEGER
+            isFavorite: DataTypes.BOOLEAN
         },
         {
             sequelize,
@@ -38,7 +38,7 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
-        if (data.isFavorite) model.isFavorite = +data.isFavorite;
+        if (data.isFavorite) model.isFavorite = data.isFavorite;
 
         return AgentAccountAgencyPartnerAccountAgencyFavorite.create(model);
     };
@@ -48,7 +48,7 @@ module.exports = (sequelize, DataTypes) => {
     ) => {
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
-        if (data.isFavorite) model.isFavorite = +data.isFavorite;
+        if (data.isFavorite) model.isFavorite = data.isFavorite;
 
         return model.save();
     };

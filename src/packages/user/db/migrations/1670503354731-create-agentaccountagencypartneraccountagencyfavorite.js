@@ -24,7 +24,7 @@ module.exports = {
                     key: 'id'
                 }
             },
-            isFavorite: { type: Sequelize.INTEGER, allowNull: false, defaultValue: 'false' },
+            isFavorite: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,

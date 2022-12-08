@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
             quantity: DataTypes.INTEGER,
             unit: DataTypes.STRING,
             price: DataTypes.INTEGER,
-            isTaxed: DataTypes.INTEGER,
+            isTaxed: DataTypes.BOOLEAN,
             tax: DataTypes.INTEGER,
             remarks: DataTypes.STRING
         },
@@ -42,7 +42,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quantity) model.quantity = +data.quantity;
         if (data.unit) model.unit = data.unit;
         if (data.price) model.price = +data.price;
-        if (data.isTaxed) model.isTaxed = +data.isTaxed;
+        if (data.isTaxed) model.isTaxed = data.isTaxed;
         if (data.tax) model.tax = +data.tax;
         if (data.remarks) model.remarks = data.remarks;
 
@@ -55,7 +55,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quantity) model.quantity = +data.quantity;
         if (data.unit) model.unit = data.unit;
         if (data.price) model.price = +data.price;
-        if (data.isTaxed) model.isTaxed = +data.isTaxed;
+        if (data.isTaxed) model.isTaxed = data.isTaxed;
         if (data.tax) model.tax = +data.tax;
         if (data.remarks) model.remarks = data.remarks;
 
