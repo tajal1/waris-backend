@@ -13,6 +13,38 @@ export const putPartnerInvoiceValidator = {
                     .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                jobId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                agencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                issuanceDate: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                remarks: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
             })
         }

@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
         {
             partnerAccountId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
-            expiry_date: DataTypes.DATE
+            expiryDate: DataTypes.DATE
         },
         {
             sequelize,
