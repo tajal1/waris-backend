@@ -29,6 +29,7 @@ import { agencyClientContactMemos } from '../../routes/urls';
 import { agentAccountAgencyCounselingTimesSlots } from '../../routes/urls';
 import { meetingSchedules } from '../../routes/urls';
 import { meetingScheduleCoordinations } from '../../routes/urls';
+import { agentAccountAgencyPartnerAccountAgencyFavorites } from '../../routes/urls';
 //import-urls
 
 import { postPartnerLoginValidator } from '../schemas/auth/postPartnerLogin';
@@ -123,6 +124,9 @@ import { patchMeetingScheduleValidator } from '../schemas/meetingSchedule/patchM
 import { postMeetingScheduleCoordinationValidator } from '../schemas/meetingScheduleCoordination/postMeetingScheduleCoordination';
 import { putMeetingScheduleCoordinationValidator } from '../schemas/meetingScheduleCoordination/putMeetingScheduleCoordination';
 import { patchMeetingScheduleCoordinationValidator } from '../schemas/meetingScheduleCoordination/patchMeetingScheduleCoordination';
+import { postAgentAccountAgencyPartnerAccountAgencyFavoriteValidator } from '../schemas/agentAccountAgencyPartnerAccountAgencyFavorite/postAgentAccountAgencyPartnerAccountAgencyFavorite';
+import { putAgentAccountAgencyPartnerAccountAgencyFavoriteValidator } from '../schemas/agentAccountAgencyPartnerAccountAgencyFavorite/putAgentAccountAgencyPartnerAccountAgencyFavorite';
+import { patchAgentAccountAgencyPartnerAccountAgencyFavoriteValidator } from '../schemas/agentAccountAgencyPartnerAccountAgencyFavorite/patchAgentAccountAgencyPartnerAccountAgencyFavorite';
 //import-schema
 
 export const schemaConfig = {
@@ -261,6 +265,12 @@ export const schemaConfig = {
     [`POST_${meetingScheduleCoordinations.POST_MEETINGSCHEDULECOORDINATION}`]: postMeetingScheduleCoordinationValidator,
     [`PUT_${meetingScheduleCoordinations.PUT_MEETINGSCHEDULECOORDINATION}`]: putMeetingScheduleCoordinationValidator,
     [`PATCH_${meetingScheduleCoordinations.PATCH_MEETINGSCHEDULECOORDINATION}`]:
-        patchMeetingScheduleCoordinationValidator
+        patchMeetingScheduleCoordinationValidator,
+    [`POST_${agentAccountAgencyPartnerAccountAgencyFavorites.POST_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE}`]:
+        postAgentAccountAgencyPartnerAccountAgencyFavoriteValidator,
+    [`PUT_${agentAccountAgencyPartnerAccountAgencyFavorites.PUT_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE}`]:
+        putAgentAccountAgencyPartnerAccountAgencyFavoriteValidator,
+    [`PATCH_${agentAccountAgencyPartnerAccountAgencyFavorites.PATCH_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE}`]:
+        patchAgentAccountAgencyPartnerAccountAgencyFavoriteValidator
     //import-path-configuration
 };

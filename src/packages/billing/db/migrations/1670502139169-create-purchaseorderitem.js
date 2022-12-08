@@ -8,7 +8,14 @@ module.exports = {
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            purchaseOrderId: { type: Sequelize.INTEGER, allowNull: false },
+            purchaseOrderId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'PurchaseOrders',
+                    key: 'id'
+                }
+            },
             name: { type: Sequelize.STRING, allowNull: false },
             unitPrice: { type: Sequelize.INTEGER, allowNull: false },
             quantity: { type: Sequelize.INTEGER, allowNull: false },

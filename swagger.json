@@ -3643,6 +3643,77 @@
             },
             "get": { "tags": ["PurchaseOrderItem"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] },
             "delete": { "tags": ["PurchaseOrderItem"], "responses": {}, "parameters": [{ "in": "path", "name": "id" }] }
+        },
+        "/api/agent_account_agency/{agentAccountAgencyPartnerId}/partner_account_agency/{partnerAccountAgencyId}/favorites": {
+            "post": {
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyPartnerId" },
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgentAccountAgencyPartnerAccountAgencyFavorite" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyPartnerId" },
+                    { "in": "path", "name": "partnerAccountAgencyId" }
+                ]
+            }
+        },
+        "/api/agent_account_agency/{agentAccountAgencyPartnerId}/partner_account_agency/{partnerAccountAgencyId}/favorites/{id}": {
+            "put": {
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyPartnerId" },
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgentAccountAgencyPartnerAccountAgencyFavorite" }
+                    }
+                ]
+            },
+            "patch": {
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyPartnerId" },
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "schema": { "$ref": "#/definitions/AgentAccountAgencyPartnerAccountAgencyFavorite" }
+                    }
+                ]
+            },
+            "get": {
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyPartnerId" },
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            },
+            "delete": {
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorite"],
+                "responses": {},
+                "parameters": [
+                    { "in": "path", "name": "agentAccountAgencyPartnerId" },
+                    { "in": "path", "name": "partnerAccountAgencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
         }
     },
     "securityDefinitions": {
@@ -4385,6 +4456,13 @@
                 "isTaxed": { "type": "number", "description": "Reuired:undefined" },
                 "tax": { "type": "number", "description": "Reuired:undefined" },
                 "remarks": { "type": "string", "description": "Reuired:undefined" }
+            }
+        },
+        "AgentAccountAgencyPartnerAccountAgencyFavorite": {
+            "type": "object",
+            "properties": {
+                "agentAccountAgencyId": { "type": "number", "description": "Reuired:undefined" },
+                "isFavorite": { "type": "number", "description": "Reuired:undefined" }
             }
         }
     }
