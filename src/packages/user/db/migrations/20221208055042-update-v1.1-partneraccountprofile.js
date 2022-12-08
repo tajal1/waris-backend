@@ -2,7 +2,7 @@
 
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.dropTable('PartnerAccountProfileAgencies');
+        await queryInterface.dropTable('PartnerAccountProfiles');
     },
 
     async down(queryInterface, Sequelize) {
