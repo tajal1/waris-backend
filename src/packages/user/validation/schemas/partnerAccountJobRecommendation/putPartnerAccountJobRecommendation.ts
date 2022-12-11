@@ -14,7 +14,7 @@ export const putPartnerAccountJobRecommendationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                expiryDate: Yup.date()
+                expiry: Yup.date()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })

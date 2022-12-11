@@ -4,7 +4,7 @@ module.exports = (sequelize, DataTypes) => {
     class AgencyClient extends Model {
         static associate(models) {
             AgencyClient.belongsTo(models.Agency, { as: 'agency' });
-            AgencyClient.belongsTo(models.Agency, { as: 'agentAccountAgency' });
+            AgencyClient.belongsTo(models.AgentAccountAgency, { as: 'salesAgentAccountAgency' });
             AgencyClient.hasMany(models.AgencyClientContact, {
                 as: 'agencyClientContacts',
                 sourceKey: 'id',

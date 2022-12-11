@@ -4411,7 +4411,7 @@
             "type": "object",
             "properties": {
                 "jobId": { "type": "number", "description": "Reuired:true" },
-                "expiryDate ": { "type": "string", "format": "date-time", "description": "Reuired:true" }
+                "expiry ": { "type": "string", "format": "date-time", "description": "Reuired:true" }
             }
         },
         "PartnerAccountJobFavorite": {
