@@ -22,6 +22,14 @@ export const putOperationBillValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
+                operationBillUID: Yup.object()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 agencyId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
@@ -31,6 +39,14 @@ export const putOperationBillValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 jobId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                agencyClientId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -101,7 +117,12 @@ export const putOperationBillValidator = {
                     .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                file: Yup.object()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
+                    .nullable()
             })
         }
     },
