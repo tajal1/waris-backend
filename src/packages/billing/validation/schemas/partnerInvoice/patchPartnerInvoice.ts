@@ -45,7 +45,7 @@ export const patchPartnerInvoiceValidator = {
                     .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
             })
         }
     },
