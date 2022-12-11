@@ -5,7 +5,7 @@ module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.addColumn('PartnerInvoices', 'jobId', {type: Sequelize.INTEGER, allowNull: false});
     await queryInterface.addColumn('PartnerInvoices', 'agencyId', {type: Sequelize.INTEGER, allowNull: false});
-    await queryInterface.addColumn('PartnerInvoices', 'issuanceDate', {type: Sequelize.INTEGER, allowNull: true});
+    await queryInterface.addColumn('PartnerInvoices', 'issuanceDate', {type: Sequelize.DATE, allowNull: true});
     await queryInterface.addColumn('PartnerInvoices', 'remarks', {type: Sequelize.STRING, allowNull: true});
 
   },

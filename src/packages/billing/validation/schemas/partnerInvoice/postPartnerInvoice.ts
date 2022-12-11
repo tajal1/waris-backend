@@ -27,10 +27,11 @@ export const postPartnerInvoiceValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                issuanceDate: Yup.number()
+                issuanceDate: Yup.date()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.DATE, attribute: object.path };
                     })
+                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
