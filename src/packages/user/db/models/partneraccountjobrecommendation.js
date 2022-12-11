@@ -32,12 +32,14 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.expiryDate) model.expiryDate = data.expiryDate;
 
         return PartnerAccountJobRecommendation.create(model);
     };
     PartnerAccountJobRecommendation.updatePartnerAccountJobRecommendation = (model, data) => {
         if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.expiryDate) model.expiryDate = data.expiryDate;
 
         return model.save();
     };

@@ -3,7 +3,7 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    await queryInterface.addColumn('QuotationItems', 'taxRate', {type: Sequelize.FLOAT, allowNull: false});
+    await queryInterface.addColumn('QuotationItems', 'taxRate', {type: Sequelize.INTEGER, allowNull: false});
   },
 
   async down (queryInterface, Sequelize) {

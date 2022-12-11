@@ -40,7 +40,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyId) model.agencyId = +data.agencyId;
-        if (data.invoiceTitle) model.invoiceTitle = +data.invoiceTitle;
+        if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
         if (data.issueDate) model.issueDate = data.issueDate;
         if (data.isProcessed) model.isProcessed = data.isProcessed;
@@ -54,7 +54,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyId) model.agencyId = +data.agencyId;
-        if (data.invoiceTitle) model.invoiceTitle = +data.invoiceTitle;
+        if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
         if (data.issueDate) model.issueDate = data.issueDate;
         if (data.isProcessed) model.isProcessed = data.isProcessed;

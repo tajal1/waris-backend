@@ -4,7 +4,7 @@
 module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.addColumn('SaleMonths', 'expAmount', {
-      type: Sequelize.FLOAT,
+      type: Sequelize.INTEGER,
       allowNull: false
     });
   },

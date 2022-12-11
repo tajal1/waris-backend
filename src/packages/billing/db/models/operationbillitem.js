@@ -13,8 +13,8 @@ module.exports = (sequelize, DataTypes) => {
             operationBillId: DataTypes.INTEGER,
             type: DataTypes.Enum('job','expense'),
             isTaxedUnitPrice: DataTypes.INTEGER,
-            taxRate: DataTypes.FLOAT,
-            tax: DataTypes.FLOAT,
+            taxRate: DataTypes.INTEGER,
+            tax: DataTypes.INTEGER,
             name: DataTypes.STRING,
             unitPrice: DataTypes.STRING,
             quantity: DataTypes.INTEGER,
@@ -44,9 +44,9 @@ module.exports = (sequelize, DataTypes) => {
         if (data.operationBillId) model.operationBillId = +data.operationBillId;
         if (data.name) model.name = data.name;
         if (data.type) model.type = data.type;
-        if (data.isTaxedUnitPrice) model.isTaxedUnitPrice = data.isTaxedUnitPrice;
-        if (data.taxRate) model.taxRate = data.taxRate;
-        if (data.tax) model.tax = data.tax;
+        if (data.isTaxedUnitPrice) model.isTaxedUnitPrice = +data.isTaxedUnitPrice;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
         if (data.unitPrice) model.unitPrice = data.unitPrice;
         if (data.quantity) model.quantity = +data.quantity;
         if (data.unit) model.unit = data.unit;
@@ -62,9 +62,9 @@ module.exports = (sequelize, DataTypes) => {
         if (data.operationBillId) model.operationBillId = +data.operationBillId;
         if (data.name) model.name = data.name;
         if (data.type) model.type = data.type;
-        if (data.isTaxedUnitPrice) model.isTaxedUnitPrice = data.isTaxedUnitPrice;
-        if (data.taxRate) model.taxRate = data.taxRate;
-        if (data.tax) model.tax = data.tax;
+        if (data.isTaxedUnitPrice) model.isTaxedUnitPrice = +data.isTaxedUnitPrice;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
         if (data.unitPrice) model.unitPrice = data.unitPrice;
         if (data.quantity) model.quantity = +data.quantity;
         if (data.unit) model.unit = data.unit;

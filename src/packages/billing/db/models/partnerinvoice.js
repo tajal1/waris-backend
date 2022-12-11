@@ -39,7 +39,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.issuanceDate) model.issuanceDate = +data.issuanceDate;
-        if (data.remarks) model.remarks = +data.remarks;
+        if (data.remarks) model.remarks = data.remarks;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
 
         return PartnerInvoice.create(model);
@@ -50,7 +50,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.issuanceDate) model.issuanceDate = +data.issuanceDate;
-        if (data.remarks) model.remarks = +data.remarks;
+        if (data.remarks) model.remarks = data.remarks;
 
         return model.save();
     };

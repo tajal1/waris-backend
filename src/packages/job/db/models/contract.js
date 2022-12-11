@@ -55,8 +55,8 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.contractType) model.contractType = data.contractType;
         if (data.rewardUnitRemarks) model.rewardUnitRemarks = data.rewardUnitRemarks;
-        if (data.isPhysicalWork) model.isPhysicalWork = data.isPhysicalWork;
-        if (data.isBelowSixMonthsWork) model.isBelowSixMonthsWork = data.isBelowSixMonthsWork;
+        if (data.isPhysicalWork) model.isPhysicalWork = +data.isPhysicalWork;
+        if (data.isBelowSixMonthsWork) model.isBelowSixMonthsWork = +data.isBelowSixMonthsWork;
         if (data.cannotRetireUntilDate) model.cannotRetireUntilDate = data.cannotRetireUntilDate;
         if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
         if (data.contractDate) model.contractDate = data.contractDate;
@@ -86,8 +86,8 @@ module.exports = (sequelize, DataTypes) => {
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.contractType) model.contractType = data.contractType;
         if (data.rewardUnitRemarks) model.rewardUnitRemarks = data.rewardUnitRemarks;
-        if (data.isPhysicalWork) model.isPhysicalWork = data.isPhysicalWork;
-        if (data.isBelowSixMonthsWork) model.isBelowSixMonthsWork = data.isBelowSixMonthsWork;
+        if (data.isPhysicalWork) model.isPhysicalWork = +data.isPhysicalWork;
+        if (data.isBelowSixMonthsWork) model.isBelowSixMonthsWork = +data.isBelowSixMonthsWork;
         if (data.cannotRetireUntilDate) model.cannotRetireUntilDate = data.cannotRetireUntilDate;
         if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
         if (data.contractDate) model.contractDate = data.contractDate;
