@@ -3,7 +3,7 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    await queryInterface.addColumn('OperationBillItems', 'type', {type: Sequelize.Enum('job','expense'), allowNull: false});
+    await queryInterface.addColumn('OperationBillItems', 'type', {type: Sequelize.STRING, allowNull: false});
     await queryInterface.addColumn('OperationBillItems', 'isTaxedUnitPrice', {type: Sequelize.INTEGER, allowNull: false});
     await queryInterface.addColumn('OperationBillItems', 'taxRate', {type: Sequelize.INTEGER, allowNull: false});
     await queryInterface.addColumn('OperationBillItems', 'tax', {type: Sequelize.INTEGER, allowNull: false});

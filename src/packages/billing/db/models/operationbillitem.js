@@ -11,7 +11,7 @@ module.exports = (sequelize, DataTypes) => {
     OperationBillItem.init(
         {
             operationBillId: DataTypes.INTEGER,
-            type: DataTypes.Enum('job','expense'),
+            type: DataTypes.STRING,
             isTaxedUnitPrice: DataTypes.INTEGER,
             taxRate: DataTypes.INTEGER,
             tax: DataTypes.INTEGER,
