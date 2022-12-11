@@ -4108,7 +4108,7 @@
                 "remarks": { "type": "string", "description": "Reuired:true" },
                 "type": { "type": "string", "description": "Reuired:true" },
                 "isTaxedUnitPrice": { "type": "number", "description": "Reuired:true" },
-                "taxRate": { "type": "float", "description": "Reuired:true" }
+                "taxRate": { "type": "float", "description": "Reuired:true" },
                 "tax": { "type": "float", "description": "Reuired:true" }
             }
         },
