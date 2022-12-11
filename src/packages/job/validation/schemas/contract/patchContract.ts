@@ -30,7 +30,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isBelowSixMonthsWork: Yup.number()
+                isBelowSixMonthsWork: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -86,7 +86,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isFortyDayPriorAlert: Yup.number()
+                isFortyDayPriorAlert: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -142,7 +142,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isExpensePayment: Yup.number()
+                isExpensePayment: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -158,7 +158,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                shouldCheckOpsReport: Yup.number()
+                shouldCheckOpsReport: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -166,7 +166,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isNoWithholdingTax: Yup.number()
+                isNoWithholdingTax: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -174,7 +174,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isDirectEmployment: Yup.number()
+                isDirectEmployment: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -182,7 +182,7 @@ export const patchContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isPhysicallyEmployment: Yup.number()
+                isPhysicallyEmployment: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -193,14 +193,6 @@ export const patchContractValidator = {
                 billingMemo: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isBelowSixMonthWork: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {
