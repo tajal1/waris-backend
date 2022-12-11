@@ -16,7 +16,7 @@ module.exports = {
         await queryInterface.addColumn('Quotations', 'costingRemarks', { type: Sequelize.STRING, allowNull: false });
         await queryInterface.addColumn('Quotations', 'contractType', { type: Sequelize.STRING, allowNull: true });
         await queryInterface.addColumn('Quotations', 'isArchived', { type: Sequelize.BOOLEAN, allowNull: false });
-        await queryInterface.changeColumn('SaleMonths', 'estCost', { type: Sequelize.NUMBER, allowNull: false });
+        await queryInterface.changeColumn('SaleMonths', 'estCost', { type: Sequelize.INTEGER, allowNull: false });
     },
 
     async down(queryInterface, Sequelize) {

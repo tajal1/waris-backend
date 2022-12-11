@@ -14,7 +14,7 @@ module.exports = {
             allowNull: false
         });
         await queryInterface.changeColumn('Contracts', 'rewardPrice', {
-            type: Sequelize.NUMBER,
+            type: Sequelize.INTEGER,
             allowNull: false
         });
     },

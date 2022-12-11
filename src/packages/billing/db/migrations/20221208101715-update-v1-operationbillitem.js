@@ -11,7 +11,7 @@ module.exports = {
         await queryInterface.addColumn('OperationBillItems', 'taxRate', { type: Sequelize.INTEGER, allowNull: false });
         await queryInterface.addColumn('OperationBillItems', 'tax', { type: Sequelize.INTEGER, allowNull: false });
         await queryInterface.changeColumn('OperationBillItems', 'unitPrice', {
-            type: Sequelize.NUMBER,
+            type: Sequelize.INTEGER,
             allowNull: false
         });
         await queryInterface.removeColumn('OperationBillItems', 'consumptionTax');
