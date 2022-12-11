@@ -63,9 +63,9 @@ export const patchQuotationValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
 
-                isArchived: Yup.number()
+                isArchived: Yup.boolean()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {

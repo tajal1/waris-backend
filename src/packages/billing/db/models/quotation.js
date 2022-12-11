@@ -32,7 +32,7 @@ module.exports = (sequelize, DataTypes) => {
             quotationUID: DataTypes.STRING,
             subject: DataTypes.STRING,
             validUntil: DataTypes.DATE,
-            estCost: DataTypes.STRING,
+            estCost: DataTypes.NUMBER,
             remarks: DataTypes.STRING,
             contractPeriodStart: DataTypes.DATE,
             contractPeriodEnd: DataTypes.DATE,
@@ -72,7 +72,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
         if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = data.estCost;
+        if (data.estCost) model.estCost = +data.estCost;
         if (data.remarks) model.remarks = data.remarks;
         if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
         if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
@@ -99,7 +99,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
         if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = data.estCost;
+        if (data.estCost) model.estCost = +data.estCost;
         if (data.remarks) model.remarks = data.remarks;
         if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
         if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;

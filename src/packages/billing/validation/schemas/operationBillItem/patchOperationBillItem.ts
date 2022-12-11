@@ -30,9 +30,9 @@ export const patchOperationBillItemValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isTaxedUnitPrice: Yup.number()
+                isTaxedUnitPrice: Yup.boolean()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {

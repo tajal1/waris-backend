@@ -7,10 +7,13 @@ module.exports = {
       type: Sequelize.INTEGER,
       allowNull: false
     });
+    await queryInterface.changeColumn('SaleMonths', 'billAmount', { type: Sequelize.NUMBER, allowNull: false });
+
   },
 
   async down (queryInterface, Sequelize) {
     await queryInterface.removeColumn('SaleMonths', 'expAmount');
+    await queryInterface.changeColumn('SaleMonths', 'billAmount', { type: Sequelize.STRING, allowNull: false });
 
   }
 };

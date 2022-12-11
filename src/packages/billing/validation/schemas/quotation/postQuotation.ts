@@ -56,9 +56,9 @@ export const postQuotationValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
 
-                isArchived: Yup.number()
+                isArchived: Yup.boolean()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

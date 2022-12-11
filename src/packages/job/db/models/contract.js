@@ -22,7 +22,7 @@ module.exports = (sequelize, DataTypes) => {
             alertDate: DataTypes.DATE,
             rewordUnit: DataTypes.STRING,
             rewordUnitRemarks: DataTypes.STRING,
-            rewardPrice: DataTypes.STRING,
+            rewardPrice: DataTypes.NUMBER,
             manHours: DataTypes.INTEGER,
             opsDetails: DataTypes.STRING,
             isExpensePayment: DataTypes.INTEGER,
@@ -66,7 +66,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.alertDate) model.alertDate = data.alertDate;
         if (data.rewordUnit) model.rewordUnit = data.rewordUnit;
         if (data.rewordUnitRemarks) model.rewordUnitRemarks = data.rewordUnitRemarks;
-        if (data.rewardPrice) model.rewardPrice = data.rewardPrice;
+        if (data.rewardPrice) model.rewardPrice = +data.rewardPrice;
         if (data.manHours) model.manHours = +data.manHours;
         if (data.opsDetails) model.opsDetails = data.opsDetails;
         if (data.isExpensePayment) model.isExpensePayment = +data.isExpensePayment;
@@ -97,7 +97,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.alertDate) model.alertDate = data.alertDate;
         if (data.rewordUnit) model.rewordUnit = data.rewordUnit;
         if (data.rewordUnitRemarks) model.rewordUnitRemarks = data.rewordUnitRemarks;
-        if (data.rewardPrice) model.rewardPrice = data.rewardPrice;
+        if (data.rewardPrice) model.rewardPrice = +data.rewardPrice;
         if (data.manHours) model.manHours = +data.manHours;
         if (data.opsDetails) model.opsDetails = data.opsDetails;
         if (data.isExpensePayment) model.isExpensePayment = +data.isExpensePayment;
