@@ -6,6 +6,11 @@ module.exports = (sequelize, DataTypes) => {
             PurchaseOrder.belongsTo(models.Quotation, {
                 as: 'quotation'
             });
+            PurchaseOrder.hasMany(models.PurchaseOrderItem, {
+                as: 'purchaseOrderItems',
+                sourceKey: 'id',
+                foreignKey: 'purchaseOrderId'
+            });
         }
     }
     PurchaseOrder.init(

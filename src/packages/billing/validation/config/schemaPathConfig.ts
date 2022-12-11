@@ -7,6 +7,7 @@ import { operationBills } from '../../routes/urls';
 import { operationBillItems } from '../../routes/urls';
 import { partnerInvoices } from '../../routes/urls';
 import { partnerInvoiceOperationBills } from '../../routes/urls';
+import { purchaseOrderItems } from '../../routes/urls';
 //import-urls
 
 import { postQuotationValidator } from '../schemas/quotation/postQuotation';
@@ -36,6 +37,9 @@ import { patchPartnerInvoiceValidator } from '../schemas/partnerInvoice/patchPar
 import { postPartnerInvoiceOperationBillValidator } from '../schemas/partnerInvoiceOperationBill/postPartnerInvoiceOperationBill';
 import { putPartnerInvoiceOperationBillValidator } from '../schemas/partnerInvoiceOperationBill/putPartnerInvoiceOperationBill';
 import { patchPartnerInvoiceOperationBillValidator } from '../schemas/partnerInvoiceOperationBill/patchPartnerInvoiceOperationBill';
+import { postPurchaseOrderItemValidator } from '../schemas/purchaseOrderItem/postPurchaseOrderItem';
+import { putPurchaseOrderItemValidator } from '../schemas/purchaseOrderItem/putPurchaseOrderItem';
+import { patchPurchaseOrderItemValidator } from '../schemas/purchaseOrderItem/patchPurchaseOrderItem';
 //import-schema
 
 export const schemaConfig = {
@@ -66,6 +70,9 @@ export const schemaConfig = {
     [`POST_${partnerInvoiceOperationBills.POST_PARTNERINVOICEOPERATIONBILL}`]: postPartnerInvoiceOperationBillValidator,
     [`PUT_${partnerInvoiceOperationBills.PUT_PARTNERINVOICEOPERATIONBILL}`]: putPartnerInvoiceOperationBillValidator,
     [`PATCH_${partnerInvoiceOperationBills.PATCH_PARTNERINVOICEOPERATIONBILL}`]:
-        patchPartnerInvoiceOperationBillValidator
+        patchPartnerInvoiceOperationBillValidator,
+    [`POST_${purchaseOrderItems.POST_PURCHASEORDERITEM}`]: postPurchaseOrderItemValidator,
+    [`PUT_${purchaseOrderItems.PUT_PURCHASEORDERITEM}`]: putPurchaseOrderItemValidator,
+    [`PATCH_${purchaseOrderItems.PATCH_PURCHASEORDERITEM}`]: patchPurchaseOrderItemValidator
     //import-path-configuration
 };

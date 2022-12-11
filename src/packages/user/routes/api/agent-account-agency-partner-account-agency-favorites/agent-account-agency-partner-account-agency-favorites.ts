@@ -1,0 +1,30 @@
+import { agentAccountAgencyPartnerAccountAgencyFavorites } from '../../urls';
+import { NodeServer, IRouter } from 'lib-node-server';
+const agentAccountAgencyPartnerAccountAgencyFavoritesRouter: IRouter = NodeServer.server().router();
+const controller = require('../../../controller/agentAccountAgencyPartnerAccountAgencyFavorite/AgentAccountAgencyPartnerAccountAgencyFavoritesController');
+agentAccountAgencyPartnerAccountAgencyFavoritesRouter.post(
+    agentAccountAgencyPartnerAccountAgencyFavorites.POST_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE,
+    controller.createAgentAccountAgencyPartnerAccountAgencyFavorite
+);
+agentAccountAgencyPartnerAccountAgencyFavoritesRouter.put(
+    agentAccountAgencyPartnerAccountAgencyFavorites.PUT_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE,
+    controller.updateAgentAccountAgencyPartnerAccountAgencyFavorite
+);
+agentAccountAgencyPartnerAccountAgencyFavoritesRouter.patch(
+    agentAccountAgencyPartnerAccountAgencyFavorites.PATCH_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE,
+    controller.patchAgentAccountAgencyPartnerAccountAgencyFavorite
+);
+agentAccountAgencyPartnerAccountAgencyFavoritesRouter.get(
+    agentAccountAgencyPartnerAccountAgencyFavorites.GET_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITES,
+    controller.getAgentAccountAgencyPartnerAccountAgencyFavorites
+);
+agentAccountAgencyPartnerAccountAgencyFavoritesRouter.get(
+    agentAccountAgencyPartnerAccountAgencyFavorites.GET_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE,
+    controller.getAgentAccountAgencyPartnerAccountAgencyFavorite
+);
+agentAccountAgencyPartnerAccountAgencyFavoritesRouter.delete(
+    agentAccountAgencyPartnerAccountAgencyFavorites.DELETE_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE,
+    controller.deleteAgentAccountAgencyPartnerAccountAgencyFavorite
+);
+
+export default agentAccountAgencyPartnerAccountAgencyFavoritesRouter;
