@@ -15,7 +15,6 @@ module.exports = (sequelize, DataTypes) => {
     }
     PurchaseOrder.init(
         {
-            jobProgressId: DataTypes.INTEGER,
             agentAccountAgencyId: DataTypes.INTEGER,
             partnerAccountAgencyId: DataTypes.INTEGER,
             partnerName: DataTypes.STRING,
@@ -29,7 +28,8 @@ module.exports = (sequelize, DataTypes) => {
             price: DataTypes.STRING,
             issueDate: DataTypes.DATE,
             reviewStatus: DataTypes.STRING,
-            isIssued: DataTypes.BOOLEAN
+            isIssued: DataTypes.BOOLEAN,
+            remarks: DataTypes.STRING
         },
         {
             sequelize,
@@ -47,7 +47,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     PurchaseOrder.createPurchaseOrder = (data) => {
         const model = {};
-        if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
@@ -62,11 +61,11 @@ module.exports = (sequelize, DataTypes) => {
         if (data.issueDate) model.issueDate = data.issueDate;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.isIssued) model.isIssued = data.isIssued;
+        if (data.remarks) model.remarks = data.remarks;
 
         return PurchaseOrder.create(model);
     };
     PurchaseOrder.updatePurchaseOrder = (model, data) => {
-        if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
@@ -81,6 +80,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.issueDate) model.issueDate = data.issueDate;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.isIssued) model.isIssued = data.isIssued;
+        if (data.remarks) model.remarks = data.remarks;
 
         return model.save();
     };
