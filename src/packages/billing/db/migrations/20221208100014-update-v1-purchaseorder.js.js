@@ -5,12 +5,12 @@ module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.addColumn('PurchaseOrders', 'agentAccountAgencyId', {type: Sequelize.INTEGER, allowNull: false});
     await queryInterface.addColumn('PurchaseOrders', 'partnerAccountAgencyId', {type: Sequelize.INTEGER, allowNull: false});
-    await queryInterface.addColumn('PurchaseOrders', 'partnerName', {type: Sequelize.INTEGER, allowNull: true});
-    await queryInterface.addColumn('PurchaseOrders', 'title', {type: Sequelize.INTEGER, allowNull: false});
-    await queryInterface.addColumn('PurchaseOrders', 'subTitle', {type: Sequelize.INTEGER, allowNull: true});
-    await queryInterface.addColumn('PurchaseOrders', 'priceRemarks', {type: Sequelize.INTEGER, allowNull: false});
-    await queryInterface.addColumn('PurchaseOrders', 'periodStart', {type: Sequelize.INTEGER, allowNull: false});
-    await queryInterface.addColumn('PurchaseOrders', 'periodEnd', {type: Sequelize.INTEGER, allowNull: false});
+    await queryInterface.addColumn('PurchaseOrders', 'partnerName', {type: Sequelize.STRING, allowNull: true});
+    await queryInterface.addColumn('PurchaseOrders', 'title', {type: Sequelize.STRING, allowNull: false});
+    await queryInterface.addColumn('PurchaseOrders', 'subTitle', {type: Sequelize.STRING, allowNull: true});
+    await queryInterface.addColumn('PurchaseOrders', 'priceRemarks', {type: Sequelize.STRING, allowNull: false});
+    await queryInterface.addColumn('PurchaseOrders', 'periodStart', {type: Sequelize.DATE, allowNull: false});
+    await queryInterface.addColumn('PurchaseOrders', 'periodEnd', {type: Sequelize.DATE, allowNull: false});
   },
 
   async down (queryInterface, Sequelize) {

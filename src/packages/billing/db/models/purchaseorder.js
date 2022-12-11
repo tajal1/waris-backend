@@ -13,12 +13,12 @@ module.exports = (sequelize, DataTypes) => {
             jobProgressId: DataTypes.INTEGER,
             agentAccountAgencyId: DataTypes.INTEGER,
             partnerAccountAgencyId: DataTypes.INTEGER,
-            partnerName: DataTypes.INTEGER,
-            title: DataTypes.INTEGER,
-            subTitle: DataTypes.INTEGER,
-            priceRemarks: DataTypes.INTEGER,
-            periodStart: DataTypes.INTEGER,
-            periodEnd: DataTypes.INTEGER,
+            partnerName: DataTypes.STRING,
+            title: DataTypes.STRING,
+            subTitle: DataTypes.STRING,
+            priceRemarks: DataTypes.STRING,
+            periodStart: DataTypes.DATE,
+            periodEnd: DataTypes.DATE,
             quotationId: DataTypes.INTEGER,
             purchaseOrderUID: DataTypes.STRING,
             price: DataTypes.STRING,
@@ -46,12 +46,12 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
-        if (data.partnerName) model.partnerName = +data.partnerName;
-        if (data.title) model.title = +data.title;
-        if (data.subTitle) model.subTitle = +data.subTitle;
-        if (data.priceRemarks) model.priceRemarks = +data.priceRemarks;
-        if (data.periodStart) model.periodStart = +data.periodStart;
-        if (data.periodEnd) model.periodEnd = +data.periodEnd;
+        if (data.partnerName) model.partnerName = data.partnerName;
+        if (data.title) model.title = data.title;
+        if (data.subTitle) model.subTitle = data.subTitle;
+        if (data.priceRemarks) model.priceRemarks = data.priceRemarks;
+        if (data.periodStart) model.periodStart = data.periodStart;
+        if (data.periodEnd) model.periodEnd = data.periodEnd;
         if (data.purchaseOrderUID) model.purchaseOrderUID = data.purchaseOrderUID;
         if (data.price) model.price = data.price;
         if (data.issueDate) model.issueDate = data.issueDate;
@@ -65,12 +65,12 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
-        if (data.partnerName) model.partnerName = +data.partnerName;
-        if (data.title) model.title = +data.title;
-        if (data.subTitle) model.subTitle = +data.subTitle;
-        if (data.priceRemarks) model.priceRemarks = +data.priceRemarks;
-        if (data.periodStart) model.periodStart = +data.periodStart;
-        if (data.periodEnd) model.periodEnd = +data.periodEnd;
+        if (data.partnerName) model.partnerName = data.partnerName;
+        if (data.title) model.title = data.title;
+        if (data.subTitle) model.subTitle = data.subTitle;
+        if (data.priceRemarks) model.priceRemarks = data.priceRemarks;
+        if (data.periodStart) model.periodStart = data.periodStart;
+        if (data.periodEnd) model.periodEnd = data.periodEnd;
         if (data.purchaseOrderUID) model.purchaseOrderUID = data.purchaseOrderUID;
         if (data.price) model.price = data.price;
         if (data.issueDate) model.issueDate = data.issueDate;
