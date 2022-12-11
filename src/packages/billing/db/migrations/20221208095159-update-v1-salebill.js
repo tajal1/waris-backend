@@ -10,7 +10,7 @@ module.exports = {
     },
 
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('SaleBills', 'expAmount');
+        await queryInterface.removeColumn('SaleBills', 'jobId');
         await queryInterface.removeColumn('SaleBills', 'agencyId');
         await queryInterface.removeColumn('SaleBills', 'invoiceTitle');
         await queryInterface.addColumn('SaleBills', 'isMonthConfirmed', { type: Sequelize.INTEGER, allowNull: false });

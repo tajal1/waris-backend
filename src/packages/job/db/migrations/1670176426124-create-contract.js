@@ -85,7 +85,7 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: false
             },
-            isPhysicallyEmployment: {
+            isPhysicalWork: {
                 type: Sequelize.INTEGER,
                 allowNull: false
             },

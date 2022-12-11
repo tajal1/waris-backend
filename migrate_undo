@@ -1,25 +1,7 @@
 #!/bin/bash
 
 cd ./src/packages
-cd ./billing/db
-FILES=( $( ls ./migrations/ | sort -rV) )
-for file in "${FILES[@]}"; do
-    sequelize db:migrate:undo --name $file
-done
-
-cd ../../changeLog/db
-FILES=( $( ls ./migrations/ | sort -rV) )
-for file in "${FILES[@]}"; do
-    sequelize db:migrate:undo --name $file
-done
-
-cd ../../job/db
-FILES=( $( ls ./migrations/ | sort -rV) )
-for file in "${FILES[@]}"; do
-    sequelize db:migrate:undo --name $file
-done
-
-cd ../../messaging/db
+cd ./user/db
 FILES=( $( ls ./migrations/ | sort -rV) )
 for file in "${FILES[@]}"; do
     sequelize db:migrate:undo --name $file
@@ -31,7 +13,25 @@ for file in "${FILES[@]}"; do
     sequelize db:migrate:undo --name $file
 done
 
-cd ../../user/db
+cd ../../messaging/db
+FILES=( $( ls ./migrations/ | sort -rV) )
+for file in "${FILES[@]}"; do
+    sequelize db:migrate:undo --name $file
+done
+
+cd ../../job/db
+FILES=( $( ls ./migrations/ | sort -rV) )
+for file in "${FILES[@]}"; do
+    sequelize db:migrate:undo --name $file
+done
+
+cd ../../changeLog/db
+FILES=( $( ls ./migrations/ | sort -rV) )
+for file in "${FILES[@]}"; do
+    sequelize db:migrate:undo --name $file
+done
+
+cd ../../billing/db
 FILES=( $( ls ./migrations/ | sort -rV) )
 for file in "${FILES[@]}"; do
     sequelize db:migrate:undo --name $file
