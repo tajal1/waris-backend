@@ -134,7 +134,7 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                estCost: Yup.string()
+                estCost: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })

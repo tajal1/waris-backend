@@ -4110,6 +4110,7 @@
                 "businessMemo": { "type": "string", "description": "Reuired:false" },
                 "shouldCheckOpsReport": { "type": "boolean", "description": "Reuired:true" },
                 "isNoWithholdingTax": { "type": "boolean", "description": "Reuired:true" },
+                "isDirectEmployment": { "type": "boolean", "description": "Reuired:true" },
                 "billingMemo": { "type": "string", "description": "Reuired:false" }
             }
         },
@@ -4185,7 +4186,6 @@
         "PurchaseOrder": {
             "type": "object",
             "properties": {
-                "jobProgressId": { "type": "number", "description": "Reuired:true" },
                 "quotationId": { "type": "number", "description": "Reuired:true" },
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
                 "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
@@ -4199,7 +4199,8 @@
                 "price": { "type": "float", "description": "Reuired:true" },
                 "issueDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "reviewStatus": { "type": "enum", "description": "Reuired:true" },
-                "isIssued": { "type": "boolean", "description": "Reuired:true" }
+                "isIssued": { "type": "boolean", "description": "Reuired:true" },
+                "remarks": { "type": "string", "description": "Reuired:false" }
             }
         },
         "OperationBill": {
@@ -4647,7 +4648,6 @@
         "AgencyJobProgressStage": {
             "type": "object",
             "properties": {
-                "agencyId": { "type": "number", "description": "Reuired:undefined" },
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "tag": { "type": "string", "description": "Reuired:undefined" },
                 "isDefault": { "type": "boolean", "description": "Reuired:undefined" },
