@@ -17,6 +17,7 @@ export class MessageRecipientGroupReceivers {
     }
     public async getMessageRecipientGroupReceivers(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.MessageRecipientGroupReceiver.getMessageRecipientGroupReceivers(query);
     }
 

@@ -17,11 +17,13 @@ export class ThreadUsers {
     }
     public async getThreadUsers(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.ThreadUser.getThreadUsers(query);
     }
 
     public async getThreadUser(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         query.where = { ...query.where, ...req.params };
         return db.ThreadUser.getThreadUser(query);
     }

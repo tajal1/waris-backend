@@ -17,6 +17,7 @@ export class AgentAccounts {
     }
     public async getAgentAccounts(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.AgentAccount.getAgentAccounts(query);
     }
 

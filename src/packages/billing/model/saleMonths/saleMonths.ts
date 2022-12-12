@@ -17,6 +17,7 @@ export class SaleMonths {
     }
     public async getSaleMonths(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.SaleMonth.getSaleMonths(query);
     }
 

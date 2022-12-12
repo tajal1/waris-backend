@@ -17,6 +17,7 @@ export class QuotationItems {
     }
     public async getQuotationItems(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.QuotationItem.getQuotationItems(query);
     }
 

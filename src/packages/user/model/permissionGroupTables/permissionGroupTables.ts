@@ -17,6 +17,7 @@ export class PermissionGroupTables {
     }
     public async getPermissionGroupTables(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PermissionGroupTable.getPermissionGroupTables(query);
     }
 

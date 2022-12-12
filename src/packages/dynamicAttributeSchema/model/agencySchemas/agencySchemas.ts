@@ -11,7 +11,6 @@ export class AgencySchemas {
     public async updateAgencySchema(req: any) {
         const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
-
         return await agencySchemas.updateAgencySchema(req?.params?._id, req?.body);
     }
 

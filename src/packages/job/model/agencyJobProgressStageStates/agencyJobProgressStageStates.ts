@@ -17,6 +17,7 @@ export class AgencyJobProgressStageStates {
     }
     public async getAgencyJobProgressStageStates(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.AgencyJobProgressStageState.getAgencyJobProgressStageStates(query);
     }
 

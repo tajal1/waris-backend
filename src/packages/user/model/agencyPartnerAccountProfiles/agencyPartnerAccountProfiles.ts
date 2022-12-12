@@ -12,7 +12,6 @@ export class AgencyPartnerAccountProfiles {
     public async updateAgencyPartnerAccountProfile(req: any) {
         const model = await this.getAgencyPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
-
         return await agencyPartnerAccountProfile.updateAgencyPartnerAccountProfile(req?.params?._id, req?.body);
     }
 
