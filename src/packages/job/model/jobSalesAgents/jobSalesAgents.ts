@@ -17,6 +17,7 @@ export class JobSalesAgents {
     }
     public async getJobSalesAgents(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.JobSalesAgent.getJobSalesAgents(query);
     }
 

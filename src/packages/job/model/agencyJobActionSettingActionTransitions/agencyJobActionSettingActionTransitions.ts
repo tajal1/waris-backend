@@ -17,6 +17,7 @@ export class AgencyJobActionSettingActionTransitions {
     }
     public async getAgencyJobActionSettingActionTransitions(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.AgencyJobActionSettingActionTransition.getAgencyJobActionSettingActionTransitions(query);
     }
 
