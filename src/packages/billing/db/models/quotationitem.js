@@ -10,7 +10,8 @@ module.exports = (sequelize, DataTypes) => {
         {
             quotationId: DataTypes.INTEGER,
             name: DataTypes.STRING,
-            unitPrice: DataTypes.STRING,
+            unitPrice: DataTypes.INTEGER,
+            taxRate: DataTypes.INTEGER,
             quantity: DataTypes.INTEGER,
             unit: DataTypes.STRING,
             price: DataTypes.STRING,
@@ -36,7 +37,8 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.name) model.name = data.name;
-        if (data.unitPrice) model.unitPrice = data.unitPrice;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.unitPrice) model.unitPrice = +data.unitPrice;
         if (data.quantity) model.quantity = +data.quantity;
         if (data.unit) model.unit = data.unit;
         if (data.price) model.price = data.price;
@@ -49,7 +51,8 @@ module.exports = (sequelize, DataTypes) => {
     QuotationItem.updateQuotationItem = (model, data) => {
         if (data.quotationId) model.quotationId = +data.quotationId;
         if (data.name) model.name = data.name;
-        if (data.unitPrice) model.unitPrice = data.unitPrice;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.unitPrice) model.unitPrice = +data.unitPrice;
         if (data.quantity) model.quantity = +data.quantity;
         if (data.unit) model.unit = data.unit;
         if (data.price) model.price = data.price;

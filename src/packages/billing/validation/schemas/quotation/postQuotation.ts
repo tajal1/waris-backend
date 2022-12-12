@@ -13,6 +13,57 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
+                agentAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                partnerAccountAgencyIds: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                clientName: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                unitTerm: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                costingRemarks: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                contractType: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+
+                isArchived: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+
                 agencyId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
@@ -79,6 +130,13 @@ export const postQuotationValidator = {
                 validUntil: Yup.date()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                estCost: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

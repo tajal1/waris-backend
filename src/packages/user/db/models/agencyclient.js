@@ -4,6 +4,7 @@ module.exports = (sequelize, DataTypes) => {
     class AgencyClient extends Model {
         static associate(models) {
             AgencyClient.belongsTo(models.Agency, { as: 'agency' });
+            AgencyClient.belongsTo(models.AgentAccountAgency, { as: 'salesAgentAccountAgency' });
             AgencyClient.hasMany(models.AgencyClientContact, {
                 as: 'agencyClientContacts',
                 sourceKey: 'id',
@@ -24,6 +25,7 @@ module.exports = (sequelize, DataTypes) => {
     AgencyClient.init(
         {
             agencyId: DataTypes.INTEGER,
+            salesAgentAccountAgencyId: DataTypes.INTEGER,
             name: DataTypes.STRING,
             nameFurigana: DataTypes.STRING,
             clientUId: DataTypes.STRING,
@@ -69,6 +71,7 @@ module.exports = (sequelize, DataTypes) => {
     AgencyClient.createAgencyClient = (data) => {
         const model = {};
         if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.salesAgentAccountAgencyId) model.salesAgentAccountAgencyId = +data.salesAgentAccountAgencyId;
         if (data.name) model.name = data.name;
         if (data.nameFurigana) model.nameFurigana = data.nameFurigana;
         if (data.clientUId) model.clientUId = data.clientUId;
@@ -102,6 +105,7 @@ module.exports = (sequelize, DataTypes) => {
     };
     AgencyClient.updateAgencyClient = (model, data) => {
         if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.salesAgentAccountAgencyId) model.salesAgentAccountAgencyId = +data.salesAgentAccountAgencyId;
         if (data.name) model.name = data.name;
         if (data.nameFurigana) model.nameFurigana = data.nameFurigana;
         if (data.clientUId) model.clientUId = data.clientUId;

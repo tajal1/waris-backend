@@ -13,6 +13,13 @@ export const postPartnerAccountJobRecommendationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
+                expiry: Yup.date()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.DATE, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 jobId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };

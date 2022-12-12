@@ -15,6 +15,13 @@ module.exports = (sequelize, DataTypes) => {
     Quotation.init(
         {
             partnerAccountAgencyId: DataTypes.INTEGER,
+            agentAccountAgencyId: DataTypes.INTEGER,
+            partnerAccountAgencyIds: DataTypes.STRING,
+            clientName: DataTypes.STRING,
+            unitTerm: DataTypes.STRING,
+            costingRemarks: DataTypes.STRING,
+            contractType: DataTypes.STRING,
+            isArchived: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
             agencyClientId: DataTypes.INTEGER,
@@ -25,7 +32,7 @@ module.exports = (sequelize, DataTypes) => {
             quotationUID: DataTypes.STRING,
             subject: DataTypes.STRING,
             validUntil: DataTypes.DATE,
-            estCost: DataTypes.STRING,
+            estCost: DataTypes.NUMBER,
             remarks: DataTypes.STRING,
             contractPeriodStart: DataTypes.DATE,
             contractPeriodEnd: DataTypes.DATE,
@@ -49,6 +56,13 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
+        if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
+        if (data.clientName) model.clientName = data.clientName;
+        if (data.unitTerm) model.unitTerm = data.unitTerm;
+        if (data.costingRemarks) model.costingRemarks = data.costingRemarks;
+        if (data.contractType) model.contractType = data.contractType;
+        if (data.isArchived) model.isArchived = +data.isArchived;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
         if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
@@ -58,7 +72,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
         if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = data.estCost;
+        if (data.estCost) model.estCost = +data.estCost;
         if (data.remarks) model.remarks = data.remarks;
         if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
         if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
@@ -70,6 +84,13 @@ module.exports = (sequelize, DataTypes) => {
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
+        if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
+        if (data.clientName) model.clientName = data.clientName;
+        if (data.unitTerm) model.unitTerm = data.unitTerm;
+        if (data.costingRemarks) model.costingRemarks = data.costingRemarks;
+        if (data.contractType) model.contractType = data.contractType;
+        if (data.isArchived) model.isArchived = +data.isArchived;
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
         if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
         if (data.isIssued) model.isIssued = data.isIssued;
@@ -78,7 +99,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
         if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = data.estCost;
+        if (data.estCost) model.estCost = +data.estCost;
         if (data.remarks) model.remarks = data.remarks;
         if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
         if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;

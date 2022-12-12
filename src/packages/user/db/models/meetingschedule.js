@@ -31,6 +31,8 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             format: DataTypes.STRING,
             startTime: DataTypes.DATE,
+            scheduleRangeStart: DataTypes.DATE,
+            scheduleRangeEnd: DataTypes.DATE,
             timeStamp: DataTypes.INTEGER,
             minuteDuration: DataTypes.INTEGER,
             prepMinuteDuration: DataTypes.INTEGER,
@@ -71,6 +73,8 @@ module.exports = (sequelize, DataTypes) => {
         if (data.meetingUId) model.meetingUId = data.meetingUId;
         if (data.type) model.type = data.type;
         if (data.format) model.format = data.format;
+        if (data.scheduleRangeStart) model.scheduleRangeStart = data.scheduleRangeStart;
+        if (data.scheduleRangeEnd) model.scheduleRangeEnd = data.scheduleRangeEnd;
         if (data.startTime) model.startTime = data.startTime;
         if (data.timeStamp) model.timeStamp = +data.timeStamp;
         if (data.minuteDuration) model.minuteDuration = +data.minuteDuration;
@@ -99,6 +103,8 @@ module.exports = (sequelize, DataTypes) => {
         if (data.meetingUId) model.meetingUId = data.meetingUId;
         if (data.type) model.type = data.type;
         if (data.format) model.format = data.format;
+        if (data.scheduleRangeStart) model.scheduleRangeStart = data.scheduleRangeStart;
+        if (data.scheduleRangeEnd) model.scheduleRangeEnd = data.scheduleRangeEnd;
         if (data.startTime) model.startTime = data.startTime;
         if (data.timeStamp) model.timeStamp = +data.timeStamp;
         if (data.minuteDuration) model.minuteDuration = +data.minuteDuration;

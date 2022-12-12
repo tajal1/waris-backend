@@ -13,6 +13,10 @@ module.exports = (sequelize, DataTypes) => {
     PartnerInvoice.init(
         {
             partnerAccountAgencyId: DataTypes.INTEGER,
+            jobId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER,
+            issuanceDate: DataTypes.DATE,
+            remarks: DataTypes.STRING,
             reviewStatus: DataTypes.STRING
         },
         {
@@ -32,6 +36,10 @@ module.exports = (sequelize, DataTypes) => {
     PartnerInvoice.createPartnerInvoice = (data) => {
         const model = {};
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
+        if (data.jobId) model.jobId = +data.jobId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
+        if (data.remarks) model.remarks = data.remarks;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
 
         return PartnerInvoice.create(model);
@@ -39,6 +47,10 @@ module.exports = (sequelize, DataTypes) => {
     PartnerInvoice.updatePartnerInvoice = (model, data) => {
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
+        if (data.jobId) model.jobId = +data.jobId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
+        if (data.remarks) model.remarks = data.remarks;
 
         return model.save();
     };

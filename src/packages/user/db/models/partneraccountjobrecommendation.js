@@ -11,7 +11,8 @@ module.exports = (sequelize, DataTypes) => {
     PartnerAccountJobRecommendation.init(
         {
             partnerAccountId: DataTypes.INTEGER,
-            jobId: DataTypes.INTEGER
+            jobId: DataTypes.INTEGER,
+            expiry: DataTypes.DATE
         },
         {
             sequelize,
@@ -31,12 +32,14 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.expiry) model.expiry = data.expiry;
 
         return PartnerAccountJobRecommendation.create(model);
     };
     PartnerAccountJobRecommendation.updatePartnerAccountJobRecommendation = (model, data) => {
         if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
         if (data.jobId) model.jobId = +data.jobId;
+        if (data.expiry) model.expiry = data.expiry;
 
         return model.save();
     };

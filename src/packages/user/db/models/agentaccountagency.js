@@ -42,6 +42,11 @@ module.exports = (sequelize, DataTypes) => {
                 sourceKey: 'id',
                 foreignKey: 'agentAccountAgencyId'
             });
+            AgentAccountAgency.hasMany(models.AgencyClient, {
+                as: 'agencyClients',
+                sourceKey: 'id',
+                foreignKey: 'salesAgentAccountAgencyId'
+            });
         }
     }
     AgentAccountAgency.init(

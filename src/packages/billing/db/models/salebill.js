@@ -11,9 +11,11 @@ module.exports = (sequelize, DataTypes) => {
         {
             jobProgressId: DataTypes.INTEGER,
             quotationId: DataTypes.INTEGER,
+            jobId: DataTypes.INTEGER,
+            agencyId: DataTypes.INTEGER,
+            invoiceTitle: DataTypes.STRING,
             saleBillUID: DataTypes.STRING,
             issueDate: DataTypes.DATE,
-            isMonthConfirmed: DataTypes.BOOLEAN,
             isProcessed: DataTypes.BOOLEAN,
             isReviewed: DataTypes.BOOLEAN,
             remarks: DataTypes.STRING
@@ -36,9 +38,11 @@ module.exports = (sequelize, DataTypes) => {
         const model = {};
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.quotationId) model.quotationId = +data.quotationId;
+        if (data.jobId) model.jobId = +data.jobId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
         if (data.issueDate) model.issueDate = data.issueDate;
-        if (data.isMonthConfirmed) model.isMonthConfirmed = data.isMonthConfirmed;
         if (data.isProcessed) model.isProcessed = data.isProcessed;
         if (data.isReviewed) model.isReviewed = data.isReviewed;
         if (data.remarks) model.remarks = data.remarks;
@@ -48,9 +52,11 @@ module.exports = (sequelize, DataTypes) => {
     SaleBill.updateSaleBill = (model, data) => {
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
         if (data.quotationId) model.quotationId = +data.quotationId;
+        if (data.jobId) model.jobId = +data.jobId;
+        if (data.agencyId) model.agencyId = +data.agencyId;
+        if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
         if (data.issueDate) model.issueDate = data.issueDate;
-        if (data.isMonthConfirmed) model.isMonthConfirmed = data.isMonthConfirmed;
         if (data.isProcessed) model.isProcessed = data.isProcessed;
         if (data.isReviewed) model.isReviewed = data.isReviewed;
         if (data.remarks) model.remarks = data.remarks;
