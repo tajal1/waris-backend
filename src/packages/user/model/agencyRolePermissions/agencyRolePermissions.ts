@@ -17,6 +17,7 @@ export class AgencyRolePermissions {
     }
     public async getAgencyRolePermissions(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.AgencyRolePermission.getAgencyRolePermissions(query);
     }
 

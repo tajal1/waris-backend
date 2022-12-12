@@ -17,6 +17,7 @@ export class AgencyClientContactMemos {
     }
     public async getAgencyClientContactMemos(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.AgencyClientContactMemo.getAgencyClientContactMemos(query);
     }
 

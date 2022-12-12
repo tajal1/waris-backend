@@ -17,6 +17,7 @@ export class PartnerAccountJobFavorites {
     }
     public async getPartnerAccountJobFavorites(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.PartnerAccountJobFavorite.getPartnerAccountJobFavorites(query);
     }
 

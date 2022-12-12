@@ -12,7 +12,6 @@ export class PartnerAccountBasicProfiles {
     public async updatePartnerAccountBasicProfile(req: any) {
         const model = await this.getPartnerAccountBasicProfile(req);
         if (model === null) return Promise.resolve(null);
-
         return await partnerAccountBasicProfile.updatePartnerAccountBasicProfile(req?.params?._id, req?.body);
     }
 
