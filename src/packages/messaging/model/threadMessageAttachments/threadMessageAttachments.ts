@@ -17,6 +17,7 @@ export class ThreadMessageAttachments {
     }
     public async getThreadMessageAttachments(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.ThreadMessageAttachment.getThreadMessageAttachments(query);
     }
 

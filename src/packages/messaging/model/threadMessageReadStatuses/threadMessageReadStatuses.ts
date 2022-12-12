@@ -17,6 +17,7 @@ export class ThreadMessageReadStatuses {
     }
     public async getThreadMessageReadStatuses(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.ThreadMessageReadStatus.getThreadMessageReadStatuses(query);
     }
 

@@ -17,6 +17,7 @@ export class ThreadDrafts {
     }
     public async getThreadDrafts(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.ThreadDraft.getThreadDrafts(query);
     }
 

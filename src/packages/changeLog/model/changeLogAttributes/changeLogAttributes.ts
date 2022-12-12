@@ -17,6 +17,7 @@ export class ChangeLogAttributes {
     }
     public async getChangeLogAttributes(req: any) {
         const query = await changeLogQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.ChangeLogAttribute.getChangeLogAttributes(query);
     }
 

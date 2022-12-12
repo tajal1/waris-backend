@@ -17,6 +17,7 @@ export class MessageTemplateAccessRoles {
     }
     public async getMessageTemplateAccessRoles(req: any) {
         const query = await msgQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.MessageTemplateAccessRole.getMessageTemplateAccessRoles(query);
     }
 
