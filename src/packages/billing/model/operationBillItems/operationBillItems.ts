@@ -17,6 +17,7 @@ export class OperationBillItems {
     }
     public async getOperationBillItems(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         return db.OperationBillItem.getOperationBillItems(query);
     }
 
