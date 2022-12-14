@@ -17,7 +17,6 @@ export class JobProgresses {
     }
     public async getJobProgresses(req: any) {
         const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
         return db.JobProgress.getJobProgresses(query);
     }
 

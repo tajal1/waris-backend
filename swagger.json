@@ -3365,30 +3365,25 @@
                 ]
             }
         },
-        "/api/jobs/{jobId}/progresses": {
+        "/api/job_progresses": {
             "post": {
                 "tags": ["JobProgress"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "jobId" },
-                    { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
-                ]
+                "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }]
             },
             "get": {
                 "tags": ["JobProgress"],
                 "responses": {},
-                "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "jobId" }]
+                "security": [{ "bearerAuth": [] }]
             }
         },
-        "/api/jobs/{jobId}/progresses/{id}": {
+        "/api/job_progresses/{id}": {
             "put": {
                 "tags": ["JobProgress"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
                 ]
@@ -3398,7 +3393,6 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobId" },
                     { "in": "path", "name": "id" },
                     { "in": "body", "name": "body", "schema": { "$ref": "#/definitions/JobProgress" } }
                 ]
@@ -3407,19 +3401,13 @@
                 "tags": ["JobProgress"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "jobId" },
-                    { "in": "path", "name": "id" }
-                ]
+                "parameters": [{ "in": "path", "name": "id" }]
             },
             "delete": {
                 "tags": ["JobProgress"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [
-                    { "in": "path", "name": "jobId" },
-                    { "in": "path", "name": "id" }
-                ]
+                "parameters": [{ "in": "path", "name": "id" }]
             }
         },
         "/api/JobProgress/{JobProgressId}/evalutions": {
