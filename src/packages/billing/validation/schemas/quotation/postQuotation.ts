@@ -85,9 +85,9 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                issuanceDate: Yup.date()
+                issuanceDate: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -127,9 +127,9 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                validUntil: Yup.date()
+                validUntil: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -148,16 +148,16 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                contractPeriodStart: Yup.date()
+                contractPeriodStart: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                contractPeriodEnd: Yup.date()
+                contractPeriodEnd: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

@@ -23,9 +23,9 @@ export const putSaleMonthValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
 
-                expectedBillingDate: Yup.date()
+                expectedBillingDate: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .nullable()
                     .required((object: any) => {

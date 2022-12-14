@@ -26,9 +26,9 @@ module.exports = (sequelize, DataTypes) => {
             withholdingTaxRates: DataTypes.STRING,
             isDraft: DataTypes.BOOLEAN,
             opsReportFileURL: DataTypes.STRING,
-            filingDate: DataTypes.DATE,
-            opsPeriodStart: DataTypes.DATE,
-            opsPeriodEnd: DataTypes.DATE,
+            filingDate: DataTypes.INTEGER.UNSIGNED,
+            opsPeriodStart: DataTypes.INTEGER.UNSIGNED,
+            opsPeriodEnd: DataTypes.INTEGER.UNSIGNED,
             reviewStatus: DataTypes.STRING,
             remarks: DataTypes.STRING,
             isNoConsumptionTax: DataTypes.BOOLEAN,
@@ -60,9 +60,9 @@ module.exports = (sequelize, DataTypes) => {
         if (data.isDraft) model.isDraft = data.isDraft;
         if (data.withholdingTaxRates) model.withholdingTaxRates = data.withholdingTaxRates;
         if (data.opsReportFileURL) model.opsReportFileURL = data.opsReportFileURL;
-        if (data.filingDate) model.filingDate = data.filingDate;
-        if (data.opsPeriodStart) model.opsPeriodStart = data.opsPeriodStart;
-        if (data.opsPeriodEnd) model.opsPeriodEnd = data.opsPeriodEnd;
+        if (data.filingDate) model.filingDate = +data.filingDate;
+        if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
+        if (data.opsPeriodEnd) model.opsPeriodEnd = +data.opsPeriodEnd;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.remarks) model.remarks = data.remarks;
         if (data.isNoConsumptionTax) model.isNoConsumptionTax = data.isNoConsumptionTax;
@@ -81,9 +81,9 @@ module.exports = (sequelize, DataTypes) => {
         if (data.operationBillUID) model.operationBillUID = data.operationBillUID;
         if (data.isDraft) model.isDraft = data.isDraft;
         if (data.opsReportFileURL) model.opsReportFileURL = data.opsReportFileURL;
-        if (data.filingDate) model.filingDate = data.filingDate;
-        if (data.opsPeriodStart) model.opsPeriodStart = data.opsPeriodStart;
-        if (data.opsPeriodEnd) model.opsPeriodEnd = data.opsPeriodEnd;
+        if (data.filingDate) model.filingDate = +data.filingDate;
+        if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
+        if (data.opsPeriodEnd) model.opsPeriodEnd = +data.opsPeriodEnd;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.remarks) model.remarks = data.remarks;
         if (data.isNoConsumptionTax) model.isNoConsumptionTax = data.isNoConsumptionTax;

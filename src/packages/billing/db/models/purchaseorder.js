@@ -21,11 +21,11 @@ module.exports = (sequelize, DataTypes) => {
             title: DataTypes.STRING,
             subTitle: DataTypes.STRING,
             costingRemarks: DataTypes.STRING,
-            periodStart: DataTypes.DATE,
-            periodEnd: DataTypes.DATE,
+            periodStart: DataTypes.INTEGER.UNSIGNED,
+            periodEnd: DataTypes.INTEGER.UNSIGNED,
             quotationId: DataTypes.INTEGER,
             purchaseOrderUID: DataTypes.STRING,
-            issueDate: DataTypes.DATE,
+            issueDate: DataTypes.INTEGER.UNSIGNED,
             reviewStatus: DataTypes.STRING,
             isIssued: DataTypes.BOOLEAN,
             remarks: DataTypes.STRING,
@@ -57,10 +57,10 @@ module.exports = (sequelize, DataTypes) => {
         if (data.title) model.title = data.title;
         if (data.subTitle) model.subTitle = data.subTitle;
         if (data.costingRemarks) model.costingRemarks = data.costingRemarks;
-        if (data.periodStart) model.periodStart = data.periodStart;
-        if (data.periodEnd) model.periodEnd = data.periodEnd;
+        if (data.periodStart) model.periodStart = +data.periodStart;
+        if (data.periodEnd) model.periodEnd = +data.periodEnd;
         if (data.purchaseOrderUID) model.purchaseOrderUID = data.purchaseOrderUID;
-        if (data.issueDate) model.issueDate = data.issueDate;
+        if (data.issueDate) model.issueDate = +data.issueDate;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.isIssued) model.isIssued = data.isIssued;
         if (data.remarks) model.remarks = data.remarks;
@@ -79,10 +79,10 @@ module.exports = (sequelize, DataTypes) => {
         if (data.title) model.title = data.title;
         if (data.subTitle) model.subTitle = data.subTitle;
         if (data.costingRemarks) model.costingRemarks = data.costingRemarks;
-        if (data.periodStart) model.periodStart = data.periodStart;
-        if (data.periodEnd) model.periodEnd = data.periodEnd;
+        if (data.periodStart) model.periodStart = +data.periodStart;
+        if (data.periodEnd) model.periodEnd = +data.periodEnd;
         if (data.purchaseOrderUID) model.purchaseOrderUID = data.purchaseOrderUID;
-        if (data.issueDate) model.issueDate = data.issueDate;
+        if (data.issueDate) model.issueDate = +data.issueDate;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.isIssued) model.isIssued = data.isIssued;
         if (data.remarks) model.remarks = data.remarks;

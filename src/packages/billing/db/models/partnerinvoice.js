@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
             partnerAccountAgencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
             agencyId: DataTypes.INTEGER,
-            issuanceDate: DataTypes.DATE,
+            issuanceDate: DataTypes.INTEGER.UNSIGNED,
             remarks: DataTypes.STRING,
             reviewStatus: DataTypes.STRING
         },
@@ -38,7 +38,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyId) model.agencyId = +data.agencyId;
-        if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
+        if (data.issuanceDate) model.issuanceDate = +data.issuanceDate;
         if (data.remarks) model.remarks = data.remarks;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
 
@@ -49,7 +49,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyId) model.agencyId = +data.agencyId;
-        if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
+        if (data.issuanceDate) model.issuanceDate = +data.issuanceDate;
         if (data.remarks) model.remarks = data.remarks;
 
         return model.save();
