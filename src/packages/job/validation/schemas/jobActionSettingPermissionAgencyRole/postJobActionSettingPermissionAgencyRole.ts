@@ -6,7 +6,7 @@ export const postJobActionSettingPermissionAgencyRoleValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobActionSettingId: Yup.number()
+                agencyJobActionSettingId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

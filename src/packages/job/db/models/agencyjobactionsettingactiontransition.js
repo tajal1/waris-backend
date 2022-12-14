@@ -7,7 +7,8 @@ module.exports = (sequelize, DataTypes) => {
                 as: 'agencyJobActionSetting'
             });
             AgencyJobActionSettingActionTransition.belongsTo(models.AgencyJobProgressStageState, {
-                as: 'agencyJobProgressStageState'
+                as: 'agencyJobProgressStageState',
+                foreignKey: 'destJobProgressStageStateId'
             });
         }
     }

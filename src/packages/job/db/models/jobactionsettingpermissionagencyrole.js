@@ -10,7 +10,7 @@ module.exports = (sequelize, DataTypes) => {
     }
     JobActionSettingPermissionAgencyRole.init(
         {
-            jobActionSettingId: DataTypes.INTEGER,
+            agencyJobActionSettingId: DataTypes.INTEGER,
             agencyRoleId: DataTypes.INTEGER
         },
         {
@@ -29,13 +29,13 @@ module.exports = (sequelize, DataTypes) => {
     };
     JobActionSettingPermissionAgencyRole.createJobActionSettingPermissionAgencyRole = (data) => {
         const model = {};
-        if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
+        if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
         if (data.agencyRoleId) model.agencyRoleId = +data.agencyRoleId;
 
         return JobActionSettingPermissionAgencyRole.create(model);
     };
     JobActionSettingPermissionAgencyRole.updateJobActionSettingPermissionAgencyRole = (model, data) => {
-        if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
+        if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
         if (data.agencyRoleId) model.agencyRoleId = +data.agencyRoleId;
 
         return model.save();

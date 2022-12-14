@@ -2,7 +2,6 @@
 
 module.exports = {
     up: async (queryInterface, Sequelize) => {
-        // await queryInterface.removeColumn('AgencyJobActionSettings', 'srcJobProgressStageStateId');
         await queryInterface.addConstraint('AgencyJobActionSettings', {
             fields: ['srcJobProgressStageStateId'],
             type: 'foreign key',
