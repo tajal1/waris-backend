@@ -47,12 +47,12 @@ export const agencyJobProgressStageStates = {
     DELETE_AGENCYJOBPROGRESSSTAGESTATE: '/api/agency_job_progress_stages/:agencyJobProgressStageId/states/:id'
 };
 export const jobProgresses = {
-    POST_JOBPROGRESS: '/api/jobs/:jobId/progresses',
-    PUT_JOBPROGRESS: '/api/jobs/:jobId/progresses/:id',
-    PATCH_JOBPROGRESS: '/api/jobs/:jobId/progresses/:id',
-    GET_JOBPROGRESSES: '/api/jobs/:jobId/progresses',
-    GET_JOBPROGRESS: '/api/jobs/:jobId/progresses/:id',
-    DELETE_JOBPROGRESS: '/api/jobs/:jobId/progresses/:id'
+    POST_JOBPROGRESS: '/api/job_progresses',
+    PUT_JOBPROGRESS: '/api/job_progresses/:id',
+    PATCH_JOBPROGRESS: '/api/job_progresses/:id',
+    GET_JOBPROGRESSES: '/api/job_progresses',
+    GET_JOBPROGRESS: '/api/job_progresses/:id',
+    DELETE_JOBPROGRESS: '/api/job_progresses/:id'
 };
 export const jobProgressEvalutions = {
     POST_JOBPROGRESSEVALUTION: '/api/JobProgress/:JobProgressId/evalutions',
