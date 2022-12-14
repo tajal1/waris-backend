@@ -134,7 +134,7 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                estCost: Yup.number()
+                estSubTotal: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
@@ -159,6 +159,21 @@ export const postQuotationValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                taxRate: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                tax: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

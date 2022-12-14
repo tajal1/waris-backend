@@ -32,11 +32,13 @@ module.exports = (sequelize, DataTypes) => {
             quotationUID: DataTypes.STRING,
             subject: DataTypes.STRING,
             validUntil: DataTypes.DATE,
-            estCost: DataTypes.NUMBER,
+            estSubTotal: DataTypes.INTEGER,
             remarks: DataTypes.STRING,
             contractPeriodStart: DataTypes.DATE,
             contractPeriodEnd: DataTypes.DATE,
-            reviewStatus: DataTypes.STRING
+            reviewStatus: DataTypes.STRING,
+            taxRate: DataTypes.INTEGER,
+            tax: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -72,11 +74,13 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
         if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = +data.estCost;
+        if (data.estSubTotal) model.estSubTotal = +data.estSubTotal;
         if (data.remarks) model.remarks = data.remarks;
         if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
         if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
 
         return Quotation.create(model);
     };
@@ -99,11 +103,13 @@ module.exports = (sequelize, DataTypes) => {
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
         if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = +data.estCost;
+        if (data.estSubTotal) model.estSubTotal = +data.estSubTotal;
         if (data.remarks) model.remarks = data.remarks;
         if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
         if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
 
         return model.save();
     };

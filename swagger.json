@@ -4124,11 +4124,13 @@
                 "quotationUID": { "type": "string", "description": "Reuired:true" },
                 "subject": { "type": "string", "description": "Reuired:true" },
                 "validUntil": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "estCost": { "type": "float", "description": "Reuired:true" },
+                "estSubTotal": { "type": "number", "description": "Reuired:true" },
                 "remarks": { "type": "string", "description": "Reuired:true" },
                 "contractPeriodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "contractPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "reviewStatus": { "type": "enum", "description": "Reuired:true" }
+                "reviewStatus": { "type": "enum", "description": "Reuired:true" },
+                "taxRate": { "type": "number", "description": "Reuired:false" },
+                "tax": { "type": "number", "description": "Reuired:true" }
             }
         },
         "QuotationItem": {
@@ -4180,7 +4182,7 @@
                 "partnerName": { "type": "string", "description": "Reuired:true" },
                 "title": { "type": "string", "description": "Reuired:true" },
                 "subTitle": { "type": "string", "description": "Reuired:true" },
-                "priceRemarks": { "type": "string", "description": "Reuired:true" },
+                "costingRemarks": { "type": "string", "description": "Reuired:true" },
                 "periodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "periodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "purchaseOrderUID": { "type": "string", "description": "Reuired:true" },
@@ -4188,7 +4190,11 @@
                 "issueDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
                 "reviewStatus": { "type": "enum", "description": "Reuired:true" },
                 "isIssued": { "type": "boolean", "description": "Reuired:true" },
-                "remarks": { "type": "string", "description": "Reuired:false" }
+                "remarks": { "type": "string", "description": "Reuired:false" },
+                "subTotal": { "type": "number", "description": "Reuired:false" },
+                "unitTerm": { "type": "string", "description": "Reuired:false" },
+                "taxRate": { "type": "number", "description": "Reuired:false" },
+                "tax": { "type": "number", "description": "Reuired:true" }
             }
         },
         "OperationBill": {

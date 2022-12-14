@@ -20,16 +20,19 @@ module.exports = (sequelize, DataTypes) => {
             partnerName: DataTypes.STRING,
             title: DataTypes.STRING,
             subTitle: DataTypes.STRING,
-            priceRemarks: DataTypes.STRING,
+            costingRemarks: DataTypes.STRING,
             periodStart: DataTypes.DATE,
             periodEnd: DataTypes.DATE,
             quotationId: DataTypes.INTEGER,
             purchaseOrderUID: DataTypes.STRING,
-            price: DataTypes.STRING,
             issueDate: DataTypes.DATE,
             reviewStatus: DataTypes.STRING,
             isIssued: DataTypes.BOOLEAN,
-            remarks: DataTypes.STRING
+            remarks: DataTypes.STRING,
+            subTotal: DataTypes.INTEGER,
+            unitTerm: DataTypes.STRING,
+            taxRate: DataTypes.INTEGER,
+            tax: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -53,15 +56,18 @@ module.exports = (sequelize, DataTypes) => {
         if (data.partnerName) model.partnerName = data.partnerName;
         if (data.title) model.title = data.title;
         if (data.subTitle) model.subTitle = data.subTitle;
-        if (data.priceRemarks) model.priceRemarks = data.priceRemarks;
+        if (data.costingRemarks) model.costingRemarks = data.costingRemarks;
         if (data.periodStart) model.periodStart = data.periodStart;
         if (data.periodEnd) model.periodEnd = data.periodEnd;
         if (data.purchaseOrderUID) model.purchaseOrderUID = data.purchaseOrderUID;
-        if (data.price) model.price = data.price;
         if (data.issueDate) model.issueDate = data.issueDate;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.isIssued) model.isIssued = data.isIssued;
         if (data.remarks) model.remarks = data.remarks;
+        if (data.subTotal) model.subTotal = +data.subTotal;
+        if (data.unitTerm) model.unitTerm = data.unitTerm;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
 
         return PurchaseOrder.create(model);
     };
@@ -72,15 +78,18 @@ module.exports = (sequelize, DataTypes) => {
         if (data.partnerName) model.partnerName = data.partnerName;
         if (data.title) model.title = data.title;
         if (data.subTitle) model.subTitle = data.subTitle;
-        if (data.priceRemarks) model.priceRemarks = data.priceRemarks;
+        if (data.costingRemarks) model.costingRemarks = data.costingRemarks;
         if (data.periodStart) model.periodStart = data.periodStart;
         if (data.periodEnd) model.periodEnd = data.periodEnd;
         if (data.purchaseOrderUID) model.purchaseOrderUID = data.purchaseOrderUID;
-        if (data.price) model.price = data.price;
         if (data.issueDate) model.issueDate = data.issueDate;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
         if (data.isIssued) model.isIssued = data.isIssued;
         if (data.remarks) model.remarks = data.remarks;
+        if (data.subTotal) model.subTotal = +data.subTotal;
+        if (data.unitTerm) model.unitTerm = data.unitTerm;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
 
         return model.save();
     };
