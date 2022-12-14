@@ -85,16 +85,18 @@ export const agencyJobActionSettingActionTransitions = {
         '/api/agency_job_action_settings/:agencyJobActionSettingId/action_transitions/:id'
 };
 export const jobActionSettingPermissionAgencyRoles = {
-    POST_JOBACTIONSETTINGPERMISSIONAGENCYROLE: '/api/job_action_settings/:jobActionSettingId/permission_agency_roles',
+    POST_JOBACTIONSETTINGPERMISSIONAGENCYROLE:
+        '/api/job_action_settings/:agencyJobActionSettingId/permission_agency_roles',
     PUT_JOBACTIONSETTINGPERMISSIONAGENCYROLE:
-        '/api/job_action_settings/:jobActionSettingId/permission_agency_roles/:id',
+        '/api/job_action_settings/:agencyJobActionSettingId/permission_agency_roles/:id',
     PATCH_JOBACTIONSETTINGPERMISSIONAGENCYROLE:
-        '/api/job_action_settings/:jobActionSettingId/permission_agency_roles/:id',
-    GET_JOBACTIONSETTINGPERMISSIONAGENCYROLES: '/api/job_action_settings/:jobActionSettingId/permission_agency_roles',
+        '/api/job_action_settings/:agencyJobActionSettingId/permission_agency_roles/:id',
+    GET_JOBACTIONSETTINGPERMISSIONAGENCYROLES:
+        '/api/job_action_settings/:agencyJobActionSettingId/permission_agency_roles',
     GET_JOBACTIONSETTINGPERMISSIONAGENCYROLE:
-        '/api/job_action_settings/:jobActionSettingId/permission_agency_roles/:id',
+        '/api/job_action_settings/:agencyJobActionSettingId/permission_agency_roles/:id',
     DELETE_JOBACTIONSETTINGPERMISSIONAGENCYROLE:
-        '/api/job_action_settings/:jobActionSettingId/permission_agency_roles/:id'
+        '/api/job_action_settings/:agencyJobActionSettingId/permission_agency_roles/:id'
 };
 export const agencyJobActionSettingGroups = {
     POST_AGENCYJOBACTIONSETTINGGROUP: '/api/agency_job_action_setting_groups',

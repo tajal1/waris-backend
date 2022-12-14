@@ -3605,13 +3605,13 @@
                 ]
             }
         },
-        "/api/job_action_settings/{jobActionSettingId}/permission_agency_roles": {
+        "/api/job_action_settings/{agencyJobActionSettingId}/permission_agency_roles": {
             "post": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "agencyJobActionSettingId" },
                     {
                         "in": "body",
                         "name": "body",
@@ -3623,16 +3623,16 @@
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
-                "parameters": [{ "in": "path", "name": "jobActionSettingId" }]
+                "parameters": [{ "in": "path", "name": "agencyJobActionSettingId" }]
             }
         },
-        "/api/job_action_settings/{jobActionSettingId}/permission_agency_roles/{id}": {
+        "/api/job_action_settings/{agencyJobActionSettingId}/permission_agency_roles/{id}": {
             "put": {
                 "tags": ["JobActionSettingPermissionAgencyRole"],
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" },
                     {
                         "in": "body",
@@ -3646,7 +3646,7 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" },
                     {
                         "in": "body",
@@ -3660,7 +3660,7 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" }
                 ]
             },
@@ -3669,7 +3669,7 @@
                 "responses": {},
                 "security": [{ "bearerAuth": [] }],
                 "parameters": [
-                    { "in": "path", "name": "jobActionSettingId" },
+                    { "in": "path", "name": "agencyJobActionSettingId" },
                     { "in": "path", "name": "id" }
                 ]
             }
@@ -4668,7 +4668,6 @@
         "AgencyJobProgressStageState": {
             "type": "object",
             "properties": {
-                "jobProgressStageId": { "type": "number", "description": "Reuired:undefined" },
                 "agencyId": { "type": "number", "description": "Reuired:undefined" },
                 "name": { "type": "string", "description": "Reuired:undefined" },
                 "tag": { "type": "string", "description": "Reuired:undefined" },
@@ -4723,8 +4722,7 @@
         "JobActionSettingPermissionAgencyRole": {
             "type": "object",
             "properties": {
-                "agencyRoleId": { "type": "number", "description": "Reuired:undefined" },
-                "jobActionSettingId": { "type": "number", "description": "Reuired:undefined" }
+                "agencyRoleId": { "type": "number", "description": "Reuired:undefined" }
             }
         },
         "AgencyJobActionSettingGroup": {

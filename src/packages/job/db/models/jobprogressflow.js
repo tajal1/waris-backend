@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
     JobProgressFlow.init(
         {
             jobProgressId: DataTypes.INTEGER,
-            jobActionSettingId: DataTypes.INTEGER,
+            agencyJobActionSettingId: DataTypes.INTEGER,
             previousJobProgressFlowId: DataTypes.INTEGER,
             action: DataTypes.STRING,
             choices: DataTypes.STRING,
@@ -41,7 +41,7 @@ module.exports = (sequelize, DataTypes) => {
     JobProgressFlow.createJobProgressFlow = (data) => {
         const model = {};
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-        if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
+        if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
         if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
         if (data.action) model.action = data.action;
         if (data.choices) model.choices = data.choices;
@@ -54,7 +54,7 @@ module.exports = (sequelize, DataTypes) => {
     };
     JobProgressFlow.updateJobProgressFlow = (model, data) => {
         if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-        if (data.jobActionSettingId) model.jobActionSettingId = +data.jobActionSettingId;
+        if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
         if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
         if (data.action) model.action = data.action;
         if (data.choices) model.choices = data.choices;
