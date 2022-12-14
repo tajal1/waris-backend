@@ -10,7 +10,10 @@ module.exports = (sequelize, DataTypes) => {
                 sourceKey: 'id',
                 foreignKey: 'previousJobProgressFlowId'
             });
-            JobProgressFlow.belongsTo(models.JobProgressFlow, { as: 'parentJobProgressFlow' });
+            JobProgressFlow.belongsTo(models.JobProgressFlow, {
+                as: 'parentJobProgressFlow',
+                foreignKey: 'previousJobProgressFlowId'
+            });
         }
     }
     JobProgressFlow.init(
