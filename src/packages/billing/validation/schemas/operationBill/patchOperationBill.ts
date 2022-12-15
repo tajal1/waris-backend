@@ -38,7 +38,7 @@ export const patchOperationBillValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                withholdingTaxRates: Yup.object()
+                withholdingTaxRates: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
@@ -46,7 +46,7 @@ export const patchOperationBillValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                operationBillUID: Yup.object()
+                operationBillUID: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
@@ -118,7 +118,7 @@ export const patchOperationBillValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                file: Yup.object()
+                file: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
