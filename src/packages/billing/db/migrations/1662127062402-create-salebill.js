@@ -20,6 +20,8 @@ module.exports = {
             saleBillUID: { type: Sequelize.STRING, allowNull: false },
             issueDate: { type: Sequelize.DATE, allowNull: false },
             isMonthConfirmed: { type: Sequelize.BOOLEAN, allowNull: false },
+            isProcessed: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
+            isReviewed: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             remarks: { type: Sequelize.STRING, allowNull: true },
             createdAt: {
                 allowNull: false,
