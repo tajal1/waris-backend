@@ -63,20 +63,6 @@ export const postSaleBillValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                isProcessed: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isReviewed: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
                 remarks: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };

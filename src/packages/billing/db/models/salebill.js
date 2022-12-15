@@ -16,8 +16,6 @@ module.exports = (sequelize, DataTypes) => {
             invoiceTitle: DataTypes.STRING,
             saleBillUID: DataTypes.STRING,
             issueDate: DataTypes.INTEGER.UNSIGNED,
-            isProcessed: DataTypes.BOOLEAN,
-            isReviewed: DataTypes.BOOLEAN,
             remarks: DataTypes.STRING
         },
         {
@@ -43,8 +41,6 @@ module.exports = (sequelize, DataTypes) => {
         if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
         if (data.issueDate) model.issueDate = +data.issueDate;
-        if (data.isProcessed) model.isProcessed = data.isProcessed;
-        if (data.isReviewed) model.isReviewed = data.isReviewed;
         if (data.remarks) model.remarks = data.remarks;
 
         return SaleBill.create(model);
@@ -57,8 +53,6 @@ module.exports = (sequelize, DataTypes) => {
         if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
         if (data.issueDate) model.issueDate = +data.issueDate;
-        if (data.isProcessed) model.isProcessed = data.isProcessed;
-        if (data.isReviewed) model.isReviewed = data.isReviewed;
         if (data.remarks) model.remarks = data.remarks;
 
         return model.save();

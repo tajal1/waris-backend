@@ -4157,8 +4157,6 @@
                 "saleBillUID": { "type": "string", "description": "Reuired:true" },
                 "issueDate": { "type": "number", "format": "date-time", "description": "Reuired:true" },
                 "isMonthConfirmed": { "type": "boolean", "description": "Reuired:true" },
-                "isProcessed": { "type": "boolean", "description": "Reuired:true" },
-                "isReviewed": { "type": "boolean", "description": "Reuired:true" },
                 "remarks": { "type": "string", "description": "Reuired:false" }
             }
         },
