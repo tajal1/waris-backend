@@ -27,30 +27,30 @@ export const postPurchaseOrderValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                partnerName: Yup.number()
+                partnerName: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                title: Yup.number()
+                title: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                subTitle: Yup.number()
+                subTitle: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                costingRemarks: Yup.number()
+                costingRemarks: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
