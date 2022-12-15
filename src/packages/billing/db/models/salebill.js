@@ -15,9 +15,7 @@ module.exports = (sequelize, DataTypes) => {
             agencyId: DataTypes.INTEGER,
             invoiceTitle: DataTypes.STRING,
             saleBillUID: DataTypes.STRING,
-            issueDate: DataTypes.DATE,
-            isProcessed: DataTypes.BOOLEAN,
-            isReviewed: DataTypes.BOOLEAN,
+            issueDate: DataTypes.INTEGER.UNSIGNED,
             remarks: DataTypes.STRING
         },
         {
@@ -42,9 +40,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
-        if (data.issueDate) model.issueDate = data.issueDate;
-        if (data.isProcessed) model.isProcessed = data.isProcessed;
-        if (data.isReviewed) model.isReviewed = data.isReviewed;
+        if (data.issueDate) model.issueDate = +data.issueDate;
         if (data.remarks) model.remarks = data.remarks;
 
         return SaleBill.create(model);
@@ -56,9 +52,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.invoiceTitle) model.invoiceTitle = data.invoiceTitle;
         if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
-        if (data.issueDate) model.issueDate = data.issueDate;
-        if (data.isProcessed) model.isProcessed = data.isProcessed;
-        if (data.isReviewed) model.isReviewed = data.isReviewed;
+        if (data.issueDate) model.issueDate = +data.issueDate;
         if (data.remarks) model.remarks = data.remarks;
 
         return model.save();

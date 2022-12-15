@@ -49,28 +49,14 @@ export const postSaleBillValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                issueDate: Yup.date()
+                issueDate: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 isMonthConfirmed: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isProcessed: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isReviewed: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })

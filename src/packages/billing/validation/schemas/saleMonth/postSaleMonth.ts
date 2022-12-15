@@ -21,9 +21,9 @@ export const postSaleMonthValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
 
-                expectedBillingDate: Yup.date()
+                expectedBillingDate: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -36,6 +36,13 @@ export const postSaleMonthValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 isSaleRequestConfirmed: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isProcessed: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })

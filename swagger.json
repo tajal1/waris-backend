@@ -4106,7 +4106,6 @@
             "type": "object",
             "properties": {
                 "contractId": { "type": "number", "description": "Reuired:false" },
-                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
                 "partnerAccountAgencyIds": { "type": "string", "description": "Reuired:true" },
                 "clientName": { "type": "string", "description": "Reuired:true" },
@@ -4117,18 +4116,20 @@
                 "agencyId": { "type": "number", "description": "Reuired:true" },
                 "jobId": { "type": "number", "description": "Reuired:true" },
                 "agencyClientId": { "type": "number", "description": "Reuired:true" },
-                "issuanceDate": { "type": "string", "format": "date-time", "description": "Reuired:false" },
+                "issuanceDate": { "type": "number", "format": "date-time", "description": "Reuired:false" },
                 "isIssued": { "type": "boolean", "description": "Reuired:true" },
                 "postCode": { "type": "string", "description": "Reuired:true" },
                 "address": { "type": "string", "description": "Reuired:true" },
                 "quotationUID": { "type": "string", "description": "Reuired:true" },
                 "subject": { "type": "string", "description": "Reuired:true" },
                 "validUntil": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "estCost": { "type": "float", "description": "Reuired:true" },
+                "estSubTotal": { "type": "number", "description": "Reuired:true" },
                 "remarks": { "type": "string", "description": "Reuired:true" },
-                "contractPeriodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "contractPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "reviewStatus": { "type": "enum", "description": "Reuired:true" }
+                "contractPeriodStart": { "type": "number", "format": "date-time", "description": "Reuired:true" },
+                "contractPeriodEnd": { "type": "number", "format": "date-time", "description": "Reuired:true" },
+                "reviewStatus": { "type": "enum", "description": "Reuired:true" },
+                "taxRate": { "type": "number", "description": "Reuired:false" },
+                "tax": { "type": "number", "description": "Reuired:true" }
             }
         },
         "QuotationItem": {
@@ -4154,21 +4155,20 @@
                 "agencyId": { "type": "number", "description": "Reuired:false" },
                 "invoiceTitle": { "type": "string", "description": "Reuired:true" },
                 "saleBillUID": { "type": "string", "description": "Reuired:true" },
-                "issueDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "issueDate": { "type": "number", "format": "date-time", "description": "Reuired:true" },
                 "isMonthConfirmed": { "type": "boolean", "description": "Reuired:true" },
-                "isProcessed": { "type": "boolean", "description": "Reuired:true" },
-                "isReviewed": { "type": "boolean", "description": "Reuired:true" },
                 "remarks": { "type": "string", "description": "Reuired:false" }
             }
         },
         "SaleMonth": {
             "type": "object",
             "properties": {
-                "expectedBillingDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "expectedBillingDate": { "type": "number", "format": "date-time", "description": "Reuired:true" },
                 "billAmount ": { "type": "float", "description": "Reuired:true" },
                 "expAmount ": { "type": "float", "description": "Reuired:true" },
                 "memo": { "type": "string", "description": "Reuired:false" },
-                "isSaleRequestConfirmed": { "type": "boolean", "description": "Reuired:true" }
+                "isSaleRequestConfirmed": { "type": "boolean", "description": "Reuired:true" },
+                "isProcessed": { "type": "boolean", "description": "Reuired:true" }
             }
         },
         "PurchaseOrder": {
@@ -4180,15 +4180,18 @@
                 "partnerName": { "type": "string", "description": "Reuired:true" },
                 "title": { "type": "string", "description": "Reuired:true" },
                 "subTitle": { "type": "string", "description": "Reuired:true" },
-                "priceRemarks": { "type": "string", "description": "Reuired:true" },
-                "periodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "periodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "costingRemarks": { "type": "string", "description": "Reuired:true" },
+                "periodStart": { "type": "number", "format": "date-time", "description": "Reuired:true" },
+                "periodEnd": { "type": "number", "format": "date-time", "description": "Reuired:true" },
                 "purchaseOrderUID": { "type": "string", "description": "Reuired:true" },
-                "price": { "type": "float", "description": "Reuired:true" },
-                "issueDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "issueDate": { "type": "number", "format": "date-time", "description": "Reuired:true" },
                 "reviewStatus": { "type": "enum", "description": "Reuired:true" },
                 "isIssued": { "type": "boolean", "description": "Reuired:true" },
-                "remarks": { "type": "string", "description": "Reuired:false" }
+                "remarks": { "type": "string", "description": "Reuired:false" },
+                "subTotal": { "type": "number", "description": "Reuired:false" },
+                "unitTerm": { "type": "string", "description": "Reuired:false" },
+                "taxRate": { "type": "number", "description": "Reuired:false" },
+                "tax": { "type": "number", "description": "Reuired:true" }
             }
         },
         "OperationBill": {
@@ -4203,9 +4206,9 @@
                 "isDraft": { "type": "boolean", "description": "Reuired:true" },
                 "operationBillUID": { "type": "string", "description": "Reuired:false" },
                 "withholdingTaxRates": { "type": "string", "description": "Reuired:false" },
-                "filingDate": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "opsPeriodStart": { "type": "string", "format": "date-time", "description": "Reuired:true" },
-                "opsPeriodEnd": { "type": "string", "format": "date-time", "description": "Reuired:true" },
+                "filingDate": { "type": "number", "format": "date-time", "description": "Reuired:true" },
+                "opsPeriodStart": { "type": "number", "format": "date-time", "description": "Reuired:true" },
+                "opsPeriodEnd": { "type": "number", "format": "date-time", "description": "Reuired:true" },
                 "reviewStatus": { "type": "enum", "description": "Reuired:true" },
                 "remarks": { "type": "string", "description": "Reuired:true" },
                 "isNoConsumptionTax": { "type": "boolean", "description": "Reuired:true" },
@@ -4235,7 +4238,7 @@
                 "reviewStatus": { "type": "enum", "description": "Reuired:true" },
                 "jobId": { "type": "number", "description": "Reuired:true" },
                 "agencyId": { "type": "number", "description": "Reuired:true" },
-                "issuanceDate": { "type": "string", "format": "date-time", "description": "Reuired:false" },
+                "issuanceDate": { "type": "number", "format": "date-time", "description": "Reuired:false" },
                 "remarks": { "type": "string", "description": "Reuired:true" }
             }
         },

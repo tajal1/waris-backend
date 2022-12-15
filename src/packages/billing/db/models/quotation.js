@@ -14,7 +14,6 @@ module.exports = (sequelize, DataTypes) => {
     }
     Quotation.init(
         {
-            partnerAccountAgencyId: DataTypes.INTEGER,
             agentAccountAgencyId: DataTypes.INTEGER,
             partnerAccountAgencyIds: DataTypes.STRING,
             clientName: DataTypes.STRING,
@@ -25,18 +24,20 @@ module.exports = (sequelize, DataTypes) => {
             agencyId: DataTypes.INTEGER,
             jobId: DataTypes.INTEGER,
             agencyClientId: DataTypes.INTEGER,
-            issuanceDate: DataTypes.DATE,
+            issuanceDate: DataTypes.INTEGER.UNSIGNED,
             isIssued: DataTypes.BOOLEAN,
             postCode: DataTypes.STRING,
             address: DataTypes.STRING,
             quotationUID: DataTypes.STRING,
             subject: DataTypes.STRING,
-            validUntil: DataTypes.DATE,
-            estCost: DataTypes.NUMBER,
+            validUntil: DataTypes.INTEGER.UNSIGNED,
+            estSubTotal: DataTypes.INTEGER,
             remarks: DataTypes.STRING,
-            contractPeriodStart: DataTypes.DATE,
-            contractPeriodEnd: DataTypes.DATE,
-            reviewStatus: DataTypes.STRING
+            contractPeriodStart: DataTypes.INTEGER.UNSIGNED,
+            contractPeriodEnd: DataTypes.INTEGER.UNSIGNED,
+            reviewStatus: DataTypes.STRING,
+            taxRate: DataTypes.INTEGER,
+            tax: DataTypes.INTEGER
         },
         {
             sequelize,
@@ -54,7 +55,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     Quotation.createQuotation = (data) => {
         const model = {};
-        if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
@@ -65,23 +65,24 @@ module.exports = (sequelize, DataTypes) => {
         if (data.isArchived) model.isArchived = +data.isArchived;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
-        if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
+        if (data.issuanceDate) model.issuanceDate = +data.issuanceDate;
         if (data.isIssued) model.isIssued = data.isIssued;
         if (data.postCode) model.postCode = data.postCode;
         if (data.address) model.address = data.address;
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
-        if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = +data.estCost;
+        if (data.validUntil) model.validUntil = +data.validUntil;
+        if (data.estSubTotal) model.estSubTotal = +data.estSubTotal;
         if (data.remarks) model.remarks = data.remarks;
-        if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
-        if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
+        if (data.contractPeriodStart) model.contractPeriodStart = +data.contractPeriodStart;
+        if (data.contractPeriodEnd) model.contractPeriodEnd = +data.contractPeriodEnd;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
 
         return Quotation.create(model);
     };
     Quotation.updateQuotation = (model, data) => {
-        if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
@@ -92,18 +93,20 @@ module.exports = (sequelize, DataTypes) => {
         if (data.contractType) model.contractType = data.contractType;
         if (data.isArchived) model.isArchived = +data.isArchived;
         if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
-        if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
+        if (data.issuanceDate) model.issuanceDate = +data.issuanceDate;
         if (data.isIssued) model.isIssued = data.isIssued;
         if (data.postCode) model.postCode = data.postCode;
         if (data.address) model.address = data.address;
         if (data.quotationUID) model.quotationUID = data.quotationUID;
         if (data.subject) model.subject = data.subject;
-        if (data.validUntil) model.validUntil = data.validUntil;
-        if (data.estCost) model.estCost = +data.estCost;
+        if (data.validUntil) model.validUntil = +data.validUntil;
+        if (data.estSubTotal) model.estSubTotal = +data.estSubTotal;
         if (data.remarks) model.remarks = data.remarks;
-        if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
-        if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
+        if (data.contractPeriodStart) model.contractPeriodStart = +data.contractPeriodStart;
+        if (data.contractPeriodEnd) model.contractPeriodEnd = +data.contractPeriodEnd;
         if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
+        if (data.taxRate) model.taxRate = +data.taxRate;
+        if (data.tax) model.tax = +data.tax;
 
         return model.save();
     };
