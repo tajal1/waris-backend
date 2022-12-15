@@ -13,7 +13,8 @@ module.exports = (sequelize, DataTypes) => {
             expAmount: DataTypes.INTEGER,
             billAmount: DataTypes.STRING,
             memo: DataTypes.STRING,
-            isSaleRequestConfirmed: DataTypes.BOOLEAN
+            isSaleRequestConfirmed: DataTypes.BOOLEAN,
+            isProcessed: DataTypes.BOOLEAN
         },
         {
             sequelize,
@@ -37,6 +38,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.expAmount) model.expAmount = +data.expAmount;
         if (data.memo) model.memo = data.memo;
         if (data.isSaleRequestConfirmed) model.isSaleRequestConfirmed = data.isSaleRequestConfirmed;
+        if (data.isProcessed) model.isProcessed = data.isProcessed;
 
         return SaleMonth.create(model);
     };
@@ -47,6 +49,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.expAmount) model.expAmount = +data.expAmount;
         if (data.memo) model.memo = data.memo;
         if (data.isSaleRequestConfirmed) model.isSaleRequestConfirmed = data.isSaleRequestConfirmed;
+        if (data.isProcessed) model.isProcessed = data.isProcessed;
 
         return model.save();
     };

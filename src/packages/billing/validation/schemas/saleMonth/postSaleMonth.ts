@@ -41,6 +41,13 @@ export const postSaleMonthValidator = {
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isProcessed: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
             })
         }

@@ -4167,7 +4167,8 @@
                 "billAmount ": { "type": "float", "description": "Reuired:true" },
                 "expAmount ": { "type": "float", "description": "Reuired:true" },
                 "memo": { "type": "string", "description": "Reuired:false" },
-                "isSaleRequestConfirmed": { "type": "boolean", "description": "Reuired:true" }
+                "isSaleRequestConfirmed": { "type": "boolean", "description": "Reuired:true" },
+                "isProcessed": { "type": "boolean", "description": "Reuired:true" }
             }
         },
         "PurchaseOrder": {

@@ -6,6 +6,11 @@ module.exports = {
             type: Sequelize.INTEGER.UNSIGNED,
             allowNull: false
         });
+        await queryInterface.addColumn('SaleMonths', 'isProcessed', {
+            type: Sequelize.BOOLEAN,
+            allowNull: false,
+            defaultValue: false
+        });
     },
 
     async down(queryInterface, Sequelize) {
@@ -13,5 +18,6 @@ module.exports = {
             type: Sequelize.DATE,
             allowNull: false
         });
+        await queryInterface.removeColumn('SaleMonths', 'isProcessed');
     }
 };
