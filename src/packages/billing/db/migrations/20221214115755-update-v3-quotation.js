@@ -21,6 +21,7 @@ module.exports = {
             type: Sequelize.INTEGER.UNSIGNED,
             allowNull: false
         });
+        await queryInterface.removeColumn('Quotations', 'partnerAccountAgencyId');
     },
     async down(queryInterface, Sequelize) {
         await queryInterface.renameColumn('Quotations', 'estSubTotal', 'estCost');
@@ -41,6 +42,10 @@ module.exports = {
         });
         await queryInterface.changeColumn('Quotations', 'contractPeriodEnd', {
             type: Sequelize.DATE,
+            allowNull: false
+        });
+        await queryInterface.addColumn('Quotations', 'partnerAccountAgencyId', {
+            type: Sequelize.INTEGER,
             allowNull: false
         });
     }

@@ -4106,7 +4106,6 @@
             "type": "object",
             "properties": {
                 "contractId": { "type": "number", "description": "Reuired:false" },
-                "partnerAccountAgencyId": { "type": "number", "description": "Reuired:true" },
                 "agentAccountAgencyId": { "type": "number", "description": "Reuired:true" },
                 "partnerAccountAgencyIds": { "type": "string", "description": "Reuired:true" },
                 "clientName": { "type": "string", "description": "Reuired:true" },

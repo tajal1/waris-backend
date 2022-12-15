@@ -14,7 +14,6 @@ module.exports = (sequelize, DataTypes) => {
     }
     Quotation.init(
         {
-            partnerAccountAgencyId: DataTypes.INTEGER,
             agentAccountAgencyId: DataTypes.INTEGER,
             partnerAccountAgencyIds: DataTypes.STRING,
             clientName: DataTypes.STRING,
@@ -56,7 +55,6 @@ module.exports = (sequelize, DataTypes) => {
     };
     Quotation.createQuotation = (data) => {
         const model = {};
-        if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
         if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
@@ -85,7 +83,6 @@ module.exports = (sequelize, DataTypes) => {
         return Quotation.create(model);
     };
     Quotation.updateQuotation = (model, data) => {
-        if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
         if (data.agencyId) model.agencyId = +data.agencyId;
         if (data.jobId) model.jobId = +data.jobId;
         if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
