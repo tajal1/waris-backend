@@ -5,7 +5,7 @@ import * as Yup from 'yup';
 export const putOperationBillValidator = {
     schema: {
         body: {
-            yupSchema: Yup.string().shape({
+            yupSchema: Yup.object().shape({
                 partnerAccountAgencyId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
