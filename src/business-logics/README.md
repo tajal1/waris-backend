@@ -2,8 +2,13 @@
 
 ```
 .
-└── <use-case-name>
-    ├── <file-name>.ts
-    ├── <use-case-name>.integration.test.ts
-    └── <use-case-name>.unit.test.ts
+├── README.md
+├── functionals
+│   ├── <function-name>.ts
+│   └── __tests__
+│       └── <function-name>.test.ts
+├── logics
+│   └── <model>.<method>.ts
+└── use-cases
+    └── <use-case-name>.integration.test.ts
 ```
