@@ -9,6 +9,8 @@
 │       └── <function-name>.test.ts
 ├── logics
 │   └── <model>.<method>.ts
+├── stubs
+│   └── <model>.type.ts
 └── use-cases
     └── <use-case-name>.integration.test.ts
 ```

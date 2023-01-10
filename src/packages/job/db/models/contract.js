@@ -21,7 +21,6 @@ module.exports = (sequelize, DataTypes) => {
             isFortyDayPriorAlert: DataTypes.BOOLEAN,
             alertDate: DataTypes.DATE,
             rewordUnit: DataTypes.STRING,
-            rewordUnitRemarks: DataTypes.STRING,
             rewardPrice: DataTypes.NUMBER,
             manHours: DataTypes.INTEGER,
             opsDetails: DataTypes.STRING,
@@ -30,10 +29,7 @@ module.exports = (sequelize, DataTypes) => {
             shouldCheckOpsReport: DataTypes.BOOLEAN,
             isNoWithholdingTax: DataTypes.BOOLEAN,
             isDirectEmployment: DataTypes.BOOLEAN,
-            isPhysicallyEmployment: DataTypes.BOOLEAN,
             billingMemo: DataTypes.STRING,
-            isBelowSixMonthWork: DataTypes.BOOLEAN,
-            canNotRetirUnitDate: DataTypes.DATE,
             retirementDate: DataTypes.DATE
         },
         {
@@ -65,7 +61,6 @@ module.exports = (sequelize, DataTypes) => {
         if (data.isFortyDayPriorAlert) model.isFortyDayPriorAlert = data.isFortyDayPriorAlert;
         if (data.alertDate) model.alertDate = data.alertDate;
         if (data.rewordUnit) model.rewordUnit = data.rewordUnit;
-        if (data.rewordUnitRemarks) model.rewordUnitRemarks = data.rewordUnitRemarks;
         if (data.rewardPrice) model.rewardPrice = +data.rewardPrice;
         if (data.manHours) model.manHours = +data.manHours;
         if (data.opsDetails) model.opsDetails = data.opsDetails;
@@ -74,10 +69,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.shouldCheckOpsReport) model.shouldCheckOpsReport = data.shouldCheckOpsReport;
         if (data.isNoWithholdingTax) model.isNoWithholdingTax = data.isNoWithholdingTax;
         if (data.isDirectEmployment) model.isDirectEmployment = data.isDirectEmployment;
-        if (data.isPhysicallyEmployment) model.isPhysicallyEmployment = data.isPhysicallyEmployment;
         if (data.billingMemo) model.billingMemo = data.billingMemo;
-        if (data.isBelowSixMonthWork) model.isBelowSixMonthWork = data.isBelowSixMonthWork;
-        if (data.canNotRetirUnitDate) model.canNotRetirUnitDate = data.canNotRetirUnitDate;
         if (data.retirementDate) model.retirementDate = data.retirementDate;
 
         return Contract.create(model);
@@ -96,7 +88,6 @@ module.exports = (sequelize, DataTypes) => {
         if (data.isFortyDayPriorAlert) model.isFortyDayPriorAlert = data.isFortyDayPriorAlert;
         if (data.alertDate) model.alertDate = data.alertDate;
         if (data.rewordUnit) model.rewordUnit = data.rewordUnit;
-        if (data.rewordUnitRemarks) model.rewordUnitRemarks = data.rewordUnitRemarks;
         if (data.rewardPrice) model.rewardPrice = +data.rewardPrice;
         if (data.manHours) model.manHours = +data.manHours;
         if (data.opsDetails) model.opsDetails = data.opsDetails;
@@ -105,10 +96,7 @@ module.exports = (sequelize, DataTypes) => {
         if (data.shouldCheckOpsReport) model.shouldCheckOpsReport = data.shouldCheckOpsReport;
         if (data.isNoWithholdingTax) model.isNoWithholdingTax = data.isNoWithholdingTax;
         if (data.isDirectEmployment) model.isDirectEmployment = data.isDirectEmployment;
-        if (data.isPhysicallyEmployment) model.isPhysicallyEmployment = data.isPhysicallyEmployment;
         if (data.billingMemo) model.billingMemo = data.billingMemo;
-        if (data.isBelowSixMonthWork) model.isBelowSixMonthWork = data.isBelowSixMonthWork;
-        if (data.canNotRetirUnitDate) model.canNotRetirUnitDate = data.canNotRetirUnitDate;
         if (data.retirementDate) model.retirementDate = data.retirementDate;
 
         return model.save();
