@@ -43,7 +43,7 @@
         "randomstring": "^1.2.2",
         "redis": "^4.0.6",
         "sequelize": "^6.19.0",
-        "sequelize-query": "^1.0.3",
+        "sequelize-query": "^1.0.4",
         "swagger-jsdoc": "^6.2.1",
         "swagger-ui-express": "^4.3.0",
         "ts-node": "^10.9.1",
