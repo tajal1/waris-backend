@@ -1,33 +1,90 @@
 const db = require('../../db/models');
 const userQueryParser = require('../../queryParser/queryParser');
-export class AgentAccountProfiles {
-    public createAgentAccountProfile(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.AgentAccountProfile.createAgentAccountProfile(data);
-    }
-    public async updateAgentAccountProfile(req: any) {
-        const model = await this.getAgentAccountProfile(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgentAccountProfile.updateAgentAccountProfile(model, req.body);
-    }
-    public async patchAgentAccountProfile(req: any) {
-        const model = await this.getAgentAccountProfile(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgentAccountProfile.updateAgentAccountProfile(model, req.body);
-    }
-    public async getAgentAccountProfiles(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgentAccountProfile.getAgentAccountProfiles(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class AgentAccountProfiles implements IResComm {
+    async createAgentAccountProfile(req: any) {
+        let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.post, req, db.AgentAccountProfile);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.AgentAccountProfile.createModel(data);
+        }
+        return res;
     }
 
-    public async getAgentAccountProfile(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgentAccountProfile.getAgentAccountProfile(query);
+    async updateAgentAccountProfile(req: any) {
+        let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.put, req, db.AgentAccountProfile);
+        if (!res) {
+            const model = await this.getAgentAccountProfile(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgentAccountProfile.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteAgentAccountProfile(req: any) {
-        return db.AgentAccountProfile.deleteAgentAccountProfile(req.params);
+    async patchAgentAccountProfile(req: any) {
+        let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.patch, req, db.AgentAccountProfile);
+        if (!res) {
+            const model = await this.getAgentAccountProfile(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgentAccountProfile.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getAgentAccountProfiles(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.gets, query, db.AgentAccountProfile);
+        if (!res) res = await db.AgentAccountProfile.getModelCollection(query);
+        return res;
+    }
+
+    async getAgentAccountProfile(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.get, query, db.AgentAccountProfile);
+        if (!res)
+            res = await db.AgentAccountProfile.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deleteAgentAccountProfile(req: any) {
+        let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.del, req, db.AgentAccountProfile);
+        if (!res) res = await db.AgentAccountProfile.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.AgentAccountProfile.getModelCollection(query)
+            : db.AgentAccountProfile.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.AgentAccountProfile.getModelById(
+            query?.params?.id,
+            'include' in query ? query.include : null
+        );
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.AgentAccountProfile.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.AgentAccountProfile.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.AgentAccountProfile.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

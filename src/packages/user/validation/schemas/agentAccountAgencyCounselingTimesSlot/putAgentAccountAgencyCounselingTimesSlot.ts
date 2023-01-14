@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const putAgentAccountAgencyCounselingTimesSlotValidator = {
@@ -7,45 +6,25 @@ export const putAgentAccountAgencyCounselingTimesSlotValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 agentAccountAgencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                startTime: Yup.date()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .nullable()
+                    .nullable(),
+                startTime: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                timeStamp: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    .nullable(),
                 minuteDuration: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isBlocked: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
+                    .nullable(),
+                isBlocked: Yup.boolean()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable()
             })
         }
     },

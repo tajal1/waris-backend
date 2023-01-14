@@ -1,19 +1,26 @@
 import { AgencyChangeLogs } from '../../model/agencyChangeLogs/agencyChangeLogs';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgencyChangeLog = (req: any, res: any) => {
+export const getAgencyChangeLog = (req: any, res: any) => {
     return new AgencyChangeLogs()
-        .createAgencyChangeLog(req)
-        .then((agencyChangeLog: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgencyChangeLog creation succeeded.',
-                data: agencyChangeLog
-            });
+        .getAgencyChangeLog(req)
+        .then((agencyChangeLogs: any) => {
+            if (agencyChangeLogs === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgencyChangeLog reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgencyChangeLog fetch succeeded.',
+                    data: agencyChangeLogs
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyChangeLog creation failed.',
+                message: 'AgencyChangeLog fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgencyChangeLog = (req: any, res: any) => {
 export const updateAgencyChangeLog = (req: any, res: any) => {
     return new AgencyChangeLogs()
         .updateAgencyChangeLog(req)
-        .then((agencyChangeLog: any) => {
-            if (agencyChangeLog === null) {
+        .then((agencyChangeLogs: any) => {
+            if (agencyChangeLogs === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyChangeLog reference not found.'
@@ -31,7 +38,7 @@ export const updateAgencyChangeLog = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyChangeLog update succeeded.',
-                    data: agencyChangeLog
+                    data: agencyChangeLogs
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgencyChangeLog = (req: any, res: any) => {
             });
         });
 };
+export const createAgencyChangeLog = (req: any, res: any) => {
+    return new AgencyChangeLogs()
+        .createAgencyChangeLog(req)
+        .then((agencyChangeLogs: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgencyChangeLog creation succeeded.',
+                data: agencyChangeLogs
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgencyChangeLog creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgencyChangeLog = (req: any, res: any) => {
     return new AgencyChangeLogs()
         .patchAgencyChangeLog(req)
-        .then((agencyChangeLog: any) => {
-            if (agencyChangeLog === null) {
+        .then((agencyChangeLogs: any) => {
+            if (agencyChangeLogs === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyChangeLog reference not found.'
@@ -56,7 +81,7 @@ export const patchAgencyChangeLog = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyChangeLog patch succeeded.',
-                    data: agencyChangeLog
+                    data: agencyChangeLogs
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgencyChangeLog = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyChangeLog patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgencyChangeLogs = (req: any, res: any) => {
-    return new AgencyChangeLogs()
-        .getAgencyChangeLogs(req)
-        .then((agencyChangeLogs: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgencyChangeLogs fetch succeeded.',
-                data: agencyChangeLogs
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgencyChangeLogs fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgencyChangeLog = (req: any, res: any) => {
-    return new AgencyChangeLogs()
-        .getAgencyChangeLog(req)
-        .then((agencyChangeLog: any) => {
-            if (agencyChangeLog === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgencyChangeLog reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgencyChangeLog fetch succeeded.',
-                    data: agencyChangeLog
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgencyChangeLog fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgencyChangeLog = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyChangeLog delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgencyChangeLogs = (req: any, res: any) => {
+    return new AgencyChangeLogs()
+        .getAgencyChangeLogs(req)
+        .then((agencyChangeLogs: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgencyChangeLogs fetch succeeded.',
+                data: agencyChangeLogs
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgencyChangeLogs fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

@@ -1,31 +1,87 @@
 const db = require('../../db/models');
 const userQueryParser = require('../../queryParser/queryParser');
-export class PermissionGroups {
-    public createPermissionGroup(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.PermissionGroup.createPermissionGroup(data);
-    }
-    public async updatePermissionGroup(req: any) {
-        const model = await this.getPermissionGroup(req);
-        if (model === null) return Promise.resolve(null);
-        return db.PermissionGroup.updatePermissionGroup(model, req.body);
-    }
-    public async patchPermissionGroup(req: any) {
-        const model = await this.getPermissionGroup(req);
-        if (model === null) return Promise.resolve(null);
-        return db.PermissionGroup.updatePermissionGroup(model, req.body);
-    }
-    public async getPermissionGroups(req: any) {
-        const query = await userQueryParser.parse(req);
-        return db.PermissionGroup.getPermissionGroups(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class PermissionGroups implements IResComm {
+    async createPermissionGroup(req: any) {
+        let res: any = await Invoker.instance.invoke('PermissionGroup', Method.post, req, db.PermissionGroup);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.PermissionGroup.createModel(data);
+        }
+        return res;
     }
 
-    public async getPermissionGroup(req: any) {
-        const query = await userQueryParser.parse(req);
-        return db.PermissionGroup.getPermissionGroupById(req?.params?.id, 'include' in query ? query.include : null);
+    async updatePermissionGroup(req: any) {
+        let res: any = await Invoker.instance.invoke('PermissionGroup', Method.put, req, db.PermissionGroup);
+        if (!res) {
+            const model = await this.getPermissionGroup(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.PermissionGroup.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deletePermissionGroup(req: any) {
-        return db.PermissionGroup.deletePermissionGroup(req.params);
+    async patchPermissionGroup(req: any) {
+        let res: any = await Invoker.instance.invoke('PermissionGroup', Method.patch, req, db.PermissionGroup);
+        if (!res) {
+            const model = await this.getPermissionGroup(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.PermissionGroup.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getPermissionGroups(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('PermissionGroup', Method.gets, query, db.PermissionGroup);
+        if (!res) res = await db.PermissionGroup.getModelCollection(query);
+        return res;
+    }
+
+    async getPermissionGroup(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('PermissionGroup', Method.get, query, db.PermissionGroup);
+        if (!res)
+            res = await db.PermissionGroup.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deletePermissionGroup(req: any) {
+        let res: any = await Invoker.instance.invoke('PermissionGroup', Method.del, req, db.PermissionGroup);
+        if (!res) res = await db.PermissionGroup.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.PermissionGroup.getModelCollection(query)
+            : db.PermissionGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.PermissionGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.PermissionGroup.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.PermissionGroup.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.PermissionGroup.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

@@ -1,19 +1,26 @@
 import { PurchaseOrders } from '../../model/purchaseOrders/purchaseOrders';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createPurchaseOrder = (req: any, res: any) => {
+export const getPurchaseOrder = (req: any, res: any) => {
     return new PurchaseOrders()
-        .createPurchaseOrder(req)
-        .then((purchaseOrder: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PurchaseOrder creation succeeded.',
-                data: purchaseOrder
-            });
+        .getPurchaseOrder(req)
+        .then((purchaseOrders: any) => {
+            if (purchaseOrders === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'PurchaseOrder reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'PurchaseOrder fetch succeeded.',
+                    data: purchaseOrders
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'PurchaseOrder creation failed.',
+                message: 'PurchaseOrder fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createPurchaseOrder = (req: any, res: any) => {
 export const updatePurchaseOrder = (req: any, res: any) => {
     return new PurchaseOrders()
         .updatePurchaseOrder(req)
-        .then((purchaseOrder: any) => {
-            if (purchaseOrder === null) {
+        .then((purchaseOrders: any) => {
+            if (purchaseOrders === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PurchaseOrder reference not found.'
@@ -31,7 +38,7 @@ export const updatePurchaseOrder = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PurchaseOrder update succeeded.',
-                    data: purchaseOrder
+                    data: purchaseOrders
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updatePurchaseOrder = (req: any, res: any) => {
             });
         });
 };
+export const createPurchaseOrder = (req: any, res: any) => {
+    return new PurchaseOrders()
+        .createPurchaseOrder(req)
+        .then((purchaseOrders: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PurchaseOrder creation succeeded.',
+                data: purchaseOrders
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PurchaseOrder creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchPurchaseOrder = (req: any, res: any) => {
     return new PurchaseOrders()
         .patchPurchaseOrder(req)
-        .then((purchaseOrder: any) => {
-            if (purchaseOrder === null) {
+        .then((purchaseOrders: any) => {
+            if (purchaseOrders === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PurchaseOrder reference not found.'
@@ -56,7 +81,7 @@ export const patchPurchaseOrder = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PurchaseOrder patch succeeded.',
-                    data: purchaseOrder
+                    data: purchaseOrders
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchPurchaseOrder = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PurchaseOrder patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getPurchaseOrders = (req: any, res: any) => {
-    return new PurchaseOrders()
-        .getPurchaseOrders(req)
-        .then((purchaseOrders: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PurchaseOrders fetch succeeded.',
-                data: purchaseOrders
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PurchaseOrders fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getPurchaseOrder = (req: any, res: any) => {
-    return new PurchaseOrders()
-        .getPurchaseOrder(req)
-        .then((purchaseOrder: any) => {
-            if (purchaseOrder === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'PurchaseOrder reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'PurchaseOrder fetch succeeded.',
-                    data: purchaseOrder
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PurchaseOrder fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deletePurchaseOrder = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PurchaseOrder delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getPurchaseOrders = (req: any, res: any) => {
+    return new PurchaseOrders()
+        .getPurchaseOrders(req)
+        .then((purchaseOrders: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PurchaseOrders fetch succeeded.',
+                data: purchaseOrders
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PurchaseOrders fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

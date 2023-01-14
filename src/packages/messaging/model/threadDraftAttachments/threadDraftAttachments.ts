@@ -1,33 +1,123 @@
 const db = require('../../db/models');
-const msgQueryParser = require('../../queryParser/queryParser');
-export class ThreadDraftAttachments {
-    public createThreadDraftAttachment(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.ThreadDraftAttachment.createThreadDraftAttachment(data);
-    }
-    public async updateThreadDraftAttachment(req: any) {
-        const model = await this.getThreadDraftAttachment(req);
-        if (model === null) return Promise.resolve(null);
-        return db.ThreadDraftAttachment.updateThreadDraftAttachment(model, req.body);
-    }
-    public async patchThreadDraftAttachment(req: any) {
-        const model = await this.getThreadDraftAttachment(req);
-        if (model === null) return Promise.resolve(null);
-        return db.ThreadDraftAttachment.updateThreadDraftAttachment(model, req.body);
-    }
-    public async getThreadDraftAttachments(req: any) {
-        const query = await msgQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.ThreadDraftAttachment.getThreadDraftAttachments(query);
+const messagingQueryParser = require('../../queryParser/queryParser');
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class ThreadDraftAttachments implements IResComm {
+    async createThreadDraftAttachment(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'ThreadDraftAttachment',
+            Method.post,
+            req,
+            db.ThreadDraftAttachment
+        );
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.ThreadDraftAttachment.createModel(data);
+        }
+        return res;
     }
 
-    public async getThreadDraftAttachment(req: any) {
-        const query = await msgQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.ThreadDraftAttachment.getThreadDraftAttachment(query);
+    async updateThreadDraftAttachment(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'ThreadDraftAttachment',
+            Method.put,
+            req,
+            db.ThreadDraftAttachment
+        );
+        if (!res) {
+            const model = await this.getThreadDraftAttachment(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.ThreadDraftAttachment.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteThreadDraftAttachment(req: any) {
-        return db.ThreadDraftAttachment.deleteThreadDraftAttachment(req.params);
+    async patchThreadDraftAttachment(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'ThreadDraftAttachment',
+            Method.patch,
+            req,
+            db.ThreadDraftAttachment
+        );
+        if (!res) {
+            const model = await this.getThreadDraftAttachment(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.ThreadDraftAttachment.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getThreadDraftAttachments(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'ThreadDraftAttachment',
+            Method.gets,
+            query,
+            db.ThreadDraftAttachment
+        );
+        if (!res) res = await db.ThreadDraftAttachment.getModelCollection(query);
+        return res;
+    }
+
+    async getThreadDraftAttachment(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'ThreadDraftAttachment',
+            Method.get,
+            query,
+            db.ThreadDraftAttachment
+        );
+        if (!res)
+            res = await db.ThreadDraftAttachment.getModelById(
+                req?.params?.id,
+                'include' in query ? query.include : null
+            );
+        return res;
+    }
+    async deleteThreadDraftAttachment(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'ThreadDraftAttachment',
+            Method.del,
+            req,
+            db.ThreadDraftAttachment
+        );
+        if (!res) res = await db.ThreadDraftAttachment.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.ThreadDraftAttachment.getModelCollection(query)
+            : db.ThreadDraftAttachment.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.ThreadDraftAttachment.getModelById(
+            query?.params?.id,
+            'include' in query ? query.include : null
+        );
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.ThreadDraftAttachment.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.ThreadDraftAttachment.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.ThreadDraftAttachment.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

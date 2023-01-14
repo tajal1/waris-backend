@@ -1,19 +1,26 @@
 import { AgencyJobActionSettings } from '../../model/agencyJobActionSettings/agencyJobActionSettings';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgencyJobActionSetting = (req: any, res: any) => {
+export const getAgencyJobActionSetting = (req: any, res: any) => {
     return new AgencyJobActionSettings()
-        .createAgencyJobActionSetting(req)
-        .then((agencyJobActionSetting: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgencyJobActionSetting creation succeeded.',
-                data: agencyJobActionSetting
-            });
+        .getAgencyJobActionSetting(req)
+        .then((agencyJobActionSettings: any) => {
+            if (agencyJobActionSettings === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgencyJobActionSetting reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgencyJobActionSetting fetch succeeded.',
+                    data: agencyJobActionSettings
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyJobActionSetting creation failed.',
+                message: 'AgencyJobActionSetting fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgencyJobActionSetting = (req: any, res: any) => {
 export const updateAgencyJobActionSetting = (req: any, res: any) => {
     return new AgencyJobActionSettings()
         .updateAgencyJobActionSetting(req)
-        .then((agencyJobActionSetting: any) => {
-            if (agencyJobActionSetting === null) {
+        .then((agencyJobActionSettings: any) => {
+            if (agencyJobActionSettings === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobActionSetting reference not found.'
@@ -31,7 +38,7 @@ export const updateAgencyJobActionSetting = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobActionSetting update succeeded.',
-                    data: agencyJobActionSetting
+                    data: agencyJobActionSettings
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgencyJobActionSetting = (req: any, res: any) => {
             });
         });
 };
+export const createAgencyJobActionSetting = (req: any, res: any) => {
+    return new AgencyJobActionSettings()
+        .createAgencyJobActionSetting(req)
+        .then((agencyJobActionSettings: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgencyJobActionSetting creation succeeded.',
+                data: agencyJobActionSettings
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgencyJobActionSetting creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgencyJobActionSetting = (req: any, res: any) => {
     return new AgencyJobActionSettings()
         .patchAgencyJobActionSetting(req)
-        .then((agencyJobActionSetting: any) => {
-            if (agencyJobActionSetting === null) {
+        .then((agencyJobActionSettings: any) => {
+            if (agencyJobActionSettings === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobActionSetting reference not found.'
@@ -56,7 +81,7 @@ export const patchAgencyJobActionSetting = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobActionSetting patch succeeded.',
-                    data: agencyJobActionSetting
+                    data: agencyJobActionSettings
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgencyJobActionSetting = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyJobActionSetting patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgencyJobActionSettings = (req: any, res: any) => {
-    return new AgencyJobActionSettings()
-        .getAgencyJobActionSettings(req)
-        .then((agencyJobActionSettings: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgencyJobActionSettings fetch succeeded.',
-                data: agencyJobActionSettings
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgencyJobActionSettings fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgencyJobActionSetting = (req: any, res: any) => {
-    return new AgencyJobActionSettings()
-        .getAgencyJobActionSetting(req)
-        .then((agencyJobActionSetting: any) => {
-            if (agencyJobActionSetting === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgencyJobActionSetting reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgencyJobActionSetting fetch succeeded.',
-                    data: agencyJobActionSetting
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgencyJobActionSetting fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgencyJobActionSetting = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyJobActionSetting delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgencyJobActionSettings = (req: any, res: any) => {
+    return new AgencyJobActionSettings()
+        .getAgencyJobActionSettings(req)
+        .then((agencyJobActionSettings: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgencyJobActionSettings fetch succeeded.',
+                data: agencyJobActionSettings
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgencyJobActionSettings fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

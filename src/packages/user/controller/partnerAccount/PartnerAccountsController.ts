@@ -1,19 +1,26 @@
 import { PartnerAccounts } from '../../model/partnerAccounts/partnerAccounts';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createPartnerAccount = (req: any, res: any) => {
+export const getPartnerAccount = (req: any, res: any) => {
     return new PartnerAccounts()
-        .createPartnerAccount(req)
-        .then((partnerAccount: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PartnerAccount creation succeeded.',
-                data: partnerAccount
-            });
+        .getPartnerAccount(req)
+        .then((partnerAccounts: any) => {
+            if (partnerAccounts === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'PartnerAccount reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'PartnerAccount fetch succeeded.',
+                    data: partnerAccounts
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'PartnerAccount creation failed.',
+                message: 'PartnerAccount fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createPartnerAccount = (req: any, res: any) => {
 export const updatePartnerAccount = (req: any, res: any) => {
     return new PartnerAccounts()
         .updatePartnerAccount(req)
-        .then((partnerAccount: any) => {
-            if (partnerAccount === null) {
+        .then((partnerAccounts: any) => {
+            if (partnerAccounts === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccount reference not found.'
@@ -31,7 +38,7 @@ export const updatePartnerAccount = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccount update succeeded.',
-                    data: partnerAccount
+                    data: partnerAccounts
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updatePartnerAccount = (req: any, res: any) => {
             });
         });
 };
+export const createPartnerAccount = (req: any, res: any) => {
+    return new PartnerAccounts()
+        .createPartnerAccount(req)
+        .then((partnerAccounts: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PartnerAccount creation succeeded.',
+                data: partnerAccounts
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PartnerAccount creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchPartnerAccount = (req: any, res: any) => {
     return new PartnerAccounts()
         .patchPartnerAccount(req)
-        .then((partnerAccount: any) => {
-            if (partnerAccount === null) {
+        .then((partnerAccounts: any) => {
+            if (partnerAccounts === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccount reference not found.'
@@ -56,7 +81,7 @@ export const patchPartnerAccount = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccount patch succeeded.',
-                    data: partnerAccount
+                    data: partnerAccounts
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchPartnerAccount = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccount patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getPartnerAccounts = (req: any, res: any) => {
-    return new PartnerAccounts()
-        .getPartnerAccounts(req)
-        .then((partnerAccounts: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PartnerAccounts fetch succeeded.',
-                data: partnerAccounts
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PartnerAccounts fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getPartnerAccount = (req: any, res: any) => {
-    return new PartnerAccounts()
-        .getPartnerAccount(req)
-        .then((partnerAccount: any) => {
-            if (partnerAccount === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'PartnerAccount reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'PartnerAccount fetch succeeded.',
-                    data: partnerAccount
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PartnerAccount fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deletePartnerAccount = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccount delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getPartnerAccounts = (req: any, res: any) => {
+    return new PartnerAccounts()
+        .getPartnerAccounts(req)
+        .then((partnerAccounts: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PartnerAccounts fetch succeeded.',
+                data: partnerAccounts
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PartnerAccounts fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

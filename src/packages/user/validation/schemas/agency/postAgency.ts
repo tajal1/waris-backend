@@ -1,18 +1,13 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postAgencyValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                domain: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
+                domain: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
+                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                })
             })
         }
     },

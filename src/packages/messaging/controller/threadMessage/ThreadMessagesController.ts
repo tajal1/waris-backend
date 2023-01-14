@@ -1,19 +1,26 @@
 import { ThreadMessages } from '../../model/threadMessages/threadMessages';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createThreadMessage = (req: any, res: any) => {
+export const getThreadMessage = (req: any, res: any) => {
     return new ThreadMessages()
-        .createThreadMessage(req)
-        .then((threadMessage: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadMessage creation succeeded.',
-                data: threadMessage
-            });
+        .getThreadMessage(req)
+        .then((threadMessages: any) => {
+            if (threadMessages === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'ThreadMessage reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'ThreadMessage fetch succeeded.',
+                    data: threadMessages
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'ThreadMessage creation failed.',
+                message: 'ThreadMessage fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createThreadMessage = (req: any, res: any) => {
 export const updateThreadMessage = (req: any, res: any) => {
     return new ThreadMessages()
         .updateThreadMessage(req)
-        .then((threadMessage: any) => {
-            if (threadMessage === null) {
+        .then((threadMessages: any) => {
+            if (threadMessages === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessage reference not found.'
@@ -31,7 +38,7 @@ export const updateThreadMessage = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessage update succeeded.',
-                    data: threadMessage
+                    data: threadMessages
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateThreadMessage = (req: any, res: any) => {
             });
         });
 };
+export const createThreadMessage = (req: any, res: any) => {
+    return new ThreadMessages()
+        .createThreadMessage(req)
+        .then((threadMessages: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadMessage creation succeeded.',
+                data: threadMessages
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadMessage creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchThreadMessage = (req: any, res: any) => {
     return new ThreadMessages()
         .patchThreadMessage(req)
-        .then((threadMessage: any) => {
-            if (threadMessage === null) {
+        .then((threadMessages: any) => {
+            if (threadMessages === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessage reference not found.'
@@ -56,7 +81,7 @@ export const patchThreadMessage = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessage patch succeeded.',
-                    data: threadMessage
+                    data: threadMessages
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchThreadMessage = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessage patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getThreadMessages = (req: any, res: any) => {
-    return new ThreadMessages()
-        .getThreadMessages(req)
-        .then((threadMessages: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadMessages fetch succeeded.',
-                data: threadMessages
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadMessages fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getThreadMessage = (req: any, res: any) => {
-    return new ThreadMessages()
-        .getThreadMessage(req)
-        .then((threadMessage: any) => {
-            if (threadMessage === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'ThreadMessage reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'ThreadMessage fetch succeeded.',
-                    data: threadMessage
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadMessage fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteThreadMessage = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessage delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getThreadMessages = (req: any, res: any) => {
+    return new ThreadMessages()
+        .getThreadMessages(req)
+        .then((threadMessages: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadMessages fetch succeeded.',
+                data: threadMessages
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadMessages fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

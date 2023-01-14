@@ -1,19 +1,26 @@
 import { MessageTemplateAccessRoles } from '../../model/messageTemplateAccessRoles/messageTemplateAccessRoles';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createMessageTemplateAccessRole = (req: any, res: any) => {
+export const getMessageTemplateAccessRole = (req: any, res: any) => {
     return new MessageTemplateAccessRoles()
-        .createMessageTemplateAccessRole(req)
-        .then((messageTemplateAccessRole: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'MessageTemplateAccessRole creation succeeded.',
-                data: messageTemplateAccessRole
-            });
+        .getMessageTemplateAccessRole(req)
+        .then((messageTemplateAccessRoles: any) => {
+            if (messageTemplateAccessRoles === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'MessageTemplateAccessRole reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'MessageTemplateAccessRole fetch succeeded.',
+                    data: messageTemplateAccessRoles
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'MessageTemplateAccessRole creation failed.',
+                message: 'MessageTemplateAccessRole fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createMessageTemplateAccessRole = (req: any, res: any) => {
 export const updateMessageTemplateAccessRole = (req: any, res: any) => {
     return new MessageTemplateAccessRoles()
         .updateMessageTemplateAccessRole(req)
-        .then((messageTemplateAccessRole: any) => {
-            if (messageTemplateAccessRole === null) {
+        .then((messageTemplateAccessRoles: any) => {
+            if (messageTemplateAccessRoles === null) {
                 res.status(404).send({
                     success: false,
                     message: 'MessageTemplateAccessRole reference not found.'
@@ -31,7 +38,7 @@ export const updateMessageTemplateAccessRole = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'MessageTemplateAccessRole update succeeded.',
-                    data: messageTemplateAccessRole
+                    data: messageTemplateAccessRoles
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateMessageTemplateAccessRole = (req: any, res: any) => {
             });
         });
 };
+export const createMessageTemplateAccessRole = (req: any, res: any) => {
+    return new MessageTemplateAccessRoles()
+        .createMessageTemplateAccessRole(req)
+        .then((messageTemplateAccessRoles: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'MessageTemplateAccessRole creation succeeded.',
+                data: messageTemplateAccessRoles
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'MessageTemplateAccessRole creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchMessageTemplateAccessRole = (req: any, res: any) => {
     return new MessageTemplateAccessRoles()
         .patchMessageTemplateAccessRole(req)
-        .then((messageTemplateAccessRole: any) => {
-            if (messageTemplateAccessRole === null) {
+        .then((messageTemplateAccessRoles: any) => {
+            if (messageTemplateAccessRoles === null) {
                 res.status(404).send({
                     success: false,
                     message: 'MessageTemplateAccessRole reference not found.'
@@ -56,7 +81,7 @@ export const patchMessageTemplateAccessRole = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'MessageTemplateAccessRole patch succeeded.',
-                    data: messageTemplateAccessRole
+                    data: messageTemplateAccessRoles
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchMessageTemplateAccessRole = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MessageTemplateAccessRole patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getMessageTemplateAccessRoles = (req: any, res: any) => {
-    return new MessageTemplateAccessRoles()
-        .getMessageTemplateAccessRoles(req)
-        .then((messageTemplateAccessRoles: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'MessageTemplateAccessRoles fetch succeeded.',
-                data: messageTemplateAccessRoles
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'MessageTemplateAccessRoles fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getMessageTemplateAccessRole = (req: any, res: any) => {
-    return new MessageTemplateAccessRoles()
-        .getMessageTemplateAccessRole(req)
-        .then((messageTemplateAccessRole: any) => {
-            if (messageTemplateAccessRole === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'MessageTemplateAccessRole reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'MessageTemplateAccessRole fetch succeeded.',
-                    data: messageTemplateAccessRole
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'MessageTemplateAccessRole fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteMessageTemplateAccessRole = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MessageTemplateAccessRole delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getMessageTemplateAccessRoles = (req: any, res: any) => {
+    return new MessageTemplateAccessRoles()
+        .getMessageTemplateAccessRoles(req)
+        .then((messageTemplateAccessRoles: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'MessageTemplateAccessRoles fetch succeeded.',
+                data: messageTemplateAccessRoles
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'MessageTemplateAccessRoles fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

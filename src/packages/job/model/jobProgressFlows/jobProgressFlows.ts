@@ -1,33 +1,87 @@
 const db = require('../../db/models');
 const jobQueryParser = require('../../queryParser/queryParser');
-export class JobProgressFlows {
-    public createJobProgressFlow(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.JobProgressFlow.createJobProgressFlow(data);
-    }
-    public async updateJobProgressFlow(req: any) {
-        const model = await this.getJobProgressFlow(req);
-        if (model === null) return Promise.resolve(null);
-        return db.JobProgressFlow.updateJobProgressFlow(model, req.body);
-    }
-    public async patchJobProgressFlow(req: any) {
-        const model = await this.getJobProgressFlow(req);
-        if (model === null) return Promise.resolve(null);
-        return db.JobProgressFlow.updateJobProgressFlow(model, req.body);
-    }
-    public async getJobProgressFlows(req: any) {
-        const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.JobProgressFlow.getJobProgressFlows(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class JobProgressFlows implements IResComm {
+    async createJobProgressFlow(req: any) {
+        let res: any = await Invoker.instance.invoke('JobProgressFlow', Method.post, req, db.JobProgressFlow);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.JobProgressFlow.createModel(data);
+        }
+        return res;
     }
 
-    public async getJobProgressFlow(req: any) {
-        const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.JobProgressFlow.getJobProgressFlow(query);
+    async updateJobProgressFlow(req: any) {
+        let res: any = await Invoker.instance.invoke('JobProgressFlow', Method.put, req, db.JobProgressFlow);
+        if (!res) {
+            const model = await this.getJobProgressFlow(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.JobProgressFlow.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteJobProgressFlow(req: any) {
-        return db.JobProgressFlow.deleteJobProgressFlow(req.params);
+    async patchJobProgressFlow(req: any) {
+        let res: any = await Invoker.instance.invoke('JobProgressFlow', Method.patch, req, db.JobProgressFlow);
+        if (!res) {
+            const model = await this.getJobProgressFlow(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.JobProgressFlow.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getJobProgressFlows(req: any) {
+        const query = await jobQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('JobProgressFlow', Method.gets, query, db.JobProgressFlow);
+        if (!res) res = await db.JobProgressFlow.getModelCollection(query);
+        return res;
+    }
+
+    async getJobProgressFlow(req: any) {
+        const query = await jobQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('JobProgressFlow', Method.get, query, db.JobProgressFlow);
+        if (!res)
+            res = await db.JobProgressFlow.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deleteJobProgressFlow(req: any) {
+        let res: any = await Invoker.instance.invoke('JobProgressFlow', Method.del, req, db.JobProgressFlow);
+        if (!res) res = await db.JobProgressFlow.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.JobProgressFlow.getModelCollection(query)
+            : db.JobProgressFlow.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.JobProgressFlow.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.JobProgressFlow.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.JobProgressFlow.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.JobProgressFlow.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

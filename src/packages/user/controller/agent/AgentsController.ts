@@ -1,19 +1,26 @@
 import { Agents } from '../../model/agents/agents';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgent = (req: any, res: any) => {
+export const getAgent = (req: any, res: any) => {
     return new Agents()
-        .createAgent(req)
-        .then((agent: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'Agent creation succeeded.',
-                data: agent
-            });
+        .getAgent(req)
+        .then((agents: any) => {
+            if (agents === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'Agent reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'Agent fetch succeeded.',
+                    data: agents
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Agent creation failed.',
+                message: 'Agent fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgent = (req: any, res: any) => {
 export const updateAgent = (req: any, res: any) => {
     return new Agents()
         .updateAgent(req)
-        .then((agent: any) => {
-            if (agent === null) {
+        .then((agents: any) => {
+            if (agents === null) {
                 res.status(404).send({
                     success: false,
                     message: 'Agent reference not found.'
@@ -31,7 +38,7 @@ export const updateAgent = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'Agent update succeeded.',
-                    data: agent
+                    data: agents
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgent = (req: any, res: any) => {
             });
         });
 };
+export const createAgent = (req: any, res: any) => {
+    return new Agents()
+        .createAgent(req)
+        .then((agents: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'Agent creation succeeded.',
+                data: agents
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'Agent creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgent = (req: any, res: any) => {
     return new Agents()
         .patchAgent(req)
-        .then((agent: any) => {
-            if (agent === null) {
+        .then((agents: any) => {
+            if (agents === null) {
                 res.status(404).send({
                     success: false,
                     message: 'Agent reference not found.'
@@ -56,7 +81,7 @@ export const patchAgent = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'Agent patch succeeded.',
-                    data: agent
+                    data: agents
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgent = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Agent patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgents = (req: any, res: any) => {
-    return new Agents()
-        .getAgents(req)
-        .then((agents: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'Agents fetch succeeded.',
-                data: agents
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'Agents fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgent = (req: any, res: any) => {
-    return new Agents()
-        .getAgent(req)
-        .then((agent: any) => {
-            if (agent === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'Agent reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'Agent fetch succeeded.',
-                    data: agent
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'Agent fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgent = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Agent delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgents = (req: any, res: any) => {
+    return new Agents()
+        .getAgents(req)
+        .then((agents: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'Agents fetch succeeded.',
+                data: agents
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'Agents fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

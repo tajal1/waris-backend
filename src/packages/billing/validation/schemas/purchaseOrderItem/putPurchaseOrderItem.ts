@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const putPurchaseOrderItemValidator = {
@@ -7,85 +6,76 @@ export const putPurchaseOrderItemValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 purchaseOrderId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 name: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 unitPrice: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 quantity: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                unit: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                price: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    .nullable(),
+                unit: Yup.mixed<string>()
+                    .oneOf(Object.values(['subject', 'month', 'time', 'day']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isTaxed: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
+                isTaxed: Yup.boolean()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
                 taxRate: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 tax: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                remarks: Yup.string()
+                    })
+                    .nullable(),
+                price: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
+                    .nullable(),
+                remarks: Yup.string()
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable()
             })
         }
     },

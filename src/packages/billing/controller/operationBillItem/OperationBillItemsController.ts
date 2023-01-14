@@ -1,19 +1,26 @@
 import { OperationBillItems } from '../../model/operationBillItems/operationBillItems';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createOperationBillItem = (req: any, res: any) => {
+export const getOperationBillItem = (req: any, res: any) => {
     return new OperationBillItems()
-        .createOperationBillItem(req)
-        .then((operationBillItem: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'OperationBillItem creation succeeded.',
-                data: operationBillItem
-            });
+        .getOperationBillItem(req)
+        .then((operationBillItems: any) => {
+            if (operationBillItems === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'OperationBillItem reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'OperationBillItem fetch succeeded.',
+                    data: operationBillItems
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'OperationBillItem creation failed.',
+                message: 'OperationBillItem fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createOperationBillItem = (req: any, res: any) => {
 export const updateOperationBillItem = (req: any, res: any) => {
     return new OperationBillItems()
         .updateOperationBillItem(req)
-        .then((operationBillItem: any) => {
-            if (operationBillItem === null) {
+        .then((operationBillItems: any) => {
+            if (operationBillItems === null) {
                 res.status(404).send({
                     success: false,
                     message: 'OperationBillItem reference not found.'
@@ -31,7 +38,7 @@ export const updateOperationBillItem = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'OperationBillItem update succeeded.',
-                    data: operationBillItem
+                    data: operationBillItems
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateOperationBillItem = (req: any, res: any) => {
             });
         });
 };
+export const createOperationBillItem = (req: any, res: any) => {
+    return new OperationBillItems()
+        .createOperationBillItem(req)
+        .then((operationBillItems: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'OperationBillItem creation succeeded.',
+                data: operationBillItems
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'OperationBillItem creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchOperationBillItem = (req: any, res: any) => {
     return new OperationBillItems()
         .patchOperationBillItem(req)
-        .then((operationBillItem: any) => {
-            if (operationBillItem === null) {
+        .then((operationBillItems: any) => {
+            if (operationBillItems === null) {
                 res.status(404).send({
                     success: false,
                     message: 'OperationBillItem reference not found.'
@@ -56,7 +81,7 @@ export const patchOperationBillItem = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'OperationBillItem patch succeeded.',
-                    data: operationBillItem
+                    data: operationBillItems
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchOperationBillItem = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'OperationBillItem patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getOperationBillItems = (req: any, res: any) => {
-    return new OperationBillItems()
-        .getOperationBillItems(req)
-        .then((operationBillItems: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'OperationBillItems fetch succeeded.',
-                data: operationBillItems
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'OperationBillItems fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getOperationBillItem = (req: any, res: any) => {
-    return new OperationBillItems()
-        .getOperationBillItem(req)
-        .then((operationBillItem: any) => {
-            if (operationBillItem === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'OperationBillItem reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'OperationBillItem fetch succeeded.',
-                    data: operationBillItem
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'OperationBillItem fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteOperationBillItem = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'OperationBillItem delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getOperationBillItems = (req: any, res: any) => {
+    return new OperationBillItems()
+        .getOperationBillItems(req)
+        .then((operationBillItems: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'OperationBillItems fetch succeeded.',
+                data: operationBillItems
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'OperationBillItems fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

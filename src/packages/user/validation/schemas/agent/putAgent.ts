@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const putAgentValidator = {
@@ -7,21 +6,18 @@ export const putAgentValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 email: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                    .email((object: any) => {
+                        return { ...validatorConstant.EMAIL, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 isEmailVerified: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
+                    .nullable()
             })
         }
     },

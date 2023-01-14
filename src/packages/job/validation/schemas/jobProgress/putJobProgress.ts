@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const putJobProgressValidator = {
@@ -7,48 +6,32 @@ export const putJobProgressValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 jobId: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                quotationId: Yup.number().typeError((object: any) => {
-                    return { ...validatorConstant.NUMBER, attribute: object.path };
-                }),
+                    })
+                    .nullable(),
+                quotationId: Yup.number().nullable(),
                 agencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 agencyClientId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 partnerAccountAgencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                latestJobProgressFlowId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
+                    .nullable(),
+                isRecommended: Yup.boolean()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
+                latestJobProgressFlowId: Yup.number().nullable()
             })
         }
     },

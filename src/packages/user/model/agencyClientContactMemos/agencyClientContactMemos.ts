@@ -1,33 +1,123 @@
 const db = require('../../db/models');
 const userQueryParser = require('../../queryParser/queryParser');
-export class AgencyClientContactMemos {
-    public createAgencyClientContactMemo(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.AgencyClientContactMemo.createAgencyClientContactMemo(data);
-    }
-    public async updateAgencyClientContactMemo(req: any) {
-        const model = await this.getAgencyClientContactMemo(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyClientContactMemo.updateAgencyClientContactMemo(model, req.body);
-    }
-    public async patchAgencyClientContactMemo(req: any) {
-        const model = await this.getAgencyClientContactMemo(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyClientContactMemo.updateAgencyClientContactMemo(model, req.body);
-    }
-    public async getAgencyClientContactMemos(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgencyClientContactMemo.getAgencyClientContactMemos(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class AgencyClientContactMemos implements IResComm {
+    async createAgencyClientContactMemo(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyClientContactMemo',
+            Method.post,
+            req,
+            db.AgencyClientContactMemo
+        );
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.AgencyClientContactMemo.createModel(data);
+        }
+        return res;
     }
 
-    public async getAgencyClientContactMemo(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgencyClientContactMemo.getAgencyClientContactMemo(query);
+    async updateAgencyClientContactMemo(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyClientContactMemo',
+            Method.put,
+            req,
+            db.AgencyClientContactMemo
+        );
+        if (!res) {
+            const model = await this.getAgencyClientContactMemo(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyClientContactMemo.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteAgencyClientContactMemo(req: any) {
-        return db.AgencyClientContactMemo.deleteAgencyClientContactMemo(req.params);
+    async patchAgencyClientContactMemo(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyClientContactMemo',
+            Method.patch,
+            req,
+            db.AgencyClientContactMemo
+        );
+        if (!res) {
+            const model = await this.getAgencyClientContactMemo(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyClientContactMemo.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getAgencyClientContactMemos(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyClientContactMemo',
+            Method.gets,
+            query,
+            db.AgencyClientContactMemo
+        );
+        if (!res) res = await db.AgencyClientContactMemo.getModelCollection(query);
+        return res;
+    }
+
+    async getAgencyClientContactMemo(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyClientContactMemo',
+            Method.get,
+            query,
+            db.AgencyClientContactMemo
+        );
+        if (!res)
+            res = await db.AgencyClientContactMemo.getModelById(
+                req?.params?.id,
+                'include' in query ? query.include : null
+            );
+        return res;
+    }
+    async deleteAgencyClientContactMemo(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyClientContactMemo',
+            Method.del,
+            req,
+            db.AgencyClientContactMemo
+        );
+        if (!res) res = await db.AgencyClientContactMemo.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.AgencyClientContactMemo.getModelCollection(query)
+            : db.AgencyClientContactMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.AgencyClientContactMemo.getModelById(
+            query?.params?.id,
+            'include' in query ? query.include : null
+        );
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.AgencyClientContactMemo.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.AgencyClientContactMemo.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.AgencyClientContactMemo.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

@@ -1,19 +1,26 @@
 import { AgentAccountAgencies } from '../../model/agentAccountAgencies/agentAccountAgencies';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgentAccountAgency = (req: any, res: any) => {
+export const getAgentAccountAgency = (req: any, res: any) => {
     return new AgentAccountAgencies()
-        .createAgentAccountAgency(req)
-        .then((agentAccountAgency: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountAgency creation succeeded.',
-                data: agentAccountAgency
-            });
+        .getAgentAccountAgency(req)
+        .then((agentAccountAgencies: any) => {
+            if (agentAccountAgencies === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccountAgency reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccountAgency fetch succeeded.',
+                    data: agentAccountAgencies
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgentAccountAgency creation failed.',
+                message: 'AgentAccountAgency fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgentAccountAgency = (req: any, res: any) => {
 export const updateAgentAccountAgency = (req: any, res: any) => {
     return new AgentAccountAgencies()
         .updateAgentAccountAgency(req)
-        .then((agentAccountAgency: any) => {
-            if (agentAccountAgency === null) {
+        .then((agentAccountAgencies: any) => {
+            if (agentAccountAgencies === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgency reference not found.'
@@ -31,7 +38,7 @@ export const updateAgentAccountAgency = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgency update succeeded.',
-                    data: agentAccountAgency
+                    data: agentAccountAgencies
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgentAccountAgency = (req: any, res: any) => {
             });
         });
 };
+export const createAgentAccountAgency = (req: any, res: any) => {
+    return new AgentAccountAgencies()
+        .createAgentAccountAgency(req)
+        .then((agentAccountAgencies: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountAgency creation succeeded.',
+                data: agentAccountAgencies
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountAgency creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgentAccountAgency = (req: any, res: any) => {
     return new AgentAccountAgencies()
         .patchAgentAccountAgency(req)
-        .then((agentAccountAgency: any) => {
-            if (agentAccountAgency === null) {
+        .then((agentAccountAgencies: any) => {
+            if (agentAccountAgencies === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgency reference not found.'
@@ -56,7 +81,7 @@ export const patchAgentAccountAgency = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgency patch succeeded.',
-                    data: agentAccountAgency
+                    data: agentAccountAgencies
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgentAccountAgency = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgency patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgentAccountAgencies = (req: any, res: any) => {
-    return new AgentAccountAgencies()
-        .getAgentAccountAgencies(req)
-        .then((agentAccountAgencies: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountAgencies fetch succeeded.',
-                data: agentAccountAgencies
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountAgencies fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgentAccountAgency = (req: any, res: any) => {
-    return new AgentAccountAgencies()
-        .getAgentAccountAgency(req)
-        .then((agentAccountAgency: any) => {
-            if (agentAccountAgency === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgentAccountAgency reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgentAccountAgency fetch succeeded.',
-                    data: agentAccountAgency
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountAgency fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgentAccountAgency = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgency delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgentAccountAgencies = (req: any, res: any) => {
+    return new AgentAccountAgencies()
+        .getAgentAccountAgencies(req)
+        .then((agentAccountAgencies: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountAgencies fetch succeeded.',
+                data: agentAccountAgencies
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountAgencies fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

@@ -1,19 +1,26 @@
 import { MessageTemplates } from '../../model/messageTemplates/messageTemplates';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createMessageTemplate = (req: any, res: any) => {
+export const getMessageTemplate = (req: any, res: any) => {
     return new MessageTemplates()
-        .createMessageTemplate(req)
-        .then((messageTemplate: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'MessageTemplate creation succeeded.',
-                data: messageTemplate
-            });
+        .getMessageTemplate(req)
+        .then((messageTemplates: any) => {
+            if (messageTemplates === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'MessageTemplate reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'MessageTemplate fetch succeeded.',
+                    data: messageTemplates
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'MessageTemplate creation failed.',
+                message: 'MessageTemplate fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createMessageTemplate = (req: any, res: any) => {
 export const updateMessageTemplate = (req: any, res: any) => {
     return new MessageTemplates()
         .updateMessageTemplate(req)
-        .then((messageTemplate: any) => {
-            if (messageTemplate === null) {
+        .then((messageTemplates: any) => {
+            if (messageTemplates === null) {
                 res.status(404).send({
                     success: false,
                     message: 'MessageTemplate reference not found.'
@@ -31,7 +38,7 @@ export const updateMessageTemplate = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'MessageTemplate update succeeded.',
-                    data: messageTemplate
+                    data: messageTemplates
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateMessageTemplate = (req: any, res: any) => {
             });
         });
 };
+export const createMessageTemplate = (req: any, res: any) => {
+    return new MessageTemplates()
+        .createMessageTemplate(req)
+        .then((messageTemplates: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'MessageTemplate creation succeeded.',
+                data: messageTemplates
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'MessageTemplate creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchMessageTemplate = (req: any, res: any) => {
     return new MessageTemplates()
         .patchMessageTemplate(req)
-        .then((messageTemplate: any) => {
-            if (messageTemplate === null) {
+        .then((messageTemplates: any) => {
+            if (messageTemplates === null) {
                 res.status(404).send({
                     success: false,
                     message: 'MessageTemplate reference not found.'
@@ -56,7 +81,7 @@ export const patchMessageTemplate = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'MessageTemplate patch succeeded.',
-                    data: messageTemplate
+                    data: messageTemplates
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchMessageTemplate = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MessageTemplate patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getMessageTemplates = (req: any, res: any) => {
-    return new MessageTemplates()
-        .getMessageTemplates(req)
-        .then((messageTemplates: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'MessageTemplates fetch succeeded.',
-                data: messageTemplates
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'MessageTemplates fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getMessageTemplate = (req: any, res: any) => {
-    return new MessageTemplates()
-        .getMessageTemplate(req)
-        .then((messageTemplate: any) => {
-            if (messageTemplate === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'MessageTemplate reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'MessageTemplate fetch succeeded.',
-                    data: messageTemplate
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'MessageTemplate fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteMessageTemplate = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MessageTemplate delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getMessageTemplates = (req: any, res: any) => {
+    return new MessageTemplates()
+        .getMessageTemplates(req)
+        .then((messageTemplates: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'MessageTemplates fetch succeeded.',
+                data: messageTemplates
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'MessageTemplates fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

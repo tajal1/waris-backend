@@ -1,31 +1,86 @@
 const db = require('../../db/models');
 const userQueryParser = require('../../queryParser/queryParser');
-export class Agents {
-    public createAgent(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.Agent.createAgent(data);
-    }
-    public async updateAgent(req: any) {
-        const model = await this.getAgent(req);
-        if (model === null) return Promise.resolve(null);
-        return db.Agent.updateAgent(model, req.body);
-    }
-    public async patchAgent(req: any) {
-        const model = await this.getAgent(req);
-        if (model === null) return Promise.resolve(null);
-        return db.Agent.updateAgent(model, req.body);
-    }
-    public async getAgents(req: any) {
-        const query = await userQueryParser.parse(req);
-        return db.Agent.getAgents(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class Agents implements IResComm {
+    async createAgent(req: any) {
+        let res: any = await Invoker.instance.invoke('Agent', Method.post, req, db.Agent);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.Agent.createModel(data);
+        }
+        return res;
     }
 
-    public async getAgent(req: any) {
-        const query = await userQueryParser.parse(req);
-        return db.Agent.getAgentById(req?.params?.id, 'include' in query ? query.include : null);
+    async updateAgent(req: any) {
+        let res: any = await Invoker.instance.invoke('Agent', Method.put, req, db.Agent);
+        if (!res) {
+            const model = await this.getAgent(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.Agent.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteAgent(req: any) {
-        return db.Agent.deleteAgent(req.params);
+    async patchAgent(req: any) {
+        let res: any = await Invoker.instance.invoke('Agent', Method.patch, req, db.Agent);
+        if (!res) {
+            const model = await this.getAgent(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.Agent.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getAgents(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('Agent', Method.gets, query, db.Agent);
+        if (!res) res = await db.Agent.getModelCollection(query);
+        return res;
+    }
+
+    async getAgent(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('Agent', Method.get, query, db.Agent);
+        if (!res) res = await db.Agent.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deleteAgent(req: any) {
+        let res: any = await Invoker.instance.invoke('Agent', Method.del, req, db.Agent);
+        if (!res) res = await db.Agent.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.Agent.getModelCollection(query)
+            : db.Agent.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.Agent.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.Agent.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.Agent.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.Agent.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

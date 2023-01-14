@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const putAgencyClientValidator = {
@@ -7,237 +6,218 @@ export const putAgencyClientValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 agencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                scheduleRangeStart: Yup.date()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .nullable()
+                    .nullable(),
+                salesAgentAccountAgencyId: Yup.number()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                scheduleRangeEnd: Yup.date()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                name: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                nameFurigana: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                clientUId: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                salesforceId: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    .nullable(),
                 companyName: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
+                companyNameFurigana: Yup.string()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
+                clientUId: Yup.string()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
+                salesforceId: Yup.string()
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
+                companyURL: Yup.string()
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
+                clientSourceName: Yup.mixed<string>()
+                    .oneOf(
+                        Object.values([
+                            'others',
+                            'seminar_events',
+                            'referral',
+                            'waris',
+                            'media',
+                            'internet',
+                            'ad',
+                            'call'
+                        ]),
+                        (object: any) => {
+                            return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
+                        }
+                    )
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.MIXED, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
+                clientSourceComment: Yup.string().nullable(),
+                isIntroducedByPartnerAgency: Yup.boolean()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
+                introducingPartnerAgency: Yup.string()
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
                 companyOverview: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 companySlogan: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 zipCode: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
                 address: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                estYear: Yup.date()
+                    })
+                    .nullable(),
+                estYear: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    .nullable(),
                 numberOfEmployees: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 capital: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                lastYearSales: Yup.number()
-                    .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
+                stockMarket: Yup.mixed<string>()
+                    .oneOf(Object.values(['non_listing', 'prime', 'standard', 'growth', 'others']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
+                    })
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.MIXED, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
+                lastYearSales: Yup.number()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
                 industryMajor: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 industryMinor: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                corporatePhase: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .nullable()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    .nullable(),
                 phone: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    })
+                    .nullable(),
+                contactPreferenceNote: Yup.string().nullable(),
+                monthEndDay: Yup.number()
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
                 monthlyInvoiceDeadline: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 paymentMethod: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                monthlyPaymentDate: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable()
+                    .nullable(),
+                monthlyPaymentDate: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.DATE, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 paymentRemark: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 isDisabled: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                createdAt: Yup.date()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .nullable()
+                    .nullable(),
+                createdAt: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 authorAgentAccountAgencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                updatedAt: Yup.date()
+                    })
+                    .nullable(),
+                updatedAt: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                    })
+                    .nullable(),
                 lastUpdateAgentAccountAgencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
+                    .nullable()
             })
         }
     },

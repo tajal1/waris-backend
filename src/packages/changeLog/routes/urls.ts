@@ -1,24 +1,24 @@
 export const agencyChangeLogs = {
-    POST_AGENCYCHANGELOG: '/api/agency_change_logs',
-    PUT_AGENCYCHANGELOG: '/api/agency_change_logs/:id',
-    PATCH_AGENCYCHANGELOG: '/api/agency_change_logs/:id',
-    GET_AGENCYCHANGELOGS: '/api/agency_change_logs',
     GET_AGENCYCHANGELOG: '/api/agency_change_logs/:id',
-    DELETE_AGENCYCHANGELOG: '/api/agency_change_logs/:id'
+    PUT_AGENCYCHANGELOG: '/api/agency_change_logs/:id',
+    POST_AGENCYCHANGELOG: '/api/agency_change_logs',
+    PATCH_AGENCYCHANGELOG: '/api/agency_change_logs/:id',
+    DELETE_AGENCYCHANGELOG: '/api/agency_change_logs/:id',
+    GET_AGENCYCHANGELOGS: '/api/agency_change_logs'
 };
-export const changeLogDetails = {
-    POST_CHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details',
-    PUT_CHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
-    PATCH_CHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
-    GET_CHANGELOGDETAILS: '/api/agency_change_logs/:agencyChangeLogId/details',
-    GET_CHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
-    DELETE_CHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id'
+export const agencyChangeLogDetails = {
+    GET_AGENCYCHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
+    PUT_AGENCYCHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
+    POST_AGENCYCHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details',
+    PATCH_AGENCYCHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
+    DELETE_AGENCYCHANGELOGDETAIL: '/api/agency_change_logs/:agencyChangeLogId/details/:id',
+    GET_AGENCYCHANGELOGDETAILS: '/api/agency_change_logs/:agencyChangeLogId/details'
 };
-export const changeLogAttributes = {
-    POST_CHANGELOGATTRIBUTE: '/api/change_log_details/:changeLogDetailId/attributes',
-    PUT_CHANGELOGATTRIBUTE: '/api/change_log_details/:changeLogDetailId/attributes/:id',
-    PATCH_CHANGELOGATTRIBUTE: '/api/change_log_details/:changeLogDetailId/attributes/:id',
-    GET_CHANGELOGATTRIBUTES: '/api/change_log_details/:changeLogDetailId/attributes',
-    GET_CHANGELOGATTRIBUTE: '/api/change_log_details/:changeLogDetailId/attributes/:id',
-    DELETE_CHANGELOGATTRIBUTE: '/api/change_log_details/:changeLogDetailId/attributes/:id'
+export const agencyChangeLogDetailAttributes = {
+    GET_AGENCYCHANGELOGDETAILATTRIBUTE: '/api/agency_change_log_details/:agencyChangeLogDetailId/attributes/:id',
+    PUT_AGENCYCHANGELOGDETAILATTRIBUTE: '/api/agency_change_log_details/:agencyChangeLogDetailId/attributes/:id',
+    POST_AGENCYCHANGELOGDETAILATTRIBUTE: '/api/agency_change_log_details/:agencyChangeLogDetailId/attributes',
+    PATCH_AGENCYCHANGELOGDETAILATTRIBUTE: '/api/agency_change_log_details/:agencyChangeLogDetailId/attributes/:id',
+    DELETE_AGENCYCHANGELOGDETAILATTRIBUTE: '/api/agency_change_log_details/:agencyChangeLogDetailId/attributes/:id',
+    GET_AGENCYCHANGELOGDETAILATTRIBUTES: '/api/agency_change_log_details/:agencyChangeLogDetailId/attributes'
 };

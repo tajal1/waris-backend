@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postEducationalDegreeValidator = {
@@ -7,11 +6,11 @@ export const postEducationalDegreeValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 name: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .max(RISK_STATUS.MAX, (object: any) => {
+                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
                     })
             })
         }

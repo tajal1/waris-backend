@@ -1,36 +1,90 @@
 const db = require('../../db/models');
-const queryParser = require('../../queryParser/queryParser');
-export class PurchaseOrderItems {
-    public createPurchaseOrderItem(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.PurchaseOrderItem.createPurchaseOrderItem(data);
-    }
-    public async updatePurchaseOrderItem(req: any) {
-        const model = await this.getPurchaseOrderItem(req);
-        if (model === null) return Promise.resolve(null);
-        return db.PurchaseOrderItem.updatePurchaseOrderItem(model, req.body);
-    }
-    public async patchPurchaseOrderItem(req: any) {
-        const model = await this.getPurchaseOrderItem(req);
-        if (model === null) return Promise.resolve(null);
-        return db.PurchaseOrderItem.updatePurchaseOrderItem(model, req.body);
-    }
-    public async getPurchaseOrderItems(req: any) {
-        const query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.PurchaseOrderItem.getPurchaseOrderItems(query);
+const billingQueryParser = require('../../queryParser/queryParser');
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class PurchaseOrderItems implements IResComm {
+    async createPurchaseOrderItem(req: any) {
+        let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.post, req, db.PurchaseOrderItem);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.PurchaseOrderItem.createModel(data);
+        }
+        return res;
     }
 
-    public async getPurchaseOrderItem(req: any) {
-        const query = await queryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.PurchaseOrderItem.getPurchaseOrderItemById(
-            req?.params?.id,
+    async updatePurchaseOrderItem(req: any) {
+        let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.put, req, db.PurchaseOrderItem);
+        if (!res) {
+            const model = await this.getPurchaseOrderItem(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.PurchaseOrderItem.updateModel(model, req.body);
+        }
+        return res;
+    }
+
+    async patchPurchaseOrderItem(req: any) {
+        let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.patch, req, db.PurchaseOrderItem);
+        if (!res) {
+            const model = await this.getPurchaseOrderItem(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.PurchaseOrderItem.updateModel(model, req.body);
+        }
+        return res;
+    }
+
+    async getPurchaseOrderItems(req: any) {
+        const query = await billingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.gets, query, db.PurchaseOrderItem);
+        if (!res) res = await db.PurchaseOrderItem.getModelCollection(query);
+        return res;
+    }
+
+    async getPurchaseOrderItem(req: any) {
+        const query = await billingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.get, query, db.PurchaseOrderItem);
+        if (!res)
+            res = await db.PurchaseOrderItem.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deletePurchaseOrderItem(req: any) {
+        let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.del, req, db.PurchaseOrderItem);
+        if (!res) res = await db.PurchaseOrderItem.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.PurchaseOrderItem.getModelCollection(query)
+            : db.PurchaseOrderItem.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.PurchaseOrderItem.getModelById(
+            query?.params?.id,
             'include' in query ? query.include : null
         );
+        return validationLogic(res);
     }
 
-    public deletePurchaseOrderItem(req: any) {
-        return db.PurchaseOrderItem.deletePurchaseOrderItem(req.params);
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.PurchaseOrderItem.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.PurchaseOrderItem.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.PurchaseOrderItem.deleteModel(query, transaction);
+        }
     }
+    /************************************************************************************************/
 }

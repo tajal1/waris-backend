@@ -1,19 +1,26 @@
 import { PartnerAccountExperiences } from '../../model/partnerAccountExperiences/partnerAccountExperiences';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createPartnerAccountExperience = (req: any, res: any) => {
+export const getPartnerAccountExperience = (req: any, res: any) => {
     return new PartnerAccountExperiences()
-        .createPartnerAccountExperience(req)
-        .then((partnerAccountExperience: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PartnerAccountExperience creation succeeded.',
-                data: partnerAccountExperience
-            });
+        .getPartnerAccountExperience(req)
+        .then((partnerAccountExperiences: any) => {
+            if (partnerAccountExperiences === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'PartnerAccountExperience reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'PartnerAccountExperience fetch succeeded.',
+                    data: partnerAccountExperiences
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'PartnerAccountExperience creation failed.',
+                message: 'PartnerAccountExperience fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createPartnerAccountExperience = (req: any, res: any) => {
 export const updatePartnerAccountExperience = (req: any, res: any) => {
     return new PartnerAccountExperiences()
         .updatePartnerAccountExperience(req)
-        .then((partnerAccountExperience: any) => {
-            if (partnerAccountExperience === null) {
+        .then((partnerAccountExperiences: any) => {
+            if (partnerAccountExperiences === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountExperience reference not found.'
@@ -31,7 +38,7 @@ export const updatePartnerAccountExperience = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountExperience update succeeded.',
-                    data: partnerAccountExperience
+                    data: partnerAccountExperiences
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updatePartnerAccountExperience = (req: any, res: any) => {
             });
         });
 };
+export const createPartnerAccountExperience = (req: any, res: any) => {
+    return new PartnerAccountExperiences()
+        .createPartnerAccountExperience(req)
+        .then((partnerAccountExperiences: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PartnerAccountExperience creation succeeded.',
+                data: partnerAccountExperiences
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PartnerAccountExperience creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchPartnerAccountExperience = (req: any, res: any) => {
     return new PartnerAccountExperiences()
         .patchPartnerAccountExperience(req)
-        .then((partnerAccountExperience: any) => {
-            if (partnerAccountExperience === null) {
+        .then((partnerAccountExperiences: any) => {
+            if (partnerAccountExperiences === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountExperience reference not found.'
@@ -56,7 +81,7 @@ export const patchPartnerAccountExperience = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountExperience patch succeeded.',
-                    data: partnerAccountExperience
+                    data: partnerAccountExperiences
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchPartnerAccountExperience = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountExperience patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getPartnerAccountExperiences = (req: any, res: any) => {
-    return new PartnerAccountExperiences()
-        .getPartnerAccountExperiences(req)
-        .then((partnerAccountExperiences: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PartnerAccountExperiences fetch succeeded.',
-                data: partnerAccountExperiences
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PartnerAccountExperiences fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getPartnerAccountExperience = (req: any, res: any) => {
-    return new PartnerAccountExperiences()
-        .getPartnerAccountExperience(req)
-        .then((partnerAccountExperience: any) => {
-            if (partnerAccountExperience === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'PartnerAccountExperience reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'PartnerAccountExperience fetch succeeded.',
-                    data: partnerAccountExperience
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PartnerAccountExperience fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deletePartnerAccountExperience = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountExperience delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getPartnerAccountExperiences = (req: any, res: any) => {
+    return new PartnerAccountExperiences()
+        .getPartnerAccountExperiences(req)
+        .then((partnerAccountExperiences: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PartnerAccountExperiences fetch succeeded.',
+                data: partnerAccountExperiences
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PartnerAccountExperiences fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

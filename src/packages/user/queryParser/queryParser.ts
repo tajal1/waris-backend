@@ -1,6 +1,6 @@
 'use strict';
 
-const db = require('../db/models');
-const userQueryParser = require('sequelize-query')(db);
+const dbUser = require('../db/models');
+const userQueryParser = require('sequelize-query')(dbUser);
 
 module.exports = userQueryParser;

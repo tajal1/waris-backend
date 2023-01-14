@@ -1,39 +1,22 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postAgencyClientMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyClientId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                agentAccountAgencyId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                timestamp: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                note: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
+                agencyClientId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                agentAccountAgencyId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                timestamp: Yup.string().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                remarks: Yup.string().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                })
             })
         }
     },

@@ -1,19 +1,26 @@
 import { PurchaseOrderItems } from '../../model/purchaseOrderItems/purchaseOrderItems';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createPurchaseOrderItem = (req: any, res: any) => {
+export const getPurchaseOrderItem = (req: any, res: any) => {
     return new PurchaseOrderItems()
-        .createPurchaseOrderItem(req)
-        .then((purchaseOrderItem: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PurchaseOrderItem creation succeeded.',
-                data: purchaseOrderItem
-            });
+        .getPurchaseOrderItem(req)
+        .then((purchaseOrderItems: any) => {
+            if (purchaseOrderItems === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'PurchaseOrderItem reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'PurchaseOrderItem fetch succeeded.',
+                    data: purchaseOrderItems
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'PurchaseOrderItem creation failed.',
+                message: 'PurchaseOrderItem fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createPurchaseOrderItem = (req: any, res: any) => {
 export const updatePurchaseOrderItem = (req: any, res: any) => {
     return new PurchaseOrderItems()
         .updatePurchaseOrderItem(req)
-        .then((purchaseOrderItem: any) => {
-            if (purchaseOrderItem === null) {
+        .then((purchaseOrderItems: any) => {
+            if (purchaseOrderItems === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PurchaseOrderItem reference not found.'
@@ -31,7 +38,7 @@ export const updatePurchaseOrderItem = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PurchaseOrderItem update succeeded.',
-                    data: purchaseOrderItem
+                    data: purchaseOrderItems
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updatePurchaseOrderItem = (req: any, res: any) => {
             });
         });
 };
+export const createPurchaseOrderItem = (req: any, res: any) => {
+    return new PurchaseOrderItems()
+        .createPurchaseOrderItem(req)
+        .then((purchaseOrderItems: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PurchaseOrderItem creation succeeded.',
+                data: purchaseOrderItems
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PurchaseOrderItem creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchPurchaseOrderItem = (req: any, res: any) => {
     return new PurchaseOrderItems()
         .patchPurchaseOrderItem(req)
-        .then((purchaseOrderItem: any) => {
-            if (purchaseOrderItem === null) {
+        .then((purchaseOrderItems: any) => {
+            if (purchaseOrderItems === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PurchaseOrderItem reference not found.'
@@ -56,7 +81,7 @@ export const patchPurchaseOrderItem = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PurchaseOrderItem patch succeeded.',
-                    data: purchaseOrderItem
+                    data: purchaseOrderItems
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchPurchaseOrderItem = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PurchaseOrderItem patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getPurchaseOrderItems = (req: any, res: any) => {
-    return new PurchaseOrderItems()
-        .getPurchaseOrderItems(req)
-        .then((purchaseOrderItems: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PurchaseOrderItems fetch succeeded.',
-                data: purchaseOrderItems
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PurchaseOrderItems fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getPurchaseOrderItem = (req: any, res: any) => {
-    return new PurchaseOrderItems()
-        .getPurchaseOrderItem(req)
-        .then((purchaseOrderItem: any) => {
-            if (purchaseOrderItem === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'PurchaseOrderItem reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'PurchaseOrderItem fetch succeeded.',
-                    data: purchaseOrderItem
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PurchaseOrderItem fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deletePurchaseOrderItem = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PurchaseOrderItem delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getPurchaseOrderItems = (req: any, res: any) => {
+    return new PurchaseOrderItems()
+        .getPurchaseOrderItems(req)
+        .then((purchaseOrderItems: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PurchaseOrderItems fetch succeeded.',
+                data: purchaseOrderItems
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PurchaseOrderItems fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

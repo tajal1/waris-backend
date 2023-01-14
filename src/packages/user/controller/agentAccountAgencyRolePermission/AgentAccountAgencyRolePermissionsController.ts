@@ -1,19 +1,26 @@
 import { AgentAccountAgencyRolePermissions } from '../../model/agentAccountAgencyRolePermissions/agentAccountAgencyRolePermissions';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgentAccountAgencyRolePermission = (req: any, res: any) => {
+export const getAgentAccountAgencyRolePermission = (req: any, res: any) => {
     return new AgentAccountAgencyRolePermissions()
-        .createAgentAccountAgencyRolePermission(req)
-        .then((agentAccountAgencyRolePermission: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountAgencyRolePermission creation succeeded.',
-                data: agentAccountAgencyRolePermission
-            });
+        .getAgentAccountAgencyRolePermission(req)
+        .then((agentAccountAgencyRolePermissions: any) => {
+            if (agentAccountAgencyRolePermissions === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccountAgencyRolePermission reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccountAgencyRolePermission fetch succeeded.',
+                    data: agentAccountAgencyRolePermissions
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgentAccountAgencyRolePermission creation failed.',
+                message: 'AgentAccountAgencyRolePermission fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgentAccountAgencyRolePermission = (req: any, res: any) => {
 export const updateAgentAccountAgencyRolePermission = (req: any, res: any) => {
     return new AgentAccountAgencyRolePermissions()
         .updateAgentAccountAgencyRolePermission(req)
-        .then((agentAccountAgencyRolePermission: any) => {
-            if (agentAccountAgencyRolePermission === null) {
+        .then((agentAccountAgencyRolePermissions: any) => {
+            if (agentAccountAgencyRolePermissions === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyRolePermission reference not found.'
@@ -31,7 +38,7 @@ export const updateAgentAccountAgencyRolePermission = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyRolePermission update succeeded.',
-                    data: agentAccountAgencyRolePermission
+                    data: agentAccountAgencyRolePermissions
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgentAccountAgencyRolePermission = (req: any, res: any) => {
             });
         });
 };
+export const createAgentAccountAgencyRolePermission = (req: any, res: any) => {
+    return new AgentAccountAgencyRolePermissions()
+        .createAgentAccountAgencyRolePermission(req)
+        .then((agentAccountAgencyRolePermissions: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountAgencyRolePermission creation succeeded.',
+                data: agentAccountAgencyRolePermissions
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountAgencyRolePermission creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgentAccountAgencyRolePermission = (req: any, res: any) => {
     return new AgentAccountAgencyRolePermissions()
         .patchAgentAccountAgencyRolePermission(req)
-        .then((agentAccountAgencyRolePermission: any) => {
-            if (agentAccountAgencyRolePermission === null) {
+        .then((agentAccountAgencyRolePermissions: any) => {
+            if (agentAccountAgencyRolePermissions === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyRolePermission reference not found.'
@@ -56,7 +81,7 @@ export const patchAgentAccountAgencyRolePermission = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyRolePermission patch succeeded.',
-                    data: agentAccountAgencyRolePermission
+                    data: agentAccountAgencyRolePermissions
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgentAccountAgencyRolePermission = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgencyRolePermission patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgentAccountAgencyRolePermissions = (req: any, res: any) => {
-    return new AgentAccountAgencyRolePermissions()
-        .getAgentAccountAgencyRolePermissions(req)
-        .then((agentAccountAgencyRolePermissions: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountAgencyRolePermissions fetch succeeded.',
-                data: agentAccountAgencyRolePermissions
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountAgencyRolePermissions fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgentAccountAgencyRolePermission = (req: any, res: any) => {
-    return new AgentAccountAgencyRolePermissions()
-        .getAgentAccountAgencyRolePermission(req)
-        .then((agentAccountAgencyRolePermission: any) => {
-            if (agentAccountAgencyRolePermission === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgentAccountAgencyRolePermission reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgentAccountAgencyRolePermission fetch succeeded.',
-                    data: agentAccountAgencyRolePermission
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountAgencyRolePermission fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgentAccountAgencyRolePermission = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgencyRolePermission delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgentAccountAgencyRolePermissions = (req: any, res: any) => {
+    return new AgentAccountAgencyRolePermissions()
+        .getAgentAccountAgencyRolePermissions(req)
+        .then((agentAccountAgencyRolePermissions: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountAgencyRolePermissions fetch succeeded.',
+                data: agentAccountAgencyRolePermissions
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountAgencyRolePermissions fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

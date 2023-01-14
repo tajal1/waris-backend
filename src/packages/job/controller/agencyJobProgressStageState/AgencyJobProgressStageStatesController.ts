@@ -1,19 +1,26 @@
 import { AgencyJobProgressStageStates } from '../../model/agencyJobProgressStageStates/agencyJobProgressStageStates';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgencyJobProgressStageState = (req: any, res: any) => {
+export const getAgencyJobProgressStageState = (req: any, res: any) => {
     return new AgencyJobProgressStageStates()
-        .createAgencyJobProgressStageState(req)
-        .then((agencyJobProgressStageState: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgencyJobProgressStageState creation succeeded.',
-                data: agencyJobProgressStageState
-            });
+        .getAgencyJobProgressStageState(req)
+        .then((agencyJobProgressStageStates: any) => {
+            if (agencyJobProgressStageStates === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgencyJobProgressStageState reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgencyJobProgressStageState fetch succeeded.',
+                    data: agencyJobProgressStageStates
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyJobProgressStageState creation failed.',
+                message: 'AgencyJobProgressStageState fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgencyJobProgressStageState = (req: any, res: any) => {
 export const updateAgencyJobProgressStageState = (req: any, res: any) => {
     return new AgencyJobProgressStageStates()
         .updateAgencyJobProgressStageState(req)
-        .then((agencyJobProgressStageState: any) => {
-            if (agencyJobProgressStageState === null) {
+        .then((agencyJobProgressStageStates: any) => {
+            if (agencyJobProgressStageStates === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobProgressStageState reference not found.'
@@ -31,7 +38,7 @@ export const updateAgencyJobProgressStageState = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobProgressStageState update succeeded.',
-                    data: agencyJobProgressStageState
+                    data: agencyJobProgressStageStates
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgencyJobProgressStageState = (req: any, res: any) => {
             });
         });
 };
+export const createAgencyJobProgressStageState = (req: any, res: any) => {
+    return new AgencyJobProgressStageStates()
+        .createAgencyJobProgressStageState(req)
+        .then((agencyJobProgressStageStates: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgencyJobProgressStageState creation succeeded.',
+                data: agencyJobProgressStageStates
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgencyJobProgressStageState creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgencyJobProgressStageState = (req: any, res: any) => {
     return new AgencyJobProgressStageStates()
         .patchAgencyJobProgressStageState(req)
-        .then((agencyJobProgressStageState: any) => {
-            if (agencyJobProgressStageState === null) {
+        .then((agencyJobProgressStageStates: any) => {
+            if (agencyJobProgressStageStates === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobProgressStageState reference not found.'
@@ -56,7 +81,7 @@ export const patchAgencyJobProgressStageState = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobProgressStageState patch succeeded.',
-                    data: agencyJobProgressStageState
+                    data: agencyJobProgressStageStates
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgencyJobProgressStageState = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyJobProgressStageState patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgencyJobProgressStageStates = (req: any, res: any) => {
-    return new AgencyJobProgressStageStates()
-        .getAgencyJobProgressStageStates(req)
-        .then((agencyJobProgressStageStates: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgencyJobProgressStageStates fetch succeeded.',
-                data: agencyJobProgressStageStates
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgencyJobProgressStageStates fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgencyJobProgressStageState = (req: any, res: any) => {
-    return new AgencyJobProgressStageStates()
-        .getAgencyJobProgressStageState(req)
-        .then((agencyJobProgressStageState: any) => {
-            if (agencyJobProgressStageState === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgencyJobProgressStageState reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgencyJobProgressStageState fetch succeeded.',
-                    data: agencyJobProgressStageState
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgencyJobProgressStageState fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgencyJobProgressStageState = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyJobProgressStageState delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgencyJobProgressStageStates = (req: any, res: any) => {
+    return new AgencyJobProgressStageStates()
+        .getAgencyJobProgressStageStates(req)
+        .then((agencyJobProgressStageStates: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgencyJobProgressStageStates fetch succeeded.',
+                data: agencyJobProgressStageStates
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgencyJobProgressStageStates fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

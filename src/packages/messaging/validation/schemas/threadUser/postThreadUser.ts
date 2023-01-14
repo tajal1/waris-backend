@@ -1,21 +1,32 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postThreadUserValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                threadId: Yup.number()
+                threadId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                userId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                group: Yup.mixed<string>()
+                    .oneOf(Object.values(['system', 'agent', 'partner']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
+                    })
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.MIXED, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                userId: Yup.number()
+                actions: Yup.mixed<string>()
+                    .oneOf(Object.values(['read', 'write']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
+                    })
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.MIXED, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

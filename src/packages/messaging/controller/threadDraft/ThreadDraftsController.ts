@@ -1,19 +1,26 @@
 import { ThreadDrafts } from '../../model/threadDrafts/threadDrafts';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createThreadDraft = (req: any, res: any) => {
+export const getThreadDraft = (req: any, res: any) => {
     return new ThreadDrafts()
-        .createThreadDraft(req)
-        .then((threadDraft: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadDraft creation succeeded.',
-                data: threadDraft
-            });
+        .getThreadDraft(req)
+        .then((threadDrafts: any) => {
+            if (threadDrafts === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'ThreadDraft reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'ThreadDraft fetch succeeded.',
+                    data: threadDrafts
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'ThreadDraft creation failed.',
+                message: 'ThreadDraft fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createThreadDraft = (req: any, res: any) => {
 export const updateThreadDraft = (req: any, res: any) => {
     return new ThreadDrafts()
         .updateThreadDraft(req)
-        .then((threadDraft: any) => {
-            if (threadDraft === null) {
+        .then((threadDrafts: any) => {
+            if (threadDrafts === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadDraft reference not found.'
@@ -31,7 +38,7 @@ export const updateThreadDraft = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadDraft update succeeded.',
-                    data: threadDraft
+                    data: threadDrafts
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateThreadDraft = (req: any, res: any) => {
             });
         });
 };
+export const createThreadDraft = (req: any, res: any) => {
+    return new ThreadDrafts()
+        .createThreadDraft(req)
+        .then((threadDrafts: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadDraft creation succeeded.',
+                data: threadDrafts
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadDraft creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchThreadDraft = (req: any, res: any) => {
     return new ThreadDrafts()
         .patchThreadDraft(req)
-        .then((threadDraft: any) => {
-            if (threadDraft === null) {
+        .then((threadDrafts: any) => {
+            if (threadDrafts === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadDraft reference not found.'
@@ -56,7 +81,7 @@ export const patchThreadDraft = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadDraft patch succeeded.',
-                    data: threadDraft
+                    data: threadDrafts
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchThreadDraft = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadDraft patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getThreadDrafts = (req: any, res: any) => {
-    return new ThreadDrafts()
-        .getThreadDrafts(req)
-        .then((threadDrafts: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadDrafts fetch succeeded.',
-                data: threadDrafts
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadDrafts fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getThreadDraft = (req: any, res: any) => {
-    return new ThreadDrafts()
-        .getThreadDraft(req)
-        .then((threadDraft: any) => {
-            if (threadDraft === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'ThreadDraft reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'ThreadDraft fetch succeeded.',
-                    data: threadDraft
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadDraft fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteThreadDraft = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadDraft delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getThreadDrafts = (req: any, res: any) => {
+    return new ThreadDrafts()
+        .getThreadDrafts(req)
+        .then((threadDrafts: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadDrafts fetch succeeded.',
+                data: threadDrafts
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadDrafts fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

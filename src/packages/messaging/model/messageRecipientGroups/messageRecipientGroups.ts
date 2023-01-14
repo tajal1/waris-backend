@@ -1,34 +1,123 @@
 const db = require('../../db/models');
-const msgQueryParser = require('../../queryParser/queryParser');
-export class MessageRecipientGroups {
-    public createMessageRecipientGroup(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.MessageRecipientGroup.createMessageRecipientGroup(data);
-    }
-    public async updateMessageRecipientGroup(req: any) {
-        const model = await this.getMessageRecipientGroup(req);
-        if (model === null) return Promise.resolve(null);
-        return db.MessageRecipientGroup.updateMessageRecipientGroup(model, req.body);
-    }
-    public async patchMessageRecipientGroup(req: any) {
-        const model = await this.getMessageRecipientGroup(req);
-        if (model === null) return Promise.resolve(null);
-        return db.MessageRecipientGroup.updateMessageRecipientGroup(model, req.body);
-    }
-    public async getMessageRecipientGroups(req: any) {
-        const query = await msgQueryParser.parse(req);
-        return db.MessageRecipientGroup.getMessageRecipientGroups(query);
+const messagingQueryParser = require('../../queryParser/queryParser');
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class MessageRecipientGroups implements IResComm {
+    async createMessageRecipientGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'MessageRecipientGroup',
+            Method.post,
+            req,
+            db.MessageRecipientGroup
+        );
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.MessageRecipientGroup.createModel(data);
+        }
+        return res;
     }
 
-    public async getMessageRecipientGroup(req: any) {
-        const query = await msgQueryParser.parse(req);
-        return db.MessageRecipientGroup.getMessageRecipientGroupById(
-            req?.params?.id,
+    async updateMessageRecipientGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'MessageRecipientGroup',
+            Method.put,
+            req,
+            db.MessageRecipientGroup
+        );
+        if (!res) {
+            const model = await this.getMessageRecipientGroup(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.MessageRecipientGroup.updateModel(model, req.body);
+        }
+        return res;
+    }
+
+    async patchMessageRecipientGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'MessageRecipientGroup',
+            Method.patch,
+            req,
+            db.MessageRecipientGroup
+        );
+        if (!res) {
+            const model = await this.getMessageRecipientGroup(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.MessageRecipientGroup.updateModel(model, req.body);
+        }
+        return res;
+    }
+
+    async getMessageRecipientGroups(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'MessageRecipientGroup',
+            Method.gets,
+            query,
+            db.MessageRecipientGroup
+        );
+        if (!res) res = await db.MessageRecipientGroup.getModelCollection(query);
+        return res;
+    }
+
+    async getMessageRecipientGroup(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'MessageRecipientGroup',
+            Method.get,
+            query,
+            db.MessageRecipientGroup
+        );
+        if (!res)
+            res = await db.MessageRecipientGroup.getModelById(
+                req?.params?.id,
+                'include' in query ? query.include : null
+            );
+        return res;
+    }
+    async deleteMessageRecipientGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'MessageRecipientGroup',
+            Method.del,
+            req,
+            db.MessageRecipientGroup
+        );
+        if (!res) res = await db.MessageRecipientGroup.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.MessageRecipientGroup.getModelCollection(query)
+            : db.MessageRecipientGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.MessageRecipientGroup.getModelById(
+            query?.params?.id,
             'include' in query ? query.include : null
         );
+        return validationLogic(res);
     }
 
-    public deleteMessageRecipientGroup(req: any) {
-        return db.MessageRecipientGroup.deleteMessageRecipientGroup(req.params);
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.MessageRecipientGroup.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.MessageRecipientGroup.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.MessageRecipientGroup.deleteModel(query, transaction);
+        }
     }
+    /************************************************************************************************/
 }

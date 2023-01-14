@@ -1,35 +1,45 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postOperationBillItemValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                operationBillId: Yup.number()
+                operationBillId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                type: Yup.mixed<string>()
+                    .oneOf(Object.values(['job', 'expense']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
+                    })
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.MIXED, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                name: Yup.string().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                unitPrice: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                name: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                isTaxedUnitPrice: Yup.boolean().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                quantity: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                unit: Yup.mixed<string>()
+                    .oneOf(Object.values(['subject', 'month', 'time', 'day']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                type: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isTaxedUnitPrice: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                        return { ...validatorConstant.MIXED, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -48,20 +58,16 @@ export const postOperationBillItemValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                quantity: Yup.number()
+                price: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                remarks: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
+                remarks: Yup.string().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                })
             })
         }
     },

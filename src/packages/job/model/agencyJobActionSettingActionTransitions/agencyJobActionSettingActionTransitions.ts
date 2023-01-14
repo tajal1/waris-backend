@@ -1,33 +1,126 @@
 const db = require('../../db/models');
 const jobQueryParser = require('../../queryParser/queryParser');
-export class AgencyJobActionSettingActionTransitions {
-    public createAgencyJobActionSettingActionTransition(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.AgencyJobActionSettingActionTransition.createAgencyJobActionSettingActionTransition(data);
-    }
-    public async updateAgencyJobActionSettingActionTransition(req: any) {
-        const model = await this.getAgencyJobActionSettingActionTransition(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyJobActionSettingActionTransition.updateAgencyJobActionSettingActionTransition(model, req.body);
-    }
-    public async patchAgencyJobActionSettingActionTransition(req: any) {
-        const model = await this.getAgencyJobActionSettingActionTransition(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyJobActionSettingActionTransition.updateAgencyJobActionSettingActionTransition(model, req.body);
-    }
-    public async getAgencyJobActionSettingActionTransitions(req: any) {
-        const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgencyJobActionSettingActionTransition.getAgencyJobActionSettingActionTransitions(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class AgencyJobActionSettingActionTransitions implements IResComm {
+    async createAgencyJobActionSettingActionTransition(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingActionTransition',
+            Method.post,
+            req,
+            db.AgencyJobActionSettingActionTransition
+        );
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.AgencyJobActionSettingActionTransition.createModel(data);
+        }
+        return res;
     }
 
-    public async getAgencyJobActionSettingActionTransition(req: any) {
-        const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgencyJobActionSettingActionTransition.getAgencyJobActionSettingActionTransition(query);
+    async updateAgencyJobActionSettingActionTransition(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingActionTransition',
+            Method.put,
+            req,
+            db.AgencyJobActionSettingActionTransition
+        );
+        if (!res) {
+            const model = await this.getAgencyJobActionSettingActionTransition(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyJobActionSettingActionTransition.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteAgencyJobActionSettingActionTransition(req: any) {
-        return db.AgencyJobActionSettingActionTransition.deleteAgencyJobActionSettingActionTransition(req.params);
+    async patchAgencyJobActionSettingActionTransition(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingActionTransition',
+            Method.patch,
+            req,
+            db.AgencyJobActionSettingActionTransition
+        );
+        if (!res) {
+            const model = await this.getAgencyJobActionSettingActionTransition(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyJobActionSettingActionTransition.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getAgencyJobActionSettingActionTransitions(req: any) {
+        const query = await jobQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingActionTransition',
+            Method.gets,
+            query,
+            db.AgencyJobActionSettingActionTransition
+        );
+        if (!res) res = await db.AgencyJobActionSettingActionTransition.getModelCollection(query);
+        return res;
+    }
+
+    async getAgencyJobActionSettingActionTransition(req: any) {
+        const query = await jobQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingActionTransition',
+            Method.get,
+            query,
+            db.AgencyJobActionSettingActionTransition
+        );
+        if (!res)
+            res = await db.AgencyJobActionSettingActionTransition.getModelById(
+                req?.params?.id,
+                'include' in query ? query.include : null
+            );
+        return res;
+    }
+    async deleteAgencyJobActionSettingActionTransition(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingActionTransition',
+            Method.del,
+            req,
+            db.AgencyJobActionSettingActionTransition
+        );
+        if (!res) res = await db.AgencyJobActionSettingActionTransition.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.AgencyJobActionSettingActionTransition.getModelCollection(query)
+            : db.AgencyJobActionSettingActionTransition.getModelById(
+                  query?.params?.id,
+                  'include' in query ? query.include : null
+              );
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.AgencyJobActionSettingActionTransition.getModelById(
+            query?.params?.id,
+            'include' in query ? query.include : null
+        );
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.AgencyJobActionSettingActionTransition.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.AgencyJobActionSettingActionTransition.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.AgencyJobActionSettingActionTransition.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

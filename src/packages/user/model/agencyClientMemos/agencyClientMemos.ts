@@ -1,33 +1,90 @@
 const db = require('../../db/models');
 const userQueryParser = require('../../queryParser/queryParser');
-export class AgencyClientMemos {
-    public createAgencyClientMemo(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.AgencyClientMemo.createAgencyClientMemo(data);
-    }
-    public async updateAgencyClientMemo(req: any) {
-        const model = await this.getAgencyClientMemo(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyClientMemo.updateAgencyClientMemo(model, req.body);
-    }
-    public async patchAgencyClientMemo(req: any) {
-        const model = await this.getAgencyClientMemo(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyClientMemo.updateAgencyClientMemo(model, req.body);
-    }
-    public async getAgencyClientMemos(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgencyClientMemo.getAgencyClientMemos(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class AgencyClientMemos implements IResComm {
+    async createAgencyClientMemo(req: any) {
+        let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.post, req, db.AgencyClientMemo);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.AgencyClientMemo.createModel(data);
+        }
+        return res;
     }
 
-    public async getAgencyClientMemo(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.AgencyClientMemo.getAgencyClientMemo(query);
+    async updateAgencyClientMemo(req: any) {
+        let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.put, req, db.AgencyClientMemo);
+        if (!res) {
+            const model = await this.getAgencyClientMemo(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyClientMemo.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteAgencyClientMemo(req: any) {
-        return db.AgencyClientMemo.deleteAgencyClientMemo(req.params);
+    async patchAgencyClientMemo(req: any) {
+        let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.patch, req, db.AgencyClientMemo);
+        if (!res) {
+            const model = await this.getAgencyClientMemo(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyClientMemo.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getAgencyClientMemos(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.gets, query, db.AgencyClientMemo);
+        if (!res) res = await db.AgencyClientMemo.getModelCollection(query);
+        return res;
+    }
+
+    async getAgencyClientMemo(req: any) {
+        const query = await userQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.get, query, db.AgencyClientMemo);
+        if (!res)
+            res = await db.AgencyClientMemo.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deleteAgencyClientMemo(req: any) {
+        let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.del, req, db.AgencyClientMemo);
+        if (!res) res = await db.AgencyClientMemo.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.AgencyClientMemo.getModelCollection(query)
+            : db.AgencyClientMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.AgencyClientMemo.getModelById(
+            query?.params?.id,
+            'include' in query ? query.include : null
+        );
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.AgencyClientMemo.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.AgencyClientMemo.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.AgencyClientMemo.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

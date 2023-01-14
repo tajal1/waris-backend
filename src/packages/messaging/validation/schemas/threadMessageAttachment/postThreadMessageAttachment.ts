@@ -1,32 +1,22 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postThreadMessageAttachmentValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                threadMessageId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                attachmentURL: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
-                isDeleted: Yup.boolean()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
+                threadMessageId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                attachmentName: Yup.string().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                attachmentURL: Yup.string().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
+                isDeleted: Yup.boolean().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                })
             })
         }
     },

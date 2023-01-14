@@ -1,19 +1,26 @@
 import { ThreadMessageNotifications } from '../../model/threadMessageNotifications/threadMessageNotifications';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createThreadMessageNotification = (req: any, res: any) => {
+export const getThreadMessageNotification = (req: any, res: any) => {
     return new ThreadMessageNotifications()
-        .createThreadMessageNotification(req)
-        .then((threadMessageNotification: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadMessageNotification creation succeeded.',
-                data: threadMessageNotification
-            });
+        .getThreadMessageNotification(req)
+        .then((threadMessageNotifications: any) => {
+            if (threadMessageNotifications === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'ThreadMessageNotification reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'ThreadMessageNotification fetch succeeded.',
+                    data: threadMessageNotifications
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'ThreadMessageNotification creation failed.',
+                message: 'ThreadMessageNotification fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createThreadMessageNotification = (req: any, res: any) => {
 export const updateThreadMessageNotification = (req: any, res: any) => {
     return new ThreadMessageNotifications()
         .updateThreadMessageNotification(req)
-        .then((threadMessageNotification: any) => {
-            if (threadMessageNotification === null) {
+        .then((threadMessageNotifications: any) => {
+            if (threadMessageNotifications === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageNotification reference not found.'
@@ -31,7 +38,7 @@ export const updateThreadMessageNotification = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageNotification update succeeded.',
-                    data: threadMessageNotification
+                    data: threadMessageNotifications
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateThreadMessageNotification = (req: any, res: any) => {
             });
         });
 };
+export const createThreadMessageNotification = (req: any, res: any) => {
+    return new ThreadMessageNotifications()
+        .createThreadMessageNotification(req)
+        .then((threadMessageNotifications: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadMessageNotification creation succeeded.',
+                data: threadMessageNotifications
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadMessageNotification creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchThreadMessageNotification = (req: any, res: any) => {
     return new ThreadMessageNotifications()
         .patchThreadMessageNotification(req)
-        .then((threadMessageNotification: any) => {
-            if (threadMessageNotification === null) {
+        .then((threadMessageNotifications: any) => {
+            if (threadMessageNotifications === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageNotification reference not found.'
@@ -56,7 +81,7 @@ export const patchThreadMessageNotification = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageNotification patch succeeded.',
-                    data: threadMessageNotification
+                    data: threadMessageNotifications
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchThreadMessageNotification = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessageNotification patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getThreadMessageNotifications = (req: any, res: any) => {
-    return new ThreadMessageNotifications()
-        .getThreadMessageNotifications(req)
-        .then((threadMessageNotifications: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadMessageNotifications fetch succeeded.',
-                data: threadMessageNotifications
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadMessageNotifications fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getThreadMessageNotification = (req: any, res: any) => {
-    return new ThreadMessageNotifications()
-        .getThreadMessageNotification(req)
-        .then((threadMessageNotification: any) => {
-            if (threadMessageNotification === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'ThreadMessageNotification reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'ThreadMessageNotification fetch succeeded.',
-                    data: threadMessageNotification
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadMessageNotification fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteThreadMessageNotification = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessageNotification delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getThreadMessageNotifications = (req: any, res: any) => {
+    return new ThreadMessageNotifications()
+        .getThreadMessageNotifications(req)
+        .then((threadMessageNotifications: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadMessageNotifications fetch succeeded.',
+                data: threadMessageNotifications
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadMessageNotifications fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

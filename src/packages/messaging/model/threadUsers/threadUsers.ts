@@ -1,34 +1,86 @@
 const db = require('../../db/models');
-const msgQueryParser = require('../../queryParser/queryParser');
-export class ThreadUsers {
-    public createThreadUser(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.ThreadUser.createThreadUser(data);
-    }
-    public async updateThreadUser(req: any) {
-        const model = await this.getThreadUser(req);
-        if (model === null) return Promise.resolve(null);
-        return db.ThreadUser.updateThreadUser(model, req.body);
-    }
-    public async patchThreadUser(req: any) {
-        const model = await this.getThreadUser(req);
-        if (model === null) return Promise.resolve(null);
-        return db.ThreadUser.updateThreadUser(model, req.body);
-    }
-    public async getThreadUsers(req: any) {
-        const query = await msgQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        return db.ThreadUser.getThreadUsers(query);
+const messagingQueryParser = require('../../queryParser/queryParser');
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class ThreadUsers implements IResComm {
+    async createThreadUser(req: any) {
+        let res: any = await Invoker.instance.invoke('ThreadUser', Method.post, req, db.ThreadUser);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.ThreadUser.createModel(data);
+        }
+        return res;
     }
 
-    public async getThreadUser(req: any) {
-        const query = await msgQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
-        query.where = { ...query.where, ...req.params };
-        return db.ThreadUser.getThreadUser(query);
+    async updateThreadUser(req: any) {
+        let res: any = await Invoker.instance.invoke('ThreadUser', Method.put, req, db.ThreadUser);
+        if (!res) {
+            const model = await this.getThreadUser(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.ThreadUser.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteThreadUser(req: any) {
-        return db.ThreadUser.deleteThreadUser(req.params);
+    async patchThreadUser(req: any) {
+        let res: any = await Invoker.instance.invoke('ThreadUser', Method.patch, req, db.ThreadUser);
+        if (!res) {
+            const model = await this.getThreadUser(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.ThreadUser.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getThreadUsers(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('ThreadUser', Method.gets, query, db.ThreadUser);
+        if (!res) res = await db.ThreadUser.getModelCollection(query);
+        return res;
+    }
+
+    async getThreadUser(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('ThreadUser', Method.get, query, db.ThreadUser);
+        if (!res) res = await db.ThreadUser.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deleteThreadUser(req: any) {
+        let res: any = await Invoker.instance.invoke('ThreadUser', Method.del, req, db.ThreadUser);
+        if (!res) res = await db.ThreadUser.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.ThreadUser.getModelCollection(query)
+            : db.ThreadUser.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.ThreadUser.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.ThreadUser.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.ThreadUser.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.ThreadUser.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

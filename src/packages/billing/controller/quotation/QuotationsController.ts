@@ -1,19 +1,26 @@
 import { Quotations } from '../../model/quotations/quotations';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createQuotation = (req: any, res: any) => {
+export const getQuotation = (req: any, res: any) => {
     return new Quotations()
-        .createQuotation(req)
-        .then((quotation: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'Quotation creation succeeded.',
-                data: quotation
-            });
+        .getQuotation(req)
+        .then((quotations: any) => {
+            if (quotations === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'Quotation reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'Quotation fetch succeeded.',
+                    data: quotations
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Quotation creation failed.',
+                message: 'Quotation fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createQuotation = (req: any, res: any) => {
 export const updateQuotation = (req: any, res: any) => {
     return new Quotations()
         .updateQuotation(req)
-        .then((quotation: any) => {
-            if (quotation === null) {
+        .then((quotations: any) => {
+            if (quotations === null) {
                 res.status(404).send({
                     success: false,
                     message: 'Quotation reference not found.'
@@ -31,7 +38,7 @@ export const updateQuotation = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'Quotation update succeeded.',
-                    data: quotation
+                    data: quotations
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateQuotation = (req: any, res: any) => {
             });
         });
 };
+export const createQuotation = (req: any, res: any) => {
+    return new Quotations()
+        .createQuotation(req)
+        .then((quotations: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'Quotation creation succeeded.',
+                data: quotations
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'Quotation creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchQuotation = (req: any, res: any) => {
     return new Quotations()
         .patchQuotation(req)
-        .then((quotation: any) => {
-            if (quotation === null) {
+        .then((quotations: any) => {
+            if (quotations === null) {
                 res.status(404).send({
                     success: false,
                     message: 'Quotation reference not found.'
@@ -56,7 +81,7 @@ export const patchQuotation = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'Quotation patch succeeded.',
-                    data: quotation
+                    data: quotations
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchQuotation = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Quotation patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getQuotations = (req: any, res: any) => {
-    return new Quotations()
-        .getQuotations(req)
-        .then((quotations: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'Quotations fetch succeeded.',
-                data: quotations
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'Quotations fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getQuotation = (req: any, res: any) => {
-    return new Quotations()
-        .getQuotation(req)
-        .then((quotation: any) => {
-            if (quotation === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'Quotation reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'Quotation fetch succeeded.',
-                    data: quotation
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'Quotation fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteQuotation = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Quotation delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getQuotations = (req: any, res: any) => {
+    return new Quotations()
+        .getQuotations(req)
+        .then((quotations: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'Quotations fetch succeeded.',
+                data: quotations
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'Quotations fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

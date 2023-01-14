@@ -1,19 +1,26 @@
 import { Threads } from '../../model/threads/threads';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createThread = (req: any, res: any) => {
+export const getThread = (req: any, res: any) => {
     return new Threads()
-        .createThread(req)
-        .then((thread: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'Thread creation succeeded.',
-                data: thread
-            });
+        .getThread(req)
+        .then((threads: any) => {
+            if (threads === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'Thread reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'Thread fetch succeeded.',
+                    data: threads
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'Thread creation failed.',
+                message: 'Thread fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createThread = (req: any, res: any) => {
 export const updateThread = (req: any, res: any) => {
     return new Threads()
         .updateThread(req)
-        .then((thread: any) => {
-            if (thread === null) {
+        .then((threads: any) => {
+            if (threads === null) {
                 res.status(404).send({
                     success: false,
                     message: 'Thread reference not found.'
@@ -31,7 +38,7 @@ export const updateThread = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'Thread update succeeded.',
-                    data: thread
+                    data: threads
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateThread = (req: any, res: any) => {
             });
         });
 };
+export const createThread = (req: any, res: any) => {
+    return new Threads()
+        .createThread(req)
+        .then((threads: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'Thread creation succeeded.',
+                data: threads
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'Thread creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchThread = (req: any, res: any) => {
     return new Threads()
         .patchThread(req)
-        .then((thread: any) => {
-            if (thread === null) {
+        .then((threads: any) => {
+            if (threads === null) {
                 res.status(404).send({
                     success: false,
                     message: 'Thread reference not found.'
@@ -56,7 +81,7 @@ export const patchThread = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'Thread patch succeeded.',
-                    data: thread
+                    data: threads
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchThread = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Thread patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getThreads = (req: any, res: any) => {
-    return new Threads()
-        .getThreads(req)
-        .then((threads: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'Threads fetch succeeded.',
-                data: threads
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'Threads fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getThread = (req: any, res: any) => {
-    return new Threads()
-        .getThread(req)
-        .then((thread: any) => {
-            if (thread === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'Thread reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'Thread fetch succeeded.',
-                    data: thread
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'Thread fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteThread = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Thread delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getThreads = (req: any, res: any) => {
+    return new Threads()
+        .getThreads(req)
+        .then((threads: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'Threads fetch succeeded.',
+                data: threads
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'Threads fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

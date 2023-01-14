@@ -29,7 +29,7 @@ export default class Auth {
             include: { model: db.AgentAccount.scope(Scope.WITH_PASS), as: 'agentAccounts' }
         };
 
-        const agent: any = await db.Agent.getAgent(query);
+        const agent: any = await db.Agent.getModel(query);
 
         if (!agent || !agent.isEmailVerified) {
             const { MESSAGE, CODE } = responseConstant.AUTH.LOGIN.INVALID_CREDENTIALS;
@@ -106,7 +106,7 @@ export default class Auth {
             include: { model: db.AgentAccount, as: 'agentAccounts' }
         };
 
-        const agent: any = await db.Agent.getAgent(query);
+        const agent: any = await db.Agent.getModel(query);
 
         if (!agent || !agent.isEmailVerified) {
             const { MESSAGE, CODE } = responseConstant.AUTH.LOGIN.INVALID_CREDENTIALS;
@@ -179,7 +179,7 @@ export default class Auth {
             include: { model: db.AgentAccount, as: 'agentAccounts' }
         };
 
-        const agent: any = await db.Agent.getAgent(queryObject);
+        const agent: any = await db.Agent.getModel(queryObject);
         return agent;
     }
 

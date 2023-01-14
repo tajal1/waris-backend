@@ -1,19 +1,26 @@
 import { PermissionGroupTables } from '../../model/permissionGroupTables/permissionGroupTables';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createPermissionGroupTable = (req: any, res: any) => {
+export const getPermissionGroupTable = (req: any, res: any) => {
     return new PermissionGroupTables()
-        .createPermissionGroupTable(req)
-        .then((permissionGroupTable: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PermissionGroupTable creation succeeded.',
-                data: permissionGroupTable
-            });
+        .getPermissionGroupTable(req)
+        .then((permissionGroupTables: any) => {
+            if (permissionGroupTables === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'PermissionGroupTable reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'PermissionGroupTable fetch succeeded.',
+                    data: permissionGroupTables
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'PermissionGroupTable creation failed.',
+                message: 'PermissionGroupTable fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createPermissionGroupTable = (req: any, res: any) => {
 export const updatePermissionGroupTable = (req: any, res: any) => {
     return new PermissionGroupTables()
         .updatePermissionGroupTable(req)
-        .then((permissionGroupTable: any) => {
-            if (permissionGroupTable === null) {
+        .then((permissionGroupTables: any) => {
+            if (permissionGroupTables === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PermissionGroupTable reference not found.'
@@ -31,7 +38,7 @@ export const updatePermissionGroupTable = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PermissionGroupTable update succeeded.',
-                    data: permissionGroupTable
+                    data: permissionGroupTables
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updatePermissionGroupTable = (req: any, res: any) => {
             });
         });
 };
+export const createPermissionGroupTable = (req: any, res: any) => {
+    return new PermissionGroupTables()
+        .createPermissionGroupTable(req)
+        .then((permissionGroupTables: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PermissionGroupTable creation succeeded.',
+                data: permissionGroupTables
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PermissionGroupTable creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchPermissionGroupTable = (req: any, res: any) => {
     return new PermissionGroupTables()
         .patchPermissionGroupTable(req)
-        .then((permissionGroupTable: any) => {
-            if (permissionGroupTable === null) {
+        .then((permissionGroupTables: any) => {
+            if (permissionGroupTables === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PermissionGroupTable reference not found.'
@@ -56,7 +81,7 @@ export const patchPermissionGroupTable = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PermissionGroupTable patch succeeded.',
-                    data: permissionGroupTable
+                    data: permissionGroupTables
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchPermissionGroupTable = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PermissionGroupTable patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getPermissionGroupTables = (req: any, res: any) => {
-    return new PermissionGroupTables()
-        .getPermissionGroupTables(req)
-        .then((permissionGroupTables: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PermissionGroupTables fetch succeeded.',
-                data: permissionGroupTables
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PermissionGroupTables fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getPermissionGroupTable = (req: any, res: any) => {
-    return new PermissionGroupTables()
-        .getPermissionGroupTable(req)
-        .then((permissionGroupTable: any) => {
-            if (permissionGroupTable === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'PermissionGroupTable reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'PermissionGroupTable fetch succeeded.',
-                    data: permissionGroupTable
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PermissionGroupTable fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deletePermissionGroupTable = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PermissionGroupTable delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getPermissionGroupTables = (req: any, res: any) => {
+    return new PermissionGroupTables()
+        .getPermissionGroupTables(req)
+        .then((permissionGroupTables: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PermissionGroupTables fetch succeeded.',
+                data: permissionGroupTables
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PermissionGroupTables fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

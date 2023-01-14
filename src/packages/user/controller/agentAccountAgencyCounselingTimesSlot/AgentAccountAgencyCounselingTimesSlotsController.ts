@@ -1,19 +1,26 @@
 import { AgentAccountAgencyCounselingTimesSlots } from '../../model/agentAccountAgencyCounselingTimesSlots/agentAccountAgencyCounselingTimesSlots';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) => {
+export const getAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) => {
     return new AgentAccountAgencyCounselingTimesSlots()
-        .createAgentAccountAgencyCounselingTimesSlot(req)
-        .then((agentAccountAgencyCounselingTimesSlot: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountAgencyCounselingTimesSlot creation succeeded.',
-                data: agentAccountAgencyCounselingTimesSlot
-            });
+        .getAgentAccountAgencyCounselingTimesSlot(req)
+        .then((agentAccountAgencyCounselingTimesSlots: any) => {
+            if (agentAccountAgencyCounselingTimesSlots === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccountAgencyCounselingTimesSlot reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccountAgencyCounselingTimesSlot fetch succeeded.',
+                    data: agentAccountAgencyCounselingTimesSlots
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgentAccountAgencyCounselingTimesSlot creation failed.',
+                message: 'AgentAccountAgencyCounselingTimesSlot fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) 
 export const updateAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) => {
     return new AgentAccountAgencyCounselingTimesSlots()
         .updateAgentAccountAgencyCounselingTimesSlot(req)
-        .then((agentAccountAgencyCounselingTimesSlot: any) => {
-            if (agentAccountAgencyCounselingTimesSlot === null) {
+        .then((agentAccountAgencyCounselingTimesSlots: any) => {
+            if (agentAccountAgencyCounselingTimesSlots === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyCounselingTimesSlot reference not found.'
@@ -31,7 +38,7 @@ export const updateAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) 
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyCounselingTimesSlot update succeeded.',
-                    data: agentAccountAgencyCounselingTimesSlot
+                    data: agentAccountAgencyCounselingTimesSlots
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) 
             });
         });
 };
+export const createAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) => {
+    return new AgentAccountAgencyCounselingTimesSlots()
+        .createAgentAccountAgencyCounselingTimesSlot(req)
+        .then((agentAccountAgencyCounselingTimesSlots: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountAgencyCounselingTimesSlot creation succeeded.',
+                data: agentAccountAgencyCounselingTimesSlots
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountAgencyCounselingTimesSlot creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) => {
     return new AgentAccountAgencyCounselingTimesSlots()
         .patchAgentAccountAgencyCounselingTimesSlot(req)
-        .then((agentAccountAgencyCounselingTimesSlot: any) => {
-            if (agentAccountAgencyCounselingTimesSlot === null) {
+        .then((agentAccountAgencyCounselingTimesSlots: any) => {
+            if (agentAccountAgencyCounselingTimesSlots === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyCounselingTimesSlot reference not found.'
@@ -56,7 +81,7 @@ export const patchAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) =
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyCounselingTimesSlot patch succeeded.',
-                    data: agentAccountAgencyCounselingTimesSlot
+                    data: agentAccountAgencyCounselingTimesSlots
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) =
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgencyCounselingTimesSlot patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgentAccountAgencyCounselingTimesSlots = (req: any, res: any) => {
-    return new AgentAccountAgencyCounselingTimesSlots()
-        .getAgentAccountAgencyCounselingTimesSlots(req)
-        .then((agentAccountAgencyCounselingTimesSlots: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountAgencyCounselingTimesSlots fetch succeeded.',
-                data: agentAccountAgencyCounselingTimesSlots
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountAgencyCounselingTimesSlots fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) => {
-    return new AgentAccountAgencyCounselingTimesSlots()
-        .getAgentAccountAgencyCounselingTimesSlot(req)
-        .then((agentAccountAgencyCounselingTimesSlot: any) => {
-            if (agentAccountAgencyCounselingTimesSlot === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgentAccountAgencyCounselingTimesSlot reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgentAccountAgencyCounselingTimesSlot fetch succeeded.',
-                    data: agentAccountAgencyCounselingTimesSlot
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountAgencyCounselingTimesSlot fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgentAccountAgencyCounselingTimesSlot = (req: any, res: any) 
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgencyCounselingTimesSlot delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgentAccountAgencyCounselingTimesSlots = (req: any, res: any) => {
+    return new AgentAccountAgencyCounselingTimesSlots()
+        .getAgentAccountAgencyCounselingTimesSlots(req)
+        .then((agentAccountAgencyCounselingTimesSlots: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountAgencyCounselingTimesSlots fetch succeeded.',
+                data: agentAccountAgencyCounselingTimesSlots
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountAgencyCounselingTimesSlots fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

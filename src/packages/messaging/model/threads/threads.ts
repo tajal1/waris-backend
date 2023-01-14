@@ -1,31 +1,86 @@
 const db = require('../../db/models');
-const msgQueryParser = require('../../queryParser/queryParser');
-export class Threads {
-    public createThread(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.Thread.createThread(data);
-    }
-    public async updateThread(req: any) {
-        const model = await this.getThread(req);
-        if (model === null) return Promise.resolve(null);
-        return db.Thread.updateThread(model, req.body);
-    }
-    public async patchThread(req: any) {
-        const model = await this.getThread(req);
-        if (model === null) return Promise.resolve(null);
-        return db.Thread.updateThread(model, req.body);
-    }
-    public async getThreads(req: any) {
-        const query = await msgQueryParser.parse(req);
-        return db.Thread.getThreads(query);
+const messagingQueryParser = require('../../queryParser/queryParser');
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class Threads implements IResComm {
+    async createThread(req: any) {
+        let res: any = await Invoker.instance.invoke('Thread', Method.post, req, db.Thread);
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.Thread.createModel(data);
+        }
+        return res;
     }
 
-    public async getThread(req: any) {
-        const query = await msgQueryParser.parse(req);
-        return db.Thread.getThreadById(req?.params?.id, 'include' in query ? query.include : null);
+    async updateThread(req: any) {
+        let res: any = await Invoker.instance.invoke('Thread', Method.put, req, db.Thread);
+        if (!res) {
+            const model = await this.getThread(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.Thread.updateModel(model, req.body);
+        }
+        return res;
     }
 
-    public deleteThread(req: any) {
-        return db.Thread.deleteThread(req.params);
+    async patchThread(req: any) {
+        let res: any = await Invoker.instance.invoke('Thread', Method.patch, req, db.Thread);
+        if (!res) {
+            const model = await this.getThread(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.Thread.updateModel(model, req.body);
+        }
+        return res;
     }
+
+    async getThreads(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('Thread', Method.gets, query, db.Thread);
+        if (!res) res = await db.Thread.getModelCollection(query);
+        return res;
+    }
+
+    async getThread(req: any) {
+        const query = await messagingQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke('Thread', Method.get, query, db.Thread);
+        if (!res) res = await db.Thread.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        return res;
+    }
+    async deleteThread(req: any) {
+        let res: any = await Invoker.instance.invoke('Thread', Method.del, req, db.Thread);
+        if (!res) res = await db.Thread.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.Thread.getModelCollection(query)
+            : db.Thread.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.Thread.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.Thread.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.Thread.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.Thread.deleteModel(query, transaction);
+        }
+    }
+    /************************************************************************************************/
 }

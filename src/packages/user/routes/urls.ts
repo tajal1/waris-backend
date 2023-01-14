@@ -317,3 +317,31 @@ export const agencyPartnerAccountProfiles = {
     GET_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id',
     DELETE_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id'
 };
+export const partnerAccountJobs = {
+    GET_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
+    PUT_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
+    POST_PARTNERACCOUNTJOB: '/api/partner_account_jobs',
+    PATCH_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
+    DELETE_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
+    GET_PARTNERACCOUNTJOBS: '/api/partner_account_jobs'
+};
+export const partnerAccountAgencyCounselingMemos = {
+    GET_PARTNERACCOUNTAGENCYCOUNSELINGMEMO:
+        '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos/:id',
+    PUT_PARTNERACCOUNTAGENCYCOUNSELINGMEMO:
+        '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos/:id',
+    POST_PARTNERACCOUNTAGENCYCOUNSELINGMEMO: '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos',
+    PATCH_PARTNERACCOUNTAGENCYCOUNSELINGMEMO:
+        '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos/:id',
+    DELETE_PARTNERACCOUNTAGENCYCOUNSELINGMEMO:
+        '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos/:id',
+    GET_PARTNERACCOUNTAGENCYCOUNSELINGMEMOS: '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos'
+};
+export const agencyHolidays = {
+    GET_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
+    PUT_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
+    POST_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays',
+    PATCH_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
+    DELETE_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
+    GET_AGENCYHOLIDAYS: '/api/agencies/:agencyId/holIdays'
+};

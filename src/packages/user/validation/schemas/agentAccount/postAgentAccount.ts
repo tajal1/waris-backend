@@ -1,38 +1,23 @@
-import { validatorConstant, RISK_STATUS } from '../../types/validatorConstant';
-import dayjs from 'dayjs';
+import { validatorConstant, RISK_STATUS } from '../../types/responseConstant';
 import * as Yup from 'yup';
 
 export const postAgentAccountValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agentId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                agentId: Yup.number().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                }),
                 password: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .min(RISK_STATUS.MIN, (object: any) => {
-                        return { ...validatorConstant.MIN_RISK_STATUS, attribute: object.path };
                     })
                     .max(RISK_STATUS.MAX, (object: any) => {
                         return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
                     }),
-                isDisabled: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
+                isDisabled: Yup.boolean().required((object: any) => {
+                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                })
             })
         }
     },

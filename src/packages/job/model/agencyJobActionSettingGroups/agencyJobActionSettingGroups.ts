@@ -1,34 +1,123 @@
 const db = require('../../db/models');
 const jobQueryParser = require('../../queryParser/queryParser');
-export class AgencyJobActionSettingGroups {
-    public createAgencyJobActionSettingGroup(req: any) {
-        const data = { ...req.body, ...req.params };
-        return db.AgencyJobActionSettingGroup.createAgencyJobActionSettingGroup(data);
-    }
-    public async updateAgencyJobActionSettingGroup(req: any) {
-        const model = await this.getAgencyJobActionSettingGroup(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyJobActionSettingGroup.updateAgencyJobActionSettingGroup(model, req.body);
-    }
-    public async patchAgencyJobActionSettingGroup(req: any) {
-        const model = await this.getAgencyJobActionSettingGroup(req);
-        if (model === null) return Promise.resolve(null);
-        return db.AgencyJobActionSettingGroup.updateAgencyJobActionSettingGroup(model, req.body);
-    }
-    public async getAgencyJobActionSettingGroups(req: any) {
-        const query = await jobQueryParser.parse(req);
-        return db.AgencyJobActionSettingGroup.getAgencyJobActionSettingGroups(query);
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
+
+export class AgencyJobActionSettingGroups implements IResComm {
+    async createAgencyJobActionSettingGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingGroup',
+            Method.post,
+            req,
+            db.AgencyJobActionSettingGroup
+        );
+        if (!res) {
+            const data = { ...req.body, ...req.params };
+            res = await db.AgencyJobActionSettingGroup.createModel(data);
+        }
+        return res;
     }
 
-    public async getAgencyJobActionSettingGroup(req: any) {
+    async updateAgencyJobActionSettingGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingGroup',
+            Method.put,
+            req,
+            db.AgencyJobActionSettingGroup
+        );
+        if (!res) {
+            const model = await this.getAgencyJobActionSettingGroup(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyJobActionSettingGroup.updateModel(model, req.body);
+        }
+        return res;
+    }
+
+    async patchAgencyJobActionSettingGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingGroup',
+            Method.patch,
+            req,
+            db.AgencyJobActionSettingGroup
+        );
+        if (!res) {
+            const model = await this.getAgencyJobActionSettingGroup(req);
+            if (model === null) return Promise.resolve(null);
+            res = await db.AgencyJobActionSettingGroup.updateModel(model, req.body);
+        }
+        return res;
+    }
+
+    async getAgencyJobActionSettingGroups(req: any) {
         const query = await jobQueryParser.parse(req);
-        return db.AgencyJobActionSettingGroup.getAgencyJobActionSettingGroupById(
-            req?.params?.id,
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingGroup',
+            Method.gets,
+            query,
+            db.AgencyJobActionSettingGroup
+        );
+        if (!res) res = await db.AgencyJobActionSettingGroup.getModelCollection(query);
+        return res;
+    }
+
+    async getAgencyJobActionSettingGroup(req: any) {
+        const query = await jobQueryParser.parse(req);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingGroup',
+            Method.get,
+            query,
+            db.AgencyJobActionSettingGroup
+        );
+        if (!res)
+            res = await db.AgencyJobActionSettingGroup.getModelById(
+                req?.params?.id,
+                'include' in query ? query.include : null
+            );
+        return res;
+    }
+    async deleteAgencyJobActionSettingGroup(req: any) {
+        let res: any = await Invoker.instance.invoke(
+            'AgencyJobActionSettingGroup',
+            Method.del,
+            req,
+            db.AgencyJobActionSettingGroup
+        );
+        if (!res) res = await db.AgencyJobActionSettingGroup.deleteModel(req.params);
+        return res;
+    }
+
+    /************************************************************************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection
+            ? db.AgencyJobActionSettingGroup.getModelCollection(query)
+            : db.AgencyJobActionSettingGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await db.AgencyJobActionSettingGroup.getModelById(
+            query?.params?.id,
             'include' in query ? query.include : null
         );
+        return validationLogic(res);
     }
 
-    public deleteAgencyJobActionSettingGroup(req: any) {
-        return db.AgencyJobActionSettingGroup.deleteAgencyJobActionSettingGroup(req.params);
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return db.AgencyJobActionSettingGroup.createModel(query, transaction);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return db.AgencyJobActionSettingGroup.updateModel(data, query, transaction);
+            case AllowedMethods.delete:
+                return db.AgencyJobActionSettingGroup.deleteModel(query, transaction);
+        }
     }
+    /************************************************************************************************/
 }

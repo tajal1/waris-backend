@@ -1,19 +1,26 @@
 import { AgentAccountProfileSharings } from '../../model/agentAccountProfileSharings/agentAccountProfileSharings';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createAgentAccountProfileSharing = (req: any, res: any) => {
+export const getAgentAccountProfileSharing = (req: any, res: any) => {
     return new AgentAccountProfileSharings()
-        .createAgentAccountProfileSharing(req)
-        .then((agentAccountProfileSharing: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountProfileSharing creation succeeded.',
-                data: agentAccountProfileSharing
-            });
+        .getAgentAccountProfileSharing(req)
+        .then((agentAccountProfileSharings: any) => {
+            if (agentAccountProfileSharings === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'AgentAccountProfileSharing reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'AgentAccountProfileSharing fetch succeeded.',
+                    data: agentAccountProfileSharings
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgentAccountProfileSharing creation failed.',
+                message: 'AgentAccountProfileSharing fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createAgentAccountProfileSharing = (req: any, res: any) => {
 export const updateAgentAccountProfileSharing = (req: any, res: any) => {
     return new AgentAccountProfileSharings()
         .updateAgentAccountProfileSharing(req)
-        .then((agentAccountProfileSharing: any) => {
-            if (agentAccountProfileSharing === null) {
+        .then((agentAccountProfileSharings: any) => {
+            if (agentAccountProfileSharings === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountProfileSharing reference not found.'
@@ -31,7 +38,7 @@ export const updateAgentAccountProfileSharing = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountProfileSharing update succeeded.',
-                    data: agentAccountProfileSharing
+                    data: agentAccountProfileSharings
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateAgentAccountProfileSharing = (req: any, res: any) => {
             });
         });
 };
+export const createAgentAccountProfileSharing = (req: any, res: any) => {
+    return new AgentAccountProfileSharings()
+        .createAgentAccountProfileSharing(req)
+        .then((agentAccountProfileSharings: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountProfileSharing creation succeeded.',
+                data: agentAccountProfileSharings
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountProfileSharing creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchAgentAccountProfileSharing = (req: any, res: any) => {
     return new AgentAccountProfileSharings()
         .patchAgentAccountProfileSharing(req)
-        .then((agentAccountProfileSharing: any) => {
-            if (agentAccountProfileSharing === null) {
+        .then((agentAccountProfileSharings: any) => {
+            if (agentAccountProfileSharings === null) {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountProfileSharing reference not found.'
@@ -56,7 +81,7 @@ export const patchAgentAccountProfileSharing = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountProfileSharing patch succeeded.',
-                    data: agentAccountProfileSharing
+                    data: agentAccountProfileSharings
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchAgentAccountProfileSharing = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountProfileSharing patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getAgentAccountProfileSharings = (req: any, res: any) => {
-    return new AgentAccountProfileSharings()
-        .getAgentAccountProfileSharings(req)
-        .then((agentAccountProfileSharings: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'AgentAccountProfileSharings fetch succeeded.',
-                data: agentAccountProfileSharings
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountProfileSharings fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getAgentAccountProfileSharing = (req: any, res: any) => {
-    return new AgentAccountProfileSharings()
-        .getAgentAccountProfileSharing(req)
-        .then((agentAccountProfileSharing: any) => {
-            if (agentAccountProfileSharing === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'AgentAccountProfileSharing reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'AgentAccountProfileSharing fetch succeeded.',
-                    data: agentAccountProfileSharing
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'AgentAccountProfileSharing fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteAgentAccountProfileSharing = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountProfileSharing delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getAgentAccountProfileSharings = (req: any, res: any) => {
+    return new AgentAccountProfileSharings()
+        .getAgentAccountProfileSharings(req)
+        .then((agentAccountProfileSharings: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'AgentAccountProfileSharings fetch succeeded.',
+                data: agentAccountProfileSharings
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'AgentAccountProfileSharings fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

@@ -1,19 +1,26 @@
 import { JobProgressFlows } from '../../model/jobProgressFlows/jobProgressFlows';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createJobProgressFlow = (req: any, res: any) => {
+export const getJobProgressFlow = (req: any, res: any) => {
     return new JobProgressFlows()
-        .createJobProgressFlow(req)
-        .then((jobProgressFlow: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'JobProgressFlow creation succeeded.',
-                data: jobProgressFlow
-            });
+        .getJobProgressFlow(req)
+        .then((jobProgressFlows: any) => {
+            if (jobProgressFlows === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'JobProgressFlow reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'JobProgressFlow fetch succeeded.',
+                    data: jobProgressFlows
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'JobProgressFlow creation failed.',
+                message: 'JobProgressFlow fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createJobProgressFlow = (req: any, res: any) => {
 export const updateJobProgressFlow = (req: any, res: any) => {
     return new JobProgressFlows()
         .updateJobProgressFlow(req)
-        .then((jobProgressFlow: any) => {
-            if (jobProgressFlow === null) {
+        .then((jobProgressFlows: any) => {
+            if (jobProgressFlows === null) {
                 res.status(404).send({
                     success: false,
                     message: 'JobProgressFlow reference not found.'
@@ -31,7 +38,7 @@ export const updateJobProgressFlow = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'JobProgressFlow update succeeded.',
-                    data: jobProgressFlow
+                    data: jobProgressFlows
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateJobProgressFlow = (req: any, res: any) => {
             });
         });
 };
+export const createJobProgressFlow = (req: any, res: any) => {
+    return new JobProgressFlows()
+        .createJobProgressFlow(req)
+        .then((jobProgressFlows: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'JobProgressFlow creation succeeded.',
+                data: jobProgressFlows
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'JobProgressFlow creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchJobProgressFlow = (req: any, res: any) => {
     return new JobProgressFlows()
         .patchJobProgressFlow(req)
-        .then((jobProgressFlow: any) => {
-            if (jobProgressFlow === null) {
+        .then((jobProgressFlows: any) => {
+            if (jobProgressFlows === null) {
                 res.status(404).send({
                     success: false,
                     message: 'JobProgressFlow reference not found.'
@@ -56,7 +81,7 @@ export const patchJobProgressFlow = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'JobProgressFlow patch succeeded.',
-                    data: jobProgressFlow
+                    data: jobProgressFlows
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchJobProgressFlow = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'JobProgressFlow patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getJobProgressFlows = (req: any, res: any) => {
-    return new JobProgressFlows()
-        .getJobProgressFlows(req)
-        .then((jobProgressFlows: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'JobProgressFlows fetch succeeded.',
-                data: jobProgressFlows
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'JobProgressFlows fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getJobProgressFlow = (req: any, res: any) => {
-    return new JobProgressFlows()
-        .getJobProgressFlow(req)
-        .then((jobProgressFlow: any) => {
-            if (jobProgressFlow === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'JobProgressFlow reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'JobProgressFlow fetch succeeded.',
-                    data: jobProgressFlow
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'JobProgressFlow fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteJobProgressFlow = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'JobProgressFlow delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getJobProgressFlows = (req: any, res: any) => {
+    return new JobProgressFlows()
+        .getJobProgressFlows(req)
+        .then((jobProgressFlows: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'JobProgressFlows fetch succeeded.',
+                data: jobProgressFlows
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'JobProgressFlows fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

@@ -1,19 +1,26 @@
 import { PartnerAccountResumeAgencies } from '../../model/partnerAccountResumeAgencies/partnerAccountResumeAgencies';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createPartnerAccountResumeAgency = (req: any, res: any) => {
+export const getPartnerAccountResumeAgency = (req: any, res: any) => {
     return new PartnerAccountResumeAgencies()
-        .createPartnerAccountResumeAgency(req)
-        .then((partnerAccountResumeAgency: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PartnerAccountResumeAgency creation succeeded.',
-                data: partnerAccountResumeAgency
-            });
+        .getPartnerAccountResumeAgency(req)
+        .then((partnerAccountResumeAgencies: any) => {
+            if (partnerAccountResumeAgencies === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'PartnerAccountResumeAgency reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'PartnerAccountResumeAgency fetch succeeded.',
+                    data: partnerAccountResumeAgencies
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'PartnerAccountResumeAgency creation failed.',
+                message: 'PartnerAccountResumeAgency fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createPartnerAccountResumeAgency = (req: any, res: any) => {
 export const updatePartnerAccountResumeAgency = (req: any, res: any) => {
     return new PartnerAccountResumeAgencies()
         .updatePartnerAccountResumeAgency(req)
-        .then((partnerAccountResumeAgency: any) => {
-            if (partnerAccountResumeAgency === null) {
+        .then((partnerAccountResumeAgencies: any) => {
+            if (partnerAccountResumeAgencies === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountResumeAgency reference not found.'
@@ -31,7 +38,7 @@ export const updatePartnerAccountResumeAgency = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountResumeAgency update succeeded.',
-                    data: partnerAccountResumeAgency
+                    data: partnerAccountResumeAgencies
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updatePartnerAccountResumeAgency = (req: any, res: any) => {
             });
         });
 };
+export const createPartnerAccountResumeAgency = (req: any, res: any) => {
+    return new PartnerAccountResumeAgencies()
+        .createPartnerAccountResumeAgency(req)
+        .then((partnerAccountResumeAgencies: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PartnerAccountResumeAgency creation succeeded.',
+                data: partnerAccountResumeAgencies
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PartnerAccountResumeAgency creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchPartnerAccountResumeAgency = (req: any, res: any) => {
     return new PartnerAccountResumeAgencies()
         .patchPartnerAccountResumeAgency(req)
-        .then((partnerAccountResumeAgency: any) => {
-            if (partnerAccountResumeAgency === null) {
+        .then((partnerAccountResumeAgencies: any) => {
+            if (partnerAccountResumeAgencies === null) {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountResumeAgency reference not found.'
@@ -56,7 +81,7 @@ export const patchPartnerAccountResumeAgency = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountResumeAgency patch succeeded.',
-                    data: partnerAccountResumeAgency
+                    data: partnerAccountResumeAgencies
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchPartnerAccountResumeAgency = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountResumeAgency patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getPartnerAccountResumeAgencies = (req: any, res: any) => {
-    return new PartnerAccountResumeAgencies()
-        .getPartnerAccountResumeAgencies(req)
-        .then((partnerAccountResumeAgencies: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'PartnerAccountResumeAgencies fetch succeeded.',
-                data: partnerAccountResumeAgencies
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PartnerAccountResumeAgencies fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getPartnerAccountResumeAgency = (req: any, res: any) => {
-    return new PartnerAccountResumeAgencies()
-        .getPartnerAccountResumeAgency(req)
-        .then((partnerAccountResumeAgency: any) => {
-            if (partnerAccountResumeAgency === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'PartnerAccountResumeAgency reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'PartnerAccountResumeAgency fetch succeeded.',
-                    data: partnerAccountResumeAgency
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'PartnerAccountResumeAgency fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deletePartnerAccountResumeAgency = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountResumeAgency delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getPartnerAccountResumeAgencies = (req: any, res: any) => {
+    return new PartnerAccountResumeAgencies()
+        .getPartnerAccountResumeAgencies(req)
+        .then((partnerAccountResumeAgencies: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'PartnerAccountResumeAgencies fetch succeeded.',
+                data: partnerAccountResumeAgencies
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'PartnerAccountResumeAgencies fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

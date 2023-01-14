@@ -1,19 +1,26 @@
 import { SaleBills } from '../../model/saleBills/saleBills';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createSaleBill = (req: any, res: any) => {
+export const getSaleBill = (req: any, res: any) => {
     return new SaleBills()
-        .createSaleBill(req)
-        .then((saleBill: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'SaleBill creation succeeded.',
-                data: saleBill
-            });
+        .getSaleBill(req)
+        .then((saleBills: any) => {
+            if (saleBills === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'SaleBill reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'SaleBill fetch succeeded.',
+                    data: saleBills
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'SaleBill creation failed.',
+                message: 'SaleBill fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createSaleBill = (req: any, res: any) => {
 export const updateSaleBill = (req: any, res: any) => {
     return new SaleBills()
         .updateSaleBill(req)
-        .then((saleBill: any) => {
-            if (saleBill === null) {
+        .then((saleBills: any) => {
+            if (saleBills === null) {
                 res.status(404).send({
                     success: false,
                     message: 'SaleBill reference not found.'
@@ -31,7 +38,7 @@ export const updateSaleBill = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'SaleBill update succeeded.',
-                    data: saleBill
+                    data: saleBills
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateSaleBill = (req: any, res: any) => {
             });
         });
 };
+export const createSaleBill = (req: any, res: any) => {
+    return new SaleBills()
+        .createSaleBill(req)
+        .then((saleBills: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'SaleBill creation succeeded.',
+                data: saleBills
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'SaleBill creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchSaleBill = (req: any, res: any) => {
     return new SaleBills()
         .patchSaleBill(req)
-        .then((saleBill: any) => {
-            if (saleBill === null) {
+        .then((saleBills: any) => {
+            if (saleBills === null) {
                 res.status(404).send({
                     success: false,
                     message: 'SaleBill reference not found.'
@@ -56,7 +81,7 @@ export const patchSaleBill = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'SaleBill patch succeeded.',
-                    data: saleBill
+                    data: saleBills
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchSaleBill = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'SaleBill patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getSaleBills = (req: any, res: any) => {
-    return new SaleBills()
-        .getSaleBills(req)
-        .then((saleBills: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'SaleBills fetch succeeded.',
-                data: saleBills
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'SaleBills fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getSaleBill = (req: any, res: any) => {
-    return new SaleBills()
-        .getSaleBill(req)
-        .then((saleBill: any) => {
-            if (saleBill === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'SaleBill reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'SaleBill fetch succeeded.',
-                    data: saleBill
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'SaleBill fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteSaleBill = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'SaleBill delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getSaleBills = (req: any, res: any) => {
+    return new SaleBills()
+        .getSaleBills(req)
+        .then((saleBills: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'SaleBills fetch succeeded.',
+                data: saleBills
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'SaleBills fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

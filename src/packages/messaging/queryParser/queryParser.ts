@@ -1,6 +1,6 @@
 'use strict';
 
 const dbMessaging = require('../db/models');
-const msgQueryParser = require('sequelize-query')(dbMessaging);
+const messagingQueryParser = require('sequelize-query')(dbMessaging);
 
-module.exports = msgQueryParser;
+module.exports = messagingQueryParser;

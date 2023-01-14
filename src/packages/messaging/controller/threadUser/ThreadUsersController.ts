@@ -1,19 +1,26 @@
 import { ThreadUsers } from '../../model/threadUsers/threadUsers';
 import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-export const createThreadUser = (req: any, res: any) => {
+export const getThreadUser = (req: any, res: any) => {
     return new ThreadUsers()
-        .createThreadUser(req)
-        .then((threadUser: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadUser creation succeeded.',
-                data: threadUser
-            });
+        .getThreadUser(req)
+        .then((threadUsers: any) => {
+            if (threadUsers === null) {
+                res.status(404).send({
+                    success: false,
+                    message: 'ThreadUser reference not found.'
+                });
+            } else {
+                res.status(200).send({
+                    success: true,
+                    message: 'ThreadUser fetch succeeded.',
+                    data: threadUsers
+                });
+            }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'ThreadUser creation failed.',
+                message: 'ThreadUser fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -21,8 +28,8 @@ export const createThreadUser = (req: any, res: any) => {
 export const updateThreadUser = (req: any, res: any) => {
     return new ThreadUsers()
         .updateThreadUser(req)
-        .then((threadUser: any) => {
-            if (threadUser === null) {
+        .then((threadUsers: any) => {
+            if (threadUsers === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadUser reference not found.'
@@ -31,7 +38,7 @@ export const updateThreadUser = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadUser update succeeded.',
-                    data: threadUser
+                    data: threadUsers
                 });
             }
         })
@@ -43,11 +50,29 @@ export const updateThreadUser = (req: any, res: any) => {
             });
         });
 };
+export const createThreadUser = (req: any, res: any) => {
+    return new ThreadUsers()
+        .createThreadUser(req)
+        .then((threadUsers: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadUser creation succeeded.',
+                data: threadUsers
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadUser creation failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
 export const patchThreadUser = (req: any, res: any) => {
     return new ThreadUsers()
         .patchThreadUser(req)
-        .then((threadUser: any) => {
-            if (threadUser === null) {
+        .then((threadUsers: any) => {
+            if (threadUsers === null) {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadUser reference not found.'
@@ -56,7 +81,7 @@ export const patchThreadUser = (req: any, res: any) => {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadUser patch succeeded.',
-                    data: threadUser
+                    data: threadUsers
                 });
             }
         })
@@ -64,50 +89,6 @@ export const patchThreadUser = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadUser patch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-export const getThreadUsers = (req: any, res: any) => {
-    return new ThreadUsers()
-        .getThreadUsers(req)
-        .then((threadUsers: any) => {
-            res.status(200).send({
-                success: true,
-                message: 'ThreadUsers fetch succeeded.',
-                data: threadUsers
-            });
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadUsers fetch failed.',
-                errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
-
-export const getThreadUser = (req: any, res: any) => {
-    return new ThreadUsers()
-        .getThreadUser(req)
-        .then((threadUser: any) => {
-            if (threadUser === null) {
-                res.status(404).send({
-                    success: false,
-                    message: 'ThreadUser reference not found.'
-                });
-            } else {
-                res.status(200).send({
-                    success: true,
-                    message: 'ThreadUser fetch succeeded.',
-                    data: threadUser
-                });
-            }
-        })
-        .catch((errors: any) => {
-            res.status(400).send({
-                success: false,
-                message: 'ThreadUser fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
@@ -132,6 +113,24 @@ export const deleteThreadUser = (req: any, res: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadUser delete failed.',
+                errors: new ErrorHttpResponse(errors).generate()
+            });
+        });
+};
+export const getThreadUsers = (req: any, res: any) => {
+    return new ThreadUsers()
+        .getThreadUsers(req)
+        .then((threadUsers: any) => {
+            res.status(200).send({
+                success: true,
+                message: 'ThreadUsers fetch succeeded.',
+                data: threadUsers
+            });
+        })
+        .catch((errors: any) => {
+            res.status(400).send({
+                success: false,
+                message: 'ThreadUsers fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

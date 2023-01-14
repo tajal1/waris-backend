@@ -29,7 +29,7 @@ export default class Auth {
             include: { model: db.PartnerAccount.scope(Scope.WITH_PASS), as: 'partnerAccounts' }
         };
 
-        const partner: any = await db.Partner.getPartner(query);
+        const partner: any = await db.Partner.getModel(query);
 
         if (!partner || !partner.isEmailVerified) {
             const { MESSAGE, CODE } = responseConstant.AUTH.LOGIN.INVALID_CREDENTIALS;
@@ -106,7 +106,7 @@ export default class Auth {
             include: { model: db.PartnerAccount, as: 'partnerAccounts' }
         };
 
-        const partner: any = await db.Partner.getPartner(query);
+        const partner: any = await db.Partner.getModel(query);
 
         if (!partner || !partner.isEmailVerified) {
             const { MESSAGE, CODE } = responseConstant.AUTH.LOGIN.INVALID_CREDENTIALS;
@@ -179,7 +179,7 @@ export default class Auth {
             include: { model: db.PartnerAccount, as: 'partnerAccounts' }
         };
 
-        const partner: any = await db.Partner.getPartner(queryObject);
+        const partner: any = await db.Partner.getModel(queryObject);
         return partner;
     }
 
