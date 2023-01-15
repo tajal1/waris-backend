@@ -27,10 +27,10 @@ export const getAgencyChangeLogDetailAttribute = (req: any, res: any) => {
 };
 export const updateAgencyChangeLogDetailAttribute = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgencyChangeLogDetailAttribute creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -61,10 +61,10 @@ export const updateAgencyChangeLogDetailAttribute = (req: any, res: any) => {
 };
 export const createAgencyChangeLogDetailAttribute = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgencyChangeLogDetailAttribute creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -88,10 +88,10 @@ export const createAgencyChangeLogDetailAttribute = (req: any, res: any) => {
 };
 export const patchAgencyChangeLogDetailAttribute = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgencyChangeLogDetailAttribute creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

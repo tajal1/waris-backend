@@ -27,10 +27,10 @@ export const getEducationalDegree = (req: any, res: any) => {
 };
 export const updateEducationalDegree = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'EducationalDegree creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -61,10 +61,10 @@ export const updateEducationalDegree = (req: any, res: any) => {
 };
 export const createEducationalDegree = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'EducationalDegree creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -88,10 +88,10 @@ export const createEducationalDegree = (req: any, res: any) => {
 };
 export const patchEducationalDegree = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'EducationalDegree creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

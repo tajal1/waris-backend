@@ -27,10 +27,10 @@ export const getPartnerAccountAgency = (req: any, res: any) => {
 };
 export const updatePartnerAccountAgency = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'PartnerAccountAgency creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -61,10 +61,10 @@ export const updatePartnerAccountAgency = (req: any, res: any) => {
 };
 export const createPartnerAccountAgency = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'PartnerAccountAgency creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -88,10 +88,10 @@ export const createPartnerAccountAgency = (req: any, res: any) => {
 };
 export const patchPartnerAccountAgency = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'PartnerAccountAgency creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

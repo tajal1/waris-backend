@@ -27,10 +27,10 @@ export const getAgencyJobProgressStage = (req: any, res: any) => {
 };
 export const updateAgencyJobProgressStage = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgencyJobProgressStage creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -61,10 +61,10 @@ export const updateAgencyJobProgressStage = (req: any, res: any) => {
 };
 export const createAgencyJobProgressStage = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgencyJobProgressStage creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -88,10 +88,10 @@ export const createAgencyJobProgressStage = (req: any, res: any) => {
 };
 export const patchAgencyJobProgressStage = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgencyJobProgressStage creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

@@ -27,8 +27,8 @@ export const getPartner = (req: any, res: any) => {
 };
 export const updatePartner = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
             message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
@@ -61,8 +61,8 @@ export const updatePartner = (req: any, res: any) => {
 };
 export const createPartner = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
             message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
@@ -88,8 +88,8 @@ export const createPartner = (req: any, res: any) => {
 };
 export const patchPartner = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
             message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()

@@ -27,10 +27,10 @@ export const getAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res:
 };
 export const updateAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -61,10 +61,10 @@ export const updateAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
 };
 export const createAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -88,10 +88,10 @@ export const createAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
 };
 export const patchAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

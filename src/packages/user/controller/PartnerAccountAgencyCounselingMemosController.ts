@@ -27,10 +27,10 @@ export const getPartnerAccountAgencyCounselingMemo = (req: any, res: any) => {
 };
 export const updatePartnerAccountAgencyCounselingMemo = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'PartnerAccountAgencyCounselingMemo creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -61,10 +61,10 @@ export const updatePartnerAccountAgencyCounselingMemo = (req: any, res: any) => 
 };
 export const createPartnerAccountAgencyCounselingMemo = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'PartnerAccountAgencyCounselingMemo creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -88,10 +88,10 @@ export const createPartnerAccountAgencyCounselingMemo = (req: any, res: any) => 
 };
 export const patchPartnerAccountAgencyCounselingMemo = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
-    if (validationResult) {
-        res.status(400).send({
+    if (validationResult?.length > 0) {
+        return res.status(400).send({
             success: false,
-            message: 'PartnerAccountAgencyCounselingMemo creation failed.',
+            message: 'Partner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

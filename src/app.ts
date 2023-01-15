@@ -21,7 +21,7 @@ USE_CONFIGURED_SERVICE_PACKAGE_ROUTES();
 
 // switch swagger host
 if (APP_CONFIG.NODE_ENV === 'production') {
-    swaggerDocument.servers[0].url = `${APP_CONFIG.APP_HOST}:${APP_CONFIG.PORT}/`;
+    swaggerDocument.servers[0].url = `${APP_CONFIG.APP_HOST}:${APP_CONFIG.PORT}`;
 }
 
 nodeServer.use('/api/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
