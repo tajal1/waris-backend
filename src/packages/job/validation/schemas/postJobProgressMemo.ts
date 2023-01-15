@@ -5,7 +5,6 @@ export const postJobProgressMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressId: Yup.number(),
                 remarks: Yup.string()
             })
         }

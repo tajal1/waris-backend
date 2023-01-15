@@ -5,11 +5,6 @@ export const putMeetingScheduleCoordinationValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                meetingScheduleId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 party: Yup.mixed<string>()
                     .oneOf(Object.values(['agent', 'partner', 'client']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

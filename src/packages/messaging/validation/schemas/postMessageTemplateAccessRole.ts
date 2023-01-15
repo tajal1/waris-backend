@@ -5,9 +5,6 @@ export const postMessageTemplateAccessRoleValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                messageTemplateId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 roleId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 })

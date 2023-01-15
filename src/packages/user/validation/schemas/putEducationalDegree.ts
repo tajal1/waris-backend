@@ -9,8 +9,9 @@ export const putEducationalDegreeValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(128, (object: any) => {
+                        const minMax = 'MAX characters should be 128';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable()
             })

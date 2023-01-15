@@ -5,9 +5,6 @@ export const postAgencyClientMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyClientId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 agentAccountAgencyId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),

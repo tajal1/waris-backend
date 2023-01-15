@@ -5,11 +5,6 @@ export const putOperationBillItemValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                operationBillId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 type: Yup.mixed<string>()
                     .oneOf(Object.values(['job', 'expense']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

@@ -5,9 +5,6 @@ export const postAgencyClientContactValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyClientId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 salesAgentAccountAgencyId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),
@@ -18,32 +15,37 @@ export const postAgencyClientContactValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 lastName: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
-                department: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                department: Yup.string().max(50, (object: any) => {
+                    const minMax = 'MAX characters should be 50';
+                    return { minMax, attribute: object.path };
                 }),
                 position: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 extCollabId: Yup.number()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 email: Yup.string()
                     .email((object: any) => {
@@ -59,8 +61,9 @@ export const postAgencyClientContactValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(15, (object: any) => {
+                        const minMax = 'MAX characters should be 15';
+                        return { minMax, attribute: object.path };
                     }),
                 isRetired: Yup.boolean().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };

@@ -5,11 +5,6 @@ export const putJobProgressFlowValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 agencyJobActionSettingId: Yup.number()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

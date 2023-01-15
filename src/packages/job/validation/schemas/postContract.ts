@@ -5,9 +5,6 @@ export const postContractValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 contractType: Yup.mixed<string>()
                     .oneOf(Object.values(['fulltime', 'contract', 'dispatch', 'subcontracting']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -64,8 +61,9 @@ export const postContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                rewardUnitRemarks: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                rewardUnitRemarks: Yup.string().max(1000, (object: any) => {
+                    const minMax = 'MAX characters should be 1000';
+                    return { minMax, attribute: object.path };
                 }),
                 rewardPrice: Yup.number()
                     .typeError((object: any) => {
@@ -84,15 +82,17 @@ export const postContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(3, (object: any) => {
+                        const minMax = 'MAX characters should be 3';
+                        return { minMax, attribute: object.path };
                     }),
                 opsDetails: Yup.string(),
                 isExpensePayment: Yup.boolean().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),
-                businessMemo: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                businessMemo: Yup.string().max(1000, (object: any) => {
+                    const minMax = 'MAX characters should be 1000';
+                    return { minMax, attribute: object.path };
                 }),
                 shouldCheckOpsReport: Yup.boolean().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };

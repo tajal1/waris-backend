@@ -9,11 +9,6 @@ export const putPartnerAccountResumeAgencyValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .nullable(),
-                agencyId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable()
             })
         }

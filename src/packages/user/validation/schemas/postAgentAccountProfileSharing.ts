@@ -5,9 +5,6 @@ export const postAgentAccountProfileSharingValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agentAccountProfileId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 sharedAgentAccountProfileId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 })

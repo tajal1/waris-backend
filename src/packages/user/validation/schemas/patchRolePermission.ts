@@ -5,7 +5,6 @@ export const patchRolePermissionValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                roleId: Yup.number().nullable(),
                 resourceType: Yup.mixed<string>()
                     .oneOf(Object.values(['api', 'model', 'file']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -21,8 +20,9 @@ export const patchRolePermissionValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(64, (object: any) => {
+                        const minMax = 'MAX characters should be 64';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 action: Yup.mixed<string>()

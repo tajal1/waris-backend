@@ -72,11 +72,11 @@ export const validatorConstant = {
         code: 'VAL-1020'
     },
     MIN_RISK_STATUS: {
-        msg: `Risk status must be greater than or equal to ${RISK_STATUS.MIN} character`,
+        msg: 'Risk status must be greater than or equal to ',
         code: 'VAL-1025'
     },
     MAX_RISK_STATUS: {
-        msg: `Risk status must be greater than or equal to ${RISK_STATUS.MAX} character`,
+        msg: 'Risk status must be greater than or equal to ',
         code: 'VAL-1025'
     }
 };

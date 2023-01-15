@@ -5,9 +5,6 @@ export const postThreadMessageReadStatusValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                threadMessageId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 userId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),

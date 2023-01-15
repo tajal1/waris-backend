@@ -5,9 +5,6 @@ export const postPartnerInvoiceOperationBillValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                partnerInvoiceId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 operationBillId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 })

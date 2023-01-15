@@ -5,9 +5,6 @@ export const postAgencyChangeLogDetailAttributeValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyChangeLogDetailId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 attribute: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),

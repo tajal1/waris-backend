@@ -5,11 +5,6 @@ export const patchSaleBillMonthValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                saleBillId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 expectedBillingDate: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };

@@ -47,16 +47,18 @@ export const patchQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(7, (object: any) => {
+                        const minMax = 'MAX characters should be 7';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 address: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 quotationUID: Yup.string()
@@ -68,8 +70,9 @@ export const patchQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(100, (object: any) => {
+                        const minMax = 'MAX characters should be 100';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 validUntil: Yup.string()
@@ -89,8 +92,9 @@ export const patchQuotationValidator = {
                     })
                     .nullable(),
                 unitTerm: Yup.string()
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 costingRemarks: Yup.string()

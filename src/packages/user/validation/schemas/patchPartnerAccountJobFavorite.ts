@@ -5,11 +5,6 @@ export const patchPartnerAccountJobFavoriteValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                partnerAccountId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 jobId: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

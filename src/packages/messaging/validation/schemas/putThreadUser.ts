@@ -5,11 +5,6 @@ export const putThreadUserValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                threadId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 userId: Yup.number()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

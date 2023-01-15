@@ -36,15 +36,17 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(7, (object: any) => {
+                        const minMax = 'MAX characters should be 7';
+                        return { minMax, attribute: object.path };
                     }),
                 address: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 quotationUID: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -53,8 +55,9 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(100, (object: any) => {
+                        const minMax = 'MAX characters should be 100';
+                        return { minMax, attribute: object.path };
                     }),
                 validUntil: Yup.string()
                     .typeError((object: any) => {
@@ -70,8 +73,9 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                unitTerm: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                unitTerm: Yup.string().max(50, (object: any) => {
+                    const minMax = 'MAX characters should be 50';
+                    return { minMax, attribute: object.path };
                 }),
                 costingRemarks: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };

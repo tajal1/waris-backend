@@ -5,9 +5,6 @@ export const postAgencyJobActionSettingActionTransitionValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyJobActionSettingId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 name: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),

@@ -5,11 +5,6 @@ export const putContractValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 contractType: Yup.mixed<string>()
                     .oneOf(Object.values(['fulltime', 'contract', 'dispatch', 'subcontracting']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -78,8 +73,9 @@ export const putContractValidator = {
                     })
                     .nullable(),
                 rewardUnitRemarks: Yup.string()
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(1000, (object: any) => {
+                        const minMax = 'MAX characters should be 1000';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 rewardPrice: Yup.number()
@@ -102,8 +98,9 @@ export const putContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(3, (object: any) => {
+                        const minMax = 'MAX characters should be 3';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 opsDetails: Yup.string().nullable(),
@@ -113,8 +110,9 @@ export const putContractValidator = {
                     })
                     .nullable(),
                 businessMemo: Yup.string()
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(1000, (object: any) => {
+                        const minMax = 'MAX characters should be 1000';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 shouldCheckOpsReport: Yup.boolean()

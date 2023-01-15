@@ -5,7 +5,6 @@ export const patchJobProgressMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressId: Yup.number().nullable(),
                 remarks: Yup.string().nullable()
             })
         }

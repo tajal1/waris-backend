@@ -5,11 +5,6 @@ export const putPermissionGroupTableValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                permissionGroupId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 permissionTableId: Yup.number()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

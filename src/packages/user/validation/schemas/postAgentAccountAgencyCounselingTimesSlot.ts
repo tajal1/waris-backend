@@ -5,9 +5,6 @@ export const postAgentAccountAgencyCounselingTimesSlotValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agentAccountAgencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 startTime: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),

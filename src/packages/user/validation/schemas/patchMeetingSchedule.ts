@@ -145,8 +145,9 @@ export const patchMeetingScheduleValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(20, (object: any) => {
+                        const minMax = 'MAX characters should be 20';
+                        return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 interviewInfo: Yup.string().nullable(),

@@ -7,9 +7,6 @@ export const postPartnerAccountResumeAgencyValidator = {
             yupSchema: Yup.object().shape({
                 partnerAccountResumeId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                agencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
                 })
             })
         }

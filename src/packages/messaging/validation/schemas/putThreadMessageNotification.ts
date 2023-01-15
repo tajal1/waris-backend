@@ -5,11 +5,6 @@ export const putThreadMessageNotificationValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                threadMessageId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 agentAccountAgencyId: Yup.number()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

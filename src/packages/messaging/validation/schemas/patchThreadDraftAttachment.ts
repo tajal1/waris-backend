@@ -5,11 +5,6 @@ export const patchThreadDraftAttachmentValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                threadDraftId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 attachmentName: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

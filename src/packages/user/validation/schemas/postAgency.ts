@@ -5,8 +5,9 @@ export const postAgencyValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                domain: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                domain: Yup.string().max(2000, (object: any) => {
+                    const minMax = 'MAX characters should be 2000';
+                    return { minMax, attribute: object.path };
                 })
             })
         }

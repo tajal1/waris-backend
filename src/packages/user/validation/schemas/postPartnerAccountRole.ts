@@ -5,9 +5,6 @@ export const postPartnerAccountRoleValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                partnerAccountId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 roleId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 })

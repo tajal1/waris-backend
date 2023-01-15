@@ -5,15 +5,13 @@ export const postQuotationItemValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                quotationId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 name: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 unitPrice: Yup.number()
                     .typeError((object: any) => {
@@ -63,8 +61,9 @@ export const postQuotationItemValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                remarks: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                remarks: Yup.string().max(100, (object: any) => {
+                    const minMax = 'MAX characters should be 100';
+                    return { minMax, attribute: object.path };
                 })
             })
         }

@@ -5,9 +5,6 @@ export const postAgencyClientValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 salesAgentAccountAgencyId: Yup.number().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),
@@ -15,24 +12,28 @@ export const postAgencyClientValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 companyNameFurigana: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(50, (object: any) => {
+                        const minMax = 'MAX characters should be 50';
+                        return { minMax, attribute: object.path };
                     }),
                 clientUId: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),
-                salesforceId: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                salesforceId: Yup.string().max(50, (object: any) => {
+                    const minMax = 'MAX characters should be 50';
+                    return { minMax, attribute: object.path };
                 }),
-                companyURL: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                companyURL: Yup.string().max(2000, (object: any) => {
+                    const minMax = 'MAX characters should be 2000';
+                    return { minMax, attribute: object.path };
                 }),
                 clientSourceName: Yup.mixed<string>()
                     .oneOf(
@@ -60,8 +61,9 @@ export const postAgencyClientValidator = {
                 isIntroducedByPartnerAgency: Yup.boolean().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),
-                introducingPartnerAgency: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                introducingPartnerAgency: Yup.string().max(50, (object: any) => {
+                    const minMax = 'MAX characters should be 50';
+                    return { minMax, attribute: object.path };
                 }),
                 companyOverview: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -76,8 +78,9 @@ export const postAgencyClientValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(7, (object: any) => {
+                        const minMax = 'MAX characters should be 7';
+                        return { minMax, attribute: object.path };
                     }),
                 address: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -92,8 +95,9 @@ export const postAgencyClientValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(15, (object: any) => {
+                        const minMax = 'MAX characters should be 15';
+                        return { minMax, attribute: object.path };
                     }),
                 stockMarket: Yup.mixed<string>()
                     .oneOf(Object.values(['non_listing', 'prime', 'standard', 'growth', 'others']), (object: any) => {
@@ -121,8 +125,9 @@ export const postAgencyClientValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(RISK_STATUS.MAX, (object: any) => {
-                        return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                    .max(15, (object: any) => {
+                        const minMax = 'MAX characters should be 15';
+                        return { minMax, attribute: object.path };
                     }),
                 contactPreferenceNote: Yup.string(),
                 monthEndDay: Yup.number().required((object: any) => {

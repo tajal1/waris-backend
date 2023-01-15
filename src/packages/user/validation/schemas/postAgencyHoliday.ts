@@ -5,7 +5,6 @@ export const postAgencyHolidayValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyId: Yup.number(),
                 startDate: Yup.string(),
                 startTime: Yup.string(),
                 endTime: Yup.string(),

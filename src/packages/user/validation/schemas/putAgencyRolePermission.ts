@@ -5,11 +5,6 @@ export const putAgencyRolePermissionValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
                 rolePermissionId: Yup.number().nullable(),
                 roleId: Yup.number()
                     .required((object: any) => {

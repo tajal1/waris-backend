@@ -5,9 +5,6 @@ export const postPurchaseOrderItemValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                purchaseOrderId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
                 name: Yup.string().required((object: any) => {
                     return { ...validatorConstant.REQUIRED, attribute: object.path };
                 }),
@@ -59,8 +56,9 @@ export const postPurchaseOrderItemValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                remarks: Yup.string().max(RISK_STATUS.MAX, (object: any) => {
-                    return { ...validatorConstant.MAX_RISK_STATUS, attribute: object.path };
+                remarks: Yup.string().max(100, (object: any) => {
+                    const minMax = 'MAX characters should be 100';
+                    return { minMax, attribute: object.path };
                 })
             })
         }
