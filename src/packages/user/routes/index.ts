@@ -71,6 +71,9 @@ import partnerAccountAgencyCounselingMemosRouter from './api/partnerAccountAgenc
 import partnerAccountAgencyCounselingMemosValidationRouter from '../validation/routes/partnerAccountAgencyCounselingMemos';
 import agencyHolidaysRouter from './api/agencyHolidays';
 import agencyHolidaysValidationRouter from '../validation/routes/agencyHolidays';
+import agencyCompanySettingsRouter from './api/agencyCompanySettings';
+import agencyPartnerAccountProfilesRouter from './api/agencyPartnerAccountProfiles';
+import partnerAccountBasicProfilesRouter from './api/partnerAccountBasicProfiles';
 // add new route
 
 // temporarily public
@@ -150,4 +153,7 @@ nodeServer.use(partnerAccountAgencyCounselingMemosValidationRouter);
 nodeServer.use(partnerAccountAgencyCounselingMemosRouter);
 nodeServer.use(agencyHolidaysValidationRouter);
 nodeServer.use(agencyHolidaysRouter);
+nodeServer.use(agencyCompanySettingsRouter);
+nodeServer.use(agencyPartnerAccountProfilesRouter);
+nodeServer.use(partnerAccountBasicProfilesRouter);
 // use new route
