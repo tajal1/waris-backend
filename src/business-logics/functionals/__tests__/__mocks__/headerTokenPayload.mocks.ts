@@ -13,12 +13,4 @@ export const headerTokenPayload = {
     }
 };
 
-export type headerTokenShape = {
-    email: string;
-    subject: string;
-    userId: number;
-    tokenId: number;
-    createdAt: string | number;
-    iat: string | number;
-    exp: string | number;
-};
+export const headerTokenShape = ['email', 'subject', 'userId', 'tokenId', 'createdAt', 'iat', 'exp'];

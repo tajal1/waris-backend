@@ -5,6 +5,11 @@ describe('Client token', () => {
     test('should return a token object', async () => {
         const payload: any = await checkIfReqHeaderHasTokenPayload(headerTokenPayload);
 
-        console.log(Object.entries(payload).toString() === Object.entries(headerTokenPayload.headers.token).toString());
+        let allExpectedPropsExitsInPayload = false;
+        Object.keys(payload).forEach((item) => {
+            if (!headerTokenShape.includes(item)) allExpectedPropsExitsInPayload = true;
+        });
+
+        expect(allExpectedPropsExitsInPayload).toBeFalsy();
     });
 });
