@@ -26406,6 +26406,801 @@
                     }
                 ]
             }
+        },
+        "/api/agencies/{agencyId}/schemas": {
+            "post": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/schemas/{id}": {
+            "put": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencySchema"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencySchema"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/jobs": {
+            "post": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [{ "in": "path", "name": "agencyId", "example": "1" }],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId", "example": "1" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/jobs/{_id}": {
+            "put": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId", "example": "1" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId", "example": "1" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Job"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId", "example": "1" },
+                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "delete": {
+                "tags": ["Job"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId", "example": "1" },
+                    { "in": "path", "name": "_id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/company_settings": {
+            "post": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/company_settings/{_id}": {
+            "put": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyCompanySetting"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyCompanySetting"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/profiles": {
+            "post": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [{ "in": "path", "name": "partnerAccountId" }],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/profiles/{_id}": {
+            "put": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "delete": {
+                "tags": ["PartnerAccountBasicProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "partnerAccountId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_profiles": {
+            "post": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/partner_account_profiles/{_id}": {
+            "put": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyPartnerAccountProfile"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "delete": {
+                "tags": ["AgencyPartnerAccountProfile"],
+                "responses": {},
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    { "in": "path", "name": "agencyId" },
+                    { "in": "path", "name": "_id" }
+                ]
+            }
         }
     },
     "components": {
@@ -28393,6 +29188,95 @@
                         "type": "boolean",
                         "description": "typeError:boolean,required:required,"
                     }
+                }
+            },
+            "AgencySchema": {
+                "type": "object",
+                "properties": {
+                    "PartnerDetailsDocSchema": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": { "type": "string", "example": "profession" },
+                                "assignment": { "type": "string", "example": "manual" },
+                                "type": { "type": "string", "example": "date" },
+                                "choices": { "type": "array", "example": ["a", "b"] },
+                                "validation": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "example": "2022-10-11T14:19:08.155Z"
+                                },
+                                "evaluationFormula": { "type": "string", "example": null },
+                                "bEditable": { "type": "boolean", "example": true },
+                                "bSearch": { "type": "boolean", "example": true },
+                                "bDisabled": { "type": "boolean", "example": false },
+                                "bDisplay": { "type": "boolean", "example": true },
+                                "bDeletable": { "type": "boolean", "example": true },
+                                "bDefault": { "type": "boolean", "example": true }
+                            }
+                        }
+                    }
+                }
+            },
+            "Job": {
+                "type": "object",
+                "properties": {
+                    "agencyClientId": { "type": "number", "example": "1" },
+                    "authorAgentAccountAgencyId": { "type": "number", "example": "1" },
+                    "lastUpdateAgentAccountAgencyId": { "type": "number", "example": "1" },
+                    "dynamicSchemaAttributeName": { "type": "string", "example": "jobSchema" }
+                }
+            },
+            "AgencyCompanySetting": {
+                "type": "object",
+                "properties": { "dynamicSchemaAttributeName": { "type": "string" } }
+            },
+            "PartnerAccountBasicProfile": {
+                "type": "object",
+                "properties": {
+                    "partnerAccountId": { "type": "string", "description": "Reuired" },
+                    "partnerAccountAgencyProfileIds": { "type": "array", "description": "Reuired:undefined" },
+                    "firstName": { "type": "string", "description": "Reuired" },
+                    "lastName": { "type": "string", "description": "Reuired" },
+                    "firstNameFurigana": { "type": "string", "description": "Reuired" },
+                    "lastNameFurigana": { "type": "string", "description": "Reuired" },
+                    "corporateIdentity": { "type": "string", "description": "Reuired" },
+                    "dateOfBirth": { "type": "date", "description": "Reuired" },
+                    "sex": { "type": "string", "description": "Reuired" },
+                    "zipCode": { "type": "string", "description": "Reuired" },
+                    "prefecture": { "type": "string", "description": "Reuired" },
+                    "address": { "type": "string", "description": "Reuired" },
+                    "nearestStation": { "type": "string", "description": "Reuired" },
+                    "phone": { "type": "string", "description": "Reuired" },
+                    "portfolioURL": { "type": "string", "description": "Reuired" },
+                    "qualifications": { "type": "string", "description": "Reuired" },
+                    "eductions": {
+                        "type": "object",
+                        "properties": {
+                            "degree": { "type": "string", "description": "Reuired" },
+                            "enrollmentYear": { "type": "string", "description": "Reuired" },
+                            "passingYear": { "type": "string", "description": "Reuired" },
+                            "school": { "type": "string", "description": "Reuired" },
+                            "department": { "type": "string", "description": "Reuired" }
+                        }
+                    },
+                    "workExperiences": {
+                        "type": "object",
+                        "properties": {
+                            "joiningDate": { "type": "date", "description": "Reuired" },
+                            "leavingDate": { "type": "string", "description": "Reuired" },
+                            "company": { "type": "string", "description": "Reuired" },
+                            "position": { "type": "string", "description": "Reuired" },
+                            "overview": { "type": "string", "description": "Reuired" }
+                        }
+                    }
+                }
+            },
+            "AgencyPartnerAccountProfile": {
+                "type": "object",
+                "properties": {
+                    "dynamicAttributeSchema": { "type": "string", "description": "Reuired:undefined" }
                 }
             }
         },
