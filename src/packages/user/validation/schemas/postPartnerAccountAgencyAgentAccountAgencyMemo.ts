@@ -5,12 +5,20 @@ export const postPartnerAccountAgencyAgentAccountAgencyMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                timestamp: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                remarks: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                })
+                timestamp: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.DATE, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                remarks: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
             })
         }
     },

@@ -6,8 +6,6 @@ export type TMessageTemplate = {
     status: string;
     msgTitle: string;
     msgBody: string;
-    createdAt: string;
     authorAgentAccountAgencyId: number;
-    updatedAt: string;
     lastUpdateAgentAccountAgencyId: number;
 };

@@ -10,8 +10,6 @@ export type TAgencyClientContact = {
     email: string;
     phone: string;
     isRetired: boolean;
-    createdAt: string;
     authorAgentAccountAgencyId: number;
-    updatedAt: string;
     lastUpdateAgentAccountAgencyId: number;
 };

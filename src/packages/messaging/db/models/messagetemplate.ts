@@ -9,9 +9,7 @@ const Attributes = {
     status: DataTypes.ENUM('ACTIVE', 'INACTIVE'),
     msgTitle: DataTypes.TEXT,
     msgBody: DataTypes.TEXT,
-    createdAt: DataTypes.DATE,
     authorAgentAccountAgencyId: DataTypes.INTEGER,
-    updatedAt: DataTypes.DATE,
     lastUpdateAgentAccountAgencyId: DataTypes.INTEGER
 };
 
@@ -46,9 +44,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.status) model.status = data.status;
             if (data.msgTitle) model.msgTitle = data.msgTitle;
             if (data.msgBody) model.msgBody = data.msgBody;
-            if (data.createdAt) model.createdAt = data.createdAt;
             if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.updatedAt) model.updatedAt = data.updatedAt;
             if (data.lastUpdateAgentAccountAgencyId)
                 model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
@@ -63,9 +59,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.status) model.status = data.status;
             if (data.msgTitle) model.msgTitle = data.msgTitle;
             if (data.msgBody) model.msgBody = data.msgBody;
-            if (data.createdAt) model.createdAt = data.createdAt;
             if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.updatedAt) model.updatedAt = data.updatedAt;
             if (data.lastUpdateAgentAccountAgencyId)
                 model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 

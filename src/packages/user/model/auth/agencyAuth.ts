@@ -9,7 +9,6 @@ import { REDIS_CONSTANTS } from '../../../../private_modules/redis/redis.constan
 import { TOKEN_CONSTANTS } from '../../../../private_modules/tokens/token.constants';
 
 const db = require('../../db/models');
-const userQueryParser = require('../../queryParser/queryParser');
 
 export default class Auth {
     private tokenService: TokenService;

@@ -5,13 +5,23 @@ export const postThreadValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                agencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                name: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
                 }),
-                name: Yup.string(),
-                ownerId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                ownerId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 group: Yup.mixed<string>()
                     .oneOf(Object.values(['system', 'agent', 'partner']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -22,9 +32,11 @@ export const postThreadValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                messageRecipientGroupId: Yup.number(),
-                filterTag: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                messageRecipientGroupId: Yup.number().typeError((object: any) => {
+                    return { ...validatorConstant.NUMBER, attribute: object.path };
+                }),
+                filterTag: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
                 })
             })
         }

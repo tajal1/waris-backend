@@ -38,12 +38,10 @@ const Attributes = {
     monthEndDay: DataTypes.INTEGER,
     monthlyInvoiceDeadline: DataTypes.INTEGER,
     paymentMethod: DataTypes.STRING,
-    monthlyPaymentDate: DataTypes.STRING,
+    monthlyPaymentDate: DataTypes.INTEGER,
     paymentRemark: DataTypes.STRING,
     isDisabled: DataTypes.BOOLEAN,
-    createdAt: DataTypes.DATE,
     authorAgentAccountAgencyId: DataTypes.INTEGER,
-    updatedAt: DataTypes.DATE,
     lastUpdateAgentAccountAgencyId: DataTypes.INTEGER
 };
 
@@ -121,12 +119,10 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.monthEndDay) model.monthEndDay = +data.monthEndDay;
             if (data.monthlyInvoiceDeadline) model.monthlyInvoiceDeadline = +data.monthlyInvoiceDeadline;
             if (data.paymentMethod) model.paymentMethod = data.paymentMethod;
-            if (data.monthlyPaymentDate) model.monthlyPaymentDate = data.monthlyPaymentDate;
+            if (data.monthlyPaymentDate) model.monthlyPaymentDate = +data.monthlyPaymentDate;
             if (data.paymentRemark) model.paymentRemark = data.paymentRemark;
             if ('isDisabled' in data) model.isDisabled = data.isDisabled;
-            if (data.createdAt) model.createdAt = data.createdAt;
             if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.updatedAt) model.updatedAt = data.updatedAt;
             if (data.lastUpdateAgentAccountAgencyId)
                 model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
@@ -162,12 +158,10 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.monthEndDay) model.monthEndDay = +data.monthEndDay;
             if (data.monthlyInvoiceDeadline) model.monthlyInvoiceDeadline = +data.monthlyInvoiceDeadline;
             if (data.paymentMethod) model.paymentMethod = data.paymentMethod;
-            if (data.monthlyPaymentDate) model.monthlyPaymentDate = data.monthlyPaymentDate;
+            if (data.monthlyPaymentDate) model.monthlyPaymentDate = +data.monthlyPaymentDate;
             if (data.paymentRemark) model.paymentRemark = data.paymentRemark;
             if ('isDisabled' in data) model.isDisabled = data.isDisabled;
-            if (data.createdAt) model.createdAt = data.createdAt;
             if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.updatedAt) model.updatedAt = data.updatedAt;
             if (data.lastUpdateAgentAccountAgencyId)
                 model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 

@@ -5,15 +5,27 @@ export const postPartnerInvoiceValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobId: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                agencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                partnerAccountAgencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                jobId: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                agencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                partnerAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 reviewStatus: Yup.mixed<string>()
                     .oneOf(Object.values(['ok', 'fix', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -27,7 +39,9 @@ export const postPartnerInvoiceValidator = {
                 issuanceDate: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.DATE, attribute: object.path };
                 }),
-                remarks: Yup.string()
+                remarks: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
+                })
             })
         }
     },

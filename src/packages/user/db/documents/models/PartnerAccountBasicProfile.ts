@@ -11,7 +11,11 @@ class PartnerAccountBasicProfile {
     }
 
     getPartnerAccountBasicProfiles(query: any) {
-        return PartnerAccountBasicProfiles.find(query);
+        if (Array.isArray(query)) {
+            return PartnerAccountBasicProfiles.aggregate(query);
+        } else {
+            return PartnerAccountBasicProfiles.find(query);
+        }
     }
 
     createPartnerAccountBasicProfile(data: any) {

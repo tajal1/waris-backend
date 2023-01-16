@@ -16,6 +16,9 @@ export const postRolePermissionValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 resource: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -33,7 +36,9 @@ export const postRolePermissionValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                attributes: Yup.string()
+                attributes: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.MIXED, attribute: object.path };
+                })
             })
         }
     },

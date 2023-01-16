@@ -6,17 +6,37 @@ export const patchPartnerAccountJobValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 partnerAccountId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                partnerAccountAgencyId: Yup.number().nullable(),
+                partnerAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
                 jobId: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                jobProgressId: Yup.number().nullable(),
+                jobProgressId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
                 approach: Yup.mixed<string>()
                     .oneOf(Object.values(['recommendation', 'application']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

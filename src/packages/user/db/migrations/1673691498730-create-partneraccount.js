@@ -9,7 +9,7 @@
             "autoIncrement": false,
             "unique": false,
             "primaryKey": false,
-            "foreignKey": false,
+            "foreignKey": true,
             "fkReference": "Partners",
             "enumOrSetValues": "",
             "default": "",

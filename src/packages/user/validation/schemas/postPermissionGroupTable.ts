@@ -5,9 +5,13 @@ export const postPermissionGroupTableValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                permissionTableId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                })
+                permissionTableId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
             })
         }
     },

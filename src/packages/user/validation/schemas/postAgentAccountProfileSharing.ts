@@ -5,9 +5,13 @@ export const postAgentAccountProfileSharingValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                sharedAgentAccountProfileId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                })
+                sharedAgentAccountProfileId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
             })
         }
     },

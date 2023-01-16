@@ -26,11 +26,9 @@ export type TAgencyClient = {
     monthEndDay: number;
     monthlyInvoiceDeadline: number;
     paymentMethod: string;
-    monthlyPaymentDate: string;
+    monthlyPaymentDate: number;
     paymentRemark: string;
     isDisabled: boolean;
-    createdAt: string;
     authorAgentAccountAgencyId: number;
-    updatedAt: string;
     lastUpdateAgentAccountAgencyId: number;
 };

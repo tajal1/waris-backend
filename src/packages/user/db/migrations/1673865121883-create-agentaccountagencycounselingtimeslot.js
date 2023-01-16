@@ -14,6 +14,7 @@
             "enumOrSetValues": "",
             "default": "",
             "validations": {
+                "typeError": "NUMBER",
                 "required": "REQUIRED"
             },
             "allowNull": false
@@ -31,6 +32,7 @@
             "enumOrSetValues": "",
             "default": "",
             "validations": {
+                "typeError": "DATE",
                 "required": "REQUIRED"
             },
             "allowNull": false
@@ -48,6 +50,7 @@
             "enumOrSetValues": "",
             "default": "",
             "validations": {
+                "typeError": "NUMBER",
                 "required": "REQUIRED"
             },
             "allowNull": false
@@ -65,6 +68,7 @@
             "enumOrSetValues": "",
             "default": "FALSE",
             "validations": {
+                "typeError": "BOOLEAN",
                 "required": "REQUIRED"
             },
             "allowNull": false
@@ -82,36 +86,36 @@
     "routes": [
         {
             "method": "getModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_times_slots/:id"
+            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id"
         },
         {
             "method": "updateModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_times_slots/:id"
+            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id"
         },
         {
             "method": "createModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_times_slots"
+            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots"
         },
         {
             "method": "patchModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_times_slots/:id"
+            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id"
         },
         {
             "method": "deleteModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_times_slots/:id"
+            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id"
         },
         {
             "method": "getModels",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_times_slots"
+            "url": "/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots"
         }
     ],
-    "name": "AgentAccountAgencyCounselingTimesSlots"
+    "name": "AgentAccountAgencyCounselingTimeSlots"
 }
 */
 'use strict';
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.createTable('AgentAccountAgencyCounselingTimesSlots', {
+        await queryInterface.createTable('AgentAccountAgencyCounselingTimeSlots', {
             id: {
                 allowNull: false,
                 autoIncrement: true,
@@ -142,6 +146,6 @@ module.exports = {
         });
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.dropTable('AgentAccountAgencyCounselingTimesSlots');
+        await queryInterface.dropTable('AgentAccountAgencyCounselingTimeSlots');
     }
 };

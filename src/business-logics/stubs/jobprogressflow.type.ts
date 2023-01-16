@@ -5,9 +5,7 @@ export type TJobProgressFlow = {
     action: string;
     choices: string;
     comments: string;
-    createdAt: string;
     authorAccountAgencyId: number;
-    updatedAt: string;
     lastUpdateUserId: number;
     lastUpdateUserGroup: string;
 };

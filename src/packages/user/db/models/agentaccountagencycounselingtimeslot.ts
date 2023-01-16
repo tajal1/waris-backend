@@ -9,23 +9,23 @@ const Attributes = {
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
-    class AgentAccountAgencyCounselingTimesSlot extends Model {
+    class AgentAccountAgencyCounselingTimeSlot extends Model {
         static associate(models: any) {
-            AgentAccountAgencyCounselingTimesSlot.belongsTo(models.AgentAccountAgency, {
+            AgentAccountAgencyCounselingTimeSlot.belongsTo(models.AgentAccountAgency, {
                 as: 'agentAccountAgency'
             });
         }
 
         public static getModelById(id: number, include?: any) {
-            return AgentAccountAgencyCounselingTimesSlot.findByPk(id, { include });
+            return AgentAccountAgencyCounselingTimeSlot.findByPk(id, { include });
         }
 
         public static getModel(query: any) {
-            return AgentAccountAgencyCounselingTimesSlot.findOne(query);
+            return AgentAccountAgencyCounselingTimeSlot.findOne(query);
         }
 
         public static getModelCollection(query: any) {
-            return AgentAccountAgencyCounselingTimesSlot.findAndCountAll(query);
+            return AgentAccountAgencyCounselingTimeSlot.findAndCountAll(query);
         }
 
         public static createModel(data: any, transaction?: Transaction) {
@@ -35,7 +35,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.minuteDuration) model.minuteDuration = +data.minuteDuration;
             if ('isBlocked' in data) model.isBlocked = data.isBlocked;
 
-            return AgentAccountAgencyCounselingTimesSlot.create(model, { transaction });
+            return AgentAccountAgencyCounselingTimeSlot.create(model, { transaction });
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
@@ -48,12 +48,12 @@ module.exports = (sequelize: any, DataTypes: any) => {
         }
 
         public static deleteModel(where: any, transaction?: Transaction) {
-            return AgentAccountAgencyCounselingTimesSlot.destroy({ where, transaction });
+            return AgentAccountAgencyCounselingTimeSlot.destroy({ where, transaction });
         }
     }
-    AgentAccountAgencyCounselingTimesSlot.init(Attributes, {
+    AgentAccountAgencyCounselingTimeSlot.init(Attributes, {
         sequelize,
-        modelName: 'AgentAccountAgencyCounselingTimesSlot'
+        modelName: 'AgentAccountAgencyCounselingTimeSlot'
     });
-    return AgentAccountAgencyCounselingTimesSlot;
+    return AgentAccountAgencyCounselingTimeSlot;
 };

@@ -42,6 +42,7 @@ export const connectWithMongoDB = async () => {
             keepAlive: true
         };
 
+        mongoose.set('strictQuery', true);
         await mongoose.connect(uri, options);
     } catch (error) {
         console.debug('Cannot connect to the database!', error);

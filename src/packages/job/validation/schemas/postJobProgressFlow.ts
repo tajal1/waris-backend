@@ -5,29 +5,39 @@ export const postJobProgressFlowValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyJobActionSettingId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                previousJobProgressFlowId: Yup.number(),
-                action: Yup.string(),
-                choices: Yup.string(),
-                comments: Yup.string(),
-                createdAt: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                authorAccountAgencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                updatedAt: Yup.string()
+                agencyJobActionSettingId: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                lastUpdateUserId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                previousJobProgressFlowId: Yup.number().typeError((object: any) => {
+                    return { ...validatorConstant.NUMBER, attribute: object.path };
                 }),
+                action: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
+                }),
+                choices: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.MIXED, attribute: object.path };
+                }),
+                comments: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
+                }),
+                authorAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                lastUpdateUserId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 lastUpdateUserGroup: Yup.mixed<string>()
                     .oneOf(Object.values(['system', 'agent', 'partner']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

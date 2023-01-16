@@ -13,9 +13,7 @@ const Attributes = {
     email: DataTypes.STRING,
     phone: DataTypes.STRING,
     isRetired: DataTypes.BOOLEAN,
-    createdAt: DataTypes.DATE,
     authorAgentAccountAgencyId: DataTypes.INTEGER,
-    updatedAt: DataTypes.DATE,
     lastUpdateAgentAccountAgencyId: DataTypes.INTEGER
 };
 
@@ -66,9 +64,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.email) model.email = data.email;
             if (data.phone) model.phone = data.phone;
             if ('isRetired' in data) model.isRetired = data.isRetired;
-            if (data.createdAt) model.createdAt = data.createdAt;
             if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.updatedAt) model.updatedAt = data.updatedAt;
             if (data.lastUpdateAgentAccountAgencyId)
                 model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 
@@ -87,9 +83,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.email) model.email = data.email;
             if (data.phone) model.phone = data.phone;
             if ('isRetired' in data) model.isRetired = data.isRetired;
-            if (data.createdAt) model.createdAt = data.createdAt;
             if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.updatedAt) model.updatedAt = data.updatedAt;
             if (data.lastUpdateAgentAccountAgencyId)
                 model.lastUpdateAgentAccountAgencyId = +data.lastUpdateAgentAccountAgencyId;
 

@@ -6,6 +6,9 @@ export const patchPartnerInvoiceOperationBillValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 operationBillId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

@@ -6,6 +6,9 @@ export const patchPurchaseOrderItemValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 name: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -38,6 +41,9 @@ export const patchPurchaseOrderItemValidator = {
                     })
                     .nullable(),
                 isTaxed: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -67,6 +73,12 @@ export const patchPurchaseOrderItemValidator = {
                     })
                     .nullable(),
                 remarks: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
                     .max(100, (object: any) => {
                         const minMax = 'MAX characters should be 100';
                         return { minMax, attribute: object.path };
