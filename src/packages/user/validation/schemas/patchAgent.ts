@@ -6,6 +6,9 @@ export const patchAgentValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 email: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .email((object: any) => {
                         return { ...validatorConstant.EMAIL, attribute: object.path };
                     })
@@ -14,8 +17,8 @@ export const patchAgentValidator = {
                     })
                     .nullable(),
                 isEmailVerified: Yup.boolean()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .nullable()
             })

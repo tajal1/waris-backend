@@ -5,27 +5,55 @@ export const postMeetingScheduleValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agentAccountAgencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                partnerAccountAgencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                agencyClientId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                agencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                jobId: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                jobProgressID: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                meetingUId: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                agentAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                partnerAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                agencyClientId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                agencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                jobId: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                jobProgressID: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                meetingUId: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 type: Yup.mixed<string>()
                     .oneOf(Object.values(['counseling', 'interview']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -46,19 +74,43 @@ export const postMeetingScheduleValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                scheduleRangeStart: Yup.string(),
-                scheduleRangeEnd: Yup.string(),
-                startTime: Yup.string(),
-                minuteDuration: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                scheduleRangeStart: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.DATE, attribute: object.path };
                 }),
-                prepMinuteDuration: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                scheduleRangeEnd: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.DATE, attribute: object.path };
                 }),
-                reviewMinuteDuration: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                startTime: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.DATE, attribute: object.path };
                 }),
-                isAgentAppearing: Yup.boolean(),
+                minuteDuration: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                prepMinuteDuration: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                reviewMinuteDuration: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isAgentAppearing: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 status: Yup.mixed<string>()
                     .oneOf(
                         Object.values([
@@ -101,7 +153,13 @@ export const postMeetingScheduleValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                partnerDeclineReason: Yup.string(),
+                partnerDeclineReason: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 clientStatus: Yup.mixed<string>()
                     .oneOf(
                         Object.values(['waitingForTimeSlot', 'timeSlotSet', 'confirmed', 'canceled', 'done']),
@@ -115,8 +173,17 @@ export const postMeetingScheduleValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                clientDeclineReason: Yup.string(),
+                clientDeclineReason: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 publicAccessPassword: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -124,10 +191,22 @@ export const postMeetingScheduleValidator = {
                         const minMax = 'MAX characters should be 20';
                         return { minMax, attribute: object.path };
                     }),
-                interviewInfo: Yup.string(),
-                clientContactName: Yup.string(),
-                emergencyContactDetails: Yup.string(),
-                remarks: Yup.string()
+                interviewInfo: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
+                }),
+                clientContactName: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                emergencyContactDetails: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
+                }),
+                remarks: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
+                })
             })
         }
     },

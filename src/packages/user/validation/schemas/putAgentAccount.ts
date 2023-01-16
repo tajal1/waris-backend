@@ -6,6 +6,9 @@ export const putAgentAccountValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 password: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -15,6 +18,9 @@ export const putAgentAccountValidator = {
                     })
                     .nullable(),
                 isDisabled: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

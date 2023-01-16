@@ -3842,6 +3842,61 @@
                     }
                 }
             },
+            "post": {
+                "tags": ["AgentAccountAgencies"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencies"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencies"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencies"
+                            }
+                        }
+                    }
+                }
+            },
             "patch": {
                 "tags": ["AgentAccountAgencies"],
                 "security": [
@@ -3935,56 +3990,6 @@
             }
         },
         "/api/agencies/{agencyId}/agent_accounts": {
-            "post": {
-                "tags": ["AgentAccountAgencies"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agencyId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencies"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencies"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencies"
-                            }
-                        }
-                    }
-                }
-            },
             "get": {
                 "tags": ["AgentAccountAgencies"],
                 "security": [
@@ -8230,6 +8235,61 @@
                     }
                 }
             },
+            "post": {
+                "tags": ["PartnerAccountAgencies"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountAgencies"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountAgencies"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountAgencies"
+                            }
+                        }
+                    }
+                }
+            },
             "patch": {
                 "tags": ["PartnerAccountAgencies"],
                 "security": [
@@ -8323,56 +8383,6 @@
             }
         },
         "/api/agencies/{agencyId}/partner_accounts": {
-            "post": {
-                "tags": ["PartnerAccountAgencies"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agencyId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountAgencies"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountAgencies"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountAgencies"
-                            }
-                        }
-                    }
-                }
-            },
             "get": {
                 "tags": ["PartnerAccountAgencies"],
                 "security": [
@@ -26025,6 +26035,377 @@
                     }
                 ]
             }
+        },
+        "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots/{id}": {
+            "get": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots": {
+            "post": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -26051,11 +26432,11 @@
                 "properties": {
                     "email": {
                         "type": "string",
-                        "description": "email:email,required:required,"
+                        "description": "typeError:string,email:email,required:required,"
                     },
                     "isEmailVerified": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,"
                     }
                 }
             },
@@ -26064,11 +26445,11 @@
                 "properties": {
                     "password": {
                         "type": "string",
-                        "description": "required:required,max:20,"
+                        "description": "typeError:string,required:required,max:20,"
                     },
                     "isDisabled": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26077,19 +26458,19 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,max:15,"
+                        "description": "typeError:string,required:required,max:15,"
                     },
                     "profileImageURL": {
                         "type": "string",
-                        "description": "max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "salesforceId": {
                         "type": "string",
-                        "description": "max:50,"
+                        "description": "typeError:string,max:50,"
                     },
                     "agentUID": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26098,7 +26479,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "group": {
                         "type": "string",
@@ -26112,11 +26493,11 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "attributes": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     }
                 }
             },
@@ -26125,7 +26506,7 @@
                 "properties": {
                     "permissionTableId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26134,7 +26515,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "group": {
                         "type": "string",
@@ -26158,7 +26539,7 @@
                     },
                     "resource": {
                         "type": "string",
-                        "description": "required:required,max:64,"
+                        "description": "typeError:string,required:required,max:64,"
                     },
                     "action": {
                         "type": "string",
@@ -26167,7 +26548,7 @@
                     },
                     "attributes": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     }
                 }
             },
@@ -26176,7 +26557,7 @@
                 "properties": {
                     "domain": {
                         "type": "string",
-                        "description": "max:2000,"
+                        "description": "typeError:string,required:required,max:2000,"
                     }
                 }
             },
@@ -26185,15 +26566,15 @@
                 "properties": {
                     "rolePermissionId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     },
                     "roleId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "isDisabled": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26223,7 +26604,7 @@
                 "properties": {
                     "agencyRolePermissionId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26232,27 +26613,27 @@
                 "properties": {
                     "salesAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "companyName": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "companyNameFurigana": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "clientUId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "salesforceId": {
                         "type": "string",
-                        "description": "max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "companyURL": {
                         "type": "string",
-                        "description": "max:2000,"
+                        "description": "typeError:string,required:required,max:2000,"
                     },
                     "clientSourceName": {
                         "type": "string",
@@ -26261,43 +26642,43 @@
                     },
                     "clientSourceComment": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isIntroducedByPartnerAgency": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "introducingPartnerAgency": {
                         "type": "string",
-                        "description": "max:50,"
+                        "description": "typeError:string,max:20,"
                     },
                     "companyOverview": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "companySlogan": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "zipCode": {
                         "type": "string",
-                        "description": "typeError:number,required:required,max:7,"
+                        "description": "typeError:string,required:required,max:7,"
                     },
                     "address": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "estYear": {
                         "type": "string",
-                        "description": "typeError:date,"
+                        "description": "typeError:date,required:required,"
                     },
                     "numberOfEmployees": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "capital": {
                         "type": "string",
-                        "description": "typeError:number,max:15,"
+                        "description": "typeError:string,required:required,max:15,"
                     },
                     "stockMarket": {
                         "type": "string",
@@ -26306,63 +26687,55 @@
                     },
                     "lastYearSales": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "industryMajor": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "industryMinor": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "phone": {
                         "type": "string",
-                        "description": "typeError:number,required:required,max:15,"
+                        "description": "typeError:string,required:required,max:15,"
                     },
                     "contactPreferenceNote": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "monthEndDay": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "monthlyInvoiceDeadline": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "paymentMethod": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "monthlyPaymentDate": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
                     },
                     "paymentRemark": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "isDisabled": {
                         "type": "boolean",
-                        "description": "required:required,"
-                    },
-                    "createdAt": {
-                        "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "authorAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
-                    },
-                    "updatedAt": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "lastUpdateAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26371,59 +26744,51 @@
                 "properties": {
                     "salesAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "contactUId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "firstName": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "lastName": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "department": {
                         "type": "string",
-                        "description": "max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "position": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "extCollabId": {
                         "type": "integer",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:number,required:required,max:50,"
                     },
                     "email": {
                         "type": "string",
-                        "description": "email:email,required:required,"
+                        "description": "typeError:string,email:email,required:required,"
                     },
                     "phone": {
                         "type": "string",
-                        "description": "typeError:number,required:required,max:15,"
+                        "description": "typeError:string,required:required,max:15,"
                     },
                     "isRetired": {
                         "type": "boolean",
-                        "description": "required:required,"
-                    },
-                    "createdAt": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "authorAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
-                    },
-                    "updatedAt": {
-                        "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "lastUpdateAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26432,15 +26797,15 @@
                 "properties": {
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "timestamp": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:date,required:required,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26449,15 +26814,15 @@
                 "properties": {
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "timestamp": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:date,required:required,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26466,7 +26831,7 @@
                 "properties": {
                     "sharedAgentAccountProfileId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26475,19 +26840,19 @@
                 "properties": {
                     "email": {
                         "type": "string",
-                        "description": "email:email,required:required,"
+                        "description": "typeError:string,email:email,required:required,"
                     },
                     "isEmailVerified": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,"
                     },
                     "isAgreedTerms": {
                         "type": "boolean",
-                        "description": ""
+                        "description": "typeError:boolean,"
                     },
                     "isAgreedPDSTerms": {
                         "type": "boolean",
-                        "description": ""
+                        "description": "typeError:boolean,"
                     }
                 }
             },
@@ -26496,19 +26861,19 @@
                 "properties": {
                     "email": {
                         "type": "string",
-                        "description": "email:email,required:required,"
+                        "description": "typeError:string,email:email,required:required,"
                     },
                     "isEmailVerified": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isAgreedTerms": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isAgreedPDSTerms": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26517,11 +26882,11 @@
                 "properties": {
                     "password": {
                         "type": "string",
-                        "description": "required:required,max:20,"
+                        "description": "typeError:string,required:required,max:20,"
                     },
                     "lastLogin": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     }
                 }
             },
@@ -26530,7 +26895,7 @@
                 "properties": {
                     "roleId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26543,11 +26908,11 @@
                 "properties": {
                     "timestamp": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:date,required:required,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26556,7 +26921,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,max:128,"
+                        "description": "typeError:string,required:required,max:128,"
                     }
                 }
             },
@@ -26565,19 +26930,19 @@
                 "properties": {
                     "partnerAccountId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,required:required,"
                     },
                     "jobId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "jobProgressId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,required:required,"
                     },
                     "approach": {
                         "type": "string",
@@ -26595,7 +26960,7 @@
                 "properties": {
                     "jobId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26604,7 +26969,7 @@
                 "properties": {
                     "partnerAccountResumeId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26613,15 +26978,15 @@
                 "properties": {
                     "AgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "PartnerAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "isFavorite": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26630,31 +26995,31 @@
                 "properties": {
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyClientId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "jobId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "jobProgressID": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "meetingUId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "type": {
                         "type": "string",
@@ -26668,31 +27033,31 @@
                     },
                     "scheduleRangeStart": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     },
                     "scheduleRangeEnd": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     },
                     "startTime": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     },
                     "minuteDuration": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "prepMinuteDuration": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "reviewMinuteDuration": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "isAgentAppearing": {
                         "type": "boolean",
-                        "description": ""
+                        "description": "typeError:boolean,required:required,"
                     },
                     "status": {
                         "type": "string",
@@ -26715,7 +27080,7 @@
                     },
                     "partnerDeclineReason": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     },
                     "clientStatus": {
                         "type": "string",
@@ -26724,27 +27089,27 @@
                     },
                     "clientDeclineReason": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     },
                     "publicAccessPassword": {
                         "type": "string",
-                        "description": "required:required,max:20,"
+                        "description": "typeError:string,required:required,max:20,"
                     },
                     "interviewInfo": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "clientContactName": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     },
                     "emergencyContactDetails": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -26758,11 +27123,11 @@
                     },
                     "startTime": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:date,required:required,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -26771,7 +27136,7 @@
                 "properties": {
                     "note": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "date": {
                         "type": "string",
@@ -26784,19 +27149,19 @@
                 "properties": {
                     "startDate": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,required:required,"
                     },
                     "startTime": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     },
                     "endTime": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     },
                     "isAllDay": {
                         "type": "boolean",
-                        "description": ""
+                        "description": "typeError:boolean,required:required,"
                     },
                     "repeat": {
                         "type": "string",
@@ -26805,11 +27170,11 @@
                     },
                     "repeatCycle": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,required:required,"
                     },
                     "endDate": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     }
                 }
             },
@@ -26818,15 +27183,15 @@
                 "properties": {
                     "partnerAccountId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "fileName": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "tags": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:mixed,required:required,"
                     },
                     "type": {
                         "type": "string",
@@ -26839,7 +27204,7 @@
                     },
                     "fileURL": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26848,11 +27213,11 @@
                 "properties": {
                     "partnerAccountId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "company": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "startDate": {
                         "type": "string",
@@ -26860,23 +27225,23 @@
                     },
                     "endDate": {
                         "type": "string",
-                        "description": "typeError:date,required:required,"
+                        "description": "typeError:date,"
                     },
                     "isStillWorking": {
                         "type": "boolean",
-                        "description": ""
+                        "description": "typeError:boolean,"
                     },
                     "jobTitle": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     },
                     "contractType": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "agency": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26885,11 +27250,11 @@
                 "properties": {
                     "jobId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -26898,11 +27263,11 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -26911,23 +27276,23 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "tag": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "isDefault": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isDeletable": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26936,27 +27301,27 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "tag": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "notation": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "description": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isDefault": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isDeletable": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26965,15 +27330,15 @@
                 "properties": {
                     "srcJobProgressStageStateId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyJobActionSettingGroupId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "type": {
                         "type": "string",
@@ -26982,11 +27347,11 @@
                     },
                     "description": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isNotCloseable": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -26995,23 +27360,23 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "destJobProgressStageStateId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "choices": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     },
                     "comment": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "agencyMessageTemplateId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -27020,7 +27385,7 @@
                 "properties": {
                     "agencyRoleId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -27029,31 +27394,31 @@
                 "properties": {
                     "jobId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "quotationId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     },
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyClientId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "isRecommended": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "latestJobProgressFlowId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     }
                 }
             },
@@ -27062,39 +27427,31 @@
                 "properties": {
                     "agencyJobActionSettingId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "previousJobProgressFlowId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     },
                     "action": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "choices": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     },
                     "comments": {
                         "type": "string",
-                        "description": ""
-                    },
-                    "createdAt": {
-                        "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,"
                     },
                     "authorAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
-                    },
-                    "updatedAt": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "lastUpdateUserId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "lastUpdateUserGroup": {
                         "type": "string",
@@ -27130,7 +27487,7 @@
                     },
                     "isFortyDayPriorAlert": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "alertDate": {
                         "type": "string",
@@ -27143,7 +27500,7 @@
                     },
                     "rewardUnitRemarks": {
                         "type": "string",
-                        "description": "max:1000,"
+                        "description": "typeError:string,required:required,max:1000,"
                     },
                     "rewardPrice": {
                         "type": "number",
@@ -27151,7 +27508,7 @@
                     },
                     "manHoursUnit": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "manHours": {
                         "type": "integer",
@@ -27159,39 +27516,39 @@
                     },
                     "opsDetails": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isExpensePayment": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "businessMemo": {
                         "type": "string",
-                        "description": "max:1000,"
+                        "description": "typeError:string,max:1000,"
                     },
                     "shouldCheckOpsReport": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isNoWithholdingTax": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isDirectEmployment": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isPhysicalWork": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "billingMemo": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isBelowSixMonthsWork": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "cannotRetireUntilDate": {
                         "type": "string",
@@ -27212,11 +27569,11 @@
                     },
                     "filter": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "evaluation": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -27225,7 +27582,7 @@
                 "properties": {
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -27234,27 +27591,27 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "jobId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyClientId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyIds": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     },
                     "clientName": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "issuanceDate": {
                         "type": "string",
@@ -27262,23 +27619,23 @@
                     },
                     "isIssued": {
                         "type": "boolean",
-                        "description": ""
+                        "description": "typeError:boolean,required:required,"
                     },
                     "postCode": {
                         "type": "string",
-                        "description": "typeError:number,required:required,max:7,"
+                        "description": "typeError:string,required:required,max:7,"
                     },
                     "address": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "quotationUID": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "subject": {
                         "type": "string",
-                        "description": "required:required,max:100,"
+                        "description": "typeError:string,required:required,max:100,"
                     },
                     "validUntil": {
                         "type": "string",
@@ -27290,11 +27647,11 @@
                     },
                     "unitTerm": {
                         "type": "string",
-                        "description": "max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "costingRemarks": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "taxRate": {
                         "type": "number",
@@ -27306,19 +27663,19 @@
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "contractType": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "contractPeriodStart": {
                         "type": "string",
-                        "description": "typeError:date,"
+                        "description": "typeError:date,required:required,"
                     },
                     "contractPeriodEnd": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:date,"
                     },
                     "reviewStatus": {
                         "type": "string",
@@ -27327,7 +27684,7 @@
                     },
                     "isArchived": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -27336,7 +27693,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,max:50,"
+                        "description": "typeError:string,required:required,max:50,"
                     },
                     "unitPrice": {
                         "type": "number",
@@ -27353,7 +27710,7 @@
                     },
                     "isTaxed": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "taxRate": {
                         "type": "number",
@@ -27369,7 +27726,7 @@
                     },
                     "remarks": {
                         "type": "string",
-                        "description": "max:100,"
+                        "description": "typeError:string,required:required,max:100,"
                     }
                 }
             },
@@ -27378,35 +27735,35 @@
                 "properties": {
                     "jobProgressId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "jobId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "quotationId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     },
                     "saleBillUID": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "invoiceTitle": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "issueDate": {
                         "type": "string",
-                        "description": "typeError:number,required:required,"
+                        "description": "typeError:date,required:required,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -27415,7 +27772,7 @@
                 "properties": {
                     "expectedBillingDate": {
                         "type": "string",
-                        "description": "typeError:number,required:required,"
+                        "description": "typeError:date,required:required,"
                     },
                     "billAmount": {
                         "type": "number",
@@ -27427,15 +27784,15 @@
                     },
                     "memo": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isSaleRequestConfirmed": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isProcessed": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -27444,19 +27801,19 @@
                 "properties": {
                     "quotationId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerName": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,required:required,"
                     },
                     "purchaseOrderUID": {
                         "type": "string",
@@ -27464,11 +27821,11 @@
                     },
                     "title": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "subTitle": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "subTotal": {
                         "type": "number",
@@ -27476,11 +27833,11 @@
                     },
                     "unitTerm": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "costingRemarks": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "taxRate": {
                         "type": "number",
@@ -27496,11 +27853,11 @@
                     },
                     "periodEnd": {
                         "type": "string",
-                        "description": "typeError:date,"
+                        "description": "typeError:date,required:required,"
                     },
                     "issueDate": {
                         "type": "string",
-                        "description": "typeError:date,"
+                        "description": "typeError:date,required:required,"
                     },
                     "reviewStatus": {
                         "type": "string",
@@ -27509,11 +27866,11 @@
                     },
                     "isIssued": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -27522,7 +27879,7 @@
                 "properties": {
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "unitPrice": {
                         "type": "number",
@@ -27539,7 +27896,7 @@
                     },
                     "isTaxed": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "taxRate": {
                         "type": "number",
@@ -27555,7 +27912,7 @@
                     },
                     "remarks": {
                         "type": "string",
-                        "description": "max:100,"
+                        "description": "typeError:string,required:required,max:100,"
                     }
                 }
             },
@@ -27564,35 +27921,35 @@
                 "properties": {
                     "contractId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "jobId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "agencyClientId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "operationBillUID": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "isDraft": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "opsReportFileURL": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "filingDate": {
                         "type": "string",
@@ -27613,23 +27970,23 @@
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isNoConsumptionTax": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "isNoWithholdingTax": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "withholdingTaxRates": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     },
                     "file": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -27643,7 +28000,7 @@
                     },
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "unitPrice": {
                         "type": "number",
@@ -27651,11 +28008,11 @@
                     },
                     "isTaxedUnitPrice": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "quantity": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "unit": {
                         "type": "string",
@@ -27676,7 +28033,7 @@
                     },
                     "remarks": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -27685,15 +28042,15 @@
                 "properties": {
                     "jobId": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "partnerAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "reviewStatus": {
                         "type": "string",
@@ -27706,7 +28063,7 @@
                     },
                     "remarks": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -27715,7 +28072,7 @@
                 "properties": {
                     "operationBillId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -27724,11 +28081,11 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "accessGroups": {
                         "type": "string",
@@ -27737,7 +28094,7 @@
                     },
                     "receiverAgentAccountAgencyIds": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:mixed,"
                     },
                     "status": {
                         "type": "string",
@@ -27746,7 +28103,7 @@
                     },
                     "isDefault": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -27755,19 +28112,19 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "name": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "tag": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "isDefault": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     },
                     "status": {
                         "type": "string",
@@ -27776,27 +28133,19 @@
                     },
                     "msgTitle": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "msgBody": {
                         "type": "string",
                         "description": "typeError:date,required:required,"
                     },
-                    "createdAt": {
-                        "type": "string",
-                        "description": "required:required,"
-                    },
                     "authorAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
-                    },
-                    "updatedAt": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "lastUpdateAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "typeError:date,required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -27805,7 +28154,7 @@
                 "properties": {
                     "roleId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -27814,15 +28163,15 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "name": {
                         "type": "string",
-                        "description": ""
+                        "description": "typeError:string,"
                     },
                     "ownerId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "group": {
                         "type": "string",
@@ -27831,11 +28180,11 @@
                     },
                     "messageRecipientGroupId": {
                         "type": "integer",
-                        "description": ""
+                        "description": "typeError:number,"
                     },
                     "filterTag": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,"
                     }
                 }
             },
@@ -27844,7 +28193,7 @@
                 "properties": {
                     "userId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "group": {
                         "type": "string",
@@ -27863,7 +28212,7 @@
                 "properties": {
                     "userId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "senderGroup": {
                         "type": "string",
@@ -27872,7 +28221,7 @@
                     },
                     "message": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -27881,15 +28230,15 @@
                 "properties": {
                     "attachmentName": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "attachmentURL": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "isDeleted": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -27898,7 +28247,7 @@
                 "properties": {
                     "senderId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "senderGroup": {
                         "type": "string",
@@ -27907,7 +28256,7 @@
                     },
                     "message": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -27916,15 +28265,15 @@
                 "properties": {
                     "attachmentName": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "attachmentURL": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "isDeleted": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -27933,7 +28282,7 @@
                 "properties": {
                     "userId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "group": {
                         "type": "string",
@@ -27942,7 +28291,7 @@
                     },
                     "isRead": {
                         "type": "boolean",
-                        "description": "required:required,"
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             },
@@ -27951,7 +28300,7 @@
                 "properties": {
                     "agentAccountAgencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     }
                 }
             },
@@ -27960,11 +28309,11 @@
                 "properties": {
                     "placeholder": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "variable": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     }
                 }
             },
@@ -27973,11 +28322,11 @@
                 "properties": {
                     "agencyId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "userId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "group": {
                         "type": "string",
@@ -27996,19 +28345,19 @@
                 "properties": {
                     "service": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "model": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "modelId": {
                         "type": "integer",
-                        "description": "required:required,"
+                        "description": "typeError:number,required:required,"
                     },
                     "logTimeStamp": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:date,required:required,"
                     }
                 }
             },
@@ -28017,15 +28366,32 @@
                 "properties": {
                     "attribute": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "oldData": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
                     },
                     "newData": {
                         "type": "string",
-                        "description": "required:required,"
+                        "description": "typeError:string,required:required,"
+                    }
+                }
+            },
+            "AgentAccountAgencyCounselingTimeSlots": {
+                "type": "object",
+                "properties": {
+                    "startTime": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "minuteDuration": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "isBlocked": {
+                        "type": "boolean",
+                        "description": "typeError:boolean,required:required,"
                     }
                 }
             }

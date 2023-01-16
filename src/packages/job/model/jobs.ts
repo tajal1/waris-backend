@@ -1,4 +1,4 @@
-import { job } from "../db/documents/models/Job";
+import { job } from '../db/documents/models/Job';
 
 const mongoosejobQueryParser = require('lib-mongoose-query');
 

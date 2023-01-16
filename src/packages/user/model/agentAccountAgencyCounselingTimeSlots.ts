@@ -3,101 +3,101 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgentAccountAgencyCounselingTimesSlots implements IResComm {
-    async createAgentAccountAgencyCounselingTimesSlot(req: any) {
+export class AgentAccountAgencyCounselingTimeSlots implements IResComm {
+    async createAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
-            'AgentAccountAgencyCounselingTimesSlot',
+            'AgentAccountAgencyCounselingTimeSlot',
             Method.post,
             req,
-            db.AgentAccountAgencyCounselingTimesSlot
+            db.AgentAccountAgencyCounselingTimeSlot
         );
         if (!res) {
             const data = { ...req.body, ...req.params };
-            res = await db.AgentAccountAgencyCounselingTimesSlot.createModel(data);
+            res = await db.AgentAccountAgencyCounselingTimeSlot.createModel(data);
         }
         return res;
     }
 
-    async updateAgentAccountAgencyCounselingTimesSlot(req: any) {
+    async updateAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
-            'AgentAccountAgencyCounselingTimesSlot',
+            'AgentAccountAgencyCounselingTimeSlot',
             Method.put,
             req,
-            db.AgentAccountAgencyCounselingTimesSlot
+            db.AgentAccountAgencyCounselingTimeSlot
         );
         if (!res) {
-            const model = await this.getAgentAccountAgencyCounselingTimesSlot(req);
+            const model = await this.getAgentAccountAgencyCounselingTimeSlot(req);
             if (model === null) return Promise.resolve(null);
-            res = await db.AgentAccountAgencyCounselingTimesSlot.updateModel(model, req.body);
+            res = await db.AgentAccountAgencyCounselingTimeSlot.updateModel(model, req.body);
         }
         return res;
     }
 
-    async patchAgentAccountAgencyCounselingTimesSlot(req: any) {
+    async patchAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
-            'AgentAccountAgencyCounselingTimesSlot',
+            'AgentAccountAgencyCounselingTimeSlot',
             Method.patch,
             req,
-            db.AgentAccountAgencyCounselingTimesSlot
+            db.AgentAccountAgencyCounselingTimeSlot
         );
         if (!res) {
-            const model = await this.getAgentAccountAgencyCounselingTimesSlot(req);
+            const model = await this.getAgentAccountAgencyCounselingTimeSlot(req);
             if (model === null) return Promise.resolve(null);
-            res = await db.AgentAccountAgencyCounselingTimesSlot.updateModel(model, req.body);
+            res = await db.AgentAccountAgencyCounselingTimeSlot.updateModel(model, req.body);
         }
         return res;
     }
 
-    async getAgentAccountAgencyCounselingTimesSlots(req: any) {
+    async getAgentAccountAgencyCounselingTimeSlots(req: any) {
         const query = await userQueryParser.parse(req);
         let res: any = await Invoker.instance.invoke(
-            'AgentAccountAgencyCounselingTimesSlot',
+            'AgentAccountAgencyCounselingTimeSlot',
             Method.gets,
             query,
-            db.AgentAccountAgencyCounselingTimesSlot
+            db.AgentAccountAgencyCounselingTimeSlot
         );
-        if (!res) res = await db.AgentAccountAgencyCounselingTimesSlot.getModelCollection(query);
+        if (!res) res = await db.AgentAccountAgencyCounselingTimeSlot.getModelCollection(query);
         return res;
     }
 
-    async getAgentAccountAgencyCounselingTimesSlot(req: any) {
+    async getAgentAccountAgencyCounselingTimeSlot(req: any) {
         const query = await userQueryParser.parse(req);
         let res: any = await Invoker.instance.invoke(
-            'AgentAccountAgencyCounselingTimesSlot',
+            'AgentAccountAgencyCounselingTimeSlot',
             Method.get,
             query,
-            db.AgentAccountAgencyCounselingTimesSlot
+            db.AgentAccountAgencyCounselingTimeSlot
         );
         if (!res)
-            res = await db.AgentAccountAgencyCounselingTimesSlot.getModelById(
+            res = await db.AgentAccountAgencyCounselingTimeSlot.getModelById(
                 req?.params?.id,
                 'include' in query ? query.include : null
             );
         return res;
     }
-    async deleteAgentAccountAgencyCounselingTimesSlot(req: any) {
+    async deleteAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
-            'AgentAccountAgencyCounselingTimesSlot',
+            'AgentAccountAgencyCounselingTimeSlot',
             Method.del,
             req,
-            db.AgentAccountAgencyCounselingTimesSlot
+            db.AgentAccountAgencyCounselingTimeSlot
         );
-        if (!res) res = await db.AgentAccountAgencyCounselingTimesSlot.deleteModel(req.params);
+        if (!res) res = await db.AgentAccountAgencyCounselingTimeSlot.deleteModel(req.params);
         return res;
     }
 
     /************************************************************************************************/
     get(query: any, isCollection: boolean = false) {
         return isCollection
-            ? db.AgentAccountAgencyCounselingTimesSlot.getModelCollection(query)
-            : db.AgentAccountAgencyCounselingTimesSlot.getModelById(
+            ? db.AgentAccountAgencyCounselingTimeSlot.getModelCollection(query)
+            : db.AgentAccountAgencyCounselingTimeSlot.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
               );
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
-        const res = await db.AgentAccountAgencyCounselingTimesSlot.getModelById(
+        const res = await db.AgentAccountAgencyCounselingTimeSlot.getModelById(
             query?.params?.id,
             'include' in query ? query.include : null
         );
@@ -114,12 +114,12 @@ export class AgentAccountAgencyCounselingTimesSlots implements IResComm {
 
         switch (method) {
             case AllowedMethods.post:
-                return db.AgentAccountAgencyCounselingTimesSlot.createModel(query, transaction);
+                return db.AgentAccountAgencyCounselingTimeSlot.createModel(query, transaction);
             case AllowedMethods.put:
             case AllowedMethods.patch:
-                return db.AgentAccountAgencyCounselingTimesSlot.updateModel(data, query, transaction);
+                return db.AgentAccountAgencyCounselingTimeSlot.updateModel(data, query, transaction);
             case AllowedMethods.delete:
-                return db.AgentAccountAgencyCounselingTimesSlot.deleteModel(query, transaction);
+                return db.AgentAccountAgencyCounselingTimeSlot.deleteModel(query, transaction);
         }
     }
     /************************************************************************************************/

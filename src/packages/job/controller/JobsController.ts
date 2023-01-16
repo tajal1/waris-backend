@@ -1,5 +1,5 @@
-import { ErrorHttpResponse } from "../../../private_modules/error/errorHttpResponse.service";
-import { Jobs } from "../model/jobs";
+import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import { Jobs } from '../model/jobs';
 
 export const createJob = (req: any, res: any) => {
     return new Jobs()

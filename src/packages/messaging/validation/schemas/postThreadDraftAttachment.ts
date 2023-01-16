@@ -5,15 +5,27 @@ export const postThreadDraftAttachmentValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                attachmentName: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                attachmentURL: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                isDeleted: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                })
+                attachmentName: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                attachmentURL: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isDeleted: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
             })
         }
     },

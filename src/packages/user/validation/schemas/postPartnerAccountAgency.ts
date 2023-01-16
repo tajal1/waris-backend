@@ -4,11 +4,7 @@ import * as Yup from 'yup';
 export const postPartnerAccountAgencyValidator = {
     schema: {
         body: {
-            yupSchema: Yup.object().shape({
-                partnerAccountId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                })
-            })
+            yupSchema: Yup.object().shape({})
         }
     },
     method: 'POST'

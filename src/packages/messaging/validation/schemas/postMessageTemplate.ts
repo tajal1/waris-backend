@@ -5,16 +5,30 @@ export const postMessageTemplateValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                agencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                name: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                tag: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
                 }),
-                name: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                tag: Yup.string(),
-                isDefault: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                isDefault: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 status: Yup.mixed<string>()
                     .oneOf(Object.values(['active', 'inactive']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -25,9 +39,13 @@ export const postMessageTemplateValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                msgTitle: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                msgTitle: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 msgBody: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
@@ -35,22 +53,16 @@ export const postMessageTemplateValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                createdAt: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                authorAgentAccountAgencyId: Yup.number().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                updatedAt: Yup.string()
+                authorAgentAccountAgencyId: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 lastUpdateAgentAccountAgencyId: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

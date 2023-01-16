@@ -6,16 +6,25 @@ export const putAgencyClientContactValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 salesAgentAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 contactUId: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 firstName: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -25,6 +34,9 @@ export const putAgencyClientContactValidator = {
                     })
                     .nullable(),
                 lastName: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -34,12 +46,21 @@ export const putAgencyClientContactValidator = {
                     })
                     .nullable(),
                 department: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
                     .max(50, (object: any) => {
                         const minMax = 'MAX characters should be 50';
                         return { minMax, attribute: object.path };
                     })
                     .nullable(),
                 position: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -49,6 +70,9 @@ export const putAgencyClientContactValidator = {
                     })
                     .nullable(),
                 extCollabId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -58,6 +82,9 @@ export const putAgencyClientContactValidator = {
                     })
                     .nullable(),
                 email: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .email((object: any) => {
                         return { ...validatorConstant.EMAIL, attribute: object.path };
                     })
@@ -67,7 +94,7 @@ export const putAgencyClientContactValidator = {
                     .nullable(),
                 phone: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -78,29 +105,25 @@ export const putAgencyClientContactValidator = {
                     })
                     .nullable(),
                 isRetired: Yup.boolean()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable(),
-                createdAt: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.DATE, attribute: object.path };
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 authorAgentAccountAgencyId: Yup.number()
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .nullable(),
-                updatedAt: Yup.string()
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 lastUpdateAgentAccountAgencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

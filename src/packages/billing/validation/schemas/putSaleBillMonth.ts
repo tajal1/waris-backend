@@ -7,7 +7,7 @@ export const putSaleBillMonthValidator = {
             yupSchema: Yup.object().shape({
                 expectedBillingDate: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.DATE, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
@@ -29,13 +29,23 @@ export const putSaleBillMonthValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                memo: Yup.string().nullable(),
+                memo: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .nullable(),
                 isSaleRequestConfirmed: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 isProcessed: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

@@ -45,9 +45,13 @@ export const postContractValidator = {
                 opsPeriodEnd: Yup.number().typeError((object: any) => {
                     return { ...validatorConstant.DATE, attribute: object.path };
                 }),
-                isFortyDayPriorAlert: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                isFortyDayPriorAlert: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 alertDate: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.DATE, attribute: object.path };
                 }),
@@ -61,10 +65,17 @@ export const postContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                rewardUnitRemarks: Yup.string().max(1000, (object: any) => {
-                    const minMax = 'MAX characters should be 1000';
-                    return { minMax, attribute: object.path };
-                }),
+                rewardUnitRemarks: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .max(1000, (object: any) => {
+                        const minMax = 'MAX characters should be 1000';
+                        return { minMax, attribute: object.path };
+                    }),
                 rewardPrice: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
@@ -72,9 +83,13 @@ export const postContractValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                manHoursUnit: Yup.string().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                manHoursUnit: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 manHours: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
@@ -86,30 +101,62 @@ export const postContractValidator = {
                         const minMax = 'MAX characters should be 3';
                         return { minMax, attribute: object.path };
                     }),
-                opsDetails: Yup.string(),
-                isExpensePayment: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
+                opsDetails: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
                 }),
-                businessMemo: Yup.string().max(1000, (object: any) => {
-                    const minMax = 'MAX characters should be 1000';
-                    return { minMax, attribute: object.path };
+                isExpensePayment: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                businessMemo: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .max(1000, (object: any) => {
+                        const minMax = 'MAX characters should be 1000';
+                        return { minMax, attribute: object.path };
+                    }),
+                shouldCheckOpsReport: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isNoWithholdingTax: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isDirectEmployment: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isPhysicalWork: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                billingMemo: Yup.string().typeError((object: any) => {
+                    return { ...validatorConstant.STRING, attribute: object.path };
                 }),
-                shouldCheckOpsReport: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                isNoWithholdingTax: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                isDirectEmployment: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                isPhysicalWork: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
-                billingMemo: Yup.string(),
-                isBelowSixMonthsWork: Yup.boolean().required((object: any) => {
-                    return { ...validatorConstant.REQUIRED, attribute: object.path };
-                }),
+                isBelowSixMonthsWork: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 cannotRetireUntilDate: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.DATE, attribute: object.path };
                 }),

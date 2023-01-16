@@ -6,6 +6,9 @@ export const patchPartnerAccountAgencyCounselingMemoValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 note: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

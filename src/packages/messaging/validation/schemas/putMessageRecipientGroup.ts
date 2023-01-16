@@ -6,11 +6,17 @@ export const putMessageRecipientGroupValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 agencyId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 name: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
@@ -26,7 +32,11 @@ export const putMessageRecipientGroupValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                receiverAgentAccountAgencyIds: Yup.string().nullable(),
+                receiverAgentAccountAgencyIds: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.MIXED, attribute: object.path };
+                    })
+                    .nullable(),
                 status: Yup.mixed<string>()
                     .oneOf(Object.values(['active', 'inactive']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -39,6 +49,9 @@ export const putMessageRecipientGroupValidator = {
                     })
                     .nullable(),
                 isDefault: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })

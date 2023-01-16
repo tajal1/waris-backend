@@ -34,8 +34,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'agentAccountAgencyId'
             });
-            AgentAccountAgency.hasMany(models.AgentAccountAgencyCounselingTimesSlot, {
-                as: 'agentAccountAgencyCounselingTimesSlots',
+            AgentAccountAgency.hasMany(models.AgentAccountAgencyCounselingTimeSlot, {
+                as: 'agentAccountAgencyCounselingTimeSlots',
                 sourceKey: 'id',
                 foreignKey: 'agentAccountAgencyId'
             });

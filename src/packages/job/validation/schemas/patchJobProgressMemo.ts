@@ -5,7 +5,14 @@ export const patchJobProgressMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                remarks: Yup.string().nullable()
+                remarks: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable()
             })
         }
     },
