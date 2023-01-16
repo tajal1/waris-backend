@@ -2,6 +2,7 @@ import { agencyPartnerAccountProfile } from '../db/documents/models/AgencyPartne
 
 const userQueryParser = require('../queryParser/queryParser');
 const mongooseAgencyPartnerAccountProfileQueryParser = require('lib-mongoose-query');
+const mongooseAgencyPartnerAccountProfileTransform = require('lib-transform-to-mongoose-query');
 
 export class AgencyPartnerAccountProfiles {
     public async createAgencyPartnerAccountProfile(req: any) {
@@ -22,10 +23,18 @@ export class AgencyPartnerAccountProfiles {
     }
 
     public async getAgencyPartnerAccountProfiles(req: any) {
-        const query = await userQueryParser.parse(req);
-        let mongooseQuery = await mongooseAgencyPartnerAccountProfileQueryParser.parse(query);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(mongooseQuery);
+        if ('include' in req.query) {
+            const noSqlModels = {
+                partneraccountbasicprofiles: (query: any) =>
+                    agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(query)
+            };
+            const mongooseQuery = await mongooseAgencyPartnerAccountProfileTransform.transform(req, noSqlModels);
+            return await mongooseQuery.modelFunction(mongooseQuery.modelInclude);
+        } else {
+            let mongooseQuery = await mongooseAgencyPartnerAccountProfileQueryParser.parse(req);
+            mongooseQuery = { $and: [mongooseQuery, req?.params] };
+            return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(mongooseQuery);
+        }
     }
 
     public async getAgencyPartnerAccountProfile(req: any) {
