@@ -1,4 +1,4 @@
-import { Logic, Registerer } from 'lib-logic-injection-interface';
+import { Logic, Registerer, Method } from 'lib-logic-injection-interface';
 
 export const createAgencyClientContacts: Logic<any> = async (req: any, Model: any) => {
     const token = req?.headers?.token;
@@ -18,4 +18,4 @@ export const createAgencyClientContacts: Logic<any> = async (req: any, Model: an
     }
 };
 
-Registerer.instance.register('AgencyClientContact', 'POST', createAgencyClientContacts);
+Registerer.instance.register('AgencyClientContact', Method.post, createAgencyClientContacts);
