@@ -9,24 +9,15 @@ export const patchPartnerAccountResumeValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 fileName: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 tags: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 type: Yup.mixed<string>()
@@ -36,24 +27,15 @@ export const patchPartnerAccountResumeValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 uploadDate: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 fileURL: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

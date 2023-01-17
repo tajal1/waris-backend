@@ -35,6 +35,7 @@ export class AgencyHolidays implements IResComm {
 
     async getAgencyHolidays(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyHoliday', Method.gets, query, db.AgencyHoliday);
         if (!res) res = await db.AgencyHoliday.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class AgencyHolidays implements IResComm {
 
     async getAgencyHoliday(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyHoliday', Method.get, query, db.AgencyHoliday);
         if (!res) res = await db.AgencyHoliday.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

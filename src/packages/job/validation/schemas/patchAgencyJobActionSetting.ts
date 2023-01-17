@@ -9,24 +9,15 @@ export const patchAgencyJobActionSettingValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 agencyJobActionSettingGroupId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 name: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 type: Yup.mixed<string>()
@@ -35,9 +26,6 @@ export const patchAgencyJobActionSettingValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 description: Yup.string()
@@ -48,9 +36,6 @@ export const patchAgencyJobActionSettingValidator = {
                 isNotCloseable: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

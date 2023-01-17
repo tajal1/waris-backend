@@ -9,9 +9,6 @@ export const patchEducationalDegreeValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .max(128, (object: any) => {
                         const minMax = 'MAX characters should be 128';
                         return { minMax, attribute: object.path };

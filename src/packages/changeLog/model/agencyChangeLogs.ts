@@ -35,6 +35,7 @@ export class AgencyChangeLogs implements IResComm {
 
     async getAgencyChangeLogs(req: any) {
         const query = await changelogQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyChangeLog', Method.gets, query, db.AgencyChangeLog);
         if (!res) res = await db.AgencyChangeLog.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class AgencyChangeLogs implements IResComm {
 
     async getAgencyChangeLog(req: any) {
         const query = await changelogQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyChangeLog', Method.get, query, db.AgencyChangeLog);
         if (!res)
             res = await db.AgencyChangeLog.getModelById(req?.params?.id, 'include' in query ? query.include : null);

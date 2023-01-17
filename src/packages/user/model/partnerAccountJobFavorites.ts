@@ -50,6 +50,7 @@ export class PartnerAccountJobFavorites implements IResComm {
 
     async getPartnerAccountJobFavorites(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountJobFavorite',
             Method.gets,
@@ -62,6 +63,7 @@ export class PartnerAccountJobFavorites implements IResComm {
 
     async getPartnerAccountJobFavorite(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountJobFavorite',
             Method.get,

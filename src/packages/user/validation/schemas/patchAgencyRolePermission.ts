@@ -14,16 +14,10 @@ export const patchAgencyRolePermissionValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 isDisabled: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

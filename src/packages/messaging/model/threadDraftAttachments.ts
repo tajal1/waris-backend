@@ -50,6 +50,7 @@ export class ThreadDraftAttachments implements IResComm {
 
     async getThreadDraftAttachments(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'ThreadDraftAttachment',
             Method.gets,
@@ -62,6 +63,7 @@ export class ThreadDraftAttachments implements IResComm {
 
     async getThreadDraftAttachment(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'ThreadDraftAttachment',
             Method.get,

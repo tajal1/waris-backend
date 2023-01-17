@@ -9,9 +9,6 @@ export const patchThreadDraftValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 senderGroup: Yup.mixed<string>()
                     .oneOf(Object.values(['system', 'agent', 'partner']), (object: any) => {
@@ -20,16 +17,10 @@ export const patchThreadDraftValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 message: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

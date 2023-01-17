@@ -35,6 +35,7 @@ export class OperationBillItems implements IResComm {
 
     async getOperationBillItems(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('OperationBillItem', Method.gets, query, db.OperationBillItem);
         if (!res) res = await db.OperationBillItem.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class OperationBillItems implements IResComm {
 
     async getOperationBillItem(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('OperationBillItem', Method.get, query, db.OperationBillItem);
         if (!res)
             res = await db.OperationBillItem.getModelById(req?.params?.id, 'include' in query ? query.include : null);

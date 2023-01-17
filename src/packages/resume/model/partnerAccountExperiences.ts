@@ -50,6 +50,7 @@ export class PartnerAccountExperiences implements IResComm {
 
     async getPartnerAccountExperiences(req: any) {
         const query = await resumeQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountExperience',
             Method.gets,
@@ -62,6 +63,7 @@ export class PartnerAccountExperiences implements IResComm {
 
     async getPartnerAccountExperience(req: any) {
         const query = await resumeQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountExperience',
             Method.get,

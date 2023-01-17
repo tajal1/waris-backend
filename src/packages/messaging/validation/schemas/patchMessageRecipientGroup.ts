@@ -9,16 +9,10 @@ export const patchMessageRecipientGroupValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 name: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 accessGroups: Yup.mixed<string>()
@@ -27,9 +21,6 @@ export const patchMessageRecipientGroupValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 receiverAgentAccountAgencyIds: Yup.string()
@@ -44,16 +35,10 @@ export const patchMessageRecipientGroupValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 isDefault: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

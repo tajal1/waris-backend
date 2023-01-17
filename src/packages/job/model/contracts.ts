@@ -35,6 +35,7 @@ export class Contracts implements IResComm {
 
     async getContracts(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Contract', Method.gets, query, db.Contract);
         if (!res) res = await db.Contract.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class Contracts implements IResComm {
 
     async getContract(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Contract', Method.get, query, db.Contract);
         if (!res) res = await db.Contract.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

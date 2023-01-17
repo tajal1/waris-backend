@@ -12,16 +12,10 @@ export const patchRolePermissionValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 resource: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .max(64, (object: any) => {
                         const minMax = 'MAX characters should be 64';
@@ -34,9 +28,6 @@ export const patchRolePermissionValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 attributes: Yup.string()

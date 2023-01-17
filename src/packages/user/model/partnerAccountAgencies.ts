@@ -40,6 +40,7 @@ export class PartnerAccountAgencies implements IResComm {
 
     async getPartnerAccountAgencies(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgency',
             Method.gets,
@@ -52,6 +53,7 @@ export class PartnerAccountAgencies implements IResComm {
 
     async getPartnerAccountAgency(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgency',
             Method.get,

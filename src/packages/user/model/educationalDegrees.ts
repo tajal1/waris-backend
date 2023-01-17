@@ -35,6 +35,7 @@ export class EducationalDegrees implements IResComm {
 
     async getEducationalDegrees(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('EducationalDegree', Method.gets, query, db.EducationalDegree);
         if (!res) res = await db.EducationalDegree.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class EducationalDegrees implements IResComm {
 
     async getEducationalDegree(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('EducationalDegree', Method.get, query, db.EducationalDegree);
         if (!res)
             res = await db.EducationalDegree.getModelById(req?.params?.id, 'include' in query ? query.include : null);

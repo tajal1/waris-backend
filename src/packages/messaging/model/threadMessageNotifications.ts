@@ -50,6 +50,7 @@ export class ThreadMessageNotifications implements IResComm {
 
     async getThreadMessageNotifications(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'ThreadMessageNotification',
             Method.gets,
@@ -62,6 +63,7 @@ export class ThreadMessageNotifications implements IResComm {
 
     async getThreadMessageNotification(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'ThreadMessageNotification',
             Method.get,

@@ -50,6 +50,7 @@ export class MessageTemplateAccessRoles implements IResComm {
 
     async getMessageTemplateAccessRoles(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'MessageTemplateAccessRole',
             Method.gets,
@@ -62,6 +63,7 @@ export class MessageTemplateAccessRoles implements IResComm {
 
     async getMessageTemplateAccessRole(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'MessageTemplateAccessRole',
             Method.get,

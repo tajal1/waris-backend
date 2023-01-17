@@ -50,6 +50,7 @@ export class AgencyJobProgressStages implements IResComm {
 
     async getAgencyJobProgressStages(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyJobProgressStage',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgencyJobProgressStages implements IResComm {
 
     async getAgencyJobProgressStage(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyJobProgressStage',
             Method.get,

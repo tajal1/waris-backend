@@ -50,6 +50,7 @@ export class AgentAccountAgencyCounselingTimeSlots implements IResComm {
 
     async getAgentAccountAgencyCounselingTimeSlots(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyCounselingTimeSlot',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgentAccountAgencyCounselingTimeSlots implements IResComm {
 
     async getAgentAccountAgencyCounselingTimeSlot(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyCounselingTimeSlot',
             Method.get,

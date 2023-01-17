@@ -35,6 +35,7 @@ export class JobProgresses implements IResComm {
 
     async getJobProgresses(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('JobProgress', Method.gets, query, db.JobProgress);
         if (!res) res = await db.JobProgress.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class JobProgresses implements IResComm {
 
     async getJobProgress(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('JobProgress', Method.get, query, db.JobProgress);
         if (!res) res = await db.JobProgress.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

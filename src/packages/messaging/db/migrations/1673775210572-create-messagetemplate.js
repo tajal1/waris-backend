@@ -125,23 +125,6 @@
         },
         {
             "Service": "Messaging",
-            "column": "createdAt",
-            "type": "DATE",
-            "length": null,
-            "autoIncrement": false,
-            "unique": false,
-            "primaryKey": false,
-            "foreignKey": false,
-            "fkReference": "",
-            "enumOrSetValues": "",
-            "default": "",
-            "validations": {
-                "required": "REQUIRED"
-            },
-            "allowNull": false
-        },
-        {
-            "Service": "Messaging",
             "column": "authorAgentAccountAgencyId",
             "type": "INT",
             "length": null,
@@ -153,24 +136,6 @@
             "enumOrSetValues": "",
             "default": "",
             "validations": {
-                "required": "REQUIRED"
-            },
-            "allowNull": false
-        },
-        {
-            "Service": "Messaging",
-            "column": "updatedAt",
-            "type": "DATE",
-            "length": null,
-            "autoIncrement": false,
-            "unique": false,
-            "primaryKey": false,
-            "foreignKey": false,
-            "fkReference": "",
-            "enumOrSetValues": "",
-            "default": "",
-            "validations": {
-                "typeError": "DATE",
                 "required": "REQUIRED"
             },
             "allowNull": false

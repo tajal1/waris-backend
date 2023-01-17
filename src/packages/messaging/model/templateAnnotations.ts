@@ -35,6 +35,7 @@ export class TemplateAnnotations implements IResComm {
 
     async getTemplateAnnotations(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('TemplateAnnotation', Method.gets, query, db.TemplateAnnotation);
         if (!res) res = await db.TemplateAnnotation.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class TemplateAnnotations implements IResComm {
 
     async getTemplateAnnotation(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('TemplateAnnotation', Method.get, query, db.TemplateAnnotation);
         if (!res)
             res = await db.TemplateAnnotation.getModelById(req?.params?.id, 'include' in query ? query.include : null);

@@ -50,6 +50,7 @@ export class AgencyChangeLogDetails implements IResComm {
 
     async getAgencyChangeLogDetails(req: any) {
         const query = await changelogQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyChangeLogDetail',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgencyChangeLogDetails implements IResComm {
 
     async getAgencyChangeLogDetail(req: any) {
         const query = await changelogQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyChangeLogDetail',
             Method.get,

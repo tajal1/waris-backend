@@ -35,6 +35,7 @@ export class TemporaryPartners implements IResComm {
 
     async getTemporaryPartners(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('TemporaryPartner', Method.gets, query, db.TemporaryPartner);
         if (!res) res = await db.TemporaryPartner.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class TemporaryPartners implements IResComm {
 
     async getTemporaryPartner(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('TemporaryPartner', Method.get, query, db.TemporaryPartner);
         if (!res)
             res = await db.TemporaryPartner.getModelById(req?.params?.id, 'include' in query ? query.include : null);

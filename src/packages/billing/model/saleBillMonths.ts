@@ -35,6 +35,7 @@ export class SaleBillMonths implements IResComm {
 
     async getSaleBillMonths(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('SaleBillMonth', Method.gets, query, db.SaleBillMonth);
         if (!res) res = await db.SaleBillMonth.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class SaleBillMonths implements IResComm {
 
     async getSaleBillMonth(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('SaleBillMonth', Method.get, query, db.SaleBillMonth);
         if (!res) res = await db.SaleBillMonth.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

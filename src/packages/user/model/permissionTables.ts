@@ -35,6 +35,7 @@ export class PermissionTables implements IResComm {
 
     async getPermissionTables(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PermissionTable', Method.gets, query, db.PermissionTable);
         if (!res) res = await db.PermissionTable.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class PermissionTables implements IResComm {
 
     async getPermissionTable(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PermissionTable', Method.get, query, db.PermissionTable);
         if (!res)
             res = await db.PermissionTable.getModelById(req?.params?.id, 'include' in query ? query.include : null);

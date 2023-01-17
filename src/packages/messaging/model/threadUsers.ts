@@ -35,6 +35,7 @@ export class ThreadUsers implements IResComm {
 
     async getThreadUsers(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('ThreadUser', Method.gets, query, db.ThreadUser);
         if (!res) res = await db.ThreadUser.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class ThreadUsers implements IResComm {
 
     async getThreadUser(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('ThreadUser', Method.get, query, db.ThreadUser);
         if (!res) res = await db.ThreadUser.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

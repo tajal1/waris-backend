@@ -50,6 +50,7 @@ export class ThreadMessageReadStatuses implements IResComm {
 
     async getThreadMessageReadStatuses(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'ThreadMessageReadStatus',
             Method.gets,
@@ -62,6 +63,7 @@ export class ThreadMessageReadStatuses implements IResComm {
 
     async getThreadMessageReadStatus(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'ThreadMessageReadStatus',
             Method.get,

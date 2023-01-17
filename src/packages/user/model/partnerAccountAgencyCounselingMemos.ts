@@ -50,6 +50,7 @@ export class PartnerAccountAgencyCounselingMemos implements IResComm {
 
     async getPartnerAccountAgencyCounselingMemos(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyCounselingMemo',
             Method.gets,
@@ -62,6 +63,7 @@ export class PartnerAccountAgencyCounselingMemos implements IResComm {
 
     async getPartnerAccountAgencyCounselingMemo(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyCounselingMemo',
             Method.get,

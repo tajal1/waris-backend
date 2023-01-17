@@ -35,6 +35,7 @@ export class AgencyClientMemos implements IResComm {
 
     async getAgencyClientMemos(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.gets, query, db.AgencyClientMemo);
         if (!res) res = await db.AgencyClientMemo.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class AgencyClientMemos implements IResComm {
 
     async getAgencyClientMemo(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyClientMemo', Method.get, query, db.AgencyClientMemo);
         if (!res)
             res = await db.AgencyClientMemo.getModelById(req?.params?.id, 'include' in query ? query.include : null);

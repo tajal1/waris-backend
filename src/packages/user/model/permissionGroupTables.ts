@@ -40,6 +40,7 @@ export class PermissionGroupTables implements IResComm {
 
     async getPermissionGroupTables(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PermissionGroupTable',
             Method.gets,
@@ -52,6 +53,7 @@ export class PermissionGroupTables implements IResComm {
 
     async getPermissionGroupTable(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PermissionGroupTable',
             Method.get,

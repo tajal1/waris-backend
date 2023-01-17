@@ -12,8 +12,8 @@ export const postAgentAccountValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(120, (object: any) => {
-                        const minMax = 'MAX characters should be 120';
+                    .max(20, (object: any) => {
+                        const minMax = 'MAX characters should be 20';
                         return { minMax, attribute: object.path };
                     }),
                 isDisabled: Yup.boolean()

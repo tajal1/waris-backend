@@ -35,6 +35,7 @@ export class PermissionGroups implements IResComm {
 
     async getPermissionGroups(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PermissionGroup', Method.gets, query, db.PermissionGroup);
         if (!res) res = await db.PermissionGroup.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class PermissionGroups implements IResComm {
 
     async getPermissionGroup(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PermissionGroup', Method.get, query, db.PermissionGroup);
         if (!res)
             res = await db.PermissionGroup.getModelById(req?.params?.id, 'include' in query ? query.include : null);

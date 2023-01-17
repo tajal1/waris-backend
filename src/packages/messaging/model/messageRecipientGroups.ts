@@ -50,6 +50,7 @@ export class MessageRecipientGroups implements IResComm {
 
     async getMessageRecipientGroups(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'MessageRecipientGroup',
             Method.gets,
@@ -62,6 +63,7 @@ export class MessageRecipientGroups implements IResComm {
 
     async getMessageRecipientGroup(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'MessageRecipientGroup',
             Method.get,

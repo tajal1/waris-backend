@@ -50,6 +50,7 @@ export class AgentAccountAgencyPartnerAccountAgencyFavorites implements IResComm
 
     async getAgentAccountAgencyPartnerAccountAgencyFavorites(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyPartnerAccountAgencyFavorite',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgentAccountAgencyPartnerAccountAgencyFavorites implements IResComm
 
     async getAgentAccountAgencyPartnerAccountAgencyFavorite(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyPartnerAccountAgencyFavorite',
             Method.get,

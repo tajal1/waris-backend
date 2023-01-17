@@ -19565,7 +19565,12 @@
                         "BearerAuth": []
                     }
                 ],
-                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    }
+                ],
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -19595,7 +19600,10 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -19621,8 +19629,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -19653,8 +19667,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -19685,8 +19705,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" },
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "id"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -19710,8 +19736,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "id"
+                    }
                 ]
             }
         },
@@ -19724,7 +19756,13 @@
                         "BearerAuth": []
                     }
                 ],
-                "parameters": [{ "in": "path", "name": "agencyId", "example": "1" }],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "example": "1"
+                    }
+                ],
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -19754,7 +19792,11 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId", "example": "1" },
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "example": "1"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -19780,8 +19822,15 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId", "example": "1" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "example": "1"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -19812,8 +19861,15 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId", "example": "1" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "example": "1"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -19844,8 +19900,15 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId", "example": "1" },
-                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "example": "1"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -19869,8 +19932,15 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId", "example": "1" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "example": "1"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ]
             }
         },
@@ -19883,7 +19953,12 @@
                         "BearerAuth": []
                     }
                 ],
-                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    }
+                ],
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -19913,7 +19988,10 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -19939,8 +20017,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -19971,8 +20055,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -20003,8 +20093,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -20028,8 +20124,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ]
             }
         },
@@ -20042,7 +20144,12 @@
                         "BearerAuth": []
                     }
                 ],
-                "parameters": [{ "in": "path", "name": "partnerAccountId" }],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId"
+                    }
+                ],
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -20066,7 +20173,10 @@
             "get": {
                 "tags": ["PartnerAccountBasicProfile"],
                 "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -20098,8 +20208,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -20130,8 +20246,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -20162,8 +20284,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -20187,8 +20315,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "partnerAccountId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ]
             }
         },
@@ -20201,7 +20335,12 @@
                         "BearerAuth": []
                     }
                 ],
-                "parameters": [{ "in": "path", "name": "agencyId" }],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    }
+                ],
                 "requestBody": {
                     "content": {
                         "application/json": {
@@ -20225,7 +20364,10 @@
             "get": {
                 "tags": ["AgencyPartnerAccountProfile"],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -20257,8 +20399,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -20289,8 +20437,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ],
                 "requestBody": {
                     "content": {
@@ -20321,8 +20475,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" },
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    },
                     {
                         "in": "query",
                         "name": "query",
@@ -20346,8 +20506,14 @@
                     }
                 ],
                 "parameters": [
-                    { "in": "path", "name": "agencyId" },
-                    { "in": "path", "name": "_id" }
+                    {
+                        "in": "path",
+                        "name": "agencyId"
+                    },
+                    {
+                        "in": "path",
+                        "name": "_id"
+                    }
                 ]
             }
         }
@@ -22330,22 +22496,55 @@
                         "items": {
                             "type": "object",
                             "properties": {
-                                "name": { "type": "string", "example": "profession" },
-                                "assignment": { "type": "string", "example": "manual" },
-                                "type": { "type": "string", "example": "date" },
-                                "choices": { "type": "array", "example": ["a", "b"] },
+                                "name": {
+                                    "type": "string",
+                                    "example": "profession"
+                                },
+                                "assignment": {
+                                    "type": "string",
+                                    "example": "manual"
+                                },
+                                "type": {
+                                    "type": "string",
+                                    "example": "date"
+                                },
+                                "choices": {
+                                    "type": "array",
+                                    "example": ["a", "b"]
+                                },
                                 "validation": {
                                     "type": "string",
                                     "format": "date-time",
                                     "example": "2022-10-11T14:19:08.155Z"
                                 },
-                                "evaluationFormula": { "type": "string", "example": null },
-                                "bEditable": { "type": "boolean", "example": true },
-                                "bSearch": { "type": "boolean", "example": true },
-                                "bDisabled": { "type": "boolean", "example": false },
-                                "bDisplay": { "type": "boolean", "example": true },
-                                "bDeletable": { "type": "boolean", "example": true },
-                                "bDefault": { "type": "boolean", "example": true }
+                                "evaluationFormula": {
+                                    "type": "string",
+                                    "example": null
+                                },
+                                "bEditable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "bSearch": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "bDisabled": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "bDisplay": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "bDeletable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "bDefault": {
+                                    "type": "boolean",
+                                    "example": true
+                                }
                             }
                         }
                     }
@@ -22354,53 +22553,147 @@
             "Job": {
                 "type": "object",
                 "properties": {
-                    "agencyClientId": { "type": "number", "example": "1" },
-                    "authorAgentAccountAgencyId": { "type": "number", "example": "1" },
-                    "lastUpdateAgentAccountAgencyId": { "type": "number", "example": "1" },
-                    "dynamicSchemaAttributeName": { "type": "string", "example": "jobSchema" }
+                    "agencyClientId": {
+                        "type": "number",
+                        "example": "1"
+                    },
+                    "authorAgentAccountAgencyId": {
+                        "type": "number",
+                        "example": "1"
+                    },
+                    "lastUpdateAgentAccountAgencyId": {
+                        "type": "number",
+                        "example": "1"
+                    },
+                    "dynamicSchemaAttributeName": {
+                        "type": "string",
+                        "example": "jobSchema"
+                    }
                 }
             },
             "AgencyCompanySetting": {
                 "type": "object",
-                "properties": { "dynamicSchemaAttributeName": { "type": "string" } }
+                "properties": {
+                    "dynamicSchemaAttributeName": {
+                        "type": "string"
+                    }
+                }
             },
             "PartnerAccountBasicProfile": {
                 "type": "object",
                 "properties": {
-                    "partnerAccountId": { "type": "string", "description": "Reuired" },
-                    "partnerAccountAgencyProfileIds": { "type": "array", "description": "Reuired:undefined" },
-                    "firstName": { "type": "string", "description": "Reuired" },
-                    "lastName": { "type": "string", "description": "Reuired" },
-                    "firstNameFurigana": { "type": "string", "description": "Reuired" },
-                    "lastNameFurigana": { "type": "string", "description": "Reuired" },
-                    "corporateIdentity": { "type": "string", "description": "Reuired" },
-                    "dateOfBirth": { "type": "date", "description": "Reuired" },
-                    "sex": { "type": "string", "description": "Reuired" },
-                    "zipCode": { "type": "string", "description": "Reuired" },
-                    "prefecture": { "type": "string", "description": "Reuired" },
-                    "address": { "type": "string", "description": "Reuired" },
-                    "nearestStation": { "type": "string", "description": "Reuired" },
-                    "phone": { "type": "string", "description": "Reuired" },
-                    "portfolioURL": { "type": "string", "description": "Reuired" },
-                    "qualifications": { "type": "string", "description": "Reuired" },
+                    "partnerAccountId": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "partnerAccountAgencyProfileIds": {
+                        "type": "array",
+                        "description": "Reuired:undefined"
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "lastName": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "firstNameFurigana": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "lastNameFurigana": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "corporateIdentity": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "dateOfBirth": {
+                        "type": "date",
+                        "description": "Reuired"
+                    },
+                    "sex": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "zipCode": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "prefecture": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "address": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "nearestStation": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "portfolioURL": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "qualifications": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
                     "eductions": {
                         "type": "object",
                         "properties": {
-                            "degree": { "type": "string", "description": "Reuired" },
-                            "enrollmentYear": { "type": "string", "description": "Reuired" },
-                            "passingYear": { "type": "string", "description": "Reuired" },
-                            "school": { "type": "string", "description": "Reuired" },
-                            "department": { "type": "string", "description": "Reuired" }
+                            "degree": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "enrollmentYear": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "passingYear": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "school": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "department": {
+                                "type": "string",
+                                "description": "Reuired"
+                            }
                         }
                     },
                     "workExperiences": {
                         "type": "object",
                         "properties": {
-                            "joiningDate": { "type": "date", "description": "Reuired" },
-                            "leavingDate": { "type": "string", "description": "Reuired" },
-                            "company": { "type": "string", "description": "Reuired" },
-                            "position": { "type": "string", "description": "Reuired" },
-                            "overview": { "type": "string", "description": "Reuired" }
+                            "joiningDate": {
+                                "type": "date",
+                                "description": "Reuired"
+                            },
+                            "leavingDate": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "company": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "position": {
+                                "type": "string",
+                                "description": "Reuired"
+                            },
+                            "overview": {
+                                "type": "string",
+                                "description": "Reuired"
+                            }
                         }
                     }
                 }
@@ -22408,7 +22701,10 @@
             "AgencyPartnerAccountProfile": {
                 "type": "object",
                 "properties": {
-                    "dynamicAttributeSchema": { "type": "string", "description": "Reuired:undefined" }
+                    "dynamicAttributeSchema": {
+                        "type": "string",
+                        "description": "Reuired:undefined"
+                    }
                 }
             }
         },

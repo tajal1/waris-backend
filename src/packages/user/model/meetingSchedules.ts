@@ -35,6 +35,7 @@ export class MeetingSchedules implements IResComm {
 
     async getMeetingSchedules(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('MeetingSchedule', Method.gets, query, db.MeetingSchedule);
         if (!res) res = await db.MeetingSchedule.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class MeetingSchedules implements IResComm {
 
     async getMeetingSchedule(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('MeetingSchedule', Method.get, query, db.MeetingSchedule);
         if (!res)
             res = await db.MeetingSchedule.getModelById(req?.params?.id, 'include' in query ? query.include : null);

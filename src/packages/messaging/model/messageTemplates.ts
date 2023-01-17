@@ -35,6 +35,7 @@ export class MessageTemplates implements IResComm {
 
     async getMessageTemplates(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('MessageTemplate', Method.gets, query, db.MessageTemplate);
         if (!res) res = await db.MessageTemplate.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class MessageTemplates implements IResComm {
 
     async getMessageTemplate(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('MessageTemplate', Method.get, query, db.MessageTemplate);
         if (!res)
             res = await db.MessageTemplate.getModelById(req?.params?.id, 'include' in query ? query.include : null);

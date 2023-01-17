@@ -50,6 +50,7 @@ export class PartnerInvoiceOperationBills implements IResComm {
 
     async getPartnerInvoiceOperationBills(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerInvoiceOperationBill',
             Method.gets,
@@ -62,6 +63,7 @@ export class PartnerInvoiceOperationBills implements IResComm {
 
     async getPartnerInvoiceOperationBill(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'PartnerInvoiceOperationBill',
             Method.get,

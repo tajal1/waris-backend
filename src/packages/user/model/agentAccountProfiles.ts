@@ -35,6 +35,7 @@ export class AgentAccountProfiles implements IResComm {
 
     async getAgentAccountProfiles(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.gets, query, db.AgentAccountProfile);
         if (!res) res = await db.AgentAccountProfile.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class AgentAccountProfiles implements IResComm {
 
     async getAgentAccountProfile(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgentAccountProfile', Method.get, query, db.AgentAccountProfile);
         if (!res)
             res = await db.AgentAccountProfile.getModelById(req?.params?.id, 'include' in query ? query.include : null);

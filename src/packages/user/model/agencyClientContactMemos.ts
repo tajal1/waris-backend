@@ -50,6 +50,7 @@ export class AgencyClientContactMemos implements IResComm {
 
     async getAgencyClientContactMemos(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyClientContactMemo',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgencyClientContactMemos implements IResComm {
 
     async getAgencyClientContactMemo(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyClientContactMemo',
             Method.get,

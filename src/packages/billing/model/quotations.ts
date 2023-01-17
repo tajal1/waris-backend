@@ -35,6 +35,7 @@ export class Quotations implements IResComm {
 
     async getQuotations(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Quotation', Method.gets, query, db.Quotation);
         if (!res) res = await db.Quotation.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class Quotations implements IResComm {
 
     async getQuotation(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Quotation', Method.get, query, db.Quotation);
         if (!res) res = await db.Quotation.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

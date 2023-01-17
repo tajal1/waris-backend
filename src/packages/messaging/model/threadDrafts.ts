@@ -35,6 +35,7 @@ export class ThreadDrafts implements IResComm {
 
     async getThreadDrafts(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('ThreadDraft', Method.gets, query, db.ThreadDraft);
         if (!res) res = await db.ThreadDraft.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class ThreadDrafts implements IResComm {
 
     async getThreadDraft(req: any) {
         const query = await messagingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('ThreadDraft', Method.get, query, db.ThreadDraft);
         if (!res) res = await db.ThreadDraft.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

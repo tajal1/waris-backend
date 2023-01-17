@@ -9,9 +9,6 @@ export const patchRoleValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 group: Yup.mixed<string>()
                     .oneOf(Object.values(['master', 'system', 'agent', 'partner']), (object: any) => {
@@ -20,9 +17,6 @@ export const patchRoleValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 tag: Yup.mixed<string>()
                     .oneOf(Object.values(['default', 'custom']), (object: any) => {
@@ -30,9 +24,6 @@ export const patchRoleValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

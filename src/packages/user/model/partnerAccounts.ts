@@ -35,6 +35,7 @@ export class PartnerAccounts implements IResComm {
 
     async getPartnerAccounts(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PartnerAccount', Method.gets, query, db.PartnerAccount);
         if (!res) res = await db.PartnerAccount.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class PartnerAccounts implements IResComm {
 
     async getPartnerAccount(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PartnerAccount', Method.get, query, db.PartnerAccount);
         if (!res)
             res = await db.PartnerAccount.getModelById(req?.params?.id, 'include' in query ? query.include : null);

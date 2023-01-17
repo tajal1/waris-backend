@@ -9,9 +9,6 @@ export const patchAgentAccountProfileValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .max(15, (object: any) => {
                         const minMax = 'MAX characters should be 15';
                         return { minMax, attribute: object.path };
@@ -20,9 +17,6 @@ export const patchAgentAccountProfileValidator = {
                 profileImageURL: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .max(50, (object: any) => {
                         const minMax = 'MAX characters should be 50';
@@ -41,9 +35,6 @@ export const patchAgentAccountProfileValidator = {
                 agentUID: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

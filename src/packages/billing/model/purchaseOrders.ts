@@ -35,6 +35,7 @@ export class PurchaseOrders implements IResComm {
 
     async getPurchaseOrders(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PurchaseOrder', Method.gets, query, db.PurchaseOrder);
         if (!res) res = await db.PurchaseOrder.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class PurchaseOrders implements IResComm {
 
     async getPurchaseOrder(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PurchaseOrder', Method.get, query, db.PurchaseOrder);
         if (!res) res = await db.PurchaseOrder.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

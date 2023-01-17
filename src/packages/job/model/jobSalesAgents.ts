@@ -35,6 +35,7 @@ export class JobSalesAgents implements IResComm {
 
     async getJobSalesAgents(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('JobSalesAgent', Method.gets, query, db.JobSalesAgent);
         if (!res) res = await db.JobSalesAgent.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class JobSalesAgents implements IResComm {
 
     async getJobSalesAgent(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('JobSalesAgent', Method.get, query, db.JobSalesAgent);
         if (!res) res = await db.JobSalesAgent.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

@@ -9,9 +9,6 @@ export const patchAgentAccountValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .max(20, (object: any) => {
                         const minMax = 'MAX characters should be 20';
                         return { minMax, attribute: object.path };
@@ -20,9 +17,6 @@ export const patchAgentAccountValidator = {
                 isDisabled: Yup.boolean()
                     .typeError((object: any) => {
                         return { ...validatorConstant.BOOLEAN, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

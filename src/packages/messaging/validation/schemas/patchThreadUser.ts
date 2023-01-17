@@ -9,9 +9,6 @@ export const patchThreadUserValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 group: Yup.mixed<string>()
                     .oneOf(Object.values(['system', 'agent', 'partner']), (object: any) => {
@@ -20,9 +17,6 @@ export const patchThreadUserValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 actions: Yup.mixed<string>()
                     .oneOf(Object.values(['read', 'write']), (object: any) => {
@@ -30,9 +24,6 @@ export const patchThreadUserValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable()
             })

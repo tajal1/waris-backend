@@ -50,6 +50,7 @@ export class AgentAccountProfileSharings implements IResComm {
 
     async getAgentAccountProfileSharings(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgentAccountProfileSharing',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgentAccountProfileSharings implements IResComm {
 
     async getAgentAccountProfileSharing(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgentAccountProfileSharing',
             Method.get,

@@ -35,6 +35,7 @@ export class Roles implements IResComm {
 
     async getRoles(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Role', Method.gets, query, db.Role);
         if (!res) res = await db.Role.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class Roles implements IResComm {
 
     async getRole(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Role', Method.get, query, db.Role);
         if (!res) res = await db.Role.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;

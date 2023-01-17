@@ -50,6 +50,7 @@ export class AgencyJobActionSettingActionTransitions implements IResComm {
 
     async getAgencyJobActionSettingActionTransitions(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingActionTransition',
             Method.gets,
@@ -62,6 +63,7 @@ export class AgencyJobActionSettingActionTransitions implements IResComm {
 
     async getAgencyJobActionSettingActionTransition(req: any) {
         const query = await jobQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingActionTransition',
             Method.get,

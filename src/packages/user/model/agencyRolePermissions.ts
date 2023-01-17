@@ -40,6 +40,7 @@ export class AgencyRolePermissions implements IResComm {
 
     async getAgencyRolePermissions(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyRolePermission',
             Method.gets,
@@ -52,6 +53,7 @@ export class AgencyRolePermissions implements IResComm {
 
     async getAgencyRolePermission(req: any) {
         const query = await userQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke(
             'AgencyRolePermission',
             Method.get,

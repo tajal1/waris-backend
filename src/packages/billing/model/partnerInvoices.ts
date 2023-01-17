@@ -35,6 +35,7 @@ export class PartnerInvoices implements IResComm {
 
     async getPartnerInvoices(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PartnerInvoice', Method.gets, query, db.PartnerInvoice);
         if (!res) res = await db.PartnerInvoice.getModelCollection(query);
         return res;
@@ -42,6 +43,7 @@ export class PartnerInvoices implements IResComm {
 
     async getPartnerInvoice(req: any) {
         const query = await billingQueryParser.parse(req);
+        query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PartnerInvoice', Method.get, query, db.PartnerInvoice);
         if (!res)
             res = await db.PartnerInvoice.getModelById(req?.params?.id, 'include' in query ? query.include : null);
