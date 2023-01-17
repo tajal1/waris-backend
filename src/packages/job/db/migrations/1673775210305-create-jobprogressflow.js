@@ -44,7 +44,7 @@
             "unique": false,
             "primaryKey": false,
             "foreignKey": true,
-            "fkReference": "JobProgresses",
+            "fkReference": "JobProgressFlows",
             "enumOrSetValues": "",
             "default": "",
             "validations": {},
@@ -276,7 +276,7 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: true,
                 references: {
-                    model: 'JobProgresses',
+                    model: 'JobProgressFlows',
                     key: 'id'
                 }
             },
