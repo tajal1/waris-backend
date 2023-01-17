@@ -1,6 +1,6 @@
 'use strict';
 
-const dbChnageLog = require('../db/models');
-const changeLogQueryParser = require('sequelize-query')(dbChnageLog);
+const dbChangelog = require('../db/models');
+const changelogQueryParser = require('sequelize-query')(dbChangelog);
 
-module.exports = changeLogQueryParser;
+module.exports = changelogQueryParser;

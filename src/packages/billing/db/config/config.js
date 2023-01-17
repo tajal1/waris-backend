@@ -1,7 +1,5 @@
 // Important for loading environment variables
 // when running migrations and seeders
-
-// TODO: this restricts us from changing folder structure! Should solve this.
 require('dotenv-flow').config({ path: `${process.cwd()}/../../../../` });
 
 const DB_CONFIG = Object.freeze({
