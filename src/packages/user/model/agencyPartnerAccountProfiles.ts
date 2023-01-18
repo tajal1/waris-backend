@@ -25,7 +25,7 @@ export class AgencyPartnerAccountProfiles {
     public async getAgencyPartnerAccountProfiles(req: any) {
         if ('include' in req.query) {
             const noSqlModels = {
-                partneraccountbasicprofiles: (query: any) =>
+                PartnerBasicProfiles: (query: any) =>
                     agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(query)
             };
             const mongooseQuery = await mongooseAgencyPartnerAccountProfileTransform.transform(req, noSqlModels);

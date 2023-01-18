@@ -42,4 +42,4 @@ const PartnerBasicProfileSchema: Schema = new Schema(
     { strict: false, timestamps: true }
 );
 
-export default mongoose.model('PartnerAccountBasicProfiles', PartnerBasicProfileSchema);
+export default mongoose.model('PartnerBasicProfiles', PartnerBasicProfileSchema);
