@@ -1,0 +1,26 @@
+export type TQuotation = {
+    agencyId: number;
+    jobId: number;
+    agencyClientId: number;
+    agentAccountAgencyId: number;
+    partnerAccountAgencyIds: string;
+    clientName: string;
+    issuanceDate: string;
+    isIssued: boolean;
+    postCode: string;
+    address: string;
+    quotationUID: string;
+    subject: string;
+    validUntil: string;
+    estSubTotal: number;
+    unitTerm: string;
+    costingRemarks: string;
+    taxRate: number;
+    tax: number;
+    remarks: string;
+    contractType: string;
+    contractPeriodStart: string;
+    contractPeriodEnd: string;
+    reviewStatus: string;
+    isArchived: boolean;
+};

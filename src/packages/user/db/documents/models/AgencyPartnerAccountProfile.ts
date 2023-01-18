@@ -11,7 +11,11 @@ class AgencyPartnerAccountProfile {
     }
 
     getAgencyPartnerAccountProfiles(query: any) {
-        return AgencyPartnerAccountProfiles.find(query);
+        if (Array.isArray(query)) {
+            return AgencyPartnerAccountProfiles.aggregate(query);
+        } else {
+            return AgencyPartnerAccountProfiles.find(query);
+        }
     }
 
     createAgencyPartnerAccountProfile(data: any) {

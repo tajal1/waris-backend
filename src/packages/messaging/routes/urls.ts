@@ -1,96 +1,96 @@
 export const messageRecipientGroups = {
-    POST_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups',
-    PUT_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
-    PATCH_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
-    GET_MESSAGERECIPIENTGROUPS: '/api/message_recipient_groups',
     GET_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
-    DELETE_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id'
-};
-export const messageRecipientGroupReceivers = {
-    POST_MESSAGERECIPIENTGROUPRECEIVER: '/api/message_recipient_groups/:messageRecipientGroupId/receivers',
-    PUT_MESSAGERECIPIENTGROUPRECEIVER: '/api/message_recipient_groups/:messageRecipientGroupId/receivers/:id',
-    PATCH_MESSAGERECIPIENTGROUPRECEIVER: '/api/message_recipient_groups/:messageRecipientGroupId/receivers/:id',
-    GET_MESSAGERECIPIENTGROUPRECEIVERS: '/api/message_recipient_groups/:messageRecipientGroupId/receivers',
-    GET_MESSAGERECIPIENTGROUPRECEIVER: '/api/message_recipient_groups/:messageRecipientGroupId/receivers/:id',
-    DELETE_MESSAGERECIPIENTGROUPRECEIVER: '/api/message_recipient_groups/:messageRecipientGroupId/receivers/:id'
+    PUT_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
+    POST_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups',
+    PATCH_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
+    DELETE_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
+    GET_MESSAGERECIPIENTGROUPS: '/api/message_recipient_groups'
 };
 export const messageTemplates = {
-    POST_MESSAGETEMPLATE: '/api/message_templates',
-    PUT_MESSAGETEMPLATE: '/api/message_templates/:id',
-    PATCH_MESSAGETEMPLATE: '/api/message_templates/:id',
-    GET_MESSAGETEMPLATES: '/api/message_templates',
     GET_MESSAGETEMPLATE: '/api/message_templates/:id',
-    DELETE_MESSAGETEMPLATE: '/api/message_templates/:id'
+    PUT_MESSAGETEMPLATE: '/api/message_templates/:id',
+    POST_MESSAGETEMPLATE: '/api/message_templates',
+    PATCH_MESSAGETEMPLATE: '/api/message_templates/:id',
+    DELETE_MESSAGETEMPLATE: '/api/message_templates/:id',
+    GET_MESSAGETEMPLATES: '/api/message_templates'
 };
 export const messageTemplateAccessRoles = {
-    POST_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles',
-    PUT_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
-    PATCH_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
-    GET_MESSAGETEMPLATEACCESSROLES: '/api/message_templates/:messageTemplateId/access_roles',
     GET_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
-    DELETE_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id'
+    PUT_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    POST_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles',
+    PATCH_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    DELETE_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    GET_MESSAGETEMPLATEACCESSROLES: '/api/message_templates/:messageTemplateId/access_roles'
 };
 export const threads = {
-    POST_THREAD: '/api/threads',
-    PUT_THREAD: '/api/threads/:id',
-    PATCH_THREAD: '/api/threads/:id',
-    GET_THREADS: '/api/threads',
     GET_THREAD: '/api/threads/:id',
-    DELETE_THREAD: '/api/threads/:id'
-};
-export const threadDrafts = {
-    POST_THREADDRAFT: '/api/threads/:threadId/drafts',
-    PUT_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
-    PATCH_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
-    GET_THREADDRAFTS: '/api/threads/:threadId/drafts',
-    GET_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
-    DELETE_THREADDRAFT: '/api/threads/:threadId/drafts/:id'
-};
-export const threadDraftAttachments = {
-    POST_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments',
-    PUT_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
-    PATCH_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
-    GET_THREADDRAFTATTACHMENTS: '/api/thread_drafts/:threadDraftId/attachments',
-    GET_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
-    DELETE_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id'
-};
-export const threadMessages = {
-    POST_THREADMESSAGE: '/api/threads/:threadId/messages',
-    PUT_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
-    PATCH_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
-    GET_THREADMESSAGES: '/api/threads/:threadId/messages',
-    GET_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
-    DELETE_THREADMESSAGE: '/api/threads/:threadId/messages/:id'
-};
-export const threadMessageAttachments = {
-    POST_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments',
-    PUT_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
-    PATCH_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
-    GET_THREADMESSAGEATTACHMENTS: '/api/thread_messages/:threadMessageId/attachments',
-    GET_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
-    DELETE_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id'
-};
-export const threadMessageReadStatuses = {
-    POST_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses',
-    PUT_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
-    PATCH_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
-    GET_THREADMESSAGEREADSTATUSES: '/api/thread_messages/:threadMessageId/read_statuses',
-    GET_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
-    DELETE_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id'
-};
-export const threadMessageNotifications = {
-    POST_THREADMESSAGENOTIFICATION: '/api/thread_message_notifications',
-    PUT_THREADMESSAGENOTIFICATION: '/api/thread_message_notifications/:id',
-    PATCH_THREADMESSAGENOTIFICATION: '/api/thread_message_notifications/:id',
-    GET_THREADMESSAGENOTIFICATIONS: '/api/thread_message_notifications',
-    GET_THREADMESSAGENOTIFICATION: '/api/thread_message_notifications/:id',
-    DELETE_THREADMESSAGENOTIFICATION: '/api/thread_message_notifications/:id'
+    PUT_THREAD: '/api/threads/:id',
+    POST_THREAD: '/api/threads',
+    PATCH_THREAD: '/api/threads/:id',
+    DELETE_THREAD: '/api/threads/:id',
+    GET_THREADS: '/api/threads'
 };
 export const threadUsers = {
-    POST_THREADUSER: '/api/threads/:threadId/users',
-    PUT_THREADUSER: '/api/threads/:threadId/users/:id',
-    PATCH_THREADUSER: '/api/threads/:threadId/users/:id',
-    GET_THREADUSERS: '/api/threads/:threadId/users',
     GET_THREADUSER: '/api/threads/:threadId/users/:id',
-    DELETE_THREADUSER: '/api/threads/:threadId/users/:id'
+    PUT_THREADUSER: '/api/threads/:threadId/users/:id',
+    POST_THREADUSER: '/api/threads/:threadId/users',
+    PATCH_THREADUSER: '/api/threads/:threadId/users/:id',
+    DELETE_THREADUSER: '/api/threads/:threadId/users/:id',
+    GET_THREADUSERS: '/api/threads/:threadId/users'
+};
+export const threadDrafts = {
+    GET_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
+    PUT_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
+    POST_THREADDRAFT: '/api/threads/:threadId/drafts',
+    PATCH_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
+    DELETE_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
+    GET_THREADDRAFTS: '/api/threads/:threadId/drafts'
+};
+export const threadDraftAttachments = {
+    GET_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
+    PUT_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
+    POST_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments',
+    PATCH_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
+    DELETE_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
+    GET_THREADDRAFTATTACHMENTS: '/api/thread_drafts/:threadDraftId/attachments'
+};
+export const threadMessages = {
+    GET_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
+    PUT_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
+    POST_THREADMESSAGE: '/api/threads/:threadId/messages',
+    PATCH_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
+    DELETE_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
+    GET_THREADMESSAGES: '/api/threads/:threadId/messages'
+};
+export const threadMessageAttachments = {
+    GET_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
+    PUT_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
+    POST_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments',
+    PATCH_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
+    DELETE_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
+    GET_THREADMESSAGEATTACHMENTS: '/api/thread_messages/:threadMessageId/attachments'
+};
+export const threadMessageReadStatuses = {
+    GET_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
+    PUT_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
+    POST_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses',
+    PATCH_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
+    DELETE_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
+    GET_THREADMESSAGEREADSTATUSES: '/api/thread_messages/:threadMessageId/read_statuses'
+};
+export const threadMessageNotifications = {
+    GET_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
+    PUT_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
+    POST_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications',
+    PATCH_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
+    DELETE_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
+    GET_THREADMESSAGENOTIFICATIONS: '/api/thread_messages/:threadMessageId/notifications'
+};
+export const templateAnnotations = {
+    GET_TEMPLATEANNOTATION: '/api/template_annotations/:id',
+    PUT_TEMPLATEANNOTATION: '/api/template_annotations/:id',
+    POST_TEMPLATEANNOTATION: '/api/template_annotations',
+    PATCH_TEMPLATEANNOTATION: '/api/template_annotations/:id',
+    DELETE_TEMPLATEANNOTATION: '/api/template_annotations/:id',
+    GET_TEMPLATEANNOTATIONS: '/api/template_annotations'
 };
