@@ -5549,7 +5549,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/roles/{id}": {
+        "/api/partner/{partnerId}/roles/{id}": {
             "get": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5725,7 +5725,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/roles": {
+        "/api/partner/{partnerId}/roles": {
             "post": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5830,7 +5830,7 @@
                 ]
             }
         },
-        "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
+        "/api/agencies/{agencyId}/partner/{partnerId}": {
             "get": {
                 "tags": ["PartnerAccountAgencies"],
                 "security": [
@@ -6925,7 +6925,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/job_favorites/{id}": {
+        "/api/partner/{partnerId}/job_favorites/{id}": {
             "get": {
                 "tags": ["PartnerAccountJobFavorites"],
                 "security": [
@@ -7101,7 +7101,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/job_favorites": {
+        "/api/partner/{partnerId}/job_favorites": {
             "post": {
                 "tags": ["PartnerAccountJobFavorites"],
                 "security": [
@@ -20135,9 +20135,9 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/profiles": {
+        "/api/partner/{partnerId}/profiles": {
             "post": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20147,35 +20147,35 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     }
                 ],
                 "requestBody": {
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         }
                     }
                 }
             },
             "get": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "query",
@@ -20198,9 +20198,9 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/profiles/{_id}": {
+        "/api/partner/{partnerId}/profiles/{_id}": {
             "put": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20210,7 +20210,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -20221,24 +20221,24 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         }
                     }
                 }
             },
             "patch": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20248,7 +20248,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -20259,24 +20259,24 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         }
                     }
                 }
             },
             "get": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20286,7 +20286,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -20307,7 +20307,7 @@
                 ]
             },
             "delete": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20317,7 +20317,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -22604,10 +22604,10 @@
                     }
                 }
             },
-            "PartnerAccountBasicProfile": {
+            "PartnerBasicProfile": {
                 "type": "object",
                 "properties": {
-                    "partnerAccountId": {
+                    "partnerId": {
                         "type": "string",
                         "description": "Reuired"
                     },

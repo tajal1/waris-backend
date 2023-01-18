@@ -2,9 +2,9 @@ import mongoose, { Schema } from 'mongoose';
 
 const { Types } = Schema;
 
-const PartnerAccountBasicProfileSchema: Schema = new Schema(
+const PartnerBasicProfileSchema: Schema = new Schema(
     {
-        partnerAccountId: { type: String, required: true },
+        partnerId: { type: String, required: true },
         partnerAccountAgencyProfileIds: [{ type: Types.ObjectId, ref: 'agencyPartnerAccountProfiles' }],
         firstName: { type: Types.String, required: true },
         lastName: { type: Types.String, required: true },
@@ -42,4 +42,4 @@ const PartnerAccountBasicProfileSchema: Schema = new Schema(
     { strict: false, timestamps: true }
 );
 
-export default mongoose.model('PartnerAccountBasicProfiles', PartnerAccountBasicProfileSchema);
+export default mongoose.model('PartnerAccountBasicProfiles', PartnerBasicProfileSchema);
