@@ -30,7 +30,7 @@ export const updatePartnerAccountAgencyAgentAccountAgencyMemo = (req: any, res: 
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerAccountAgencyAgentAccountAgencyMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createPartnerAccountAgencyAgentAccountAgencyMemo = (req: any, res: 
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerAccountAgencyAgentAccountAgencyMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchPartnerAccountAgencyAgentAccountAgencyMemo = (req: any, res: a
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerAccountAgencyAgentAccountAgencyMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

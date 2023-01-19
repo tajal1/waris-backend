@@ -30,7 +30,7 @@ export const updateAgentAccountAgencyCounselingTimeSlot = (req: any, res: any) =
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountAgencyCounselingTimeSlot creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgentAccountAgencyCounselingTimeSlot = (req: any, res: any) =
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountAgencyCounselingTimeSlot creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgentAccountAgencyCounselingTimeSlot = (req: any, res: any) =>
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountAgencyCounselingTimeSlot creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
