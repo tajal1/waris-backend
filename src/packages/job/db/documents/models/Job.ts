@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import { Schema } from 'mongoose';
 import JobSchema from './../schemas/JobSchema';
 
 class JobModel {
@@ -7,11 +7,19 @@ class JobModel {
     }
 
     getJob(query: any) {
-        return JobSchema.findOne(query);
+        if (Array.isArray(query)) {
+            return JobSchema.aggregate(query);
+        } else {
+            return JobSchema.findOne(query);
+        }
     }
 
     getJobs(query: any) {
-        return JobSchema.find(query);
+        if (Array.isArray(query)) {
+            return JobSchema.aggregate(query);
+        } else {
+            return JobSchema.find(query);
+        }
     }
 
     createJob(data: any) {

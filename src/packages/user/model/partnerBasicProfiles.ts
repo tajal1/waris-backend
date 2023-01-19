@@ -1,7 +1,6 @@
+import mongoose from 'mongoose';
 import { partnerBasicProfile } from '../db/documents/models/PartnerBasicProfile';
 
-const userQueryParser = require('../queryParser/queryParser');
-const mongoosePartnerBasicProfileQueryParser = require('lib-mongoose-query');
 const mongoosePartnerBasicProfileTransform = require('lib-transform-to-mongoose-query');
 
 export class PartnerBasicProfiles {
@@ -23,23 +22,58 @@ export class PartnerBasicProfiles {
     }
 
     public async getPartnerBasicProfiles(req: any) {
-        if ('include' in req.query) {
-            const noSqlModels = {
-                agencypartneraccountprofiles: (query: any) => partnerBasicProfile.getPartnerBasicProfiles(query)
-            };
-            const mongooseQuery = await mongoosePartnerBasicProfileTransform.transform(req, noSqlModels);
-            return await mongooseQuery.modelFunction(mongooseQuery.modelInclude);
-        } else {
-            let mongooseQuery = await mongoosePartnerBasicProfileQueryParser.parse(req);
-            mongooseQuery = { $and: [mongooseQuery, req?.params] };
-            return await partnerBasicProfile.getPartnerBasicProfiles(mongooseQuery);
+        let mongooseQuery = await mongoosePartnerBasicProfileTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
         }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
+        return await partnerBasicProfile.getPartnerBasicProfiles(mongooseQuery);
     }
 
     public async getPartnerBasicProfile(req: any) {
-        const query = await userQueryParser.parse(req);
-        let mongooseQuery = await mongoosePartnerBasicProfileQueryParser.parse(query);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let mongooseQuery = await mongoosePartnerBasicProfileTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return await partnerBasicProfile.getPartnerBasicProfile(mongooseQuery);
     }
 

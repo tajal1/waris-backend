@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import { Schema } from 'mongoose';
 import AgencyPartnerAccountProfiles from './../schemas/AgencyPartnerAccountProfileSchema';
 
 class AgencyPartnerAccountProfile {
@@ -7,7 +7,11 @@ class AgencyPartnerAccountProfile {
     }
 
     getAgencyPartnerAccountProfile(query: any) {
-        return AgencyPartnerAccountProfiles.findOne(query);
+        if (Array.isArray(query)) {
+            return AgencyPartnerAccountProfiles.aggregate(query);
+        } else {
+            return AgencyPartnerAccountProfiles.findOne(query);
+        }
     }
 
     getAgencyPartnerAccountProfiles(query: any) {

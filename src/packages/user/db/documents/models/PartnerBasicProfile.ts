@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import { Schema } from 'mongoose';
 import PartnerBasicProfiles from '../schemas/PartnerBasicProfileSchema';
 
 class PartnerBasicProfile {
@@ -7,7 +7,11 @@ class PartnerBasicProfile {
     }
 
     getPartnerBasicProfile(query: any) {
-        return PartnerBasicProfiles.findOne(query);
+        if (Array.isArray(query)) {
+            return PartnerBasicProfiles.aggregate(query);
+        } else {
+            return PartnerBasicProfiles.findOne(query);
+        }
     }
 
     getPartnerBasicProfiles(query: any) {
