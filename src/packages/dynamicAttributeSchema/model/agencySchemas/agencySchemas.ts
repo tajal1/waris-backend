@@ -1,6 +1,7 @@
+import mongoose from 'mongoose';
 import { agencySchemas } from '../../db/model/AgencySchema';
 
-const mongooseQueryParser = require('lib-mongoose-query');
+const mongooseAgencySchemaTransform = require('lib-transform-to-mongoose-query');
 
 export class AgencySchemas {
     public async createAgencySchema(req: any) {
@@ -21,41 +22,62 @@ export class AgencySchemas {
     }
 
     public async getAgencySchemas(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let mongooseQuery = await mongooseAgencySchemaTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return await agencySchemas.getAgencySchemas(mongooseQuery);
     }
 
     public async getAgencySchema(req: any) {
-        let mongooseQuery = await mongooseQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let mongooseQuery = await mongooseAgencySchemaTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return await agencySchemas.getAgencySchema(mongooseQuery);
     }
 
     public async deleteAgencySchema(req: any) {
         return await agencySchemas.deleteAgencySchema(req?.params?._id);
-    }
-
-    public async validateAgencySchema(data: any, schemaName: string) {
-        const query = { agencyId: String(data?.agencyId) };
-        const model: any = await agencySchemas.getAgencySchemas(query);
-        if (!model.length) return Promise.resolve(null);
-
-        const keys = Object.keys(data);
-        const schemas = model[0][schemaName].map((d: { name: any }) => d.name);
-
-        for (const schema of schemas) {
-            if (!keys.includes(schema)) {
-                return Promise.resolve(null);
-            }
-        }
-
-        for (const key of keys) {
-            if (!schemas.includes(key)) {
-                delete data[key];
-            }
-        }
-
-        return Promise.resolve(data);
     }
 }

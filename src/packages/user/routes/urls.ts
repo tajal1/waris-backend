@@ -27,13 +27,13 @@ export const agencyCompanySettings = {
     GET_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
     DELETE_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id'
 };
-export const partnerAccountBasicProfiles = {
-    POST_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
-    PUT_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    PATCH_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    GET_PARTNERACCOUNTBASICPROFILES: '/api/partner_accounts/:partnerAccountId/profiles',
-    GET_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    DELETE_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id'
+export const partnerBasicProfiles = {
+    POST_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles',
+    PUT_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
+    PATCH_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
+    GET_PARTNERBASICPROFILES: '/api/partner/:partnerId/profiles',
+    GET_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
+    DELETE_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id'
 };
 export const agencyPartnerAccountProfiles = {
     POST_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles',

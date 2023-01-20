@@ -1,6 +1,7 @@
+import mongoose from 'mongoose';
 import { job } from '../db/documents/models/Job';
 
-const mongoosejobQueryParser = require('lib-mongoose-query');
+const mongooseJobTransform = require('lib-transform-to-mongoose-query');
 
 export class Jobs {
     public async createJob(req: any) {
@@ -22,14 +23,58 @@ export class Jobs {
     }
 
     public async getJobs(req: any) {
-        let mongooseQuery = await mongoosejobQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let mongooseQuery = await mongooseJobTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return await job.getJobs(mongooseQuery);
     }
 
     public async getJob(req: any) {
-        let mongooseQuery = await mongoosejobQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let mongooseQuery = await mongooseJobTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return await job.getJob(mongooseQuery);
     }
 

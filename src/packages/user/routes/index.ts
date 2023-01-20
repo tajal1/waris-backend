@@ -71,7 +71,7 @@ import agencyHolidaysRouter from './api/agencyHolidays';
 import agencyHolidaysValidationRouter from '../validation/routes/agencyHolidays';
 import agencyCompanySettingsRouter from './api/agencyCompanySettings';
 import agencyPartnerAccountProfilesRouter from './api/agencyPartnerAccountProfiles';
-import partnerAccountBasicProfilesRouter from './api/partnerAccountBasicProfiles';
+import partnerBasicProfilesRouter from './api/partnerBasicProfiles';
 import agentAccountAgencyCounselingTimeSlotsRouter from './api/agentAccountAgencyCounselingTimeSlots';
 import agentAccountAgencyCounselingTimeSlotsValidationRouter from '../validation/routes/agentAccountAgencyCounselingTimeSlots';
 // add new route
@@ -153,7 +153,7 @@ nodeServer.use(agencyHolidaysValidationRouter);
 nodeServer.use(agencyHolidaysRouter);
 nodeServer.use(agencyCompanySettingsRouter);
 nodeServer.use(agencyPartnerAccountProfilesRouter);
-nodeServer.use(partnerAccountBasicProfilesRouter);
+nodeServer.use(partnerBasicProfilesRouter);
 nodeServer.use(agentAccountAgencyCounselingTimeSlotsValidationRouter);
 nodeServer.use(agentAccountAgencyCounselingTimeSlotsRouter);
 // use new route

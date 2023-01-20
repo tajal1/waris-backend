@@ -1,5 +1,7 @@
+import mongoose from 'mongoose';
 import { agencyCompanySetting } from '../db/documents/models/AgencyCompanySetting';
-const mongooseuserQueryParser = require('lib-mongoose-query');
+
+const mongooseAgencyCompanySettingTransform = require('lib-transform-to-mongoose-query');
 
 export class AgencyCompanySettings {
     public async createAgencyCompanySetting(req: any) {
@@ -20,15 +22,59 @@ export class AgencyCompanySettings {
     }
 
     public async getAgencyCompanySettings(req: any) {
-        let mongooseQuery = await mongooseuserQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        return agencyCompanySetting.getAgencyCompanySettings(mongooseQuery);
+        let mongooseQuery = await mongooseAgencyCompanySettingTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
+        return await agencyCompanySetting.getAgencyCompanySettings(mongooseQuery);
     }
 
     public async getAgencyCompanySetting(req: any) {
-        let mongooseQuery = await mongooseuserQueryParser.parse(req);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
-        return agencyCompanySetting.getAgencyCompanySetting(mongooseQuery);
+        let mongooseQuery = await mongooseAgencyCompanySettingTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
+        return await agencyCompanySetting.getAgencyCompanySetting(mongooseQuery);
     }
 
     public async deleteAgencyCompanySetting(req: any) {

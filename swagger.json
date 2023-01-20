@@ -5549,7 +5549,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/roles/{id}": {
+        "/api/partner/{partnerId}/roles/{id}": {
             "get": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5725,7 +5725,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/roles": {
+        "/api/partner/{partnerId}/roles": {
             "post": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5830,7 +5830,7 @@
                 ]
             }
         },
-        "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
+        "/api/agencies/{agencyId}/partner/{partnerId}": {
             "get": {
                 "tags": ["PartnerAccountAgencies"],
                 "security": [
@@ -6925,7 +6925,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/job_favorites/{id}": {
+        "/api/partner/{partnerId}/job_favorites/{id}": {
             "get": {
                 "tags": ["PartnerAccountJobFavorites"],
                 "security": [
@@ -7101,7 +7101,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/job_favorites": {
+        "/api/partner/{partnerId}/job_favorites": {
             "post": {
                 "tags": ["PartnerAccountJobFavorites"],
                 "security": [
@@ -19606,6 +19606,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -19715,6 +19721,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -19796,6 +19808,12 @@
                         "in": "path",
                         "name": "agencyId",
                         "example": "1"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -19911,6 +19929,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -19991,6 +20015,12 @@
                     {
                         "in": "path",
                         "name": "agencyId"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20103,6 +20133,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -20135,9 +20171,9 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/profiles": {
+        "/api/partner/{partnerId}/profiles": {
             "post": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20147,35 +20183,41 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     }
                 ],
                 "requestBody": {
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         }
                     }
                 }
             },
             "get": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20198,9 +20240,9 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/profiles/{_id}": {
+        "/api/partner/{partnerId}/profiles/{_id}": {
             "put": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20210,7 +20252,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -20221,24 +20263,24 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         }
                     }
                 }
             },
             "patch": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20248,7 +20290,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -20259,24 +20301,24 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountBasicProfile"
+                                "$ref": "#/components/schemas/PartnerBasicProfile"
                             }
                         }
                     }
                 }
             },
             "get": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20286,11 +20328,17 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
                         "name": "_id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20307,7 +20355,7 @@
                 ]
             },
             "delete": {
-                "tags": ["PartnerAccountBasicProfile"],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20317,7 +20365,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "partnerAccountId"
+                        "name": "partnerId"
                     },
                     {
                         "in": "path",
@@ -20367,6 +20415,12 @@
                     {
                         "in": "path",
                         "name": "agencyId"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20482,6 +20536,12 @@
                     {
                         "in": "path",
                         "name": "_id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -22535,6 +22595,9 @@
                                 },
                                 "choices": {
                                     "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
                                     "example": ["a", "b"]
                                 },
                                 "validation": {
@@ -22599,20 +22662,95 @@
             "AgencyCompanySetting": {
                 "type": "object",
                 "properties": {
+                    "authorAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "lastUpdateAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "companyName": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "serviceName": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "serviceLogo": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "headerImage": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "zipCode": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "addressLine1": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "addressLine2": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "fax": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "accountingPeriodStart": {
+                        "type": "date",
+                        "description": "Required"
+                    },
+                    "accountingPeriodEnd": {
+                        "type": "date",
+                        "description": "Required"
+                    },
+                    "fractionalRounding": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "monthlyWorkingDays": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "humanResourceDesignation": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "employeeDesignation": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "colorScheme": {
+                        "type": "string",
+                        "description": "Required"
+                    },
                     "dynamicSchemaAttributeName": {
                         "type": "string"
                     }
                 }
             },
-            "PartnerAccountBasicProfile": {
+            "PartnerBasicProfile": {
                 "type": "object",
                 "properties": {
-                    "partnerAccountId": {
-                        "type": "string",
-                        "description": "Reuired"
-                    },
                     "partnerAccountAgencyProfileIds": {
                         "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
                         "description": "Reuired:undefined"
                     },
                     "firstName": {
@@ -22704,7 +22842,7 @@
                                 "description": "Reuired"
                             },
                             "leavingDate": {
-                                "type": "string",
+                                "type": "date",
                                 "description": "Reuired"
                             },
                             "company": {
@@ -22726,9 +22864,55 @@
             "AgencyPartnerAccountProfile": {
                 "type": "object",
                 "properties": {
-                    "dynamicAttributeSchema": {
+                    "partnerAccountAgenciesId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "partnerAccountId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "partnerBasicProfileId": {
                         "type": "string",
-                        "description": "Reuired:undefined"
+                        "description": "Required"
+                    },
+                    "basic": {
+                        "type": "object",
+                        "properties": {
+                            "partnerUID": {
+                                "type": "string",
+                                "description": "Required"
+                            },
+                            "dateOfRegistration": {
+                                "type": "date",
+                                "description": "Required"
+                            },
+                            "lastUpdateTimestamp": {
+                                "type": "date",
+                                "description": "Required"
+                            },
+                            "profilePrivacy": {
+                                "type": "string",
+                                "description": "Required"
+                            },
+                            "resumeShareLevel": {
+                                "type": "string",
+                                "description": "Required"
+                            },
+                            "isNotShared": {
+                                "type": "boolean",
+                                "description": "Required"
+                            }
+                        },
+                        "description": "Required"
+                    },
+                    "detailed": {
+                        "type": "object",
+                        "properties": {
+                            "dynamicSchemaAttributeName": {
+                                "type": "string"
+                            }
+                        }
                     }
                 }
             }
