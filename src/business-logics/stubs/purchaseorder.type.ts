@@ -1,4 +1,5 @@
 export type TPurchaseOrder = {
+    id: number;
     quotationId: number;
     agentAccountAgencyId: number;
     partnerAccountAgencyId: number;

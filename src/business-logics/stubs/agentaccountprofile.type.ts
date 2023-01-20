@@ -1,4 +1,5 @@
 export type TAgentAccountProfile = {
+    id: number;
     agentAccountId: number;
     name: string;
     profileImageURL: string;

@@ -4,7 +4,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 const Attributes = {
     threadId: DataTypes.INTEGER,
     senderId: DataTypes.INTEGER,
-    senderGroup: DataTypes.ENUM('SYSTEM', 'AGENT', 'PARTNER'),
+    senderGroup: DataTypes.ENUM('system', 'agent', 'partner'),
     message: DataTypes.TEXT
 };
 

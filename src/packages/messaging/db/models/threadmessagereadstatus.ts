@@ -4,7 +4,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 const Attributes = {
     threadMessageId: DataTypes.INTEGER,
     userId: DataTypes.INTEGER,
-    group: DataTypes.ENUM('SYSTEM', 'AGENT', 'PARTNER'),
+    group: DataTypes.ENUM('system', 'agent', 'partner'),
     isRead: DataTypes.BOOLEAN
 };
 

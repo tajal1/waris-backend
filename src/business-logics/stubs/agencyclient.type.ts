@@ -1,4 +1,5 @@
 export type TAgencyClient = {
+    id: number;
     agencyId: number;
     salesAgentAccountAgencyId: number;
     companyName: string;

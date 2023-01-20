@@ -2,8 +2,8 @@
 import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
-    AgentAccountAgencyId: DataTypes.INTEGER,
-    PartnerAccountAgencyId: DataTypes.INTEGER,
+    agentAccountAgencyId: DataTypes.INTEGER,
+    partnerAccountAgencyId: DataTypes.INTEGER,
     isFavorite: DataTypes.BOOLEAN
 };
 
@@ -32,16 +32,16 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
-            if (data.AgentAccountAgencyId) model.AgentAccountAgencyId = +data.AgentAccountAgencyId;
-            if (data.PartnerAccountAgencyId) model.PartnerAccountAgencyId = +data.PartnerAccountAgencyId;
+            if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
+            if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
             if ('isFavorite' in data) model.isFavorite = data.isFavorite;
 
             return AgentAccountAgencyPartnerAccountAgencyFavorite.create(model, { transaction });
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
-            if (data.AgentAccountAgencyId) model.AgentAccountAgencyId = +data.AgentAccountAgencyId;
-            if (data.PartnerAccountAgencyId) model.PartnerAccountAgencyId = +data.PartnerAccountAgencyId;
+            if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
+            if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
             if ('isFavorite' in data) model.isFavorite = data.isFavorite;
 
             return model.save({ transaction });

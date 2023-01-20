@@ -24,7 +24,7 @@ const Attributes = {
     contractType: DataTypes.STRING,
     contractPeriodStart: DataTypes.DATE,
     contractPeriodEnd: DataTypes.DATE,
-    reviewStatus: DataTypes.ENUM('OK', 'NEGOTIATING', 'REQUESTING', 'UNCONFIRMED'),
+    reviewStatus: DataTypes.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
     isArchived: DataTypes.BOOLEAN
 };
 

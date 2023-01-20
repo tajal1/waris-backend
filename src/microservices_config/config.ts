@@ -28,6 +28,11 @@ const initServices = [
     {
         name: 'DynamicAttributeSchema',
         routePath: '../packages/dynamicAttributeSchema/routes'
+    },
+    // Default response
+    {
+        name: 'DefaultResponse',
+        routePath: './defaultResponse'
     }
 ];
 

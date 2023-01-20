@@ -25,13 +25,3 @@ USE_CONFIGURED_SERVICE_PACKAGE_ROUTES();
 // }
 
 nodeServer.use('/api/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-
-// Default response
-import { ErrorHttpResponse } from './private_modules/error/errorHttpResponse.service';
-nodeServer.use(function (req: any, res: any) {
-    res.status(404).json({
-        success: false,
-        message: 'API not found',
-        errors: new ErrorHttpResponse(new Error('Request is undefined')).generate()
-    });
-});

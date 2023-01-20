@@ -1,4 +1,5 @@
 export type TSaleBill = {
+    id: number;
     jobProgressId: number;
     jobId: number;
     agencyId: number;

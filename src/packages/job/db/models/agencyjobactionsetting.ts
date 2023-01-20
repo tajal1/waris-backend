@@ -5,7 +5,7 @@ const Attributes = {
     srcJobProgressStageStateId: DataTypes.INTEGER,
     agencyJobActionSettingGroupId: DataTypes.INTEGER,
     name: DataTypes.STRING,
-    type: DataTypes.ENUM('EXECUTION', 'TIME', 'CUSTOM'),
+    type: DataTypes.ENUM('execution', 'time', 'custom'),
     description: DataTypes.TEXT,
     isNotCloseable: DataTypes.BOOLEAN
 };

@@ -1,4 +1,5 @@
 export type TJobProgress = {
+    id: number;
     jobId: string;
     quotationId: number;
     agencyId: number;

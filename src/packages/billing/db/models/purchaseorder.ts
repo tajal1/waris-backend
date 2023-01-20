@@ -17,7 +17,7 @@ const Attributes = {
     periodStart: DataTypes.DATE,
     periodEnd: DataTypes.DATE,
     issueDate: DataTypes.DATE,
-    reviewStatus: DataTypes.ENUM('OK', 'NEGOTIATING', 'REQUESTING', 'UNCONFIRMED'),
+    reviewStatus: DataTypes.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
     isIssued: DataTypes.BOOLEAN,
     remarks: DataTypes.TEXT
 };

@@ -6,7 +6,7 @@ const Attributes = {
     partnerAccountAgencyId: DataTypes.INTEGER,
     jobId: DataTypes.STRING,
     jobProgressId: DataTypes.INTEGER,
-    approach: DataTypes.ENUM('RECOMMENDATION', 'APPLICATION'),
+    approach: DataTypes.ENUM('recommendation', 'application'),
     expiry: DataTypes.DATE
 };
 

@@ -3,6 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     partnerAccountAgencyId: DataTypes.INTEGER,
+    agentAccountAgencyId: DataTypes.INTEGER,
     note: DataTypes.TEXT,
     date: DataTypes.DATE
 };
@@ -12,6 +13,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
         static associate(models: any) {
             PartnerAccountAgencyCounselingMemo.belongsTo(models.PartnerAccountAgency, {
                 as: 'partnerAccountAgency'
+            });
+            PartnerAccountAgencyCounselingMemo.belongsTo(models.AgentAccountAgency, {
+                as: 'agentAccountAgency'
             });
         }
 
@@ -30,6 +34,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
+            if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
             if (data.note) model.note = data.note;
             if (data.date) model.date = data.date;
 
@@ -38,6 +43,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
+            if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
             if (data.note) model.note = data.note;
             if (data.date) model.date = data.date;
 

@@ -4,8 +4,8 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 const Attributes = {
     threadId: DataTypes.INTEGER,
     userId: DataTypes.INTEGER,
-    group: DataTypes.ENUM('SYSTEM', 'AGENT', 'PARTNER'),
-    actions: DataTypes.ENUM('READ', 'WRITE')
+    group: DataTypes.ENUM('system', 'agent', 'partner'),
+    actions: DataTypes.ENUM('read', 'write')
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {

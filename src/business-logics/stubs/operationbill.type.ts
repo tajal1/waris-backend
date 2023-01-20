@@ -1,4 +1,5 @@
 export type TOperationBill = {
+    id: number;
     contractId: number;
     partnerAccountAgencyId: number;
     agencyId: number;

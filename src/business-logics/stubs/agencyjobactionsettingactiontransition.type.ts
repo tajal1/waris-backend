@@ -1,4 +1,5 @@
 export type TAgencyJobActionSettingActionTransition = {
+    id: number;
     agencyJobActionSettingId: number;
     name: string;
     destJobProgressStageStateId: number;

@@ -1,4 +1,5 @@
 export type TQuotation = {
+    id: number;
     agencyId: number;
     jobId: number;
     agencyClientId: number;

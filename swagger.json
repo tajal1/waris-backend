@@ -20557,9 +20557,21 @@
                         "type": "string",
                         "description": "typeError:string,required:required,max:20,"
                     },
+                    "salt": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,max:6,"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,max:64,"
+                    },
                     "isDisabled": {
                         "type": "boolean",
                         "description": "typeError:boolean,required:required,"
+                    },
+                    "assignedRoleNames": {
+                        "type": "string",
+                        "description": "typeError:mixed,required:required,"
                     }
                 }
             },
@@ -20593,7 +20605,7 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": ["master", "system", "agent", "partner"],
+                        "enum": ["public", "master", "system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     }
                 }
@@ -20604,6 +20616,11 @@
                     "name": {
                         "type": "string",
                         "description": "typeError:string,required:required,"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": ["api", "model", "file"],
+                        "description": "typeError:mixed,required:required,"
                     },
                     "attributes": {
                         "type": "string",
@@ -20629,7 +20646,7 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": ["master", "system", "agent", "partner"],
+                        "enum": ["public", "master", "system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "tag": {
@@ -20653,7 +20670,7 @@
                     },
                     "action": {
                         "type": "string",
-                        "enum": ["all", "get", "post", "put", "patch", "delete"],
+                        "enum": ["read-write", "read", "write"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "attributes": {
@@ -20977,6 +20994,14 @@
                         "type": "string",
                         "description": "typeError:string,required:required,max:20,"
                     },
+                    "salt": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,max:6,"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,max:64,"
+                    },
                     "lastLogin": {
                         "type": "integer",
                         "description": "typeError:number,"
@@ -21069,11 +21094,7 @@
             "AgentAccountAgencyPartnerAccountAgencyFavorites": {
                 "type": "object",
                 "properties": {
-                    "AgentAccountAgencyId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
-                    "PartnerAccountAgencyId": {
+                    "partnerAccountAgencyId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     },
@@ -21227,6 +21248,10 @@
             "PartnerAccountAgencyCounselingMemos": {
                 "type": "object",
                 "properties": {
+                    "agentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
                     "note": {
                         "type": "string",
                         "description": "typeError:string,required:required,"

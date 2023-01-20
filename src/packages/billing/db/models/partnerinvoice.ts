@@ -5,7 +5,7 @@ const Attributes = {
     jobId: DataTypes.STRING,
     agencyId: DataTypes.INTEGER,
     partnerAccountAgencyId: DataTypes.INTEGER,
-    reviewStatus: DataTypes.ENUM('OK', 'FIX', 'UNCONFIRMED'),
+    reviewStatus: DataTypes.ENUM('ok', 'fix', 'unconfirmed'),
     issuanceDate: DataTypes.DATE,
     remarks: DataTypes.TEXT
 };

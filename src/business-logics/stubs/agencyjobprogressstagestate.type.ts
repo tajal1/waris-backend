@@ -1,4 +1,5 @@
 export type TAgencyJobProgressStageState = {
+    id: number;
     agencyJobProgressStageId: number;
     name: string;
     tag: string;

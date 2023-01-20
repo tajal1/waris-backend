@@ -6,7 +6,7 @@ const Attributes = {
     name: DataTypes.STRING,
     tag: DataTypes.STRING,
     isDefault: DataTypes.BOOLEAN,
-    status: DataTypes.ENUM('ACTIVE', 'INACTIVE'),
+    status: DataTypes.ENUM('active', 'inactive'),
     msgTitle: DataTypes.TEXT,
     msgBody: DataTypes.TEXT,
     authorAgentAccountAgencyId: DataTypes.INTEGER,

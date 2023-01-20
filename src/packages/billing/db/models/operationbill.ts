@@ -13,7 +13,7 @@ const Attributes = {
     filingDate: DataTypes.DATE,
     opsPeriodStart: DataTypes.DATE,
     opsPeriodEnd: DataTypes.DATE,
-    reviewStatus: DataTypes.ENUM('OK', 'NG', 'UNCONFIRMED'),
+    reviewStatus: DataTypes.ENUM('ok', 'ng', 'unconfirmed'),
     remarks: DataTypes.TEXT,
     isNoConsumptionTax: DataTypes.BOOLEAN,
     isNoWithholdingTax: DataTypes.BOOLEAN,

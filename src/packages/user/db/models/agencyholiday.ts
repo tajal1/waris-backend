@@ -7,7 +7,7 @@ const Attributes = {
     startTime: DataTypes.DATE,
     endTime: DataTypes.DATE,
     isAllDay: DataTypes.BOOLEAN,
-    repeat: DataTypes.ENUM('NEVER', 'DAY', 'WEEK', 'MONTH', 'YEAR'),
+    repeat: DataTypes.ENUM('never', 'day', 'week', 'month', 'year'),
     repeatCycle: DataTypes.INTEGER,
     endDate: DataTypes.DATE
 };

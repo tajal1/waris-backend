@@ -14,7 +14,7 @@ export const putRoleValidator = {
                     })
                     .nullable(),
                 group: Yup.mixed<string>()
-                    .oneOf(Object.values(['master', 'system', 'agent', 'partner']), (object: any) => {
+                    .oneOf(Object.values(['public', 'master', 'system', 'agent', 'partner']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
                     .typeError((object: any) => {

@@ -3,9 +3,9 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     roleId: DataTypes.INTEGER,
-    resourceType: DataTypes.ENUM('API', 'MODEL', 'FILE'),
+    resourceType: DataTypes.ENUM('api', 'model', 'file'),
     resource: DataTypes.STRING,
-    action: DataTypes.ENUM('ALL', 'GET', 'POST', 'PUT', 'PATCH', 'DELETE'),
+    action: DataTypes.ENUM('read-write', 'read', 'write'),
     attributes: DataTypes.JSON
 };
 

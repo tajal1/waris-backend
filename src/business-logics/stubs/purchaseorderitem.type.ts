@@ -1,4 +1,5 @@
 export type TPurchaseOrderItem = {
+    id: number;
     purchaseOrderId: number;
     name: string;
     unitPrice: number;

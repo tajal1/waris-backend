@@ -1,4 +1,5 @@
 export type TContract = {
+    id: number;
     jobProgressId: number;
     contractType: string;
     contractOpsType: string;
