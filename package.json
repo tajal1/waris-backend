@@ -32,7 +32,6 @@
         "lib-form-validator": "github:grootsinc/lib-form-validator",
         "lib-irc": "github:grootsinc/lib-irc",
         "lib-logic-injection-interface": "github:grootsinc/lib-logic-injection-interface",
-        "lib-mongoose-query": "github:grootsinc/lib-mongoose-query",
         "lib-node-server": "github:grootsinc/lib-node-server",
         "lib-transform-to-mongoose-query": "github:grootsinc/lib-transform-to-mongoose-query",
         "mongoose": "^6.6.4",

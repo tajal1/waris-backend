@@ -19606,6 +19606,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -19715,6 +19721,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -19796,6 +19808,12 @@
                         "in": "path",
                         "name": "agencyId",
                         "example": "1"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -19911,6 +19929,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -19991,6 +20015,12 @@
                     {
                         "in": "path",
                         "name": "agencyId"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20103,6 +20133,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -20176,6 +20212,12 @@
                     {
                         "in": "path",
                         "name": "partnerId"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20294,6 +20336,12 @@
                     },
                     {
                         "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
                         "name": "query",
                         "description": "This is description",
                         "schema": {}
@@ -20367,6 +20415,12 @@
                     {
                         "in": "path",
                         "name": "agencyId"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -20482,6 +20536,12 @@
                     {
                         "in": "path",
                         "name": "_id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "attributes",
+                        "description": "This is description",
+                        "schema": {}
                     },
                     {
                         "in": "query",
@@ -22535,6 +22595,9 @@
                                 },
                                 "choices": {
                                     "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
                                     "example": ["a", "b"]
                                 },
                                 "validation": {
@@ -22599,6 +22662,82 @@
             "AgencyCompanySetting": {
                 "type": "object",
                 "properties": {
+                    "authorAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "lastUpdateAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "companyName": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "serviceName": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "serviceLogo": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "headerImage": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "zipCode": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "addressLine1": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "addressLine2": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "fax": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "accountingPeriodStart": {
+                        "type": "date",
+                        "description": "Required"
+                    },
+                    "accountingPeriodEnd": {
+                        "type": "date",
+                        "description": "Required"
+                    },
+                    "fractionalRounding": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "monthlyWorkingDays": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "humanResourceDesignation": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "employeeDesignation": {
+                        "type": "string",
+                        "description": "Required"
+                    },
+                    "colorScheme": {
+                        "type": "string",
+                        "description": "Required"
+                    },
                     "dynamicSchemaAttributeName": {
                         "type": "string"
                     }
@@ -22607,12 +22746,11 @@
             "PartnerBasicProfile": {
                 "type": "object",
                 "properties": {
-                    "partnerId": {
-                        "type": "string",
-                        "description": "Reuired"
-                    },
                     "partnerAccountAgencyProfileIds": {
                         "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
                         "description": "Reuired:undefined"
                     },
                     "firstName": {
@@ -22704,7 +22842,7 @@
                                 "description": "Reuired"
                             },
                             "leavingDate": {
-                                "type": "string",
+                                "type": "date",
                                 "description": "Reuired"
                             },
                             "company": {
@@ -22726,9 +22864,55 @@
             "AgencyPartnerAccountProfile": {
                 "type": "object",
                 "properties": {
-                    "dynamicAttributeSchema": {
+                    "partnerAccountAgenciesId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "partnerAccountId": {
+                        "type": "integer",
+                        "description": "Required"
+                    },
+                    "partnerBasicProfileId": {
                         "type": "string",
-                        "description": "Reuired:undefined"
+                        "description": "Required"
+                    },
+                    "basic": {
+                        "type": "object",
+                        "properties": {
+                            "partnerUID": {
+                                "type": "string",
+                                "description": "Required"
+                            },
+                            "dateOfRegistration": {
+                                "type": "date",
+                                "description": "Required"
+                            },
+                            "lastUpdateTimestamp": {
+                                "type": "date",
+                                "description": "Required"
+                            },
+                            "profilePrivacy": {
+                                "type": "string",
+                                "description": "Required"
+                            },
+                            "resumeShareLevel": {
+                                "type": "string",
+                                "description": "Required"
+                            },
+                            "isNotShared": {
+                                "type": "boolean",
+                                "description": "Required"
+                            }
+                        },
+                        "description": "Required"
+                    },
+                    "detailed": {
+                        "type": "object",
+                        "properties": {
+                            "dynamicSchemaAttributeName": {
+                                "type": "string"
+                            }
+                        }
                     }
                 }
             }
