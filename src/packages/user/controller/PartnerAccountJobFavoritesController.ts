@@ -1,5 +1,5 @@
-import { PartnerAccountJobFavorites } from '../model/partnerAccountJobFavorites';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerAccountJobFavorites from '../model/partnerAccountJobFavorites';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerAccountJobFavorite = (req: any, res: any) => {
     return new PartnerAccountJobFavorites()
         .getPartnerAccountJobFavorite(req)

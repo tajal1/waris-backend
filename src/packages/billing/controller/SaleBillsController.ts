@@ -1,5 +1,5 @@
-import { SaleBills } from '../model/saleBills';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import SaleBills from '../model/saleBills';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getSaleBill = (req: any, res: any) => {
     return new SaleBills()
         .getSaleBill(req)

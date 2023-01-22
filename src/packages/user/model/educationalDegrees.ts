@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class EducationalDegrees implements IResComm {
+export default class EducationalDegrees implements IResComm {
     async createEducationalDegree(req: any) {
         let res: any = await Invoker.instance.invoke('EducationalDegree', Method.post, req, db.EducationalDegree);
         if (!res) {

@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class Roles implements IResComm {
+export default class Roles implements IResComm {
     async createRole(req: any) {
         let res: any = await Invoker.instance.invoke('Role', Method.post, req, db.Role);
         if (!res) {

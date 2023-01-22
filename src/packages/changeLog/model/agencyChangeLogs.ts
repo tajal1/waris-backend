@@ -3,7 +3,7 @@ const changelogQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgencyChangeLogs implements IResComm {
+export default class AgencyChangeLogs implements IResComm {
     async createAgencyChangeLog(req: any) {
         let res: any = await Invoker.instance.invoke('AgencyChangeLog', Method.post, req, db.AgencyChangeLog);
         if (!res) {

@@ -1,5 +1,5 @@
-import { RolePermissions } from '../model/rolePermissions';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import RolePermissions from '../model/rolePermissions';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getRolePermission = (req: any, res: any) => {
     return new RolePermissions()
         .getRolePermission(req)

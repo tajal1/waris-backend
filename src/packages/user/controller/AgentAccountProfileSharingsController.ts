@@ -1,5 +1,5 @@
-import { AgentAccountProfileSharings } from '../model/agentAccountProfileSharings';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccountProfileSharings from '../model/agentAccountProfileSharings';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccountProfileSharing = (req: any, res: any) => {
     return new AgentAccountProfileSharings()
         .getAgentAccountProfileSharing(req)

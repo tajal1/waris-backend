@@ -1,5 +1,5 @@
-import { JobSalesAgents } from '../model/jobSalesAgents';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import JobSalesAgents from '../model/jobSalesAgents';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getJobSalesAgent = (req: any, res: any) => {
     return new JobSalesAgents()
         .getJobSalesAgent(req)

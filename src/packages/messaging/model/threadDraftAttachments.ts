@@ -3,7 +3,7 @@ const messagingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class ThreadDraftAttachments implements IResComm {
+export default class ThreadDraftAttachments implements IResComm {
     async createThreadDraftAttachment(req: any) {
         let res: any = await Invoker.instance.invoke(
             'ThreadDraftAttachment',

@@ -1,5 +1,5 @@
-import { TemporaryPartners } from '../model/temporaryPartners';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import TemporaryPartners from '../model/temporaryPartners';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getTemporaryPartner = (req: any, res: any) => {
     return new TemporaryPartners()
         .getTemporaryPartner(req)

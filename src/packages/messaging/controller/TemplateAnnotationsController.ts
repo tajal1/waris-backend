@@ -1,5 +1,5 @@
-import { TemplateAnnotations } from '../model/templateAnnotations';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import TemplateAnnotations from '../model/templateAnnotations';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getTemplateAnnotation = (req: any, res: any) => {
     return new TemplateAnnotations()
         .getTemplateAnnotation(req)

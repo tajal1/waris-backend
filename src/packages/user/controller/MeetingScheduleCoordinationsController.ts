@@ -1,5 +1,5 @@
-import { MeetingScheduleCoordinations } from '../model/meetingScheduleCoordinations';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MeetingScheduleCoordinations from '../model/meetingScheduleCoordinations';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMeetingScheduleCoordination = (req: any, res: any) => {
     return new MeetingScheduleCoordinations()
         .getMeetingScheduleCoordination(req)

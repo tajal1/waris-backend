@@ -1,5 +1,5 @@
-import { MessageTemplates } from '../model/messageTemplates';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MessageTemplates from '../model/messageTemplates';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMessageTemplate = (req: any, res: any) => {
     return new MessageTemplates()
         .getMessageTemplate(req)

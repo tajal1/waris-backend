@@ -1,5 +1,5 @@
-import { AgentAccountAgencyPartnerAccountAgencyFavorites } from '../model/agentAccountAgencyPartnerAccountAgencyFavorites';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccountAgencyPartnerAccountAgencyFavorites from '../model/agentAccountAgencyPartnerAccountAgencyFavorites';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
         .getAgentAccountAgencyPartnerAccountAgencyFavorite(req)

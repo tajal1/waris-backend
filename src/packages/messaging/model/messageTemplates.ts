@@ -3,7 +3,7 @@ const messagingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class MessageTemplates implements IResComm {
+export default class MessageTemplates implements IResComm {
     async createMessageTemplate(req: any) {
         let res: any = await Invoker.instance.invoke('MessageTemplate', Method.post, req, db.MessageTemplate);
         if (!res) {

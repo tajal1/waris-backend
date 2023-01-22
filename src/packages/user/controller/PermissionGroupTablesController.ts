@@ -1,5 +1,5 @@
-import { PermissionGroupTables } from '../model/permissionGroupTables';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PermissionGroupTables from '../model/permissionGroupTables';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPermissionGroupTable = (req: any, res: any) => {
     return new PermissionGroupTables()
         .getPermissionGroupTable(req)

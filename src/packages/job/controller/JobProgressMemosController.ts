@@ -1,5 +1,5 @@
-import { JobProgressMemos } from '../model/jobProgressMemos';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import JobProgressMemos from '../model/jobProgressMemos';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getJobProgressMemo = (req: any, res: any) => {
     return new JobProgressMemos()
         .getJobProgressMemo(req)

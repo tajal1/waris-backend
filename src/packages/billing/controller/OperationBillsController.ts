@@ -1,5 +1,5 @@
-import { OperationBills } from '../model/operationBills';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import OperationBills from '../model/operationBills';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getOperationBill = (req: any, res: any) => {
     return new OperationBills()
         .getOperationBill(req)

@@ -1,5 +1,5 @@
-import { AgencyHolidays } from '../model/agencyHolidays';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyHolidays from '../model/agencyHolidays';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyHoliday = (req: any, res: any) => {
     return new AgencyHolidays()
         .getAgencyHoliday(req)

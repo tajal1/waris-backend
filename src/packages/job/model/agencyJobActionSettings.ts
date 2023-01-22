@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgencyJobActionSettings implements IResComm {
+export default class AgencyJobActionSettings implements IResComm {
     async createAgencyJobActionSetting(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSetting',

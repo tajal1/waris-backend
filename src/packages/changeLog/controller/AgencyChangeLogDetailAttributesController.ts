@@ -1,5 +1,5 @@
-import { AgencyChangeLogDetailAttributes } from '../model/agencyChangeLogDetailAttributes';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyChangeLogDetailAttributes from '../model/agencyChangeLogDetailAttributes';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyChangeLogDetailAttribute = (req: any, res: any) => {
     return new AgencyChangeLogDetailAttributes()
         .getAgencyChangeLogDetailAttribute(req)

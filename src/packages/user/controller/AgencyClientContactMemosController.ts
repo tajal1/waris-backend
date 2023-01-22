@@ -1,5 +1,5 @@
-import { AgencyClientContactMemos } from '../model/agencyClientContactMemos';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyClientContactMemos from '../model/agencyClientContactMemos';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyClientContactMemo = (req: any, res: any) => {
     return new AgencyClientContactMemos()
         .getAgencyClientContactMemo(req)

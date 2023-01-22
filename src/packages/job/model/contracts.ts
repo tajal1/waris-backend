@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class Contracts implements IResComm {
+export default class Contracts implements IResComm {
     async createContract(req: any) {
         let res: any = await Invoker.instance.invoke('Contract', Method.post, req, db.Contract);
         if (!res) {

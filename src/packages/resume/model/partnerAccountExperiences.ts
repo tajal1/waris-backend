@@ -3,7 +3,7 @@ const resumeQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PartnerAccountExperiences implements IResComm {
+export default class PartnerAccountExperiences implements IResComm {
     async createPartnerAccountExperience(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountExperience',

@@ -1,5 +1,5 @@
-import { AgencyJobActionSettingActionTransitions } from '../model/agencyJobActionSettingActionTransitions';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyJobActionSettingActionTransitions from '../model/agencyJobActionSettingActionTransitions';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyJobActionSettingActionTransition = (req: any, res: any) => {
     return new AgencyJobActionSettingActionTransitions()
         .getAgencyJobActionSettingActionTransition(req)

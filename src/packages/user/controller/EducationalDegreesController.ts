@@ -1,5 +1,5 @@
-import { EducationalDegrees } from '../model/educationalDegrees';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import EducationalDegrees from '../model/educationalDegrees';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getEducationalDegree = (req: any, res: any) => {
     return new EducationalDegrees()
         .getEducationalDegree(req)

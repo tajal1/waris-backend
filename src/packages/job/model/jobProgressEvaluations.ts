@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class JobProgressEvaluations implements IResComm {
+export default class JobProgressEvaluations implements IResComm {
     async createJobProgressEvaluation(req: any) {
         let res: any = await Invoker.instance.invoke(
             'JobProgressEvaluation',

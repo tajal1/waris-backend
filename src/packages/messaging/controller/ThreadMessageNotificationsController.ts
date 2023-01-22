@@ -1,5 +1,5 @@
-import { ThreadMessageNotifications } from '../model/threadMessageNotifications';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadMessageNotifications from '../model/threadMessageNotifications';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadMessageNotification = (req: any, res: any) => {
     return new ThreadMessageNotifications()
         .getThreadMessageNotification(req)

@@ -1,5 +1,5 @@
-import { AgencyJobActionSettingPermissionAgencyRoles } from '../model/agencyJobActionSettingPermissionAgencyRoles';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyJobActionSettingPermissionAgencyRoles from '../model/agencyJobActionSettingPermissionAgencyRoles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
     return new AgencyJobActionSettingPermissionAgencyRoles()
         .getAgencyJobActionSettingPermissionAgencyRole(req)
