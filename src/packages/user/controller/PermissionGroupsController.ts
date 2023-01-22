@@ -1,5 +1,5 @@
-import { PermissionGroups } from '../model/permissionGroups';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PermissionGroups from '../model/permissionGroups';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPermissionGroup = (req: any, res: any) => {
     return new PermissionGroups()
         .getPermissionGroup(req)

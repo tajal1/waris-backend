@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PartnerAccountAgencyAgentAccountAgencyMemos implements IResComm {
+export default class PartnerAccountAgencyAgentAccountAgencyMemos implements IResComm {
     async createPartnerAccountAgencyAgentAccountAgencyMemo(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyAgentAccountAgencyMemo',

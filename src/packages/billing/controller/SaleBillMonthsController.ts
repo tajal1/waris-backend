@@ -1,5 +1,5 @@
-import { SaleBillMonths } from '../model/saleBillMonths';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import SaleBillMonths from '../model/saleBillMonths';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getSaleBillMonth = (req: any, res: any) => {
     return new SaleBillMonths()
         .getSaleBillMonth(req)

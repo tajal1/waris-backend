@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgencyClients implements IResComm {
+export default class AgencyClients implements IResComm {
     async createAgencyClient(req: any) {
         let res: any = await Invoker.instance.invoke('AgencyClient', Method.post, req, db.AgencyClient);
         if (!res) {

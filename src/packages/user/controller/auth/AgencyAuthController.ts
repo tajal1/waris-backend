@@ -1,6 +1,6 @@
-import { throwVerificationErrorMsg } from '../../../../private_modules/error/customErrorThrow.service';
-import { ErrorHttpResponse } from '../../../../private_modules/error/errorHttpResponse.service';
-import { ErrorResponseTypes } from '../../../../private_modules/error/errorResponseTypes';
+import { throwVerificationErrorMsg } from '../../../../private-modules/error/customErrorThrow.service';
+import { ErrorHttpResponse } from '../../../../private-modules/error/errorHttpResponse.service';
+import { ErrorResponseTypes } from '../../../../private-modules/error/errorResponseTypes';
 import { responseConstant } from '../../constants/response.constant';
 import Auth from '../../model/auth/agencyAuth';
 

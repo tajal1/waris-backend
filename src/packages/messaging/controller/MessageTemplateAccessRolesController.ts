@@ -1,5 +1,5 @@
-import { MessageTemplateAccessRoles } from '../model/messageTemplateAccessRoles';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MessageTemplateAccessRoles from '../model/messageTemplateAccessRoles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMessageTemplateAccessRole = (req: any, res: any) => {
     return new MessageTemplateAccessRoles()
         .getMessageTemplateAccessRole(req)

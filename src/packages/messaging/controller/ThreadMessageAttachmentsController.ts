@@ -1,5 +1,5 @@
-import { ThreadMessageAttachments } from '../model/threadMessageAttachments';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadMessageAttachments from '../model/threadMessageAttachments';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadMessageAttachment = (req: any, res: any) => {
     return new ThreadMessageAttachments()
         .getThreadMessageAttachment(req)

@@ -1,12 +1,12 @@
 import express from 'express';
 import { NextFunction } from 'express';
 import { auth } from '../../../routes/urls';
-import { throwVerificationErrorMsg } from '../../../../../private_modules/error/customErrorThrow.service';
-import { ErrorHttpResponse } from '../../../../../private_modules/error/errorHttpResponse.service';
-import AuthRedis from '../../../../../private_modules/redis/auth-redis';
+import { throwVerificationErrorMsg } from '../../../../../private-modules/error/customErrorThrow.service';
+import { ErrorHttpResponse } from '../../../../../private-modules/error/errorHttpResponse.service';
+import AuthRedis from '../../../../../private-modules/redis/auth-redis';
 import { responseConstant } from '../../../constants/response.constant';
-import { TOKEN_CONSTANTS } from '../../../../../private_modules/tokens/token.constants';
-import TokenService from '../../../../../private_modules/tokens/tokens';
+import { TOKEN_CONSTANTS } from '../../../../../private-modules/tokens/token.constants';
+import TokenService from '../../../../../private-modules/tokens/tokens';
 
 export class AuthMiddleware {
     async use(req: express.Request, res: express.Response, next: NextFunction) {

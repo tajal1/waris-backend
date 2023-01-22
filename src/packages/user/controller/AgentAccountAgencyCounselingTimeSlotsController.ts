@@ -1,5 +1,5 @@
-import { AgentAccountAgencyCounselingTimeSlots } from '../model/agentAccountAgencyCounselingTimeSlots';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccountAgencyCounselingTimeSlots from '../model/agentAccountAgencyCounselingTimeSlots';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccountAgencyCounselingTimeSlot = (req: any, res: any) => {
     return new AgentAccountAgencyCounselingTimeSlots()
         .getAgentAccountAgencyCounselingTimeSlot(req)

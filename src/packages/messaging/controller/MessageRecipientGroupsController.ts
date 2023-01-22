@@ -1,5 +1,5 @@
-import { MessageRecipientGroups } from '../model/messageRecipientGroups';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MessageRecipientGroups from '../model/messageRecipientGroups';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMessageRecipientGroup = (req: any, res: any) => {
     return new MessageRecipientGroups()
         .getMessageRecipientGroup(req)

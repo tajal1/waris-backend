@@ -1,5 +1,5 @@
-import { PurchaseOrders } from '../model/purchaseOrders';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PurchaseOrders from '../model/purchaseOrders';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPurchaseOrder = (req: any, res: any) => {
     return new PurchaseOrders()
         .getPurchaseOrder(req)

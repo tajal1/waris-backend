@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PermissionTables implements IResComm {
+export default class PermissionTables implements IResComm {
     async createPermissionTable(req: any) {
         let res: any = await Invoker.instance.invoke('PermissionTable', Method.post, req, db.PermissionTable);
         if (!res) {

@@ -1,5 +1,5 @@
-import { AgencyClientContacts } from '../model/agencyClientContacts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyClientContacts from '../model/agencyClientContacts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyClientContact = (req: any, res: any) => {
     return new AgencyClientContacts()
         .getAgencyClientContact(req)

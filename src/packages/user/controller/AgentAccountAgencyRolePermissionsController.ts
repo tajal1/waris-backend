@@ -1,5 +1,5 @@
-import { AgentAccountAgencyRolePermissions } from '../model/agentAccountAgencyRolePermissions';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccountAgencyRolePermissions from '../model/agentAccountAgencyRolePermissions';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccountAgencyRolePermission = (req: any, res: any) => {
     return new AgentAccountAgencyRolePermissions()
         .getAgentAccountAgencyRolePermission(req)

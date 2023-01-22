@@ -3,7 +3,7 @@ const billingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PartnerInvoiceOperationBills implements IResComm {
+export default class PartnerInvoiceOperationBills implements IResComm {
     async createPartnerInvoiceOperationBill(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerInvoiceOperationBill',

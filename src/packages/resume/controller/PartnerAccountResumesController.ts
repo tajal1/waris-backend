@@ -1,5 +1,5 @@
-import { PartnerAccountResumes } from '../model/partnerAccountResumes';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerAccountResumes from '../model/partnerAccountResumes';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerAccountResume = (req: any, res: any) => {
     return new PartnerAccountResumes()
         .getPartnerAccountResume(req)

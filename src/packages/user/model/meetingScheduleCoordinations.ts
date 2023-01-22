@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class MeetingScheduleCoordinations implements IResComm {
+export default class MeetingScheduleCoordinations implements IResComm {
     async createMeetingScheduleCoordination(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MeetingScheduleCoordination',

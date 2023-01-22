@@ -1,5 +1,5 @@
-import { JobProgressFlows } from '../model/jobProgressFlows';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import JobProgressFlows from '../model/jobProgressFlows';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getJobProgressFlow = (req: any, res: any) => {
     return new JobProgressFlows()
         .getJobProgressFlow(req)

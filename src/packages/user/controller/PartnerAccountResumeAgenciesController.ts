@@ -1,5 +1,5 @@
-import { PartnerAccountResumeAgencies } from '../model/partnerAccountResumeAgencies';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerAccountResumeAgencies from '../model/partnerAccountResumeAgencies';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerAccountResumeAgency = (req: any, res: any) => {
     return new PartnerAccountResumeAgencies()
         .getPartnerAccountResumeAgency(req)

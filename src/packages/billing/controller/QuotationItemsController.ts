@@ -1,5 +1,5 @@
-import { QuotationItems } from '../model/quotationItems';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import QuotationItems from '../model/quotationItems';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getQuotationItem = (req: any, res: any) => {
     return new QuotationItems()
         .getQuotationItem(req)

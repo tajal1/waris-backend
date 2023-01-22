@@ -1,5 +1,5 @@
-import { PartnerInvoiceOperationBills } from '../model/partnerInvoiceOperationBills';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerInvoiceOperationBills from '../model/partnerInvoiceOperationBills';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerInvoiceOperationBill = (req: any, res: any) => {
     return new PartnerInvoiceOperationBills()
         .getPartnerInvoiceOperationBill(req)

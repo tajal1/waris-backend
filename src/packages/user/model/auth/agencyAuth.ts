@@ -1,12 +1,12 @@
 import { Scope } from './types';
 import { responseConstant } from '../../constants/response.constant';
-import { throwError, throwVerificationErrorMsg } from '../../../../private_modules/error/customErrorThrow.service';
-import BcryptService from '../../../../private_modules/bcrypt/bcrypt';
-import TokenService from '../../../../private_modules/tokens/tokens';
-import { Artifact } from '../../../../private_modules/tokens/artifact';
-import AuthRedis from '../../../../private_modules/redis/auth-redis';
-import { REDIS_CONSTANTS } from '../../../../private_modules/redis/redis.constants';
-import { TOKEN_CONSTANTS } from '../../../../private_modules/tokens/token.constants';
+import { throwError, throwVerificationErrorMsg } from '../../../../private-modules/error/customErrorThrow.service';
+import BcryptService from '../../../../private-modules/bcrypt/bcrypt';
+import TokenService from '../../../../private-modules/tokens/tokens';
+import { Artifact } from '../../../../private-modules/tokens/artifact';
+import AuthRedis from '../../../../private-modules/redis/auth-redis';
+import { REDIS_CONSTANTS } from '../../../../private-modules/redis/redis.constants';
+import { TOKEN_CONSTANTS } from '../../../../private-modules/tokens/token.constants';
 
 const db = require('../../db/models');
 

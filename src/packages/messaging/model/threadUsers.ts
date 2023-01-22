@@ -3,7 +3,7 @@ const messagingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class ThreadUsers implements IResComm {
+export default class ThreadUsers implements IResComm {
     async createThreadUser(req: any) {
         let res: any = await Invoker.instance.invoke('ThreadUser', Method.post, req, db.ThreadUser);
         if (!res) {

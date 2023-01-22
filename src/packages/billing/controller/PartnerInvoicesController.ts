@@ -1,5 +1,5 @@
-import { PartnerInvoices } from '../model/partnerInvoices';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerInvoices from '../model/partnerInvoices';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerInvoice = (req: any, res: any) => {
     return new PartnerInvoices()
         .getPartnerInvoice(req)

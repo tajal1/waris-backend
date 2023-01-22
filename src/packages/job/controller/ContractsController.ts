@@ -1,5 +1,5 @@
-import { Contracts } from '../model/contracts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import Contracts from '../model/contracts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getContract = (req: any, res: any) => {
     return new Contracts()
         .getContract(req)

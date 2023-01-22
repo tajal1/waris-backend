@@ -1,5 +1,5 @@
-import { ThreadDrafts } from '../model/threadDrafts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadDrafts from '../model/threadDrafts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadDraft = (req: any, res: any) => {
     return new ThreadDrafts()
         .getThreadDraft(req)

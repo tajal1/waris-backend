@@ -22,14 +22,6 @@
             "url": "http://13.231.205.225:8000/"
         }
     ],
-    "tags": [
-        {
-            "name": "Partner Auth"
-        },
-        {
-            "name": "Agent Auth"
-        }
-    ],
     "paths": {
         "/api/auth/partner/login": {
             "post": {
@@ -3084,6 +3076,287 @@
                 ]
             }
         },
+        "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots/{id}": {
+            "get": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots": {
+            "post": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountAgencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
         "/api/agent_account_agencies/{agentAccountAgencyId}/role_permissions/{id}": {
             "get": {
                 "tags": ["AgentAccountAgencyRolePermissions"],
@@ -5549,7 +5822,7 @@
                 ]
             }
         },
-        "/api/partner/{partnerId}/roles/{id}": {
+        "/api/partner_accounts/{partnerAccountId}/roles/{id}": {
             "get": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5725,7 +5998,7 @@
                 ]
             }
         },
-        "/api/partner/{partnerId}/roles": {
+        "/api/partner_accounts/{partnerAccountId}/roles": {
             "post": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5830,7 +6103,7 @@
                 ]
             }
         },
-        "/api/agencies/{agencyId}/partner/{partnerId}": {
+        "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
             "get": {
                 "tags": ["PartnerAccountAgencies"],
                 "security": [
@@ -6925,7 +7198,7 @@
                 ]
             }
         },
-        "/api/partner/{partnerId}/job_favorites/{id}": {
+        "/api/partner_accounts/{partnerAccountId}/job_favorites/{id}": {
             "get": {
                 "tags": ["PartnerAccountJobFavorites"],
                 "security": [
@@ -7101,7 +7374,7 @@
                 ]
             }
         },
-        "/api/partner/{partnerId}/job_favorites": {
+        "/api/partner_accounts/{partnerAccountId}/job_favorites": {
             "post": {
                 "tags": ["PartnerAccountJobFavorites"],
                 "security": [
@@ -19275,287 +19548,6 @@
                 ]
             }
         },
-        "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots/{id}": {
-            "get": {
-                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            },
-            "put": {
-                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        }
-                    }
-                }
-            },
-            "patch": {
-                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ]
-            }
-        },
-        "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots": {
-            "post": {
-                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyCounselingTimeSlots"
-                            }
-                        }
-                    }
-                }
-            },
-            "get": {
-                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            }
-        },
         "/api/agencies/{agencyId}/schemas": {
             "post": {
                 "tags": ["AgencySchema"],
@@ -20585,7 +20577,7 @@
                 "properties": {
                     "username": {
                         "type": "string",
-                        "example": "partner@gmail.com"
+                        "example": "user@yopmail.com"
                     },
                     "password": {
                         "type": "string",
@@ -20768,6 +20760,23 @@
             "AgentAccountAgencies": {
                 "type": "object",
                 "properties": {}
+            },
+            "AgentAccountAgencyCounselingTimeSlots": {
+                "type": "object",
+                "properties": {
+                    "startTime": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "minuteDuration": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "isBlocked": {
+                        "type": "boolean",
+                        "description": "typeError:boolean,required:required,"
+                    }
+                }
             },
             "AgentAccountAgencyRolePermissions": {
                 "type": "object",
@@ -22556,23 +22565,6 @@
                     }
                 }
             },
-            "AgentAccountAgencyCounselingTimeSlots": {
-                "type": "object",
-                "properties": {
-                    "startTime": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
-                    },
-                    "minuteDuration": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
-                    "isBlocked": {
-                        "type": "boolean",
-                        "description": "typeError:boolean,required:required,"
-                    }
-                }
-            },
             "AgencySchema": {
                 "type": "object",
                 "properties": {
@@ -22919,9 +22911,11 @@
         },
         "requestBodies": {},
         "securitySchemes": {
-            "BearerAuth": {
-                "type": "http",
-                "scheme": "bearer"
+            "bearerAuth": {
+                "type": "apiKey",
+                "name": "Authorization",
+                "in": "header",
+                "description": "JWT Authorization header"
             }
         }
     }

@@ -1,5 +1,5 @@
-import { PartnerAccountAgencyAgentAccountAgencyMemos } from '../model/partnerAccountAgencyAgentAccountAgencyMemos';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerAccountAgencyAgentAccountAgencyMemos from '../model/partnerAccountAgencyAgentAccountAgencyMemos';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerAccountAgencyAgentAccountAgencyMemo = (req: any, res: any) => {
     return new PartnerAccountAgencyAgentAccountAgencyMemos()
         .getPartnerAccountAgencyAgentAccountAgencyMemo(req)

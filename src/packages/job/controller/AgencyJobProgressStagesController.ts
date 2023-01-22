@@ -1,5 +1,5 @@
-import { AgencyJobProgressStages } from '../model/agencyJobProgressStages';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyJobProgressStages from '../model/agencyJobProgressStages';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyJobProgressStage = (req: any, res: any) => {
     return new AgencyJobProgressStages()
         .getAgencyJobProgressStage(req)

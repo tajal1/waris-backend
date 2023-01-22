@@ -1,5 +1,5 @@
-import { Partners } from '../model/partners';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import Partners from '../model/partners';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartner = (req: any, res: any) => {
     return new Partners()
         .getPartner(req)

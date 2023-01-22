@@ -1,5 +1,5 @@
-import { Roles } from '../model/roles';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import Roles from '../model/roles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getRole = (req: any, res: any) => {
     return new Roles()
         .getRole(req)

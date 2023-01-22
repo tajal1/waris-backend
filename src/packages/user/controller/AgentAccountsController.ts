@@ -1,5 +1,5 @@
-import { AgentAccounts } from '../model/agentAccounts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccounts from '../model/agentAccounts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccount = (req: any, res: any) => {
     return new AgentAccounts()
         .getAgentAccount(req)
