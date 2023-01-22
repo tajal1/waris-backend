@@ -22568,7 +22568,7 @@
             "AgencySchema": {
                 "type": "object",
                 "properties": {
-                    "PartnerDetailsDocSchema": {
+                    "JobDocSchema": {
                         "type": "array",
                         "items": {
                             "type": "object",
@@ -22576,6 +22576,10 @@
                                 "name": {
                                     "type": "string",
                                     "example": "profession"
+                                },
+                                "displayName": {
+                                    "type": "string",
+                                    "example": "Your Profession"
                                 },
                                 "assignment": {
                                     "type": "string",
@@ -22590,40 +22594,213 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": ["a", "b"]
+                                    "example": ["Software Engineer", "Lawyer"]
                                 },
                                 "validation": {
                                     "type": "string",
                                     "format": "date-time",
-                                    "example": "2022-10-11T14:19:08.155Z"
+                                    "example": "YYYY-MM-DDTHH:mm:ss"
                                 },
                                 "evaluationFormula": {
                                     "type": "string",
-                                    "example": null
+                                    "example": "Not defined as of now"
                                 },
-                                "bEditable": {
+                                "isEditable": {
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "bSearch": {
+                                "isSearchable": {
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "bDisabled": {
+                                "isDisabled": {
                                     "type": "boolean",
                                     "example": false
                                 },
-                                "bDisplay": {
+                                "isDisplay": {
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "bDeletable": {
+                                "isDeletable": {
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "bDefault": {
+                                "isDefault": {
                                     "type": "boolean",
                                     "example": true
+                                },
+                                "tag": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "example": ["Screent section 01", "Screent section 02"]
+                                },
+                                "placeholder": {
+                                    "type": "string",
+                                    "example": "input field placeholder. e.g, email"
+                                },
+                                "hint": {
+                                    "type": "string",
+                                    "example": "input field hint. e.g, Enter valid email."
+                                }
+                            }
+                        }
+                    },
+                    "AgencyCompanySettingDocSchema": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string",
+                                    "example": "profession"
+                                },
+                                "displayName": {
+                                    "type": "string",
+                                    "example": "Your Profession"
+                                },
+                                "assignment": {
+                                    "type": "string",
+                                    "example": "manual"
+                                },
+                                "type": {
+                                    "type": "string",
+                                    "example": "date"
+                                },
+                                "choices": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "example": ["Software Engineer", "Lawyer"]
+                                },
+                                "validation": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "example": "YYYY-MM-DDTHH:mm:ss"
+                                },
+                                "evaluationFormula": {
+                                    "type": "string",
+                                    "example": "Not defined as of now"
+                                },
+                                "isEditable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isSearchable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isDisabled": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "isDisplay": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isDeletable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isDefault": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "tag": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "example": ["Screent section 01", "Screent section 02"]
+                                },
+                                "placeholder": {
+                                    "type": "string",
+                                    "example": "input field placeholder. e.g, email"
+                                },
+                                "hint": {
+                                    "type": "string",
+                                    "example": "input field hint. e.g, Enter valid email."
+                                }
+                            }
+                        }
+                    },
+                    "AgencyPartnerAccountProfileDocSchema": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string",
+                                    "example": "profession"
+                                },
+                                "displayName": {
+                                    "type": "string",
+                                    "example": "Your Profession"
+                                },
+                                "assignment": {
+                                    "type": "string",
+                                    "example": "manual"
+                                },
+                                "type": {
+                                    "type": "string",
+                                    "example": "date"
+                                },
+                                "choices": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "example": ["Software Engineer", "Lawyer"]
+                                },
+                                "validation": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "example": "YYYY-MM-DDTHH:mm:ss"
+                                },
+                                "evaluationFormula": {
+                                    "type": "string",
+                                    "example": "Not defined as of now"
+                                },
+                                "isEditable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isSearchable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isDisabled": {
+                                    "type": "boolean",
+                                    "example": false
+                                },
+                                "isDisplay": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isDeletable": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isDefault": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "tag": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    },
+                                    "example": ["Screent section 01", "Screent section 02"]
+                                },
+                                "placeholder": {
+                                    "type": "string",
+                                    "example": "input field placeholder. e.g, email"
+                                },
+                                "hint": {
+                                    "type": "string",
+                                    "example": "input field hint. e.g, Enter valid email."
                                 }
                             }
                         }
@@ -22634,20 +22811,31 @@
                 "type": "object",
                 "properties": {
                     "agencyClientId": {
-                        "type": "number",
-                        "example": "1"
+                        "type": "integer",
+                        "example": "1",
+                        "description": "Required"
+                    },
+                    "agencyClientContactId": {
+                        "type": "integer",
+                        "example": "1",
+                        "description": "Required"
+                    },
+                    "jobUID": {
+                        "type": "string",
+                        "description": "Required"
                     },
                     "authorAgentAccountAgencyId": {
-                        "type": "number",
-                        "example": "1"
+                        "type": "integer"
                     },
                     "lastUpdateAgentAccountAgencyId": {
-                        "type": "number",
-                        "example": "1"
+                        "type": "integer"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Required"
                     },
                     "dynamicSchemaAttributeName": {
-                        "type": "string",
-                        "example": "jobSchema"
+                        "type": "string"
                     }
                 }
             },
