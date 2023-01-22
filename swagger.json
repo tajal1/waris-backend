@@ -22587,7 +22587,11 @@
                                 },
                                 "type": {
                                     "type": "string",
-                                    "example": "date"
+                                    "example": "string"
+                                },
+                                "defaultValue": {
+                                    "type": "string",
+                                    "example": "Software Developer"
                                 },
                                 "choices": {
                                     "type": "array",
@@ -22609,7 +22613,11 @@
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "isSearchable": {
+                                "isOrSearch": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isAndSearch": {
                                     "type": "boolean",
                                     "example": true
                                 },
@@ -22629,12 +22637,16 @@
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "tag": {
+                                "section": {
                                     "type": "array",
                                     "items": {
                                         "type": "string"
                                     },
                                     "example": ["Screent section 01", "Screent section 02"]
+                                },
+                                "page": {
+                                    "type": "string",
+                                    "example": "Tab/Page name. e.g, Detailed Profile"
                                 },
                                 "placeholder": {
                                     "type": "string",
@@ -22666,7 +22678,11 @@
                                 },
                                 "type": {
                                     "type": "string",
-                                    "example": "date"
+                                    "example": "string"
+                                },
+                                "defaultValue": {
+                                    "type": "string",
+                                    "example": "Software Developer"
                                 },
                                 "choices": {
                                     "type": "array",
@@ -22688,7 +22704,11 @@
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "isSearchable": {
+                                "isOrSearch": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isAndSearch": {
                                     "type": "boolean",
                                     "example": true
                                 },
@@ -22708,12 +22728,16 @@
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "tag": {
+                                "section": {
                                     "type": "array",
                                     "items": {
                                         "type": "string"
                                     },
                                     "example": ["Screent section 01", "Screent section 02"]
+                                },
+                                "page": {
+                                    "type": "string",
+                                    "example": "Tab/Page name. e.g, Detailed Profile"
                                 },
                                 "placeholder": {
                                     "type": "string",
@@ -22745,7 +22769,11 @@
                                 },
                                 "type": {
                                     "type": "string",
-                                    "example": "date"
+                                    "example": "string"
+                                },
+                                "defaultValue": {
+                                    "type": "string",
+                                    "example": "Software Developer"
                                 },
                                 "choices": {
                                     "type": "array",
@@ -22767,7 +22795,11 @@
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "isSearchable": {
+                                "isOrSearch": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "isAndSearch": {
                                     "type": "boolean",
                                     "example": true
                                 },
@@ -22787,12 +22819,16 @@
                                     "type": "boolean",
                                     "example": true
                                 },
-                                "tag": {
+                                "section": {
                                     "type": "array",
                                     "items": {
                                         "type": "string"
                                     },
                                     "example": ["Screent section 01", "Screent section 02"]
+                                },
+                                "page": {
+                                    "type": "string",
+                                    "example": "Tab/Page name. e.g, Detailed Profile"
                                 },
                                 "placeholder": {
                                     "type": "string",
