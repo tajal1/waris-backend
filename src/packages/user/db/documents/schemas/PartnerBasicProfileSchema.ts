@@ -20,6 +20,7 @@ const PartnerBasicProfileSchema: Schema = new Schema(
         phone: { type: Types.String, required: true },
         portfolioURL: { type: Types.String, required: true },
         qualifications: { type: Types.Array, required: true },
+        highestDegree: { type: Types.String, required: true },
         eductions: [
             {
                 degree: { type: Types.String, required: true },

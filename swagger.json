@@ -22851,6 +22851,10 @@
                         "example": "1",
                         "description": "Required"
                     },
+                    "clientName": {
+                        "type": "string",
+                        "description": "Required"
+                    },
                     "agencyClientContactId": {
                         "type": "integer",
                         "example": "1",
@@ -23022,6 +23026,10 @@
                         "description": "Reuired"
                     },
                     "qualifications": {
+                        "type": "string",
+                        "description": "Reuired"
+                    },
+                    "highestDegree": {
                         "type": "string",
                         "description": "Reuired"
                     },
