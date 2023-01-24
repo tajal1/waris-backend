@@ -23143,9 +23143,10 @@
         },
         "requestBodies": {},
         "securitySchemes": {
-            "bearerAuth": {
-                "type": "apiKey",
+            "BearerAuth": {
+                "type": "http",
                 "name": "Authorization",
+                "scheme": "bearer",
                 "in": "header",
                 "description": "JWT Authorization header"
             }
