@@ -40,11 +40,11 @@ export class TokensService {
             createdAt: Date.now()
         };
 
-        const expireTime = TOKEN_CONSTANTS.AUTH_JWT.JWT_TOKEN_EXPIRE;
+        const expiresIn = TOKEN_CONSTANTS.AUTH_JWT.JWT_TOKEN_EXPIRE;
 
         try {
             const token = this.jwt.sign(payload, this.jwtSecret, {
-                expiresIn: expireTime
+                expiresIn: expiresIn
             });
             return token;
         } catch (e: any) {

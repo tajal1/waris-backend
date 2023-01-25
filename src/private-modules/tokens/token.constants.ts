@@ -16,7 +16,7 @@ export const TOKEN_CONSTANTS = Object.freeze({
     AUTH_JWT: {
         NAME: 'jwt',
         JWT: 'JWT',
-        JWT_TOKEN_EXPIRE: '24h', // 24 hours
+        JWT_TOKEN_EXPIRE: 86400, // seconds = 24 hours
         REDIS_DURATION: 86400 // seconds => 24 hours.
     },
     AUTH_REFRESH_TOKEN: {
