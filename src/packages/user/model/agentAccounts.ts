@@ -45,9 +45,10 @@ export default class AgentAccounts implements IResComm {
         const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgentAccount', Method.get, query, db.AgentAccount);
-        if (!res) res = await db.AgentAccount.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.AgentAccount.getModel(query);
         return res;
     }
+
     async deleteAgentAccount(req: any) {
         let res: any = await Invoker.instance.invoke('AgentAccount', Method.del, req, db.AgentAccount);
         if (!res) res = await db.AgentAccount.deleteModel(req.params);

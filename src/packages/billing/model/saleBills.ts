@@ -48,6 +48,7 @@ export default class SaleBills implements IResComm {
         if (!res) res = await db.SaleBill.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteSaleBill(req: any) {
         let res: any = await Invoker.instance.invoke('SaleBill', Method.del, req, db.SaleBill);
         if (!res) res = await db.SaleBill.deleteModel(req.params);

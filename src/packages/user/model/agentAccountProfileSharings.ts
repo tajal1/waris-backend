@@ -70,13 +70,10 @@ export default class AgentAccountProfileSharings implements IResComm {
             query,
             db.AgentAccountProfileSharing
         );
-        if (!res)
-            res = await db.AgentAccountProfileSharing.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgentAccountProfileSharing.getModel(query);
         return res;
     }
+
     async deleteAgentAccountProfileSharing(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgentAccountProfileSharing',

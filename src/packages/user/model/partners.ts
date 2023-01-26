@@ -48,6 +48,7 @@ export default class Partners implements IResComm {
         if (!res) res = await db.Partner.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePartner(req: any) {
         let res: any = await Invoker.instance.invoke('Partner', Method.del, req, db.Partner);
         if (!res) res = await db.Partner.deleteModel(req.params);

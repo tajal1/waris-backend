@@ -48,6 +48,7 @@ export default class Roles implements IResComm {
         if (!res) res = await db.Role.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteRole(req: any) {
         let res: any = await Invoker.instance.invoke('Role', Method.del, req, db.Role);
         if (!res) res = await db.Role.deleteModel(req.params);

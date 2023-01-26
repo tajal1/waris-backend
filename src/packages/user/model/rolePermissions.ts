@@ -45,10 +45,10 @@ export default class RolePermissions implements IResComm {
         const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('RolePermission', Method.get, query, db.RolePermission);
-        if (!res)
-            res = await db.RolePermission.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.RolePermission.getModel(query);
         return res;
     }
+
     async deleteRolePermission(req: any) {
         let res: any = await Invoker.instance.invoke('RolePermission', Method.del, req, db.RolePermission);
         if (!res) res = await db.RolePermission.deleteModel(req.params);

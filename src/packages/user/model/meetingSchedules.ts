@@ -49,6 +49,7 @@ export default class MeetingSchedules implements IResComm {
             res = await db.MeetingSchedule.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteMeetingSchedule(req: any) {
         let res: any = await Invoker.instance.invoke('MeetingSchedule', Method.del, req, db.MeetingSchedule);
         if (!res) res = await db.MeetingSchedule.deleteModel(req.params);

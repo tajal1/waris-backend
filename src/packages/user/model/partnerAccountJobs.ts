@@ -49,6 +49,7 @@ export default class PartnerAccountJobs implements IResComm {
             res = await db.PartnerAccountJob.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePartnerAccountJob(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerAccountJob', Method.del, req, db.PartnerAccountJob);
         if (!res) res = await db.PartnerAccountJob.deleteModel(req.params);

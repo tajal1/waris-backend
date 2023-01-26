@@ -48,6 +48,7 @@ export default class JobProgresses implements IResComm {
         if (!res) res = await db.JobProgress.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteJobProgress(req: any) {
         let res: any = await Invoker.instance.invoke('JobProgress', Method.del, req, db.JobProgress);
         if (!res) res = await db.JobProgress.deleteModel(req.params);

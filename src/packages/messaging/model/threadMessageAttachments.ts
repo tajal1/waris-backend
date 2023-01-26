@@ -70,13 +70,10 @@ export default class ThreadMessageAttachments implements IResComm {
             query,
             db.ThreadMessageAttachment
         );
-        if (!res)
-            res = await db.ThreadMessageAttachment.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.ThreadMessageAttachment.getModel(query);
         return res;
     }
+
     async deleteThreadMessageAttachment(req: any) {
         let res: any = await Invoker.instance.invoke(
             'ThreadMessageAttachment',

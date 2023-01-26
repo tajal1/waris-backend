@@ -49,6 +49,7 @@ export default class PartnerInvoices implements IResComm {
             res = await db.PartnerInvoice.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePartnerInvoice(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerInvoice', Method.del, req, db.PartnerInvoice);
         if (!res) res = await db.PartnerInvoice.deleteModel(req.params);

@@ -45,10 +45,10 @@ export default class PartnerAccounts implements IResComm {
         const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PartnerAccount', Method.get, query, db.PartnerAccount);
-        if (!res)
-            res = await db.PartnerAccount.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.PartnerAccount.getModel(query);
         return res;
     }
+
     async deletePartnerAccount(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerAccount', Method.del, req, db.PartnerAccount);
         if (!res) res = await db.PartnerAccount.deleteModel(req.params);

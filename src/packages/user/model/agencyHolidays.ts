@@ -45,9 +45,10 @@ export default class AgencyHolidays implements IResComm {
         const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyHoliday', Method.get, query, db.AgencyHoliday);
-        if (!res) res = await db.AgencyHoliday.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.AgencyHoliday.getModel(query);
         return res;
     }
+
     async deleteAgencyHoliday(req: any) {
         let res: any = await Invoker.instance.invoke('AgencyHoliday', Method.del, req, db.AgencyHoliday);
         if (!res) res = await db.AgencyHoliday.deleteModel(req.params);

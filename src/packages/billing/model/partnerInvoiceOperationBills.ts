@@ -70,13 +70,10 @@ export default class PartnerInvoiceOperationBills implements IResComm {
             query,
             db.PartnerInvoiceOperationBill
         );
-        if (!res)
-            res = await db.PartnerInvoiceOperationBill.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.PartnerInvoiceOperationBill.getModel(query);
         return res;
     }
+
     async deletePartnerInvoiceOperationBill(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerInvoiceOperationBill',

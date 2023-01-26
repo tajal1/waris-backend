@@ -70,13 +70,10 @@ export default class AgentAccountAgencyCounselingTimeSlots implements IResComm {
             query,
             db.AgentAccountAgencyCounselingTimeSlot
         );
-        if (!res)
-            res = await db.AgentAccountAgencyCounselingTimeSlot.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgentAccountAgencyCounselingTimeSlot.getModel(query);
         return res;
     }
+
     async deleteAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyCounselingTimeSlot',

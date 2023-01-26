@@ -70,13 +70,10 @@ export default class ThreadMessageReadStatuses implements IResComm {
             query,
             db.ThreadMessageReadStatus
         );
-        if (!res)
-            res = await db.ThreadMessageReadStatus.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.ThreadMessageReadStatus.getModel(query);
         return res;
     }
+
     async deleteThreadMessageReadStatus(req: any) {
         let res: any = await Invoker.instance.invoke(
             'ThreadMessageReadStatus',

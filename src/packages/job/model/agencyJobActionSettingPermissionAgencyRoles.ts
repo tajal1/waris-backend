@@ -70,13 +70,10 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
             query,
             db.AgencyJobActionSettingPermissionAgencyRole
         );
-        if (!res)
-            res = await db.AgencyJobActionSettingPermissionAgencyRole.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.getModel(query);
         return res;
     }
+
     async deleteAgencyJobActionSettingPermissionAgencyRole(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingPermissionAgencyRole',

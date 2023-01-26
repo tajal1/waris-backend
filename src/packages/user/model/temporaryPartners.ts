@@ -49,6 +49,7 @@ export default class TemporaryPartners implements IResComm {
             res = await db.TemporaryPartner.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteTemporaryPartner(req: any) {
         let res: any = await Invoker.instance.invoke('TemporaryPartner', Method.del, req, db.TemporaryPartner);
         if (!res) res = await db.TemporaryPartner.deleteModel(req.params);

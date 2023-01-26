@@ -77,6 +77,7 @@ export default class AgencyJobActionSettingGroups implements IResComm {
             );
         return res;
     }
+
     async deleteAgencyJobActionSettingGroup(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingGroup',

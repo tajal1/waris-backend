@@ -70,13 +70,10 @@ export default class AgentAccountAgencyPartnerAccountAgencyFavorites implements 
             query,
             db.AgentAccountAgencyPartnerAccountAgencyFavorite
         );
-        if (!res)
-            res = await db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModel(query);
         return res;
     }
+
     async deleteAgentAccountAgencyPartnerAccountAgencyFavorite(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyPartnerAccountAgencyFavorite',

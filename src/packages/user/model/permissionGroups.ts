@@ -49,6 +49,7 @@ export default class PermissionGroups implements IResComm {
             res = await db.PermissionGroup.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePermissionGroup(req: any) {
         let res: any = await Invoker.instance.invoke('PermissionGroup', Method.del, req, db.PermissionGroup);
         if (!res) res = await db.PermissionGroup.deleteModel(req.params);

@@ -70,13 +70,10 @@ export default class PartnerAccountAgencyAgentAccountAgencyMemos implements IRes
             query,
             db.PartnerAccountAgencyAgentAccountAgencyMemo
         );
-        if (!res)
-            res = await db.PartnerAccountAgencyAgentAccountAgencyMemo.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.PartnerAccountAgencyAgentAccountAgencyMemo.getModel(query);
         return res;
     }
+
     async deletePartnerAccountAgencyAgentAccountAgencyMemo(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyAgentAccountAgencyMemo',

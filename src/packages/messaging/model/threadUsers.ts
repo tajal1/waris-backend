@@ -45,9 +45,10 @@ export default class ThreadUsers implements IResComm {
         const query = await messagingQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('ThreadUser', Method.get, query, db.ThreadUser);
-        if (!res) res = await db.ThreadUser.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.ThreadUser.getModel(query);
         return res;
     }
+
     async deleteThreadUser(req: any) {
         let res: any = await Invoker.instance.invoke('ThreadUser', Method.del, req, db.ThreadUser);
         if (!res) res = await db.ThreadUser.deleteModel(req.params);

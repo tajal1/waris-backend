@@ -45,10 +45,10 @@ export default class AgencyClientContacts implements IResComm {
         const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgencyClientContact', Method.get, query, db.AgencyClientContact);
-        if (!res)
-            res = await db.AgencyClientContact.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.AgencyClientContact.getModel(query);
         return res;
     }
+
     async deleteAgencyClientContact(req: any) {
         let res: any = await Invoker.instance.invoke('AgencyClientContact', Method.del, req, db.AgencyClientContact);
         if (!res) res = await db.AgencyClientContact.deleteModel(req.params);

@@ -70,13 +70,10 @@ export default class ThreadDraftAttachments implements IResComm {
             query,
             db.ThreadDraftAttachment
         );
-        if (!res)
-            res = await db.ThreadDraftAttachment.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.ThreadDraftAttachment.getModel(query);
         return res;
     }
+
     async deleteThreadDraftAttachment(req: any) {
         let res: any = await Invoker.instance.invoke(
             'ThreadDraftAttachment',

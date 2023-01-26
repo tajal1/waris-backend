@@ -49,6 +49,7 @@ export default class PermissionTables implements IResComm {
             res = await db.PermissionTable.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePermissionTable(req: any) {
         let res: any = await Invoker.instance.invoke('PermissionTable', Method.del, req, db.PermissionTable);
         if (!res) res = await db.PermissionTable.deleteModel(req.params);

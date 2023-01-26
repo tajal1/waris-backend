@@ -48,6 +48,7 @@ export default class Threads implements IResComm {
         if (!res) res = await db.Thread.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteThread(req: any) {
         let res: any = await Invoker.instance.invoke('Thread', Method.del, req, db.Thread);
         if (!res) res = await db.Thread.deleteModel(req.params);

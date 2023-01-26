@@ -70,13 +70,10 @@ export default class PartnerAccountJobFavorites implements IResComm {
             query,
             db.PartnerAccountJobFavorite
         );
-        if (!res)
-            res = await db.PartnerAccountJobFavorite.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.PartnerAccountJobFavorite.getModel(query);
         return res;
     }
+
     async deletePartnerAccountJobFavorite(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountJobFavorite',

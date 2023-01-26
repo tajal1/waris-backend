@@ -77,6 +77,7 @@ export default class MessageRecipientGroups implements IResComm {
             );
         return res;
     }
+
     async deleteMessageRecipientGroup(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MessageRecipientGroup',

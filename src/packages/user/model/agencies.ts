@@ -48,6 +48,7 @@ export default class Agencies implements IResComm {
         if (!res) res = await db.Agency.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteAgency(req: any) {
         let res: any = await Invoker.instance.invoke('Agency', Method.del, req, db.Agency);
         if (!res) res = await db.Agency.deleteModel(req.params);

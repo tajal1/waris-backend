@@ -70,13 +70,10 @@ export default class AgencyJobActionSettingActionTransitions implements IResComm
             query,
             db.AgencyJobActionSettingActionTransition
         );
-        if (!res)
-            res = await db.AgencyJobActionSettingActionTransition.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgencyJobActionSettingActionTransition.getModel(query);
         return res;
     }
+
     async deleteAgencyJobActionSettingActionTransition(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingActionTransition',

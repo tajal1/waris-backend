@@ -49,6 +49,7 @@ export default class MessageTemplates implements IResComm {
             res = await db.MessageTemplate.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteMessageTemplate(req: any) {
         let res: any = await Invoker.instance.invoke('MessageTemplate', Method.del, req, db.MessageTemplate);
         if (!res) res = await db.MessageTemplate.deleteModel(req.params);

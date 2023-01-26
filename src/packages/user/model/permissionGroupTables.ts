@@ -60,13 +60,10 @@ export default class PermissionGroupTables implements IResComm {
             query,
             db.PermissionGroupTable
         );
-        if (!res)
-            res = await db.PermissionGroupTable.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.PermissionGroupTable.getModel(query);
         return res;
     }
+
     async deletePermissionGroupTable(req: any) {
         let res: any = await Invoker.instance.invoke('PermissionGroupTable', Method.del, req, db.PermissionGroupTable);
         if (!res) res = await db.PermissionGroupTable.deleteModel(req.params);

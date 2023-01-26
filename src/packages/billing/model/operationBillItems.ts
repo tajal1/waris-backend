@@ -45,10 +45,10 @@ export default class OperationBillItems implements IResComm {
         const query = await billingQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('OperationBillItem', Method.get, query, db.OperationBillItem);
-        if (!res)
-            res = await db.OperationBillItem.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.OperationBillItem.getModel(query);
         return res;
     }
+
     async deleteOperationBillItem(req: any) {
         let res: any = await Invoker.instance.invoke('OperationBillItem', Method.del, req, db.OperationBillItem);
         if (!res) res = await db.OperationBillItem.deleteModel(req.params);

@@ -77,6 +77,7 @@ export default class AgencyJobProgressStages implements IResComm {
             );
         return res;
     }
+
     async deleteAgencyJobProgressStage(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobProgressStage',

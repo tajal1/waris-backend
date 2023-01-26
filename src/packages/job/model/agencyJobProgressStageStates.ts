@@ -70,13 +70,10 @@ export default class AgencyJobProgressStageStates implements IResComm {
             query,
             db.AgencyJobProgressStageState
         );
-        if (!res)
-            res = await db.AgencyJobProgressStageState.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgencyJobProgressStageState.getModel(query);
         return res;
     }
+
     async deleteAgencyJobProgressStageState(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobProgressStageState',

@@ -77,6 +77,7 @@ export default class PartnerAccountExperiences implements IResComm {
             );
         return res;
     }
+
     async deletePartnerAccountExperience(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountExperience',

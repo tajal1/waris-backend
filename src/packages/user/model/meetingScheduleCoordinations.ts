@@ -70,13 +70,10 @@ export default class MeetingScheduleCoordinations implements IResComm {
             query,
             db.MeetingScheduleCoordination
         );
-        if (!res)
-            res = await db.MeetingScheduleCoordination.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.MeetingScheduleCoordination.getModel(query);
         return res;
     }
+
     async deleteMeetingScheduleCoordination(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MeetingScheduleCoordination',

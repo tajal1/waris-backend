@@ -48,6 +48,7 @@ export default class Quotations implements IResComm {
         if (!res) res = await db.Quotation.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteQuotation(req: any) {
         let res: any = await Invoker.instance.invoke('Quotation', Method.del, req, db.Quotation);
         if (!res) res = await db.Quotation.deleteModel(req.params);

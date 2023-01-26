@@ -48,6 +48,7 @@ export default class PurchaseOrders implements IResComm {
         if (!res) res = await db.PurchaseOrder.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePurchaseOrder(req: any) {
         let res: any = await Invoker.instance.invoke('PurchaseOrder', Method.del, req, db.PurchaseOrder);
         if (!res) res = await db.PurchaseOrder.deleteModel(req.params);

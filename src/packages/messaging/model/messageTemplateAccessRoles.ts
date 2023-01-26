@@ -70,13 +70,10 @@ export default class MessageTemplateAccessRoles implements IResComm {
             query,
             db.MessageTemplateAccessRole
         );
-        if (!res)
-            res = await db.MessageTemplateAccessRole.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.MessageTemplateAccessRole.getModel(query);
         return res;
     }
+
     async deleteMessageTemplateAccessRole(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MessageTemplateAccessRole',

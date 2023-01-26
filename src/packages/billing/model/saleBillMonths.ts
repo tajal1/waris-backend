@@ -45,9 +45,10 @@ export default class SaleBillMonths implements IResComm {
         const query = await billingQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('SaleBillMonth', Method.get, query, db.SaleBillMonth);
-        if (!res) res = await db.SaleBillMonth.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.SaleBillMonth.getModel(query);
         return res;
     }
+
     async deleteSaleBillMonth(req: any) {
         let res: any = await Invoker.instance.invoke('SaleBillMonth', Method.del, req, db.SaleBillMonth);
         if (!res) res = await db.SaleBillMonth.deleteModel(req.params);

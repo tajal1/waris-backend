@@ -49,6 +49,7 @@ export default class TemplateAnnotations implements IResComm {
             res = await db.TemplateAnnotation.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteTemplateAnnotation(req: any) {
         let res: any = await Invoker.instance.invoke('TemplateAnnotation', Method.del, req, db.TemplateAnnotation);
         if (!res) res = await db.TemplateAnnotation.deleteModel(req.params);

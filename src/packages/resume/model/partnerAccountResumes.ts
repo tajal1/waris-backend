@@ -67,6 +67,7 @@ export default class PartnerAccountResumes implements IResComm {
             );
         return res;
     }
+
     async deletePartnerAccountResume(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerAccountResume', Method.del, req, db.PartnerAccountResume);
         if (!res) res = await db.PartnerAccountResume.deleteModel(req.params);

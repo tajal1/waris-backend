@@ -70,13 +70,10 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
             query,
             db.PartnerAccountAgencyCounselingMemo
         );
-        if (!res)
-            res = await db.PartnerAccountAgencyCounselingMemo.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.getModel(query);
         return res;
     }
+
     async deletePartnerAccountAgencyCounselingMemo(req: any) {
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyCounselingMemo',

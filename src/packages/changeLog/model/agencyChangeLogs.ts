@@ -49,6 +49,7 @@ export default class AgencyChangeLogs implements IResComm {
             res = await db.AgencyChangeLog.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteAgencyChangeLog(req: any) {
         let res: any = await Invoker.instance.invoke('AgencyChangeLog', Method.del, req, db.AgencyChangeLog);
         if (!res) res = await db.AgencyChangeLog.deleteModel(req.params);

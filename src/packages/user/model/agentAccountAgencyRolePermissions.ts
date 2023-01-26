@@ -70,13 +70,10 @@ export default class AgentAccountAgencyRolePermissions implements IResComm {
             query,
             db.AgentAccountAgencyRolePermission
         );
-        if (!res)
-            res = await db.AgentAccountAgencyRolePermission.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgentAccountAgencyRolePermission.getModel(query);
         return res;
     }
+
     async deleteAgentAccountAgencyRolePermission(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyRolePermission',
