@@ -10,7 +10,7 @@ export const patchQuotationValidator = {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .nullable(),
-                jobId: Yup.number()
+                jobId: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

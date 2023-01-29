@@ -21781,7 +21781,7 @@
                         "description": "typeError:number,required:required,"
                     },
                     "jobId": {
-                        "type": "integer",
+                        "type": "string",
                         "description": "typeError:number,required:required,"
                     },
                     "agencyClientId": {
@@ -21925,7 +21925,7 @@
                         "description": "typeError:number,required:required,"
                     },
                     "jobId": {
-                        "type": "integer",
+                        "type": "string",
                         "description": "typeError:number,required:required,"
                     },
                     "agencyId": {
@@ -22119,7 +22119,7 @@
                         "description": "typeError:number,required:required,"
                     },
                     "jobId": {
-                        "type": "integer",
+                        "type": "string",
                         "description": "typeError:number,required:required,"
                     },
                     "agencyClientId": {

@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     agencyId: DataTypes.INTEGER,
-    jobId: DataTypes.INTEGER,
+    jobId: DataTypes.STRING,
     agencyClientId: DataTypes.INTEGER,
     agentAccountAgencyId: DataTypes.INTEGER,
     partnerAccountAgencyIds: DataTypes.JSON,
@@ -63,7 +63,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.agencyId) model.agencyId = +data.agencyId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
             if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
             if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
@@ -92,7 +92,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.agencyId) model.agencyId = +data.agencyId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
             if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
             if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;

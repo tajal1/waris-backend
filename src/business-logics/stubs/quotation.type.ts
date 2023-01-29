@@ -1,7 +1,7 @@
 export type TQuotation = {
     id: number;
     agencyId: number;
-    jobId: number;
+    jobId: string;
     agencyClientId: number;
     agentAccountAgencyId: number;
     partnerAccountAgencyIds: string;

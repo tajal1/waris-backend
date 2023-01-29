@@ -5,7 +5,7 @@ const Attributes = {
     contractId: DataTypes.INTEGER,
     partnerAccountAgencyId: DataTypes.INTEGER,
     agencyId: DataTypes.INTEGER,
-    jobId: DataTypes.INTEGER,
+    jobId: DataTypes.STRING,
     agencyClientId: DataTypes.INTEGER,
     operationBillUID: DataTypes.STRING,
     isDraft: DataTypes.BOOLEAN,
@@ -53,7 +53,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.contractId) model.contractId = +data.contractId;
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
             if (data.agencyId) model.agencyId = +data.agencyId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
             if (data.operationBillUID) model.operationBillUID = data.operationBillUID;
             if ('isDraft' in data) model.isDraft = data.isDraft;
@@ -75,7 +75,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.contractId) model.contractId = +data.contractId;
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
             if (data.agencyId) model.agencyId = +data.agencyId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
             if (data.operationBillUID) model.operationBillUID = data.operationBillUID;
             if ('isDraft' in data) model.isDraft = data.isDraft;
