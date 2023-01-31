@@ -17,6 +17,7 @@ const Attributes = {
     periodStart: DataTypes.DATE,
     periodEnd: DataTypes.DATE,
     issueDate: DataTypes.DATE,
+    contractType: DataTypes.STRING,
     reviewStatus: DataTypes.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
     isIssued: DataTypes.BOOLEAN,
     remarks: DataTypes.TEXT
@@ -64,6 +65,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.periodStart) model.periodStart = data.periodStart;
             if (data.periodEnd) model.periodEnd = data.periodEnd;
             if (data.issueDate) model.issueDate = data.issueDate;
+            if (data.contractType) model.contractType = data.contractType;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
             if ('isIssued' in data) model.isIssued = data.isIssued;
             if (data.remarks) model.remarks = data.remarks;
@@ -87,6 +89,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.periodStart) model.periodStart = data.periodStart;
             if (data.periodEnd) model.periodEnd = data.periodEnd;
             if (data.issueDate) model.issueDate = data.issueDate;
+            if (data.contractType) model.contractType = data.contractType;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
             if ('isIssued' in data) model.isIssued = data.isIssued;
             if (data.remarks) model.remarks = data.remarks;

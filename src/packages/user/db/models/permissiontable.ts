@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     name: DataTypes.STRING,
-    type: DataTypes.ENUM('api', 'model', 'file'),
+    type: DataTypes.ENUM('api', 'model', 'file', 'page'),
     attributes: DataTypes.JSON
 };
 

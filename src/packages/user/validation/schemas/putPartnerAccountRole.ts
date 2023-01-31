@@ -4,16 +4,7 @@ import * as Yup from 'yup';
 export const putPartnerAccountRoleValidator = {
     schema: {
         body: {
-            yupSchema: Yup.object().shape({
-                roleId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
-                    .nullable()
-            })
+            yupSchema: Yup.object().shape({})
         }
     },
     method: 'PUT'

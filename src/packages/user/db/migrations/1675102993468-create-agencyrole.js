@@ -3,14 +3,34 @@
     "attributes": [
         {
             "Service": "User",
-            "column": "agentAccountAgencyId",
+            "column": "agencyId",
             "type": "INT",
             "length": null,
             "autoIncrement": false,
             "unique": false,
             "primaryKey": false,
             "foreignKey": true,
-            "fkReference": "AgentAccountAgencies",
+            "fkReference": "Agencies",
+            "onDelete": "RESTRICT",
+            "onUpdate": "CASCADE",
+            "enumOrSetValues": "",
+            "default": "",
+            "validations": {
+                "typeError": "NUMBER",
+                "required": "REQUIRED"
+            },
+            "allowNull": false
+        },
+        {
+            "Service": "User",
+            "column": "roleId",
+            "type": "INT",
+            "length": null,
+            "autoIncrement": false,
+            "unique": false,
+            "primaryKey": false,
+            "foreignKey": true,
+            "fkReference": "Roles",
             "onDelete": "CASCADE",
             "onUpdate": "CASCADE",
             "enumOrSetValues": "",
@@ -23,20 +43,20 @@
         },
         {
             "Service": "User",
-            "column": "agencyRolePermissionId",
-            "type": "INT",
+            "column": "isDisabled",
+            "type": "TINYINT",
             "length": null,
             "autoIncrement": false,
             "unique": false,
             "primaryKey": false,
-            "foreignKey": true,
-            "fkReference": "AgencyRolePermissions",
-            "onDelete": "CASCADE",
-            "onUpdate": "CASCADE",
+            "foreignKey": false,
+            "fkReference": "",
+            "onDelete": "",
+            "onUpdate": "",
             "enumOrSetValues": "",
-            "default": "",
+            "default": "FALSE",
             "validations": {
-                "typeError": "NUMBER",
+                "typeError": "BOOLEAN",
                 "required": "REQUIRED"
             },
             "allowNull": false
@@ -45,78 +65,79 @@
     "associations": [
         {
             "method": "belongsTo",
-            "associatedModel": "AgencyRolePermissions",
-            "foreignKey": "agencyRolePermissionId",
+            "associatedModel": "Agencies",
+            "foreignKey": "agencyId",
             "sourceKey": "id",
-            "as": "agencyRolePermission"
+            "as": "agency"
         },
         {
             "method": "belongsTo",
-            "associatedModel": "AgentAccountAgencies",
-            "foreignKey": "agentAccountAgencyId",
+            "associatedModel": "Roles",
+            "foreignKey": "roleId",
             "sourceKey": "id",
-            "as": "agentAccountAgency"
+            "as": "role"
         }
     ],
     "routes": [
         {
             "method": "getModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id"
+            "url": "/api/agencies/:agencyId/roles/:roleId"
         },
         {
             "method": "updateModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id"
+            "url": "/api/agencies/:agencyId/roles/:roleId"
         },
         {
             "method": "createModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/role_permissions"
+            "url": "/api/agencies/:agencyId/roles/:roleId"
         },
         {
             "method": "patchModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id"
+            "url": "/api/agencies/:agencyId/roles/:roleId"
         },
         {
             "method": "deleteModel",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id"
+            "url": "/api/agencies/:agencyId/roles/:roleId"
         },
         {
             "method": "getModels",
-            "url": "/api/agent_account_agencies/:agentAccountAgencyId/role_permissions"
+            "url": "/api/agencies/:agencyId/roles"
         }
     ],
-    "name": "AgentAccountAgencyRolePermissions"
+    "name": "AgencyRoles"
 }
 */
 'use strict';
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.createTable('AgentAccountAgencyRolePermissions', {
+        await queryInterface.createTable('AgencyRoles', {
             id: {
                 allowNull: false,
                 autoIncrement: true,
                 primaryKey: true,
                 type: Sequelize.INTEGER
             },
-            agentAccountAgencyId: {
+            agencyId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'AgentAccountAgencies',
+                    model: 'Agencies',
+                    key: 'id'
+                },
+                onDelete: 'RESTRICT',
+                onUpdate: 'CASCADE'
+            },
+            roleId: {
+                type: Sequelize.INTEGER,
+                allowNull: false,
+                references: {
+                    model: 'Roles',
                     key: 'id'
                 },
                 onDelete: 'CASCADE',
                 onUpdate: 'CASCADE'
             },
-            agencyRolePermissionId: {
-                type: Sequelize.INTEGER,
-                allowNull: false,
-                references: {
-                    model: 'AgencyRolePermissions',
-                    key: 'id'
-                },
-                onDelete: 'CASCADE',
-                onUpdate: 'CASCADE'
-            },
+            isDisabled: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: {
                 allowNull: false,
                 type: Sequelize.DATE,
@@ -130,6 +151,6 @@ module.exports = {
         });
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.dropTable('AgentAccountAgencyRolePermissions');
+        await queryInterface.dropTable('AgencyRoles');
     }
 };

@@ -21,7 +21,6 @@ const Attributes = {
     taxRate: DataTypes.FLOAT,
     tax: DataTypes.FLOAT,
     remarks: DataTypes.TEXT,
-    contractType: DataTypes.STRING,
     contractPeriodStart: DataTypes.DATE,
     contractPeriodEnd: DataTypes.DATE,
     reviewStatus: DataTypes.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
@@ -81,7 +80,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.taxRate) model.taxRate = +data.taxRate;
             if (data.tax) model.tax = +data.tax;
             if (data.remarks) model.remarks = data.remarks;
-            if (data.contractType) model.contractType = data.contractType;
             if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
             if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
@@ -110,7 +108,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.taxRate) model.taxRate = +data.taxRate;
             if (data.tax) model.tax = +data.tax;
             if (data.remarks) model.remarks = data.remarks;
-            if (data.contractType) model.contractType = data.contractType;
             if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
             if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;

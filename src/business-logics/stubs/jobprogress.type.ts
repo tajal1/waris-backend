@@ -4,6 +4,8 @@ export type TJobProgress = {
     quotationId: number;
     agencyId: number;
     agencyClientId: number;
+    salesAgentAccountAgencyId: number;
+    counselorAgentAccountAgencyId: number;
     partnerAccountAgencyId: number;
     isRecommended: boolean;
     latestJobProgressFlowId: number;

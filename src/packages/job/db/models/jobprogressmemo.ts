@@ -3,6 +3,8 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     jobProgressId: DataTypes.INTEGER,
+    agentAccountAgencyId: DataTypes.INTEGER,
+    timeStamp: DataTypes.DATE,
     remarks: DataTypes.TEXT
 };
 
@@ -29,6 +31,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
+            if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
+            if (data.timeStamp) model.timeStamp = data.timeStamp;
             if (data.remarks) model.remarks = data.remarks;
 
             return JobProgressMemo.create(model, { transaction });
@@ -36,6 +40,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
+            if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
+            if (data.timeStamp) model.timeStamp = data.timeStamp;
             if (data.remarks) model.remarks = data.remarks;
 
             return model.save({ transaction });

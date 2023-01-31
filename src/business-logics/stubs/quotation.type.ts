@@ -19,7 +19,6 @@ export type TQuotation = {
     taxRate: number;
     tax: number;
     remarks: string;
-    contractType: string;
     contractPeriodStart: string;
     contractPeriodEnd: string;
     reviewStatus: string;

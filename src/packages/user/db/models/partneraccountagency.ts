@@ -3,7 +3,8 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     partnerAccountId: DataTypes.INTEGER,
-    agencyId: DataTypes.INTEGER
+    agencyId: DataTypes.INTEGER,
+    counselorAgentAccountAgencyId: DataTypes.INTEGER
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -58,6 +59,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
             const model: any = {};
             if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
             if (data.agencyId) model.agencyId = +data.agencyId;
+            if (data.counselorAgentAccountAgencyId)
+                model.counselorAgentAccountAgencyId = +data.counselorAgentAccountAgencyId;
 
             return PartnerAccountAgency.create(model, { transaction });
         }
@@ -65,6 +68,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.partnerAccountId) model.partnerAccountId = +data.partnerAccountId;
             if (data.agencyId) model.agencyId = +data.agencyId;
+            if (data.counselorAgentAccountAgencyId)
+                model.counselorAgentAccountAgencyId = +data.counselorAgentAccountAgencyId;
 
             return model.save({ transaction });
         }

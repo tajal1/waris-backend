@@ -116,11 +116,6 @@ export const patchQuotationValidator = {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .nullable(),
-                contractType: Yup.string()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
-                    })
-                    .nullable(),
                 contractPeriodStart: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };

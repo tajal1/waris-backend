@@ -2509,9 +2509,9 @@
                 ]
             }
         },
-        "/api/agencies/{agencyId}/role_permissions/{id}": {
+        "/api/agencies/{agencyId}/roles/{roleId}": {
             "get": {
-                "tags": ["AgencyRolePermissions"],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2526,7 +2526,7 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     },
                     {
@@ -2584,7 +2584,7 @@
                 ]
             },
             "put": {
-                "tags": ["AgencyRolePermissions"],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2599,7 +2599,7 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ],
@@ -2607,24 +2607,64 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgencyRoles"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgencyRoles"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
                             }
                         }
                     }
                 }
             },
             "patch": {
-                "tags": ["AgencyRolePermissions"],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2639,7 +2679,7 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ],
@@ -2647,24 +2687,24 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgencyRoles"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgencyRoles"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgencyRoles"
                             }
                         }
                     }
                 }
             },
             "delete": {
-                "tags": ["AgencyRolePermissions"],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2679,50 +2719,15 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ]
             }
         },
-        "/api/agencies/{agencyId}/role_permissions": {
-            "post": {
-                "tags": ["AgencyRolePermissions"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agencyId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgencyRolePermissions"
-                            }
-                        }
-                    }
-                }
-            },
+        "/api/agencies/{agencyId}/roles": {
             "get": {
-                "tags": ["AgencyRolePermissions"],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3357,9 +3362,9 @@
                 ]
             }
         },
-        "/api/agent_account_agencies/{agentAccountAgencyId}/role_permissions/{id}": {
+        "/api/agent_accounts/{agentAccountId}/roles/{roleId}": {
             "get": {
-                "tags": ["AgentAccountAgencyRolePermissions"],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3369,12 +3374,12 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "agentAccountAgencyId",
+                        "name": "agentAccountId",
                         "required": true
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     },
                     {
@@ -3432,7 +3437,7 @@
                 ]
             },
             "put": {
-                "tags": ["AgentAccountAgencyRolePermissions"],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3442,12 +3447,12 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "agentAccountAgencyId",
+                        "name": "agentAccountId",
                         "required": true
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ],
@@ -3455,24 +3460,64 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgentAccountRoles"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgentAccountRoles"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
                             }
                         }
                     }
                 }
             },
             "patch": {
-                "tags": ["AgentAccountAgencyRolePermissions"],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3482,12 +3527,12 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "agentAccountAgencyId",
+                        "name": "agentAccountId",
                         "required": true
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ],
@@ -3495,24 +3540,24 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgentAccountRoles"
                             }
                         },
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgentAccountRoles"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
+                                "$ref": "#/components/schemas/AgentAccountRoles"
                             }
                         }
                     }
                 }
             },
             "delete": {
-                "tags": ["AgentAccountAgencyRolePermissions"],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3522,55 +3567,20 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "agentAccountAgencyId",
+                        "name": "agentAccountId",
                         "required": true
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ]
             }
         },
-        "/api/agent_account_agencies/{agentAccountAgencyId}/role_permissions": {
-            "post": {
-                "tags": ["AgentAccountAgencyRolePermissions"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "agentAccountAgencyId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/AgentAccountAgencyRolePermissions"
-                            }
-                        }
-                    }
-                }
-            },
+        "/api/agent_accounts/{agentAccountId}/roles": {
             "get": {
-                "tags": ["AgentAccountAgencyRolePermissions"],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3580,7 +3590,7 @@
                 "parameters": [
                     {
                         "in": "path",
-                        "name": "agentAccountAgencyId",
+                        "name": "agentAccountId",
                         "required": true
                     },
                     {
@@ -5822,7 +5832,7 @@
                 ]
             }
         },
-        "/api/partner_accounts/{partnerAccountId}/roles/{id}": {
+        "/api/partner_accounts/{partnerAccountId}/roles/{roleId}": {
             "get": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -5839,7 +5849,7 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     },
                     {
@@ -5912,7 +5922,47 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
                         "required": true
                     }
                 ],
@@ -5952,7 +6002,7 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ],
@@ -5992,48 +6042,13 @@
                     },
                     {
                         "in": "path",
-                        "name": "id",
+                        "name": "roleId",
                         "required": true
                     }
                 ]
             }
         },
         "/api/partner_accounts/{partnerAccountId}/roles": {
-            "post": {
-                "tags": ["PartnerAccountRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "partnerAccountId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountRoles"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountRoles"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PartnerAccountRoles"
-                            }
-                        }
-                    }
-                }
-            },
             "get": {
                 "tags": ["PartnerAccountRoles"],
                 "security": [
@@ -12224,6 +12239,287 @@
                     {
                         "in": "path",
                         "name": "jobProgressId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/contracts/{contractId}/memos/{id}": {
+            "get": {
+                "tags": ["ContractMemos"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "contractId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["ContractMemos"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "contractId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["ContractMemos"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "contractId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["ContractMemos"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "contractId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/contracts/{contractId}/memos": {
+            "post": {
+                "tags": ["ContractMemos"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "contractId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ContractMemos"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["ContractMemos"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "contractId",
                         "required": true
                     },
                     {
@@ -20671,7 +20967,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "enum": ["api", "model", "file"],
+                        "enum": ["api", "model", "file", "page"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "attributes": {
@@ -20713,7 +21009,7 @@
                 "properties": {
                     "resourceType": {
                         "type": "string",
-                        "enum": ["api", "model", "file"],
+                        "enum": ["api", "model", "file", "page"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "resource": {
@@ -20740,17 +21036,9 @@
                     }
                 }
             },
-            "AgencyRolePermissions": {
+            "AgencyRoles": {
                 "type": "object",
                 "properties": {
-                    "rolePermissionId": {
-                        "type": "integer",
-                        "description": "typeError:number,"
-                    },
-                    "roleId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
                     "isDisabled": {
                         "type": "boolean",
                         "description": "typeError:boolean,required:required,"
@@ -20778,14 +21066,9 @@
                     }
                 }
             },
-            "AgentAccountAgencyRolePermissions": {
+            "AgentAccountRoles": {
                 "type": "object",
-                "properties": {
-                    "agencyRolePermissionId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    }
-                }
+                "properties": {}
             },
             "AgencyClients": {
                 "type": "object",
@@ -21079,16 +21362,16 @@
             },
             "PartnerAccountRoles": {
                 "type": "object",
-                "properties": {
-                    "roleId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    }
-                }
+                "properties": {}
             },
             "PartnerAccountAgencies": {
                 "type": "object",
-                "properties": {}
+                "properties": {
+                    "counselorAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,"
+                    }
+                }
             },
             "PartnerAccountAgencyAgentAccountAgencyMemos": {
                 "type": "object",
@@ -21595,6 +21878,14 @@
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     },
+                    "salesAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "counselorAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
                     "partnerAccountAgencyId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
@@ -21747,6 +22038,23 @@
                     }
                 }
             },
+            "ContractMemos": {
+                "type": "object",
+                "properties": {
+                    "agentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "timeStamp": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "remarks": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    }
+                }
+            },
             "JobProgressEvaluations": {
                 "type": "object",
                 "properties": {
@@ -21767,6 +22075,14 @@
             "JobProgressMemos": {
                 "type": "object",
                 "properties": {
+                    "agentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "timeStamp": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
                     "remarks": {
                         "type": "string",
                         "description": "typeError:string,required:required,"
@@ -21849,10 +22165,6 @@
                         "description": "typeError:number,required:required,"
                     },
                     "remarks": {
-                        "type": "string",
-                        "description": "typeError:string,"
-                    },
-                    "contractType": {
                         "type": "string",
                         "description": "typeError:string,"
                     },
@@ -22045,6 +22357,10 @@
                     "issueDate": {
                         "type": "string",
                         "description": "typeError:date,required:required,"
+                    },
+                    "contractType": {
+                        "type": "string",
+                        "description": "typeError:string,"
                     },
                     "reviewStatus": {
                         "type": "string",

@@ -20,8 +20,13 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'roleId'
             });
-            Role.hasMany(models.AgencyRolePermission, {
-                as: 'agencyRolePermissions',
+            Role.hasMany(models.AgencyRole, {
+                as: 'agencyRoles',
+                sourceKey: 'id',
+                foreignKey: 'roleId'
+            });
+            Role.hasMany(models.AgentAccountRole, {
+                as: 'agentAccountRoles',
                 sourceKey: 'id',
                 foreignKey: 'roleId'
             });

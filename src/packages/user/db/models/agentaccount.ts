@@ -23,6 +23,11 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'agentAccountId'
             });
+            AgentAccount.hasMany(models.AgentAccountRole, {
+                as: 'agentAccountRoles',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountId'
+            });
             AgentAccount.belongsTo(models.Agent, {
                 as: 'agent'
             });

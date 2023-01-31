@@ -1,163 +1,163 @@
-import AgencyRolePermissions from '../model/agencyRolePermissions';
+import ContractMemos from '../model/contractMemos';
 import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-export const getAgencyRolePermission = (req: any, res: any) => {
-    return new AgencyRolePermissions()
-        .getAgencyRolePermission(req)
-        .then((agencyRolePermissions: any) => {
-            if (agencyRolePermissions === null) {
+export const getContractMemo = (req: any, res: any) => {
+    return new ContractMemos()
+        .getContractMemo(req)
+        .then((contractMemos: any) => {
+            if (contractMemos === null) {
                 res.status(404).send({
                     success: false,
-                    message: 'AgencyRolePermission reference not found.'
+                    message: 'ContractMemo reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'AgencyRolePermission fetch succeeded.',
-                    data: agencyRolePermissions
+                    message: 'ContractMemo fetch succeeded.',
+                    data: contractMemos
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyRolePermission fetch failed.',
+                message: 'ContractMemo fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const updateAgencyRolePermission = (req: any, res: any) => {
+export const updateContractMemo = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'AgencyRolePermission creation failed.',
+            message: 'ContractMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
 
-    return new AgencyRolePermissions()
-        .updateAgencyRolePermission(req)
-        .then((agencyRolePermissions: any) => {
-            if (agencyRolePermissions === null) {
+    return new ContractMemos()
+        .updateContractMemo(req)
+        .then((contractMemos: any) => {
+            if (contractMemos === null) {
                 res.status(404).send({
                     success: false,
-                    message: 'AgencyRolePermission reference not found.'
+                    message: 'ContractMemo reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'AgencyRolePermission update succeeded.',
-                    data: agencyRolePermissions
+                    message: 'ContractMemo update succeeded.',
+                    data: contractMemos
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyRolePermission update failed.',
+                message: 'ContractMemo update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const createAgencyRolePermission = (req: any, res: any) => {
+export const createContractMemo = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'AgencyRolePermission creation failed.',
+            message: 'ContractMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
 
-    return new AgencyRolePermissions()
-        .createAgencyRolePermission(req)
-        .then((agencyRolePermissions: any) => {
+    return new ContractMemos()
+        .createContractMemo(req)
+        .then((contractMemos: any) => {
             res.status(200).send({
                 success: true,
-                message: 'AgencyRolePermission creation succeeded.',
-                data: agencyRolePermissions
+                message: 'ContractMemo creation succeeded.',
+                data: contractMemos
             });
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyRolePermission creation failed.',
+                message: 'ContractMemo creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const patchAgencyRolePermission = (req: any, res: any) => {
+export const patchContractMemo = (req: any, res: any) => {
     const validationResult: any = req.validationResult;
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'AgencyRolePermission creation failed.',
+            message: 'ContractMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
 
-    return new AgencyRolePermissions()
-        .patchAgencyRolePermission(req)
-        .then((agencyRolePermissions: any) => {
-            if (agencyRolePermissions === null) {
+    return new ContractMemos()
+        .patchContractMemo(req)
+        .then((contractMemos: any) => {
+            if (contractMemos === null) {
                 res.status(404).send({
                     success: false,
-                    message: 'AgencyRolePermission reference not found.'
+                    message: 'ContractMemo reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'AgencyRolePermission patch succeeded.',
-                    data: agencyRolePermissions
+                    message: 'ContractMemo patch succeeded.',
+                    data: contractMemos
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyRolePermission patch failed.',
+                message: 'ContractMemo patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const deleteAgencyRolePermission = (req: any, res: any) => {
-    return new AgencyRolePermissions()
-        .deleteAgencyRolePermission(req)
+export const deleteContractMemo = (req: any, res: any) => {
+    return new ContractMemos()
+        .deleteContractMemo(req)
         .then((deleted: boolean) => {
             if (deleted == false) {
                 res.status(404).send({
                     success: false,
-                    message: 'AgencyRolePermission reference not found.'
+                    message: 'ContractMemo reference not found.'
                 });
             } else {
                 res.status(200).send({
                     success: true,
-                    message: 'AgencyRolePermission delete succeeded.'
+                    message: 'ContractMemo delete succeeded.'
                 });
             }
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyRolePermission delete failed.',
+                message: 'ContractMemo delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });
 };
-export const getAgencyRolePermissions = (req: any, res: any) => {
-    return new AgencyRolePermissions()
-        .getAgencyRolePermissions(req)
-        .then((agencyRolePermissions: any) => {
+export const getContractMemos = (req: any, res: any) => {
+    return new ContractMemos()
+        .getContractMemos(req)
+        .then((contractMemos: any) => {
             res.status(200).send({
                 success: true,
-                message: 'AgencyRolePermissions fetch succeeded.',
-                data: agencyRolePermissions
+                message: 'ContractMemos fetch succeeded.',
+                data: contractMemos
             });
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
-                message: 'AgencyRolePermissions fetch failed.',
+                message: 'ContractMemos fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
             });
         });

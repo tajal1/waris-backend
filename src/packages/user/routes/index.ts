@@ -5,6 +5,9 @@ import { authenticate } from '../controller/auth/middleware/auth.middleware';
 
 import authRouter from './api/auth/auth';
 import authPrivateRouter from './api/auth/authPrivate';
+import agencyCompanySettingsRouter from './api/agencyCompanySettings';
+import partnerBasicProfilesRouter from './api/partnerBasicProfiles';
+import agencyPartnerAccountProfilesRouter from './api/agencyPartnerAccountProfiles';
 import agentsRouter from './api/agents';
 import agentsValidationRouter from '../validation/routes/agents';
 import agentAccountsRouter from './api/agentAccounts';
@@ -23,12 +26,14 @@ import rolePermissionsRouter from './api/rolePermissions';
 import rolePermissionsValidationRouter from '../validation/routes/rolePermissions';
 import agenciesRouter from './api/agencies';
 import agenciesValidationRouter from '../validation/routes/agencies';
-import agencyRolePermissionsRouter from './api/agencyRolePermissions';
-import agencyRolePermissionsValidationRouter from '../validation/routes/agencyRolePermissions';
+import agencyRolesRouter from './api/agencyRoles';
+import agencyRolesValidationRouter from '../validation/routes/agencyRoles';
 import agentAccountAgenciesRouter from './api/agentAccountAgencies';
 import agentAccountAgenciesValidationRouter from '../validation/routes/agentAccountAgencies';
-import agentAccountAgencyRolePermissionsRouter from './api/agentAccountAgencyRolePermissions';
-import agentAccountAgencyRolePermissionsValidationRouter from '../validation/routes/agentAccountAgencyRolePermissions';
+import agentAccountAgencyCounselingTimeSlotsRouter from './api/agentAccountAgencyCounselingTimeSlots';
+import agentAccountAgencyCounselingTimeSlotsValidationRouter from '../validation/routes/agentAccountAgencyCounselingTimeSlots';
+import agentAccountRolesRouter from './api/agentAccountRoles';
+import agentAccountRolesValidationRouter from '../validation/routes/agentAccountRoles';
 import agencyClientsRouter from './api/agencyClients';
 import agencyClientsValidationRouter from '../validation/routes/agencyClients';
 import agencyClientContactsRouter from './api/agencyClientContacts';
@@ -69,11 +74,6 @@ import partnerAccountAgencyCounselingMemosRouter from './api/partnerAccountAgenc
 import partnerAccountAgencyCounselingMemosValidationRouter from '../validation/routes/partnerAccountAgencyCounselingMemos';
 import agencyHolidaysRouter from './api/agencyHolidays';
 import agencyHolidaysValidationRouter from '../validation/routes/agencyHolidays';
-import agencyCompanySettingsRouter from './api/agencyCompanySettings';
-import agencyPartnerAccountProfilesRouter from './api/agencyPartnerAccountProfiles';
-import partnerBasicProfilesRouter from './api/partnerBasicProfiles';
-import agentAccountAgencyCounselingTimeSlotsRouter from './api/agentAccountAgencyCounselingTimeSlots';
-import agentAccountAgencyCounselingTimeSlotsValidationRouter from '../validation/routes/agentAccountAgencyCounselingTimeSlots';
 // add new route
 
 // temporarily public
@@ -95,6 +95,9 @@ nodeServer.use(authenticate);
 // private routes
 nodeServer.use(authPrivateRouter);
 
+nodeServer.use(agencyCompanySettingsRouter);
+nodeServer.use(partnerBasicProfilesRouter);
+nodeServer.use(agencyPartnerAccountProfilesRouter);
 nodeServer.use(agentAccountProfilesValidationRouter);
 nodeServer.use(agentAccountProfilesRouter);
 nodeServer.use(permissionGroupsValidationRouter);
@@ -109,12 +112,14 @@ nodeServer.use(rolePermissionsValidationRouter);
 nodeServer.use(rolePermissionsRouter);
 nodeServer.use(agenciesValidationRouter);
 nodeServer.use(agenciesRouter);
-nodeServer.use(agencyRolePermissionsValidationRouter);
-nodeServer.use(agencyRolePermissionsRouter);
+nodeServer.use(agencyRolesValidationRouter);
+nodeServer.use(agencyRolesRouter);
 nodeServer.use(agentAccountAgenciesValidationRouter);
 nodeServer.use(agentAccountAgenciesRouter);
-nodeServer.use(agentAccountAgencyRolePermissionsValidationRouter);
-nodeServer.use(agentAccountAgencyRolePermissionsRouter);
+nodeServer.use(agentAccountAgencyCounselingTimeSlotsValidationRouter);
+nodeServer.use(agentAccountAgencyCounselingTimeSlotsRouter);
+nodeServer.use(agentAccountRolesValidationRouter);
+nodeServer.use(agentAccountRolesRouter);
 nodeServer.use(agencyClientsValidationRouter);
 nodeServer.use(agencyClientsRouter);
 nodeServer.use(agencyClientContactsValidationRouter);
@@ -151,9 +156,4 @@ nodeServer.use(partnerAccountAgencyCounselingMemosValidationRouter);
 nodeServer.use(partnerAccountAgencyCounselingMemosRouter);
 nodeServer.use(agencyHolidaysValidationRouter);
 nodeServer.use(agencyHolidaysRouter);
-nodeServer.use(agencyCompanySettingsRouter);
-nodeServer.use(agencyPartnerAccountProfilesRouter);
-nodeServer.use(partnerBasicProfilesRouter);
-nodeServer.use(agentAccountAgencyCounselingTimeSlotsValidationRouter);
-nodeServer.use(agentAccountAgencyCounselingTimeSlotsRouter);
 // use new route

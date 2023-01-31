@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     roleId: DataTypes.INTEGER,
-    resourceType: DataTypes.ENUM('api', 'model', 'file'),
+    resourceType: DataTypes.ENUM('api', 'model', 'file', 'page'),
     resource: DataTypes.STRING,
     action: DataTypes.ENUM('read-write', 'read', 'write'),
     attributes: DataTypes.JSON
@@ -12,11 +12,6 @@ const Attributes = {
 module.exports = (sequelize: any, DataTypes: any) => {
     class RolePermission extends Model {
         static associate(models: any) {
-            RolePermission.hasOne(models.AgencyRolePermission, {
-                as: 'agencyRolePermissions',
-                sourceKey: 'id',
-                foreignKey: 'rolePermissionId'
-            });
             RolePermission.belongsTo(models.Role, {
                 as: 'role'
             });

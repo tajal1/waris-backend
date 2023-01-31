@@ -47,14 +47,14 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'meetingScheduleId'
             });
+            MeetingSchedule.belongsTo(models.AgencyClient, {
+                as: 'agencyClient'
+            });
             MeetingSchedule.belongsTo(models.AgentAccountAgency, {
                 as: 'agentAccountAgency'
             });
             MeetingSchedule.belongsTo(models.PartnerAccountAgency, {
                 as: 'partnerAccountAgency'
-            });
-            MeetingSchedule.belongsTo(models.AgencyClient, {
-                as: 'agencyClient'
             });
         }
 

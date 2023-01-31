@@ -31,6 +31,11 @@ const Attributes = {
 module.exports = (sequelize: any, DataTypes: any) => {
     class Contract extends Model {
         static associate(models: any) {
+            Contract.hasMany(models.ContractMemo, {
+                as: 'contractMemos',
+                sourceKey: 'id',
+                foreignKey: 'contractId'
+            });
             Contract.belongsTo(models.JobProgress, {
                 as: 'jobProgress'
             });

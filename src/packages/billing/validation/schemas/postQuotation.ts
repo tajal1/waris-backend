@@ -146,9 +146,6 @@ export const postQuotationValidator = {
                 remarks: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.STRING, attribute: object.path };
                 }),
-                contractType: Yup.string().typeError((object: any) => {
-                    return { ...validatorConstant.STRING, attribute: object.path };
-                }),
                 contractPeriodStart: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };

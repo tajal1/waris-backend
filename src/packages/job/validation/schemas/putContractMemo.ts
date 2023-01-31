@@ -1,16 +1,11 @@
 import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
 import * as Yup from 'yup';
 
-export const putAgencyRolePermissionValidator = {
+export const putContractMemoValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                rolePermissionId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable(),
-                roleId: Yup.number()
+                agentAccountAgencyId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -18,9 +13,17 @@ export const putAgencyRolePermissionValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                isDisabled: Yup.boolean()
+                timeStamp: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                        return { ...validatorConstant.DATE, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
+                remarks: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };

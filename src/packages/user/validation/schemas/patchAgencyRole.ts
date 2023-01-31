@@ -1,13 +1,13 @@
 import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
 import * as Yup from 'yup';
 
-export const patchAgentAccountAgencyRolePermissionValidator = {
+export const patchAgencyRoleValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                agencyRolePermissionId: Yup.number()
+                isDisabled: Yup.boolean()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
                     })
                     .nullable()
             })

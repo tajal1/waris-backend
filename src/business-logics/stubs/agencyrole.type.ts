@@ -1,7 +1,6 @@
-export type TAgencyRolePermission = {
+export type TAgencyRole = {
     id: number;
     agencyId: number;
-    rolePermissionId: number;
     roleId: number;
     isDisabled: boolean;
 };

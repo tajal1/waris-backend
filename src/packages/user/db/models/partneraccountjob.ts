@@ -13,11 +13,11 @@ const Attributes = {
 module.exports = (sequelize: any, DataTypes: any) => {
     class PartnerAccountJob extends Model {
         static associate(models: any) {
-            PartnerAccountJob.belongsTo(models.PartnerAccount, {
-                as: 'partnerAccount'
-            });
             PartnerAccountJob.belongsTo(models.PartnerAccountAgency, {
                 as: 'partnerAccountAgency'
+            });
+            PartnerAccountJob.belongsTo(models.PartnerAccount, {
+                as: 'partnerAccount'
             });
         }
 
