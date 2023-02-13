@@ -14,11 +14,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'agentAccountAgencyId'
             });
-            AgentAccountAgency.hasMany(models.AgentAccountAgencyRolePermission, {
-                as: 'agentAccountAgencyRolePermissions',
-                sourceKey: 'id',
-                foreignKey: 'agentAccountAgencyId'
-            });
             AgentAccountAgency.hasMany(models.AgencyClientContactMemo, {
                 as: 'agencyClientContactMemos',
                 sourceKey: 'id',
@@ -71,6 +66,11 @@ module.exports = (sequelize: any, DataTypes: any) => {
             });
             AgentAccountAgency.hasMany(models.MeetingSchedule, {
                 as: 'meetingSchedules',
+                sourceKey: 'id',
+                foreignKey: 'agentAccountAgencyId'
+            });
+            AgentAccountAgency.hasMany(models.PartnerAccountAgencyCounselingMemo, {
+                as: 'partnerAccountAgencyCounselingMemos',
                 sourceKey: 'id',
                 foreignKey: 'agentAccountAgencyId'
             });

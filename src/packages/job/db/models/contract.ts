@@ -3,14 +3,14 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     jobProgressId: DataTypes.INTEGER,
-    contractType: DataTypes.ENUM('FULLTIME', 'CONTRACT', 'DISPATCH', 'SUBCONTRACTING'),
-    contractOpsType: DataTypes.ENUM('INTRO', 'INNOM', 'RE-OUTSOURCE', 'PLANNING-ORDERS', 'OTHERS'),
+    contractType: DataTypes.ENUM('fulltime', 'contract', 'dispatch', 'subcontracting'),
+    contractOpsType: DataTypes.ENUM('intro', 'innom', 're-outsource', 'planning-orders', 'others'),
     contractDate: DataTypes.DATE,
     opsPeriodStart: DataTypes.BIGINT,
     opsPeriodEnd: DataTypes.BIGINT,
     isFortyDayPriorAlert: DataTypes.BOOLEAN,
     alertDate: DataTypes.DATE,
-    rewardUnit: DataTypes.ENUM('ANNUAL', 'MONTHLY', 'DAILY', 'HOURLY'),
+    rewardUnit: DataTypes.ENUM('annual', 'monthly', 'daily', 'hourly'),
     rewardUnitRemarks: DataTypes.STRING,
     rewardPrice: DataTypes.FLOAT,
     manHoursUnit: DataTypes.STRING,
@@ -31,6 +31,11 @@ const Attributes = {
 module.exports = (sequelize: any, DataTypes: any) => {
     class Contract extends Model {
         static associate(models: any) {
+            Contract.hasMany(models.ContractMemo, {
+                as: 'contractMemos',
+                sourceKey: 'id',
+                foreignKey: 'contractId'
+            });
             Contract.belongsTo(models.JobProgress, {
                 as: 'jobProgress'
             });

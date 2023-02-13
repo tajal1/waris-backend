@@ -1,5 +1,5 @@
-import { SaleBills } from '../model/saleBills';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import SaleBills from '../model/saleBills';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getSaleBill = (req: any, res: any) => {
     return new SaleBills()
         .getSaleBill(req)
@@ -30,7 +30,7 @@ export const updateSaleBill = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'SaleBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createSaleBill = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'SaleBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchSaleBill = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'SaleBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

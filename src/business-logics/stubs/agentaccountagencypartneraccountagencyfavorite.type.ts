@@ -1,5 +1,6 @@
 export type TAgentAccountAgencyPartnerAccountAgencyFavorite = {
-    AgentAccountAgencyId: number;
-    PartnerAccountAgencyId: number;
+    id: number;
+    agentAccountAgencyId: number;
+    partnerAccountAgencyId: number;
     isFavorite: boolean;
 };

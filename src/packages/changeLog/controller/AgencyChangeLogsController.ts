@@ -1,5 +1,5 @@
-import { AgencyChangeLogs } from '../model/agencyChangeLogs';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyChangeLogs from '../model/agencyChangeLogs';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyChangeLog = (req: any, res: any) => {
     return new AgencyChangeLogs()
         .getAgencyChangeLog(req)
@@ -30,7 +30,7 @@ export const updateAgencyChangeLog = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyChangeLog creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgencyChangeLog = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyChangeLog creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgencyChangeLog = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyChangeLog creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

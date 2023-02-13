@@ -1,5 +1,5 @@
-import { ThreadDrafts } from '../model/threadDrafts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadDrafts from '../model/threadDrafts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadDraft = (req: any, res: any) => {
     return new ThreadDrafts()
         .getThreadDraft(req)
@@ -30,7 +30,7 @@ export const updateThreadDraft = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadDraft creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createThreadDraft = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadDraft creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchThreadDraft = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadDraft creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

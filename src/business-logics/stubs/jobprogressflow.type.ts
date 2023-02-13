@@ -1,4 +1,5 @@
 export type TJobProgressFlow = {
+    id: number;
     jobProgressId: number;
     agencyJobActionSettingId: number;
     previousJobProgressFlowId: number;

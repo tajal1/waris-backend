@@ -3,7 +3,7 @@ const resumeQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PartnerAccountResumes implements IResComm {
+export default class PartnerAccountResumes implements IResComm {
     async createPartnerAccountResume(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerAccountResume', Method.post, req, db.PartnerAccountResume);
         if (!res) {
@@ -67,6 +67,7 @@ export class PartnerAccountResumes implements IResComm {
             );
         return res;
     }
+
     async deletePartnerAccountResume(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerAccountResume', Method.del, req, db.PartnerAccountResume);
         if (!res) res = await db.PartnerAccountResume.deleteModel(req.params);

@@ -1,5 +1,5 @@
-import { PurchaseOrderItems } from '../model/purchaseOrderItems';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PurchaseOrderItems from '../model/purchaseOrderItems';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPurchaseOrderItem = (req: any, res: any) => {
     return new PurchaseOrderItems()
         .getPurchaseOrderItem(req)
@@ -30,7 +30,7 @@ export const updatePurchaseOrderItem = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PurchaseOrderItem creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createPurchaseOrderItem = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PurchaseOrderItem creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchPurchaseOrderItem = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PurchaseOrderItem creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

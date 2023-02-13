@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     name: DataTypes.STRING,
-    group: DataTypes.ENUM('MASTER', 'SYSTEM', 'AGENT', 'PARTNER')
+    group: DataTypes.ENUM('public', 'master', 'system', 'agent', 'partner')
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {

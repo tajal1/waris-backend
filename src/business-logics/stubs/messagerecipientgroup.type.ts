@@ -1,4 +1,5 @@
 export type TMessageRecipientGroup = {
+    id: number;
     agencyId: number;
     name: string;
     accessGroups: string;

@@ -5,7 +5,7 @@ const Attributes = {
     partnerAccountId: DataTypes.INTEGER,
     fileName: DataTypes.STRING,
     tags: DataTypes.JSON,
-    type: DataTypes.ENUM('RESUME', 'CV'),
+    type: DataTypes.ENUM('resume', 'cv'),
     uploadDate: DataTypes.DATE,
     fileURL: DataTypes.TEXT
 };

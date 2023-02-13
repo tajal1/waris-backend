@@ -1,5 +1,5 @@
-import { MeetingScheduleCoordinations } from '../model/meetingScheduleCoordinations';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MeetingScheduleCoordinations from '../model/meetingScheduleCoordinations';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMeetingScheduleCoordination = (req: any, res: any) => {
     return new MeetingScheduleCoordinations()
         .getMeetingScheduleCoordination(req)
@@ -30,7 +30,7 @@ export const updateMeetingScheduleCoordination = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MeetingScheduleCoordination creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createMeetingScheduleCoordination = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MeetingScheduleCoordination creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchMeetingScheduleCoordination = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MeetingScheduleCoordination creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

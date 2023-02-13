@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgencyJobActionSettingPermissionAgencyRoles implements IResComm {
+export default class AgencyJobActionSettingPermissionAgencyRoles implements IResComm {
     async createAgencyJobActionSettingPermissionAgencyRole(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingPermissionAgencyRole',
@@ -70,13 +70,10 @@ export class AgencyJobActionSettingPermissionAgencyRoles implements IResComm {
             query,
             db.AgencyJobActionSettingPermissionAgencyRole
         );
-        if (!res)
-            res = await db.AgencyJobActionSettingPermissionAgencyRole.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.getModel(query);
         return res;
     }
+
     async deleteAgencyJobActionSettingPermissionAgencyRole(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingPermissionAgencyRole',

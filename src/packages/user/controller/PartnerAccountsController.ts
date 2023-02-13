@@ -1,5 +1,5 @@
-import { PartnerAccounts } from '../model/partnerAccounts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerAccounts from '../model/partnerAccounts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerAccount = (req: any, res: any) => {
     return new PartnerAccounts()
         .getPartnerAccount(req)
@@ -30,7 +30,7 @@ export const updatePartnerAccount = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerAccount creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createPartnerAccount = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerAccount creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchPartnerAccount = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerAccount creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

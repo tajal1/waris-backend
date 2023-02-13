@@ -1,4 +1,5 @@
 export type TAgencyHoliday = {
+    id: number;
     agencyId: number;
     startDate: string;
     startTime: string;

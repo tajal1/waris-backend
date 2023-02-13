@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     agencyId: DataTypes.INTEGER,
-    jobId: DataTypes.INTEGER,
+    jobId: DataTypes.STRING,
     agencyClientId: DataTypes.INTEGER,
     agentAccountAgencyId: DataTypes.INTEGER,
     partnerAccountAgencyIds: DataTypes.JSON,
@@ -21,10 +21,9 @@ const Attributes = {
     taxRate: DataTypes.FLOAT,
     tax: DataTypes.FLOAT,
     remarks: DataTypes.TEXT,
-    contractType: DataTypes.STRING,
     contractPeriodStart: DataTypes.DATE,
     contractPeriodEnd: DataTypes.DATE,
-    reviewStatus: DataTypes.ENUM('OK', 'NEGOTIATING', 'REQUESTING', 'UNCONFIRMED'),
+    reviewStatus: DataTypes.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
     isArchived: DataTypes.BOOLEAN
 };
 
@@ -63,7 +62,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.agencyId) model.agencyId = +data.agencyId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
             if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
             if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
@@ -81,7 +80,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.taxRate) model.taxRate = +data.taxRate;
             if (data.tax) model.tax = +data.tax;
             if (data.remarks) model.remarks = data.remarks;
-            if (data.contractType) model.contractType = data.contractType;
             if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
             if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
@@ -92,7 +90,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.agencyId) model.agencyId = +data.agencyId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
             if (data.agentAccountAgencyId) model.agentAccountAgencyId = +data.agentAccountAgencyId;
             if (data.partnerAccountAgencyIds) model.partnerAccountAgencyIds = data.partnerAccountAgencyIds;
@@ -110,7 +108,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.taxRate) model.taxRate = +data.taxRate;
             if (data.tax) model.tax = +data.tax;
             if (data.remarks) model.remarks = data.remarks;
-            if (data.contractType) model.contractType = data.contractType;
             if (data.contractPeriodStart) model.contractPeriodStart = data.contractPeriodStart;
             if (data.contractPeriodEnd) model.contractPeriodEnd = data.contractPeriodEnd;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;

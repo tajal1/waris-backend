@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class JobProgresses implements IResComm {
+export default class JobProgresses implements IResComm {
     async createJobProgress(req: any) {
         let res: any = await Invoker.instance.invoke('JobProgress', Method.post, req, db.JobProgress);
         if (!res) {
@@ -48,6 +48,7 @@ export class JobProgresses implements IResComm {
         if (!res) res = await db.JobProgress.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteJobProgress(req: any) {
         let res: any = await Invoker.instance.invoke('JobProgress', Method.del, req, db.JobProgress);
         if (!res) res = await db.JobProgress.deleteModel(req.params);

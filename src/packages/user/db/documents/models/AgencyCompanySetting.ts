@@ -7,11 +7,19 @@ class AgencyCompanySetting {
     }
 
     getAgencyCompanySetting(query: any) {
-        return AgencyCompanySettings.findOne(query);
+        if (Array.isArray(query)) {
+            return AgencyCompanySettings.aggregate(query);
+        } else {
+            return AgencyCompanySettings.findOne(query);
+        }
     }
 
     getAgencyCompanySettings(query: any) {
-        return AgencyCompanySettings.find(query);
+        if (Array.isArray(query)) {
+            return AgencyCompanySettings.aggregate(query);
+        } else {
+            return AgencyCompanySettings.find(query);
+        }
     }
 
     createAgencyCompanySetting(data: any) {

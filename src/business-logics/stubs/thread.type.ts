@@ -1,4 +1,5 @@
 export type TThread = {
+    id: number;
     agencyId: number;
     name: string;
     ownerId: number;

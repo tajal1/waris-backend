@@ -10,7 +10,7 @@ const Attributes = {
     comments: DataTypes.TEXT,
     authorAccountAgencyId: DataTypes.INTEGER,
     lastUpdateUserId: DataTypes.INTEGER,
-    lastUpdateUserGroup: DataTypes.ENUM('SYSTEM', 'AGENT', 'PARTNER')
+    lastUpdateUserGroup: DataTypes.ENUM('system', 'agent', 'partner')
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {

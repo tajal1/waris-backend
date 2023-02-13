@@ -6,6 +6,8 @@ const Attributes = {
     quotationId: DataTypes.INTEGER,
     agencyId: DataTypes.INTEGER,
     agencyClientId: DataTypes.INTEGER,
+    salesAgentAccountAgencyId: DataTypes.INTEGER,
+    counselorAgentAccountAgencyId: DataTypes.INTEGER,
     partnerAccountAgencyId: DataTypes.INTEGER,
     isRecommended: DataTypes.BOOLEAN,
     latestJobProgressFlowId: DataTypes.INTEGER
@@ -54,6 +56,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.quotationId) model.quotationId = +data.quotationId;
             if (data.agencyId) model.agencyId = +data.agencyId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
+            if (data.salesAgentAccountAgencyId) model.salesAgentAccountAgencyId = +data.salesAgentAccountAgencyId;
+            if (data.counselorAgentAccountAgencyId)
+                model.counselorAgentAccountAgencyId = +data.counselorAgentAccountAgencyId;
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
             if ('isRecommended' in data) model.isRecommended = data.isRecommended;
             if (data.latestJobProgressFlowId) model.latestJobProgressFlowId = +data.latestJobProgressFlowId;
@@ -66,6 +71,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.quotationId) model.quotationId = +data.quotationId;
             if (data.agencyId) model.agencyId = +data.agencyId;
             if (data.agencyClientId) model.agencyClientId = +data.agencyClientId;
+            if (data.salesAgentAccountAgencyId) model.salesAgentAccountAgencyId = +data.salesAgentAccountAgencyId;
+            if (data.counselorAgentAccountAgencyId)
+                model.counselorAgentAccountAgencyId = +data.counselorAgentAccountAgencyId;
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
             if ('isRecommended' in data) model.isRecommended = data.isRecommended;
             if (data.latestJobProgressFlowId) model.latestJobProgressFlowId = +data.latestJobProgressFlowId;

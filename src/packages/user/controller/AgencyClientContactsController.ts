@@ -1,5 +1,5 @@
-import { AgencyClientContacts } from '../model/agencyClientContacts';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyClientContacts from '../model/agencyClientContacts';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyClientContact = (req: any, res: any) => {
     return new AgencyClientContacts()
         .getAgencyClientContact(req)
@@ -30,7 +30,7 @@ export const updateAgencyClientContact = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyClientContact creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgencyClientContact = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyClientContact creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgencyClientContact = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyClientContact creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

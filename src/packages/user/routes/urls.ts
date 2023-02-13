@@ -27,13 +27,13 @@ export const agencyCompanySettings = {
     GET_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
     DELETE_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id'
 };
-export const partnerAccountBasicProfiles = {
-    POST_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles',
-    PUT_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    PATCH_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    GET_PARTNERACCOUNTBASICPROFILES: '/api/partner_accounts/:partnerAccountId/profiles',
-    GET_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id',
-    DELETE_PARTNERACCOUNTBASICPROFILE: '/api/partner_accounts/:partnerAccountId/profiles/:_id'
+export const partnerBasicProfiles = {
+    POST_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles',
+    PUT_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
+    PATCH_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
+    GET_PARTNERBASICPROFILES: '/api/partner/:partnerId/profiles',
+    GET_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
+    DELETE_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id'
 };
 export const agencyPartnerAccountProfiles = {
     POST_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles',
@@ -115,13 +115,13 @@ export const agencies = {
     DELETE_AGENCY: '/api/agencies/:id',
     GET_AGENCIES: '/api/agencies'
 };
-export const agencyRolePermissions = {
-    GET_AGENCYROLEPERMISSION: '/api/agencies/:agencyId/role_permissions/:id',
-    PUT_AGENCYROLEPERMISSION: '/api/agencies/:agencyId/role_permissions/:id',
-    POST_AGENCYROLEPERMISSION: '/api/agencies/:agencyId/role_permissions',
-    PATCH_AGENCYROLEPERMISSION: '/api/agencies/:agencyId/role_permissions/:id',
-    DELETE_AGENCYROLEPERMISSION: '/api/agencies/:agencyId/role_permissions/:id',
-    GET_AGENCYROLEPERMISSIONS: '/api/agencies/:agencyId/role_permissions'
+export const agencyRoles = {
+    GET_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
+    PUT_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
+    POST_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
+    PATCH_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
+    DELETE_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
+    GET_AGENCYROLES: '/api/agencies/:agencyId/roles'
 };
 export const agentAccountAgencies = {
     GET_AGENTACCOUNTAGENCY: '/api/agencies/:agencyId/agent_accounts/:agentAccountId',
@@ -144,13 +144,13 @@ export const agentAccountAgencyCounselingTimeSlots = {
         '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id',
     GET_AGENTACCOUNTAGENCYCOUNSELINGTIMESLOTS: '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots'
 };
-export const agentAccountAgencyRolePermissions = {
-    GET_AGENTACCOUNTAGENCYROLEPERMISSION: '/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id',
-    PUT_AGENTACCOUNTAGENCYROLEPERMISSION: '/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id',
-    POST_AGENTACCOUNTAGENCYROLEPERMISSION: '/api/agent_account_agencies/:agentAccountAgencyId/role_permissions',
-    PATCH_AGENTACCOUNTAGENCYROLEPERMISSION: '/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id',
-    DELETE_AGENTACCOUNTAGENCYROLEPERMISSION: '/api/agent_account_agencies/:agentAccountAgencyId/role_permissions/:id',
-    GET_AGENTACCOUNTAGENCYROLEPERMISSIONS: '/api/agent_account_agencies/:agentAccountAgencyId/role_permissions'
+export const agentAccountRoles = {
+    GET_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
+    PUT_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
+    POST_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
+    PATCH_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
+    DELETE_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
+    GET_AGENTACCOUNTROLES: '/api/agent_accounts/:agentAccountId/roles'
 };
 export const agencyClients = {
     GET_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
@@ -217,11 +217,11 @@ export const partnerAccounts = {
     GET_PARTNERACCOUNTS: '/api/partners/:partnerId/accounts'
 };
 export const partnerAccountRoles = {
-    GET_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:id',
-    PUT_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:id',
-    POST_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles',
-    PATCH_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:id',
-    DELETE_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:id',
+    GET_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
+    PUT_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
+    POST_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
+    PATCH_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
+    DELETE_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
     GET_PARTNERACCOUNTROLES: '/api/partner_accounts/:partnerAccountId/roles'
 };
 export const partnerAccountAgencies = {

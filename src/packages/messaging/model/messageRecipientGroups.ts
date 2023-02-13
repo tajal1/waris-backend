@@ -3,7 +3,7 @@ const messagingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class MessageRecipientGroups implements IResComm {
+export default class MessageRecipientGroups implements IResComm {
     async createMessageRecipientGroup(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MessageRecipientGroup',
@@ -77,6 +77,7 @@ export class MessageRecipientGroups implements IResComm {
             );
         return res;
     }
+
     async deleteMessageRecipientGroup(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MessageRecipientGroup',

@@ -10,6 +10,14 @@ export const patchPermissionTableValidator = {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .nullable(),
+                type: Yup.mixed<string>()
+                    .oneOf(Object.values(['api', 'model', 'file', 'page']), (object: any) => {
+                        return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
+                    })
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.MIXED, attribute: object.path };
+                    })
+                    .nullable(),
                 attributes: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };

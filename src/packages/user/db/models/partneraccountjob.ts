@@ -6,18 +6,18 @@ const Attributes = {
     partnerAccountAgencyId: DataTypes.INTEGER,
     jobId: DataTypes.STRING,
     jobProgressId: DataTypes.INTEGER,
-    approach: DataTypes.ENUM('RECOMMENDATION', 'APPLICATION'),
+    approach: DataTypes.ENUM('recommendation', 'application'),
     expiry: DataTypes.DATE
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
     class PartnerAccountJob extends Model {
         static associate(models: any) {
-            PartnerAccountJob.belongsTo(models.PartnerAccount, {
-                as: 'partnerAccount'
-            });
             PartnerAccountJob.belongsTo(models.PartnerAccountAgency, {
                 as: 'partnerAccountAgency'
+            });
+            PartnerAccountJob.belongsTo(models.PartnerAccount, {
+                as: 'partnerAccount'
             });
         }
 

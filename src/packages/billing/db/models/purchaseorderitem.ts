@@ -6,7 +6,7 @@ const Attributes = {
     name: DataTypes.STRING,
     unitPrice: DataTypes.FLOAT,
     quantity: DataTypes.INTEGER,
-    unit: DataTypes.ENUM('SUBJECT', 'MONTH', 'TIME', 'DAY'),
+    unit: DataTypes.ENUM('subject', 'month', 'time', 'day'),
     isTaxed: DataTypes.BOOLEAN,
     taxRate: DataTypes.FLOAT,
     tax: DataTypes.FLOAT,

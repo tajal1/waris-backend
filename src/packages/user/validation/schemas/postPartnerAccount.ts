@@ -12,8 +12,30 @@ export const postPartnerAccountValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
-                    .max(20, (object: any) => {
-                        const minMax = 'MAX characters should be 20';
+                    .max(120, (object: any) => {
+                        const minMax = 'MAX characters should be 120';
+                        return { minMax, attribute: object.path };
+                    }),
+                salt: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .max(6, (object: any) => {
+                        const minMax = 'MAX characters should be 6';
+                        return { minMax, attribute: object.path };
+                    }),
+                domain: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .max(64, (object: any) => {
+                        const minMax = 'MAX characters should be 64';
                         return { minMax, attribute: object.path };
                     }),
                 lastLogin: Yup.number().typeError((object: any) => {

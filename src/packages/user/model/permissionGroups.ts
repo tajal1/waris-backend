@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PermissionGroups implements IResComm {
+export default class PermissionGroups implements IResComm {
     async createPermissionGroup(req: any) {
         let res: any = await Invoker.instance.invoke('PermissionGroup', Method.post, req, db.PermissionGroup);
         if (!res) {
@@ -49,6 +49,7 @@ export class PermissionGroups implements IResComm {
             res = await db.PermissionGroup.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePermissionGroup(req: any) {
         let res: any = await Invoker.instance.invoke('PermissionGroup', Method.del, req, db.PermissionGroup);
         if (!res) res = await db.PermissionGroup.deleteModel(req.params);

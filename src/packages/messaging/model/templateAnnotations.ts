@@ -3,7 +3,7 @@ const messagingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class TemplateAnnotations implements IResComm {
+export default class TemplateAnnotations implements IResComm {
     async createTemplateAnnotation(req: any) {
         let res: any = await Invoker.instance.invoke('TemplateAnnotation', Method.post, req, db.TemplateAnnotation);
         if (!res) {
@@ -49,6 +49,7 @@ export class TemplateAnnotations implements IResComm {
             res = await db.TemplateAnnotation.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteTemplateAnnotation(req: any) {
         let res: any = await Invoker.instance.invoke('TemplateAnnotation', Method.del, req, db.TemplateAnnotation);
         if (!res) res = await db.TemplateAnnotation.deleteModel(req.params);

@@ -1,5 +1,5 @@
-import { MessageTemplates } from '../model/messageTemplates';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MessageTemplates from '../model/messageTemplates';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMessageTemplate = (req: any, res: any) => {
     return new MessageTemplates()
         .getMessageTemplate(req)
@@ -30,7 +30,7 @@ export const updateMessageTemplate = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MessageTemplate creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createMessageTemplate = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MessageTemplate creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchMessageTemplate = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MessageTemplate creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

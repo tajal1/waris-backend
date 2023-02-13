@@ -3,7 +3,7 @@ const billingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PartnerInvoices implements IResComm {
+export default class PartnerInvoices implements IResComm {
     async createPartnerInvoice(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerInvoice', Method.post, req, db.PartnerInvoice);
         if (!res) {
@@ -49,6 +49,7 @@ export class PartnerInvoices implements IResComm {
             res = await db.PartnerInvoice.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deletePartnerInvoice(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerInvoice', Method.del, req, db.PartnerInvoice);
         if (!res) res = await db.PartnerInvoice.deleteModel(req.params);

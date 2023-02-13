@@ -1,5 +1,5 @@
-import { AgentAccountAgencyPartnerAccountAgencyFavorites } from '../model/agentAccountAgencyPartnerAccountAgencyFavorites';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccountAgencyPartnerAccountAgencyFavorites from '../model/agentAccountAgencyPartnerAccountAgencyFavorites';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
         .getAgentAccountAgencyPartnerAccountAgencyFavorite(req)
@@ -30,7 +30,7 @@ export const updateAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, re
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

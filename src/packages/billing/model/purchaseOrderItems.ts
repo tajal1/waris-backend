@@ -3,7 +3,7 @@ const billingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class PurchaseOrderItems implements IResComm {
+export default class PurchaseOrderItems implements IResComm {
     async createPurchaseOrderItem(req: any) {
         let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.post, req, db.PurchaseOrderItem);
         if (!res) {
@@ -45,10 +45,10 @@ export class PurchaseOrderItems implements IResComm {
         const query = await billingQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.get, query, db.PurchaseOrderItem);
-        if (!res)
-            res = await db.PurchaseOrderItem.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.PurchaseOrderItem.getModel(query);
         return res;
     }
+
     async deletePurchaseOrderItem(req: any) {
         let res: any = await Invoker.instance.invoke('PurchaseOrderItem', Method.del, req, db.PurchaseOrderItem);
         if (!res) res = await db.PurchaseOrderItem.deleteModel(req.params);

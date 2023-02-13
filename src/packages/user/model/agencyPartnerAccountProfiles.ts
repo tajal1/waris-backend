@@ -1,7 +1,6 @@
+import mongoose from 'mongoose';
 import { agencyPartnerAccountProfile } from '../db/documents/models/AgencyPartnerAccountProfile';
 
-const userQueryParser = require('../queryParser/queryParser');
-const mongooseAgencyPartnerAccountProfileQueryParser = require('lib-mongoose-query');
 const mongooseAgencyPartnerAccountProfileTransform = require('lib-transform-to-mongoose-query');
 
 export class AgencyPartnerAccountProfiles {
@@ -23,24 +22,58 @@ export class AgencyPartnerAccountProfiles {
     }
 
     public async getAgencyPartnerAccountProfiles(req: any) {
-        if ('include' in req.query) {
-            const noSqlModels = {
-                partneraccountbasicprofiles: (query: any) =>
-                    agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(query)
-            };
-            const mongooseQuery = await mongooseAgencyPartnerAccountProfileTransform.transform(req, noSqlModels);
-            return await mongooseQuery.modelFunction(mongooseQuery.modelInclude);
-        } else {
-            let mongooseQuery = await mongooseAgencyPartnerAccountProfileQueryParser.parse(req);
-            mongooseQuery = { $and: [mongooseQuery, req?.params] };
-            return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(mongooseQuery);
+        let mongooseQuery = await mongooseAgencyPartnerAccountProfileTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
         }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
+        return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(mongooseQuery);
     }
 
     public async getAgencyPartnerAccountProfile(req: any) {
-        const query = await userQueryParser.parse(req);
-        let mongooseQuery = await mongooseAgencyPartnerAccountProfileQueryParser.parse(query);
-        mongooseQuery = { $and: [mongooseQuery, req?.params] };
+        let mongooseQuery = await mongooseAgencyPartnerAccountProfileTransform.transform(req);
+        const params = req?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfile(mongooseQuery);
     }
 

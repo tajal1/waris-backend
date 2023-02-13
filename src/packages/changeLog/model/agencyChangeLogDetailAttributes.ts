@@ -3,7 +3,7 @@ const changelogQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgencyChangeLogDetailAttributes implements IResComm {
+export default class AgencyChangeLogDetailAttributes implements IResComm {
     async createAgencyChangeLogDetailAttribute(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyChangeLogDetailAttribute',
@@ -70,13 +70,10 @@ export class AgencyChangeLogDetailAttributes implements IResComm {
             query,
             db.AgencyChangeLogDetailAttribute
         );
-        if (!res)
-            res = await db.AgencyChangeLogDetailAttribute.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgencyChangeLogDetailAttribute.getModel(query);
         return res;
     }
+
     async deleteAgencyChangeLogDetailAttribute(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgencyChangeLogDetailAttribute',

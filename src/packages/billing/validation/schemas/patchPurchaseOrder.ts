@@ -80,6 +80,11 @@ export const patchPurchaseOrderValidator = {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
                     .nullable(),
+                contractType: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .nullable(),
                 reviewStatus: Yup.mixed<string>()
                     .oneOf(Object.values(['ok', 'negotiating', 'requesting', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

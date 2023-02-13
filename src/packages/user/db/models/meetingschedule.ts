@@ -9,8 +9,8 @@ const Attributes = {
     jobId: DataTypes.STRING,
     jobProgressID: DataTypes.INTEGER,
     meetingUId: DataTypes.STRING,
-    type: DataTypes.ENUM('COUNSELING', 'INTERVIEW'),
-    format: DataTypes.ENUM('ONLINE', 'PHYSICAL'),
+    type: DataTypes.ENUM('counseling', 'interview'),
+    format: DataTypes.ENUM('online', 'physical'),
     scheduleRangeStart: DataTypes.DATE,
     scheduleRangeEnd: DataTypes.DATE,
     startTime: DataTypes.DATE,
@@ -18,19 +18,19 @@ const Attributes = {
     prepMinuteDuration: DataTypes.INTEGER,
     reviewMinuteDuration: DataTypes.INTEGER,
     isAgentAppearing: DataTypes.BOOLEAN,
-    status: DataTypes.ENUM('PARTNERCONFIRMING', 'INTERVIEWOK', 'COORDINATING', 'SCHEDULED', 'DONE', 'CANCELED'),
+    status: DataTypes.ENUM('partnerConfirming', 'interviewOk', 'coordinating', 'scheduled', 'done', 'canceled'),
     partnerStatus: DataTypes.ENUM(
-        'INTENTIONCONFIRMING',
-        'INTERVIEWOK',
-        'INTERVIEWDECLINED',
-        'WAITINGFORTIMESLOT',
-        'TIMESLOTSET',
-        'CONFIRMED',
-        'CANCELED',
-        'DONE'
+        'intentionConfirming',
+        'interviewOk',
+        'interviewDeclined',
+        'waitingForTimeSlot',
+        'timeSlotSet',
+        'confirmed',
+        'canceled',
+        'done'
     ),
     partnerDeclineReason: DataTypes.STRING,
-    clientStatus: DataTypes.ENUM('WAITINGFORTIMESLOT', 'TIMESLOTSET', 'CONFIRMED', 'CANCELED', 'DONE'),
+    clientStatus: DataTypes.ENUM('waitingForTimeSlot', 'timeSlotSet', 'confirmed', 'canceled', 'done'),
     clientDeclineReason: DataTypes.STRING,
     publicAccessPassword: DataTypes.STRING,
     interviewInfo: DataTypes.TEXT,
@@ -47,14 +47,14 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'meetingScheduleId'
             });
+            MeetingSchedule.belongsTo(models.AgencyClient, {
+                as: 'agencyClient'
+            });
             MeetingSchedule.belongsTo(models.AgentAccountAgency, {
                 as: 'agentAccountAgency'
             });
             MeetingSchedule.belongsTo(models.PartnerAccountAgency, {
                 as: 'partnerAccountAgency'
-            });
-            MeetingSchedule.belongsTo(models.AgencyClient, {
-                as: 'agencyClient'
             });
         }
 

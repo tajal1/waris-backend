@@ -4,13 +4,7 @@ import * as Yup from 'yup';
 export const patchPartnerAccountRoleValidator = {
     schema: {
         body: {
-            yupSchema: Yup.object().shape({
-                roleId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .nullable()
-            })
+            yupSchema: Yup.object().shape({})
         }
     },
     method: 'PATCH'

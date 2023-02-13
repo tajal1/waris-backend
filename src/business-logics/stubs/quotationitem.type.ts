@@ -1,4 +1,5 @@
 export type TQuotationItem = {
+    id: number;
     quotationId: number;
     name: string;
     unitPrice: number;

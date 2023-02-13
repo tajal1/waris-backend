@@ -1,5 +1,5 @@
-import { PermissionGroups } from '../model/permissionGroups';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PermissionGroups from '../model/permissionGroups';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPermissionGroup = (req: any, res: any) => {
     return new PermissionGroups()
         .getPermissionGroup(req)
@@ -30,7 +30,7 @@ export const updatePermissionGroup = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PermissionGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createPermissionGroup = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PermissionGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchPermissionGroup = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PermissionGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

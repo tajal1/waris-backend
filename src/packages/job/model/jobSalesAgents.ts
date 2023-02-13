@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class JobSalesAgents implements IResComm {
+export default class JobSalesAgents implements IResComm {
     async createJobSalesAgent(req: any) {
         let res: any = await Invoker.instance.invoke('JobSalesAgent', Method.post, req, db.JobSalesAgent);
         if (!res) {
@@ -48,6 +48,7 @@ export class JobSalesAgents implements IResComm {
         if (!res) res = await db.JobSalesAgent.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteJobSalesAgent(req: any) {
         let res: any = await Invoker.instance.invoke('JobSalesAgent', Method.del, req, db.JobSalesAgent);
         if (!res) res = await db.JobSalesAgent.deleteModel(req.params);

@@ -1,5 +1,5 @@
-import { ThreadMessageReadStatuses } from '../model/threadMessageReadStatuses';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadMessageReadStatuses from '../model/threadMessageReadStatuses';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadMessageReadStatus = (req: any, res: any) => {
     return new ThreadMessageReadStatuses()
         .getThreadMessageReadStatus(req)
@@ -30,7 +30,7 @@ export const updateThreadMessageReadStatus = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadMessageReadStatus creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createThreadMessageReadStatus = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadMessageReadStatus creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchThreadMessageReadStatus = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadMessageReadStatus creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

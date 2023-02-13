@@ -1,5 +1,5 @@
-import { ThreadMessages } from '../model/threadMessages';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadMessages from '../model/threadMessages';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadMessage = (req: any, res: any) => {
     return new ThreadMessages()
         .getThreadMessage(req)
@@ -30,7 +30,7 @@ export const updateThreadMessage = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadMessage creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createThreadMessage = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadMessage creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchThreadMessage = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadMessage creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

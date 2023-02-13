@@ -3,7 +3,7 @@ const billingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class Quotations implements IResComm {
+export default class Quotations implements IResComm {
     async createQuotation(req: any) {
         let res: any = await Invoker.instance.invoke('Quotation', Method.post, req, db.Quotation);
         if (!res) {
@@ -48,6 +48,7 @@ export class Quotations implements IResComm {
         if (!res) res = await db.Quotation.getModelById(req?.params?.id, 'include' in query ? query.include : null);
         return res;
     }
+
     async deleteQuotation(req: any) {
         let res: any = await Invoker.instance.invoke('Quotation', Method.del, req, db.Quotation);
         if (!res) res = await db.Quotation.deleteModel(req.params);

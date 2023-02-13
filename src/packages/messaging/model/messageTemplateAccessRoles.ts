@@ -3,7 +3,7 @@ const messagingQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class MessageTemplateAccessRoles implements IResComm {
+export default class MessageTemplateAccessRoles implements IResComm {
     async createMessageTemplateAccessRole(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MessageTemplateAccessRole',
@@ -70,13 +70,10 @@ export class MessageTemplateAccessRoles implements IResComm {
             query,
             db.MessageTemplateAccessRole
         );
-        if (!res)
-            res = await db.MessageTemplateAccessRole.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.MessageTemplateAccessRole.getModel(query);
         return res;
     }
+
     async deleteMessageTemplateAccessRole(req: any) {
         let res: any = await Invoker.instance.invoke(
             'MessageTemplateAccessRole',

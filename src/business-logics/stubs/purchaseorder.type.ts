@@ -1,4 +1,5 @@
 export type TPurchaseOrder = {
+    id: number;
     quotationId: number;
     agentAccountAgencyId: number;
     partnerAccountAgencyId: number;
@@ -14,6 +15,7 @@ export type TPurchaseOrder = {
     periodStart: string;
     periodEnd: string;
     issueDate: string;
+    contractType: string;
     reviewStatus: string;
     isIssued: boolean;
     remarks: string;

@@ -1,5 +1,5 @@
-import { Roles } from '../model/roles';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import Roles from '../model/roles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getRole = (req: any, res: any) => {
     return new Roles()
         .getRole(req)
@@ -30,7 +30,7 @@ export const updateRole = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'Role creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createRole = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'Role creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchRole = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'Role creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

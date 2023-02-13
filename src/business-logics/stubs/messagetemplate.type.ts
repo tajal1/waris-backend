@@ -1,4 +1,5 @@
 export type TMessageTemplate = {
+    id: number;
     agencyId: number;
     name: string;
     tag: string;

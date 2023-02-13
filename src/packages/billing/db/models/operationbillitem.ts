@@ -3,12 +3,12 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     operationBillId: DataTypes.INTEGER,
-    type: DataTypes.ENUM('JOB', 'EXPENSE'),
+    type: DataTypes.ENUM('job', 'expense'),
     name: DataTypes.STRING,
     unitPrice: DataTypes.FLOAT,
     isTaxedUnitPrice: DataTypes.BOOLEAN,
     quantity: DataTypes.INTEGER,
-    unit: DataTypes.ENUM('SUBJECT', 'MONTH', 'TIME', 'DAY'),
+    unit: DataTypes.ENUM('subject', 'month', 'time', 'day'),
     taxRate: DataTypes.FLOAT,
     tax: DataTypes.FLOAT,
     price: DataTypes.FLOAT,

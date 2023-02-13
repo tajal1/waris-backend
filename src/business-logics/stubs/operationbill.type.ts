@@ -1,8 +1,9 @@
 export type TOperationBill = {
+    id: number;
     contractId: number;
     partnerAccountAgencyId: number;
     agencyId: number;
-    jobId: number;
+    jobId: string;
     agencyClientId: number;
     operationBillUID: string;
     isDraft: boolean;

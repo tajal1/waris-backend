@@ -1,5 +1,5 @@
-import { PartnerInvoices } from '../model/partnerInvoices';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import PartnerInvoices from '../model/partnerInvoices';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getPartnerInvoice = (req: any, res: any) => {
     return new PartnerInvoices()
         .getPartnerInvoice(req)
@@ -30,7 +30,7 @@ export const updatePartnerInvoice = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerInvoice creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createPartnerInvoice = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerInvoice creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchPartnerInvoice = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'PartnerInvoice creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

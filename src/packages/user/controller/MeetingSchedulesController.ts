@@ -1,5 +1,5 @@
-import { MeetingSchedules } from '../model/meetingSchedules';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import MeetingSchedules from '../model/meetingSchedules';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getMeetingSchedule = (req: any, res: any) => {
     return new MeetingSchedules()
         .getMeetingSchedule(req)
@@ -30,7 +30,7 @@ export const updateMeetingSchedule = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MeetingSchedule creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createMeetingSchedule = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MeetingSchedule creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchMeetingSchedule = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'MeetingSchedule creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

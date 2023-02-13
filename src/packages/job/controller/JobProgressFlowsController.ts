@@ -1,5 +1,5 @@
-import { JobProgressFlows } from '../model/jobProgressFlows';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import JobProgressFlows from '../model/jobProgressFlows';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getJobProgressFlow = (req: any, res: any) => {
     return new JobProgressFlows()
         .getJobProgressFlow(req)
@@ -30,7 +30,7 @@ export const updateJobProgressFlow = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'JobProgressFlow creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createJobProgressFlow = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'JobProgressFlow creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchJobProgressFlow = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'JobProgressFlow creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

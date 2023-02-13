@@ -3,8 +3,8 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     name: DataTypes.STRING,
-    group: DataTypes.ENUM('MASTER', 'SYSTEM', 'AGENT', 'PARTNER'),
-    tag: DataTypes.ENUM('DEFAULT', 'CUSTOM')
+    group: DataTypes.ENUM('public', 'master', 'system', 'agent', 'partner'),
+    tag: DataTypes.ENUM('default', 'custom')
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -20,8 +20,13 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'roleId'
             });
-            Role.hasMany(models.AgencyRolePermission, {
-                as: 'agencyRolePermissions',
+            Role.hasMany(models.AgencyRole, {
+                as: 'agencyRoles',
+                sourceKey: 'id',
+                foreignKey: 'roleId'
+            });
+            Role.hasMany(models.AgentAccountRole, {
+                as: 'agentAccountRoles',
                 sourceKey: 'id',
                 foreignKey: 'roleId'
             });

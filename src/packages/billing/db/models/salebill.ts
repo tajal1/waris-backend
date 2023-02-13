@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     jobProgressId: DataTypes.INTEGER,
-    jobId: DataTypes.INTEGER,
+    jobId: DataTypes.STRING,
     agencyId: DataTypes.INTEGER,
     quotationId: DataTypes.INTEGER,
     saleBillUID: DataTypes.STRING,
@@ -40,7 +40,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyId) model.agencyId = +data.agencyId;
             if (data.quotationId) model.quotationId = +data.quotationId;
             if (data.saleBillUID) model.saleBillUID = data.saleBillUID;
@@ -53,7 +53,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-            if (data.jobId) model.jobId = +data.jobId;
+            if (data.jobId) model.jobId = data.jobId;
             if (data.agencyId) model.agencyId = +data.agencyId;
             if (data.quotationId) model.quotationId = +data.quotationId;
             if (data.saleBillUID) model.saleBillUID = data.saleBillUID;

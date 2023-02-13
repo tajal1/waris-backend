@@ -1,4 +1,5 @@
 export type TPartnerAccountJob = {
+    id: number;
     partnerAccountId: number;
     partnerAccountAgencyId: number;
     jobId: string;

@@ -1,4 +1,5 @@
 export type TOperationBillItem = {
+    id: number;
     operationBillId: number;
     type: string;
     name: string;

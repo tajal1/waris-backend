@@ -1,5 +1,5 @@
-import { AgencyJobActionSettingActionTransitions } from '../model/agencyJobActionSettingActionTransitions';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyJobActionSettingActionTransitions from '../model/agencyJobActionSettingActionTransitions';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyJobActionSettingActionTransition = (req: any, res: any) => {
     return new AgencyJobActionSettingActionTransitions()
         .getAgencyJobActionSettingActionTransition(req)
@@ -30,7 +30,7 @@ export const updateAgencyJobActionSettingActionTransition = (req: any, res: any)
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingActionTransition creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgencyJobActionSettingActionTransition = (req: any, res: any)
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingActionTransition creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgencyJobActionSettingActionTransition = (req: any, res: any) 
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingActionTransition creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

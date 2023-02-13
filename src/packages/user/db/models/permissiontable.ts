@@ -3,6 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     name: DataTypes.STRING,
+    type: DataTypes.ENUM('api', 'model', 'file', 'page'),
     attributes: DataTypes.JSON
 };
 
@@ -31,6 +32,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.name) model.name = data.name;
+            if (data.type) model.type = data.type;
             if (data.attributes) model.attributes = data.attributes;
 
             return PermissionTable.create(model, { transaction });
@@ -38,6 +40,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.name) model.name = data.name;
+            if (data.type) model.type = data.type;
             if (data.attributes) model.attributes = data.attributes;
 
             return model.save({ transaction });

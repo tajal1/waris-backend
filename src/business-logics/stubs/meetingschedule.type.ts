@@ -1,4 +1,5 @@
 export type TMeetingSchedule = {
+    id: number;
     agentAccountAgencyId: number;
     partnerAccountAgencyId: number;
     agencyClientId: number;

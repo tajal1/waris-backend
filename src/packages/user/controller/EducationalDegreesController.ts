@@ -1,5 +1,5 @@
-import { EducationalDegrees } from '../model/educationalDegrees';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import EducationalDegrees from '../model/educationalDegrees';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getEducationalDegree = (req: any, res: any) => {
     return new EducationalDegrees()
         .getEducationalDegree(req)
@@ -30,7 +30,7 @@ export const updateEducationalDegree = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'EducationalDegree creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createEducationalDegree = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'EducationalDegree creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchEducationalDegree = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'EducationalDegree creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

@@ -114,3 +114,11 @@ export const jobs = {
     GET_JOB: '/api/agencies/:agencyId/jobs/:_id',
     DELETE_JOB: '/api/agencies/:agencyId/jobs/:_id'
 };
+export const contractMemos = {
+    GET_CONTRACTMEMO: '/api/contracts/:contractId/memos/:id',
+    PUT_CONTRACTMEMO: '/api/contracts/:contractId/memos/:id',
+    POST_CONTRACTMEMO: '/api/contracts/:contractId/memos',
+    PATCH_CONTRACTMEMO: '/api/contracts/:contractId/memos/:id',
+    DELETE_CONTRACTMEMO: '/api/contracts/:contractId/memos/:id',
+    GET_CONTRACTMEMOS: '/api/contracts/:contractId/memos'
+};

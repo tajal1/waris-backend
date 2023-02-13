@@ -1,4 +1,5 @@
 export type TSaleBillMonth = {
+    id: number;
     saleBillId: number;
     expectedBillingDate: string;
     billAmount: number;

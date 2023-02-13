@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import { Schema } from 'mongoose';
 import AgencySchema from './../schema/AgencySchema';
 
 class AgencySchemaModel {
@@ -7,11 +7,19 @@ class AgencySchemaModel {
     }
 
     getAgencySchema(query: any) {
-        return AgencySchema.findOne(query);
+        if (Array.isArray(query)) {
+            return AgencySchema.aggregate(query);
+        } else {
+            return AgencySchema.findOne(query);
+        }
     }
 
     getAgencySchemas(query: any) {
-        return AgencySchema.find(query);
+        if (Array.isArray(query)) {
+            return AgencySchema.aggregate(query);
+        } else {
+            return AgencySchema.find(query);
+        }
     }
 
     createAgencySchema(data: any) {

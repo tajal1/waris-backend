@@ -1,5 +1,5 @@
-import { AgencyJobActionSettingGroups } from '../model/agencyJobActionSettingGroups';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyJobActionSettingGroups from '../model/agencyJobActionSettingGroups';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyJobActionSettingGroup = (req: any, res: any) => {
     return new AgencyJobActionSettingGroups()
         .getAgencyJobActionSettingGroup(req)
@@ -30,7 +30,7 @@ export const updateAgencyJobActionSettingGroup = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgencyJobActionSettingGroup = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgencyJobActionSettingGroup = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

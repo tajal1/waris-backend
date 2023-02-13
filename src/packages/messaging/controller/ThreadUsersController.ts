@@ -1,5 +1,5 @@
-import { ThreadUsers } from '../model/threadUsers';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import ThreadUsers from '../model/threadUsers';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getThreadUser = (req: any, res: any) => {
     return new ThreadUsers()
         .getThreadUser(req)
@@ -30,7 +30,7 @@ export const updateThreadUser = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadUser creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createThreadUser = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadUser creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchThreadUser = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'ThreadUser creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

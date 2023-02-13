@@ -1,4 +1,4 @@
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 import { AgencyCompanySettings } from '../model/agencyCompanySettings';
 
 export const createAgencyCompanySetting = (req: any, res: any) => {

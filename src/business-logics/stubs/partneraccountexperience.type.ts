@@ -1,4 +1,5 @@
 export type TPartnerAccountExperience = {
+    id: number;
     partnerAccountId: number;
     company: string;
     startDate: string;

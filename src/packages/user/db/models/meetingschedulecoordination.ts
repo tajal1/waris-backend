@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     meetingScheduleId: DataTypes.INTEGER,
-    party: DataTypes.ENUM('AGENT', 'PARTNER', 'CLIENT'),
+    party: DataTypes.ENUM('agent', 'partner', 'client'),
     startTime: DataTypes.DATE,
     remarks: DataTypes.TEXT
 };

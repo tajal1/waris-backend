@@ -4,9 +4,9 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 const Attributes = {
     agencyId: DataTypes.INTEGER,
     name: DataTypes.STRING,
-    accessGroups: DataTypes.ENUM('SYSTEM', 'AGENT', 'PARTNER'),
+    accessGroups: DataTypes.ENUM('system', 'agent', 'partner'),
     receiverAgentAccountAgencyIds: DataTypes.JSON,
-    status: DataTypes.ENUM('ACTIVE', 'INACTIVE'),
+    status: DataTypes.ENUM('active', 'inactive'),
     isDefault: DataTypes.BOOLEAN
 };
 

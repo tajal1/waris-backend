@@ -5,7 +5,7 @@ const Attributes = {
     agencyId: DataTypes.INTEGER,
     name: DataTypes.STRING,
     ownerId: DataTypes.INTEGER,
-    group: DataTypes.ENUM('SYSTEM', 'AGENT', 'PARTNER'),
+    group: DataTypes.ENUM('system', 'agent', 'partner'),
     messageRecipientGroupId: DataTypes.INTEGER,
     filterTag: DataTypes.STRING
 };

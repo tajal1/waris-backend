@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgentAccountAgencies implements IResComm {
+export default class AgentAccountAgencies implements IResComm {
     async createAgentAccountAgency(req: any) {
         let res: any = await Invoker.instance.invoke('AgentAccountAgency', Method.post, req, db.AgentAccountAgency);
         if (!res) {
@@ -45,10 +45,10 @@ export class AgentAccountAgencies implements IResComm {
         const query = await userQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('AgentAccountAgency', Method.get, query, db.AgentAccountAgency);
-        if (!res)
-            res = await db.AgentAccountAgency.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.AgentAccountAgency.getModel(query);
         return res;
     }
+
     async deleteAgentAccountAgency(req: any) {
         let res: any = await Invoker.instance.invoke('AgentAccountAgency', Method.del, req, db.AgentAccountAgency);
         if (!res) res = await db.AgentAccountAgency.deleteModel(req.params);

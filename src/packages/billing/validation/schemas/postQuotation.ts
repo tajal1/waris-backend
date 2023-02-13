@@ -12,7 +12,7 @@ export const postQuotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                jobId: Yup.number()
+                jobId: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
@@ -144,9 +144,6 @@ export const postQuotationValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 remarks: Yup.string().typeError((object: any) => {
-                    return { ...validatorConstant.STRING, attribute: object.path };
-                }),
-                contractType: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.STRING, attribute: object.path };
                 }),
                 contractPeriodStart: Yup.string()

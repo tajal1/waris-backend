@@ -1,5 +1,5 @@
-import { Agencies } from '../model/agencies';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import Agencies from '../model/agencies';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgency = (req: any, res: any) => {
     return new Agencies()
         .getAgency(req)
@@ -30,7 +30,7 @@ export const updateAgency = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'Agency creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgency = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'Agency creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgency = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'Agency creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

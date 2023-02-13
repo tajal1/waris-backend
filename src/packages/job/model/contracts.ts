@@ -3,7 +3,7 @@ const jobQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class Contracts implements IResComm {
+export default class Contracts implements IResComm {
     async createContract(req: any) {
         let res: any = await Invoker.instance.invoke('Contract', Method.post, req, db.Contract);
         if (!res) {
@@ -45,9 +45,10 @@ export class Contracts implements IResComm {
         const query = await jobQueryParser.parse(req);
         query.where = { ...query.where, ...req.params };
         let res: any = await Invoker.instance.invoke('Contract', Method.get, query, db.Contract);
-        if (!res) res = await db.Contract.getModelById(req?.params?.id, 'include' in query ? query.include : null);
+        if (!res) res = await db.Contract.getModel(query);
         return res;
     }
+
     async deleteContract(req: any) {
         let res: any = await Invoker.instance.invoke('Contract', Method.del, req, db.Contract);
         if (!res) res = await db.Contract.deleteModel(req.params);

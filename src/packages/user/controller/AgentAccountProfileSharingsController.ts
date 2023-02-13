@@ -1,5 +1,5 @@
-import { AgentAccountProfileSharings } from '../model/agentAccountProfileSharings';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgentAccountProfileSharings from '../model/agentAccountProfileSharings';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgentAccountProfileSharing = (req: any, res: any) => {
     return new AgentAccountProfileSharings()
         .getAgentAccountProfileSharing(req)
@@ -30,7 +30,7 @@ export const updateAgentAccountProfileSharing = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountProfileSharing creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgentAccountProfileSharing = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountProfileSharing creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgentAccountProfileSharing = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgentAccountProfileSharing creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

@@ -6,7 +6,7 @@ export const patchRolePermissionValidator = {
         body: {
             yupSchema: Yup.object().shape({
                 resourceType: Yup.mixed<string>()
-                    .oneOf(Object.values(['api', 'model', 'file']), (object: any) => {
+                    .oneOf(Object.values(['api', 'model', 'file', 'page']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
                     .typeError((object: any) => {
@@ -23,7 +23,7 @@ export const patchRolePermissionValidator = {
                     })
                     .nullable(),
                 action: Yup.mixed<string>()
-                    .oneOf(Object.values(['all', 'get', 'post', 'put', 'patch', 'delete']), (object: any) => {
+                    .oneOf(Object.values(['read-write', 'read', 'write']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
                     .typeError((object: any) => {

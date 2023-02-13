@@ -1,5 +1,5 @@
-import { TemporaryPartners } from '../model/temporaryPartners';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import TemporaryPartners from '../model/temporaryPartners';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getTemporaryPartner = (req: any, res: any) => {
     return new TemporaryPartners()
         .getTemporaryPartner(req)
@@ -30,7 +30,7 @@ export const updateTemporaryPartner = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'TemporaryPartner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createTemporaryPartner = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'TemporaryPartner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchTemporaryPartner = (req: any, res: any) => {
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'TemporaryPartner creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

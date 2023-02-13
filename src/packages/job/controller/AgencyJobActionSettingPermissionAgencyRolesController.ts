@@ -1,5 +1,5 @@
-import { AgencyJobActionSettingPermissionAgencyRoles } from '../model/agencyJobActionSettingPermissionAgencyRoles';
-import { ErrorHttpResponse } from '../../../private_modules/error/errorHttpResponse.service';
+import AgencyJobActionSettingPermissionAgencyRoles from '../model/agencyJobActionSettingPermissionAgencyRoles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
 export const getAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
     return new AgencyJobActionSettingPermissionAgencyRoles()
         .getAgencyJobActionSettingPermissionAgencyRole(req)
@@ -30,7 +30,7 @@ export const updateAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -64,7 +64,7 @@ export const createAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }
@@ -91,7 +91,7 @@ export const patchAgencyJobActionSettingPermissionAgencyRole = (req: any, res: a
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
-            message: 'Partner creation failed.',
+            message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
         });
     }

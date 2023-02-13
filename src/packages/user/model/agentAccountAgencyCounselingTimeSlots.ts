@@ -3,7 +3,7 @@ const userQueryParser = require('../queryParser/queryParser');
 import { IResComm } from 'lib-irc';
 import { Invoker, Method } from 'lib-logic-injection-interface';
 
-export class AgentAccountAgencyCounselingTimeSlots implements IResComm {
+export default class AgentAccountAgencyCounselingTimeSlots implements IResComm {
     async createAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyCounselingTimeSlot',
@@ -70,13 +70,10 @@ export class AgentAccountAgencyCounselingTimeSlots implements IResComm {
             query,
             db.AgentAccountAgencyCounselingTimeSlot
         );
-        if (!res)
-            res = await db.AgentAccountAgencyCounselingTimeSlot.getModelById(
-                req?.params?.id,
-                'include' in query ? query.include : null
-            );
+        if (!res) res = await db.AgentAccountAgencyCounselingTimeSlot.getModel(query);
         return res;
     }
+
     async deleteAgentAccountAgencyCounselingTimeSlot(req: any) {
         let res: any = await Invoker.instance.invoke(
             'AgentAccountAgencyCounselingTimeSlot',
