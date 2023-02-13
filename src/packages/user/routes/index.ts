@@ -85,6 +85,8 @@ nodeServer.use(agentsValidationRouter);
 nodeServer.use(agentsRouter);
 nodeServer.use(agentAccountsValidationRouter);
 nodeServer.use(agentAccountsRouter);
+nodeServer.use(temporaryPartnersValidationRouter);
+nodeServer.use(temporaryPartnersRouter);
 
 // public routes
 nodeServer.use(authRouter);
@@ -130,8 +132,6 @@ nodeServer.use(agencyClientContactMemosValidationRouter);
 nodeServer.use(agencyClientContactMemosRouter);
 nodeServer.use(agentAccountProfileSharingsValidationRouter);
 nodeServer.use(agentAccountProfileSharingsRouter);
-nodeServer.use(temporaryPartnersValidationRouter);
-nodeServer.use(temporaryPartnersRouter);
 nodeServer.use(partnerAccountRolesValidationRouter);
 nodeServer.use(partnerAccountRolesRouter);
 nodeServer.use(partnerAccountAgenciesValidationRouter);
