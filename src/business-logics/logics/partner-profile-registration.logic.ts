@@ -11,6 +11,7 @@ import { TPartner } from '../stubs/partner.type';
 import { TPartnerAccount } from '../stubs/partneraccount.type';
 import { TPartnerAccountAgency } from '../stubs/partneraccountagency.type';
 import BcryptService from '../../private-modules/bcrypt/bcrypt';
+import { TPartnerAccountRole } from '../stubs/partneraccountrole.type';
 // import { AttAgency } from '../stubs/att-agency.type';
 
 const partnerProfileRegistration: Logic<any> = async (data: any, Model: any) => {
@@ -46,7 +47,25 @@ const partnerProfileRegistration: Logic<any> = async (data: any, Model: any) => 
         const partnerAccountBody = { partnerId: partner.id, password: data.password };
         const partnerAccount: TPartnerAccount = await rPartnerAccount?.transact('POST', partnerAccountBody, t);
 
-        //transition:04 create partner account with partner id and password
+        //step:04 get role data where group is partner and tag is default to create partneraccountroles
+        const rRoles = IRC.instance.getResource('Roles');
+        const Role: { count: number; rows: TTemporaryPartner[] } = await rRoles?.get(
+            {
+                where: { group: 'partner', tag: 'default' }
+            },
+            true
+        );
+
+        //transition:04 create partnerAccountRoles with role id and partneraccount id
+        const rPartnerAccountRoles = IRC.instance.getResource('PartnerAccountRoles');
+        const dataPartnerRoles = { partnerAccountId: partnerAccount.id, roleId: Role.rows[0].id };
+        const partnerAccountRoles: TPartnerAccountRole = await rPartnerAccountRoles?.transact(
+            'POST',
+            dataPartnerRoles,
+            t
+        );
+
+        //transition:05 create partnerAccountAgencies with partner id and password
         const rPartnerAccountAgencies = IRC.instance.getResource('PartnerAccountAgencies');
         const partnerAccountAgencies: TPartnerAccountAgency = await rPartnerAccountAgencies?.transact(
             'POST',
@@ -54,7 +73,7 @@ const partnerProfileRegistration: Logic<any> = async (data: any, Model: any) => 
             t
         );
 
-        //transition:04 create partnerBasicProfiles
+        //transition:06 create partnerBasicProfiles
         const profile = await Model.createModel(data, t);
         //step:04 commit transaction
         await t.commit();
@@ -67,4 +86,4 @@ const partnerProfileRegistration: Logic<any> = async (data: any, Model: any) => 
     }
 };
 
-Registerer.instance.register('PartnerAccount', Method.post, partnerProfileRegistration);
+Registerer.instance.register('PartnerBasicProfiles', Method.post, partnerProfileRegistration);
