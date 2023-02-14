@@ -47,7 +47,7 @@ const partnerProfileRegistration: Logic<any> = async (data: any, Model: any) => 
         const partnerAccountBody = { partnerId: partner.id, password: data.password };
         const partnerAccount: TPartnerAccount = await rPartnerAccount?.transact('POST', partnerAccountBody, t);
 
-        //step:04 get role data where group is partner and tag is default to create partneraccountroles
+        //step:04 get role data where group is 'partner' and tag is 'default' to create partneraccountroles
         const rRoles = IRC.instance.getResource('Roles');
         const Role: { count: number; rows: TTemporaryPartner[] } = await rRoles?.get(
             {
