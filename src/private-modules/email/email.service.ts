@@ -1,0 +1,44 @@
+import { send, setApiKey } from '@sendgrid/mail';
+import { MailDataRequired } from '@sendgrid/helpers/classes/mail';
+import { CodedError, CustomError } from '../error/customError.service';
+import { emailResponseConstant } from './email.response.constant';
+import { emailConstant } from './email.constant';
+
+export class EmailService {
+    constructor() {
+        const key = process.env.SENDGRID_API_KEY ?? undefined;
+
+        if (key === undefined) {
+            const errors: [CodedError] = [
+                {
+                    msg: emailResponseConstant.EMAIL_MISSING_KEY.MASSAGE,
+                    code: emailResponseConstant.EMAIL_MISSING_KEY.CODE
+                }
+            ];
+
+            throw new CustomError(errors);
+        }
+
+        setApiKey(key);
+    }
+
+    async sendMail(emailData: MailDataRequired) {
+        try {
+            await send(emailData);
+            return true;
+        } catch (error: any) {
+            throw new Error(error);
+        }
+    }
+}
+
+export const sendEmail = async (to: string, message: string): Promise<string | boolean | undefined> => {
+    const emailPayload = {
+        to,
+        from: process.env.MAIL_SENDER_EMAIL as string,
+        subject: emailConstant.EMAIL_MESSAGE.REGISTER_REQUEST.SUBJECT.JP,
+        text: message
+    };
+
+    return !!(await new EmailService().sendMail(emailPayload));
+};
