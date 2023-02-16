@@ -1,7 +1,7 @@
 export type TTemporaryPartner = {
     id: number;
     email: string;
-    isEmailVerified: boolean;
+    isEmailVerified?: boolean;
     isAgreedTerms: boolean;
     isAgreedPDSTerms: boolean;
 };
