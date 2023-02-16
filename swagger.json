@@ -19,7 +19,7 @@
     },
     "servers": [
         {
-            "url": "http://13.231.205.225:8000/"
+            "url": "http://localhost:8000/"
         }
     ],
     "paths": {

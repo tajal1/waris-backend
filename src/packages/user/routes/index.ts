@@ -92,7 +92,7 @@ nodeServer.use(temporaryPartnersRouter);
 nodeServer.use(authRouter);
 
 // auth middlewares
-nodeServer.use(authenticate);
+// nodeServer.use(authenticate);
 
 // private routes
 nodeServer.use(authPrivateRouter);
