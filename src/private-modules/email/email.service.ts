@@ -32,11 +32,16 @@ export class EmailService {
     }
 }
 
-export const sendEmail = async (to: string, message: string): Promise<string | boolean | undefined> => {
+export const sendEmail = async (
+    message: string,
+    to: string,
+    from?: string,
+    subject?: string
+): Promise<string | boolean | undefined> => {
     const emailPayload = {
         to,
-        from: process.env.MAIL_SENDER_EMAIL as string,
-        subject: emailConstant.EMAIL_MESSAGE.REGISTER_REQUEST.SUBJECT.JP,
+        from: from ? from : (process.env.MAIL_SENDER_EMAIL as string),
+        subject: subject ? subject : emailConstant.EMAIL_MESSAGE.REGISTER_REQUEST.SUBJECT.JP,
         text: message
     };
 
