@@ -3,35 +3,39 @@ import { IRC, IResComm } from 'lib-irc';
 import { Logic, Registerer, Method } from 'lib-logic-injection-interface';
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
-    let data = { ...req.body, ...req.params };
+    let data = { ...req?.body, ...req?.params };
 
-    // const rAgencyJobActionSettings: IResComm | undefined = await IRC.instance.getResource('AgencyJobActionSettings');
-
-    // Get agencyJobProgressStageStates where tag is 'recommendation'
-    // const agencyJobActionSettings: { count: number; rows: TAgencyJobActionSetting[] } =
-    //     await rAgencyJobActionSettings?.get(
-    //         {
-    //             include: JSON.stringify({
-    //                 model: 'AgencyJobProgressStageState',
-    //                 as: 'srcJobProgressStageState',
-    //                 where: { tag: 'recommendation' }
-    //             })
-    //         },
-    //         true
-    //     );
-
-    const rJobs: IResComm | undefined = await IRC.instance.getResource('Jobs');
-    console.log('rJobs---', rJobs);
-    //: { count: number; rows: TAgencyJobActionSetting[] }
-    const jobs = await rJobs?.get({}, true);
+    // Get jobs data for agencyId, agentClientId
+    const resJobs: IResComm | undefined = await IRC.instance.getResource('Jobs');
+    const jobs: { count: number; rows: TAgencyJobActionSetting[] } = await resJobs?.get(
+        { _id: data?.body?.jobId },
+        true
+    );
 
     console.log('jobs', jobs);
 
-    // const agencyJobProgressStageState = agencyJobProgressStageStates?.rows?.[0];
+    // Create job progress with tranact
+    // Code remaining
 
-    // if (agencyJobProgressStageState?.id && agencyJobProgressStageState?.tag === 'recommendation') {
-    //     // Code Here...
-    // }
+    // Get agencyJobProgressStageStates where tag is 'recommendation' for create jobProgressFlow
+    const rAgencyJobActionSettings: IResComm | undefined = await IRC.instance.getResource('AgencyJobActionSettings');
+
+    const agencyJobActionSettings: { count: number; rows: TAgencyJobActionSetting[] } =
+        await rAgencyJobActionSettings?.get(
+            {
+                include: JSON.stringify({
+                    model: 'AgencyJobProgressStageState',
+                    as: 'srcJobProgressStageState',
+                    where: { tag: 'recommendation' }
+                })
+            },
+            true
+        );
+
+    const srcJobProgressStageStateId = agencyJobActionSettings?.rows?.[0]?.id;
+
+    // Finally create partner account job with jobProgressId and job Id
+    // Code remaining
 
     return {};
 };
