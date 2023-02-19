@@ -1,0 +1,44 @@
+import {sendEmail as sendMail} from './../../private-modules/email/email.service';
+import {IRC} from 'lib-irc';
+import {replaceAnnotations} from '../../private-modules/replaceAnnotations';
+import {PROJ_CONFIG} from "../../config/project.config";
+
+/**
+ *
+ * @param withTemplate name of template
+ * @param isAnnotations does the email require replacing annotations
+ * @param annotationData data to replace annotations, client should know the set of annotations
+ * @param toEmail
+ * @param fromEmail?
+ * @returns true when successful, Error when fails
+ */
+export const sendAnnotatedEmail = async (withTemplate: string, forAgency: number | undefined, isAnnotations: boolean, annotationData: object, toEmail: string, fromEmail?: string): Promise<boolean | Error> => {
+    try {
+        const repoTemplates = IRC.instance.getResource('Templates');
+        // type TTemplateWithAnnotations = {
+        //     TMessageTemplate,
+        //     templateAnnotations: [TTemplateAnnotation, annotations: TAnnotation],
+        // }
+        // TODO: declare type
+        const template: any = repoTemplates?.get({
+            where: JSON.stringify({tag: withTemplate, agencyId: forAgency}), include: JSON.stringify({
+                model: 'TemplateAnnotation', as: 'templateAnnotations', include: {model: 'Annotation', as: 'annotation'}
+            })
+        });
+        const annotations = [];
+        for (const templateAnnotation of template.templateAnnotations) {
+            annotations.push(templateAnnotation.annotation);
+        }
+
+        // taking help from a non-functional module
+        const emailBody = replaceAnnotations(template.msgBody, annotations, annotationData);
+        const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
+        await sendMail(emailBody, toEmail, PROJ_CONFIG.MAIL_SENDER_EMAIL, emailSubject);
+
+        return false;
+    } catch (error) {
+        console.log("sendAnnotatedEmail error---",error);
+        await sendMail(PROJ_CONFIG.DEFAULT_EMAIL_BODY, toEmail, PROJ_CONFIG.MAIL_SENDER_EMAIL, PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT);
+        return Promise.reject(error);
+    }
+};
