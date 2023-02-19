@@ -1,12 +1,12 @@
-import { Schema } from 'mongoose';
+import {Schema} from 'mongoose';
 import PartnerBasicProfiles from '../schemas/PartnerBasicProfileSchema';
 
-class PartnerBasicProfile {
-    getModelById(id: Schema.Types.ObjectId) {
+export class PartnerBasicProfile {
+    public static getModelById(id: Schema.Types.ObjectId, include?: any) {
         return PartnerBasicProfiles.findById(id);
     }
 
-    getModel(query: any) {
+    public static getModel(query: any) {
         if (Array.isArray(query)) {
             return PartnerBasicProfiles.aggregate(query);
         } else {
@@ -14,7 +14,7 @@ class PartnerBasicProfile {
         }
     }
 
-    getModelCollation(query: any) {
+    public static getModelCollection(query: any) {
         if (Array.isArray(query)) {
             return PartnerBasicProfiles.aggregate(query);
         } else {
@@ -22,20 +22,18 @@ class PartnerBasicProfile {
         }
     }
 
-    createModel(data: any) {
+    public static createModel(data: any, transaction?: any) {
         const agencySchema = new PartnerBasicProfiles(data);
         return agencySchema.save();
     }
 
-    updateModel(id: Schema.Types.ObjectId, data: any) {
+    public static updateModel(id: Schema.Types.ObjectId, data: any, transaction?: any) {
         return PartnerBasicProfiles.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deleteModel(id: Schema.Types.ObjectId) {
+    public static deleteModel(id: Schema.Types.ObjectId, transaction?: any) {
         return PartnerBasicProfiles.findByIdAndRemove(id);
     }
 }
-
-export const partnerBasicProfile = new PartnerBasicProfile();
