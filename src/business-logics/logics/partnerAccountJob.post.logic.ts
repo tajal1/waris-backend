@@ -11,25 +11,27 @@ import { API_METHODS, JOB_APPROACH_TYPE, USER_GROUP } from '../../config/constan
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params };
     const t: Transaction = await Model.sequelize.transaction();
+
     try {
-        if (!checkDateIsExpired(data?.body?.expiry)) {
+        if (!checkDateIsExpired(data?.expiry)) {
             // STEP: 01 - Get jobs data for agencyId, agentClientId
-            const resJobs: IResComm | undefined = await IRC.instance.getResource('Jobs');
-            const getJob: any = await resJobs?.get({ where: { _id: data?.body?.jobId } }, true);
-            const job = getJob?.rows?.[0];
+            const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs');
+            const job: any = await resJobs?.get({ params: { _id: data?.jobId } }, false);
 
             // STEP: 02 - Fetch job salesAgent
             let jobSalesAgent: { count: number; rows: TJobSalesAgent[] } = { count: 0, rows: [] };
             if (job) {
                 const resJobSalesAgent: IResComm | undefined = IRC.instance.getResource('JobSalesAgents');
-                jobSalesAgent = await resJobSalesAgent?.get({ where: { jobId: data?.body?.jobId } }, true);
+                jobSalesAgent = await resJobSalesAgent?.get({ where: { jobId: data?.jobId } }, true);
             }
 
             const salesAgentAccountAgencyId = jobSalesAgent?.rows?.[0]?.id;
 
             // STEP: 03 -Job Progress creation
+
             const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses');
             const { jobId, partnerAccountAgencyId, partnerAccountId, approach, expiry } = data?.body;
+
             const createJobProgress: TJobProgress = await resJobProgresses?.transact(
                 API_METHODS.POST,
                 {
@@ -46,9 +48,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
             const jobProgressId = createJobProgress?.id;
 
             // STEP: 04 - Get agencyJobProgressStageStates where tag is 'recommendation' for create jobProgressFlow
-            const rAgencyJobActionSettings: IResComm | undefined = await IRC.instance.getResource(
-                'AgencyJobActionSettings'
-            );
+            const rAgencyJobActionSettings: IResComm | undefined = IRC.instance.getResource('AgencyJobActionSettings');
 
             const agencyJobActionSettings: { count: number; rows: TAgencyJobActionSetting[] } =
                 await rAgencyJobActionSettings?.get(
