@@ -1,6 +1,7 @@
 import { IResComm } from 'lib-irc';
 import mongoose from 'mongoose';
 import { job } from '../db/documents/models/Job';
+import { Invoker, Method } from 'lib-logic-injection-interface';
 
 const mongooseJobTransform = require('lib-transform-to-mongoose-query');
 
@@ -76,7 +77,9 @@ export class Jobs implements IResComm {
             };
         }
 
-        return await job.getModel(mongooseQuery);
+        let res: any = await Invoker.instance.invoke('Job', Method.gets, mongooseQuery, job);
+        if (!res) res = await job.getModelCollection(mongooseQuery);
+        return res;
     }
 
     public async deleteJob(req: any) {
@@ -85,10 +88,34 @@ export class Jobs implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await jobQueryParser.parse({ query });
+        let mongooseQuery = await mongooseJobTransform.transform({ query });
+
+        const params = mongooseQuery?.params;
+        const keys = Object.keys(params);
+
+        if (params?._id) {
+            params._id = new mongoose.Types.ObjectId(params?._id);
+        }
+
+        for (let key of keys) {
+            const number = Number(params[key]);
+
+            if (!isNaN(number)) {
+                params[key] = number;
+            }
+        }
+
+        if (Array.isArray(mongooseQuery)) {
+            mongooseQuery.unshift({ $match: params });
+        } else if (typeof mongooseQuery === 'object') {
+            mongooseQuery = {
+                $and: [mongooseQuery, params]
+            };
+        }
+
         return isCollection
-            ? job.getModelCollection(query)
-            : job.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            ? job.getModelCollection(mongooseQuery)
+            : job.getModelById(mongooseQuery?.params?.id, 'include' in query ? query.include : null);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
