@@ -6,19 +6,19 @@ const mongooseAgencyPartnerAccountProfileTransform = require('lib-transform-to-m
 export class AgencyPartnerAccountProfiles {
     public async createAgencyPartnerAccountProfile(req: any) {
         const data = { ...req.body, ...req.params };
-        return await agencyPartnerAccountProfile.createAgencyPartnerAccountProfile(data);
+        return await agencyPartnerAccountProfile.createModel(data);
     }
 
     public async updateAgencyPartnerAccountProfile(req: any) {
         const model = await this.getAgencyPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
-        return await agencyPartnerAccountProfile.updateAgencyPartnerAccountProfile(req?.params?._id, req?.body);
+        return await agencyPartnerAccountProfile.updateModel(req?.params?._id, req?.body);
     }
 
     public async patchAgencyPartnerAccountProfile(req: any) {
         const model = await this.getAgencyPartnerAccountProfile(req);
         if (model === null) return Promise.resolve(null);
-        return await agencyPartnerAccountProfile.updateAgencyPartnerAccountProfile(req?.params?._id, req?.body);
+        return await agencyPartnerAccountProfile.updateModel(req?.params?._id, req?.body);
     }
 
     public async getAgencyPartnerAccountProfiles(req: any) {
@@ -46,7 +46,7 @@ export class AgencyPartnerAccountProfiles {
             };
         }
 
-        return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfiles(mongooseQuery);
+        return await agencyPartnerAccountProfile.getModelCollection(mongooseQuery);
     }
 
     public async getAgencyPartnerAccountProfile(req: any) {
@@ -74,10 +74,10 @@ export class AgencyPartnerAccountProfiles {
             };
         }
 
-        return await agencyPartnerAccountProfile.getAgencyPartnerAccountProfile(mongooseQuery);
+        return await agencyPartnerAccountProfile.getModel(mongooseQuery);
     }
 
     public async deleteAgencyPartnerAccountProfile(req: any) {
-        return await agencyPartnerAccountProfile.deleteAgencyPartnerAccountProfile(req?.params?._id);
+        return await agencyPartnerAccountProfile.deleteModel(req?.params?._id);
     }
 }

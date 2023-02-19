@@ -2,11 +2,11 @@ import { Schema } from 'mongoose';
 import AgencyPartnerAccountProfiles from './../schemas/AgencyPartnerAccountProfileSchema';
 
 class AgencyPartnerAccountProfile {
-    getAgencyPartnerAccountProfileById(id: Schema.Types.ObjectId) {
+    getModelById(id: Schema.Types.ObjectId) {
         return AgencyPartnerAccountProfiles.findById(id);
     }
 
-    getAgencyPartnerAccountProfile(query: any) {
+    getModel(query: any) {
         if (Array.isArray(query)) {
             return AgencyPartnerAccountProfiles.aggregate(query);
         } else {
@@ -14,7 +14,7 @@ class AgencyPartnerAccountProfile {
         }
     }
 
-    getAgencyPartnerAccountProfiles(query: any) {
+    getModelCollection(query: any) {
         if (Array.isArray(query)) {
             return AgencyPartnerAccountProfiles.aggregate(query);
         } else {
@@ -22,18 +22,18 @@ class AgencyPartnerAccountProfile {
         }
     }
 
-    createAgencyPartnerAccountProfile(data: any) {
+    createModel(data: any) {
         const agencySchema = new AgencyPartnerAccountProfiles(data);
         return agencySchema.save();
     }
 
-    updateAgencyPartnerAccountProfile(id: Schema.Types.ObjectId, data: any) {
+    updateModel(id: Schema.Types.ObjectId, data: any) {
         return AgencyPartnerAccountProfiles.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deleteAgencyPartnerAccountProfile(id: Schema.Types.ObjectId) {
+    deleteModel(id: Schema.Types.ObjectId) {
         return AgencyPartnerAccountProfiles.findByIdAndRemove(id);
     }
 }

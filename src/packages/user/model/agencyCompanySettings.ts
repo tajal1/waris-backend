@@ -6,19 +6,19 @@ const mongooseAgencyCompanySettingTransform = require('lib-transform-to-mongoose
 export class AgencyCompanySettings {
     public async createAgencyCompanySetting(req: any) {
         const data = { ...req.body, ...req.params };
-        return agencyCompanySetting.createAgencyCompanySetting(data);
+        return agencyCompanySetting.createModel(data);
     }
 
     public async updateAgencyCompanySetting(req: any) {
         const model = await this.getAgencyCompanySetting(req);
         if (model === null) return Promise.resolve(null);
-        return agencyCompanySetting.updateAgencyCompanySetting(req?.params?._id, req?.body);
+        return agencyCompanySetting.updateModel(req?.params?._id, req?.body);
     }
 
     public async patchAgencyCompanySetting(req: any) {
         const model = await this.getAgencyCompanySetting(req);
         if (model === null) return Promise.resolve(null);
-        return agencyCompanySetting.updateAgencyCompanySetting(req?.params?._id, req?.body);
+        return agencyCompanySetting.updateModel(req?.params?._id, req?.body);
     }
 
     public async getAgencyCompanySettings(req: any) {
@@ -46,7 +46,7 @@ export class AgencyCompanySettings {
             };
         }
 
-        return await agencyCompanySetting.getAgencyCompanySettings(mongooseQuery);
+        return await agencyCompanySetting.getModelCollection(mongooseQuery);
     }
 
     public async getAgencyCompanySetting(req: any) {
@@ -74,10 +74,10 @@ export class AgencyCompanySettings {
             };
         }
 
-        return await agencyCompanySetting.getAgencyCompanySetting(mongooseQuery);
+        return await agencyCompanySetting.getModel(mongooseQuery);
     }
 
     public async deleteAgencyCompanySetting(req: any) {
-        return agencyCompanySetting.deleteAgencyCompanySetting(req?.params?._id);
+        return agencyCompanySetting.deleteModel(req?.params?._id);
     }
 }

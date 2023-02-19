@@ -6,19 +6,19 @@ const mongooseAgencySchemaTransform = require('lib-transform-to-mongoose-query')
 export class AgencySchemas {
     public async createAgencySchema(req: any) {
         const data = { ...req.body, ...req.params };
-        return await agencySchemas.createAgencySchema(data);
+        return await agencySchemas.createModel(data);
     }
 
     public async updateAgencySchema(req: any) {
         const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
-        return await agencySchemas.updateAgencySchema(req?.params?._id, req?.body);
+        return await agencySchemas.updateModel(req?.params?._id, req?.body);
     }
 
     public async patchAgencySchema(req: any) {
         const model = await this.getAgencySchema(req);
         if (model === null) return Promise.resolve(null);
-        return await agencySchemas.updateAgencySchema(req?.params?._id, req?.body);
+        return await agencySchemas.updateModel(req?.params?._id, req?.body);
     }
 
     public async getAgencySchemas(req: any) {
@@ -46,7 +46,7 @@ export class AgencySchemas {
             };
         }
 
-        return await agencySchemas.getAgencySchemas(mongooseQuery);
+        return await agencySchemas.getModelCollection(mongooseQuery);
     }
 
     public async getAgencySchema(req: any) {
@@ -74,10 +74,10 @@ export class AgencySchemas {
             };
         }
 
-        return await agencySchemas.getAgencySchema(mongooseQuery);
+        return await agencySchemas.getModel(mongooseQuery);
     }
 
     public async deleteAgencySchema(req: any) {
-        return await agencySchemas.deleteAgencySchema(req?.params?._id);
+        return await agencySchemas.deleteModel(req?.params?._id);
     }
 }

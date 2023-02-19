@@ -6,19 +6,19 @@ const mongoosePartnerBasicProfileTransform = require('lib-transform-to-mongoose-
 export class PartnerBasicProfiles {
     public async createPartnerBasicProfile(req: any) {
         const data = { ...req.body, ...req.params };
-        return await partnerBasicProfile.createPartnerBasicProfile(data);
+        return await partnerBasicProfile.createModel(data);
     }
 
     public async updatePartnerBasicProfile(req: any) {
         const model = await this.getPartnerBasicProfile(req);
         if (model === null) return Promise.resolve(null);
-        return await partnerBasicProfile.updatePartnerBasicProfile(req?.params?._id, req?.body);
+        return await partnerBasicProfile.updateModel(req?.params?._id, req?.body);
     }
 
     public async patchPartnerBasicProfile(req: any) {
         const model = await this.getPartnerBasicProfile(req);
         if (model === null) return Promise.resolve(null);
-        return await partnerBasicProfile.updatePartnerBasicProfile(req?.params?._id, req?.body);
+        return await partnerBasicProfile.updateModel(req?.params?._id, req?.body);
     }
 
     public async getPartnerBasicProfiles(req: any) {
@@ -46,7 +46,7 @@ export class PartnerBasicProfiles {
             };
         }
 
-        return await partnerBasicProfile.getPartnerBasicProfiles(mongooseQuery);
+        return await partnerBasicProfile.getModelCollation(mongooseQuery);
     }
 
     public async getPartnerBasicProfile(req: any) {
@@ -74,10 +74,10 @@ export class PartnerBasicProfiles {
             };
         }
 
-        return await partnerBasicProfile.getPartnerBasicProfile(mongooseQuery);
+        return await partnerBasicProfile.getModel(mongooseQuery);
     }
 
     public async deletePartnerBasicProfile(req: any) {
-        return await partnerBasicProfile.deletePartnerBasicProfile(req?.params?._id);
+        return await partnerBasicProfile.deleteModel(req?.params?._id);
     }
 }

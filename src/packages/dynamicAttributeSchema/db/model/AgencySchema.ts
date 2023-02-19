@@ -2,11 +2,11 @@ import { Schema } from 'mongoose';
 import AgencySchema from './../schema/AgencySchema';
 
 class AgencySchemaModel {
-    getAgencySchemaById(id: Schema.Types.ObjectId) {
+    getModelById(id: Schema.Types.ObjectId) {
         return AgencySchema.findById(id);
     }
 
-    getAgencySchema(query: any) {
+    getModel(query: any) {
         if (Array.isArray(query)) {
             return AgencySchema.aggregate(query);
         } else {
@@ -14,7 +14,7 @@ class AgencySchemaModel {
         }
     }
 
-    getAgencySchemas(query: any) {
+    getModelCollection(query: any) {
         if (Array.isArray(query)) {
             return AgencySchema.aggregate(query);
         } else {
@@ -22,18 +22,18 @@ class AgencySchemaModel {
         }
     }
 
-    createAgencySchema(data: any) {
+    createModel(data: any) {
         const agencySchema = new AgencySchema(data);
         return agencySchema.save();
     }
 
-    updateAgencySchema(id: Schema.Types.ObjectId, data: any) {
+    updateModel(id: Schema.Types.ObjectId, data: any) {
         return AgencySchema.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deleteAgencySchema(id: Schema.Types.ObjectId) {
+    deleteModel(id: Schema.Types.ObjectId) {
         return AgencySchema.findByIdAndRemove(id);
     }
 }

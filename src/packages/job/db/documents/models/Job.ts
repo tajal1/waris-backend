@@ -2,11 +2,11 @@ import { Schema } from 'mongoose';
 import JobSchema from './../schemas/JobSchema';
 
 class JobModel {
-    getJobById(id: Schema.Types.ObjectId) {
+    getModelById(id: Schema.Types.ObjectId) {
         return JobSchema.findById(id);
     }
 
-    getJob(query: any) {
+    getModel(query: any) {
         if (Array.isArray(query)) {
             return JobSchema.aggregate(query);
         } else {
@@ -14,7 +14,7 @@ class JobModel {
         }
     }
 
-    getJobs(query: any) {
+    getModelCollection(query: any) {
         if (Array.isArray(query)) {
             return JobSchema.aggregate(query);
         } else {
@@ -22,18 +22,18 @@ class JobModel {
         }
     }
 
-    createJob(data: any) {
+    createModel(data: any) {
         const job = new JobSchema(data);
         return job.save();
     }
 
-    updateJob(id: Schema.Types.ObjectId, data: any) {
+    updateModel(id: Schema.Types.ObjectId, data: any) {
         return JobSchema.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deleteJob(id: Schema.Types.ObjectId) {
+    deleteModel(id: Schema.Types.ObjectId) {
         return JobSchema.findByIdAndRemove(id);
     }
 }
