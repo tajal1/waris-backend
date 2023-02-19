@@ -1,5 +1,5 @@
-import { send, setApiKey } from '@sendgrid/mail';
 import { MailDataRequired } from '@sendgrid/helpers/classes/mail';
+import sgMail from '@sendgrid/mail';
 import { CodedError, CustomError } from '../error/customError.service';
 import { emailResponseConstant } from './email.response.constant';
 import { emailConstant } from './email.constant';
@@ -19,12 +19,12 @@ export class EmailService {
             throw new CustomError(errors);
         }
 
-        setApiKey(key);
+        sgMail.setApiKey(key);
     }
 
     async sendMail(emailData: MailDataRequired) {
         try {
-            await send(emailData);
+            await sgMail.send(emailData);
             return true;
         } catch (error: any) {
             throw new Error(error);
