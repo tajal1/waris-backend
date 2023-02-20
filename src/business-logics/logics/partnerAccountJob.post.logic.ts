@@ -32,7 +32,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
             const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses');
             const { jobId, partnerAccountAgencyId, partnerAccountId, approach, expiry } = data?.body;
 
-            const createJobProgress: TJobProgress = await resJobProgresses?.transact(
+            const jobProgress: TJobProgress = await resJobProgresses?.transact(
                 API_METHODS.POST,
                 {
                     jobId,
@@ -45,7 +45,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                 t
             );
 
-            const jobProgressId = createJobProgress?.id;
+            const jobProgressId = jobProgress?.id;
 
             // STEP: 04 - Get agencyJobProgressStageStates where tag is 'recommendation' for create jobProgressFlow
             const rAgencyJobActionSettings: IResComm | undefined = IRC.instance.getResource('AgencyJobActionSettings');
@@ -66,7 +66,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
 
             // STEP: 04 - Create Job Progress Flow
             const resJobProgressFlow: IResComm | undefined = IRC.instance.getResource('JobProgressFlows');
-            if (getUserIdFromTokenPayload(req?.headers?.token) && agencyJobActionSettingId && jobProgressId)
+            if (getUserIdFromTokenPayload(req?.headers?.token) && agencyJobActionSettingId && jobProgressId) {
                 await resJobProgressFlow?.transact(
                     API_METHODS.POST,
                     {
@@ -78,9 +78,10 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                     },
                     t
                 );
+            }
 
             // STEP: 05 - Create partner account job
-            const createPartnerAccountJob = await Model.createModel(
+            const partnerAccountJob = await Model.createModel(
                 {
                     partnerAccountId,
                     jobId,
@@ -94,7 +95,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
 
             await t.commit();
 
-            return createPartnerAccountJob;
+            return partnerAccountJob;
         } else {
             throw new Error('Recommendation date has been expired!');
         }
