@@ -1,18 +1,26 @@
-import {sendEmail as sendMail} from './../../private-modules/email/email.service';
-import {IRC} from 'lib-irc';
-import {replaceAnnotations} from '../../private-modules/replaceAnnotations';
-import {PROJ_CONFIG} from "../../config/project.config";
+import { IRC } from 'lib-irc';
+import { PROJ_CONFIG } from '../../config/project.config';
+import { replaceAnnotations } from '../../private-modules/replaceAnnotations';
+import { sendEmail as sendMail } from './../../private-modules/email/email.service';
 
 /**
  *
  * @param withTemplate name of template
+ * @param forAgency
  * @param isAnnotations does the email require replacing annotations
  * @param annotationData data to replace annotations, client should know the set of annotations
  * @param toEmail
  * @param fromEmail?
  * @returns true when successful, Error when fails
  */
-export const sendAnnotatedEmail = async (withTemplate: string, forAgency: number | undefined, isAnnotations: boolean, annotationData: object, toEmail: string, fromEmail?: string): Promise<boolean | Error> => {
+export const sendAnnotatedEmail = async (
+    withTemplate: string,
+    forAgency: number | undefined,
+    isAnnotations: boolean,
+    annotationData: object,
+    toEmail: string,
+    fromEmail?: string
+): Promise<boolean | Error> => {
     try {
         const repoTemplates = IRC.instance.getResource('Templates');
         // type TTemplateWithAnnotations = {
@@ -21,8 +29,11 @@ export const sendAnnotatedEmail = async (withTemplate: string, forAgency: number
         // }
         // TODO: declare type
         const template: any = repoTemplates?.get({
-            where: JSON.stringify({tag: withTemplate, agencyId: forAgency}), include: JSON.stringify({
-                model: 'TemplateAnnotation', as: 'templateAnnotations', include: {model: 'Annotation', as: 'annotation'}
+            where: JSON.stringify({ tag: withTemplate, agencyId: forAgency }),
+            include: JSON.stringify({
+                model: 'TemplateAnnotation',
+                as: 'templateAnnotations',
+                include: { model: 'Annotation', as: 'annotation' }
             })
         });
         const annotations = [];
@@ -37,8 +48,12 @@ export const sendAnnotatedEmail = async (withTemplate: string, forAgency: number
 
         return false;
     } catch (error) {
-        console.log("sendAnnotatedEmail error---",error);
-        await sendMail(PROJ_CONFIG.DEFAULT_EMAIL_BODY, toEmail, PROJ_CONFIG.MAIL_SENDER_EMAIL, PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT);
+        await sendMail(
+            PROJ_CONFIG.DEFAULT_EMAIL_BODY,
+            toEmail,
+            PROJ_CONFIG.MAIL_SENDER_EMAIL,
+            PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
+        );
         return Promise.reject(error);
     }
 };

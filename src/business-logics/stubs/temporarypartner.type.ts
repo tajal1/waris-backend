@@ -4,5 +4,4 @@ export type TTemporaryPartner = {
     isEmailVerified?: boolean;
     isAgreedTerms: boolean;
     isAgreedPDSTerms: boolean;
-    agencyId?:number;
 };

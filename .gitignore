@@ -8,3 +8,4 @@ lib-node-server
 package-lock.json
 yarn.lock
 .VSCodeCounter
+.vscode
