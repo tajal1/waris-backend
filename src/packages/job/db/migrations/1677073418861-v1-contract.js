@@ -36,10 +36,9 @@
             "enumOrSetValues": "",
             "default": "",
             "validations": {
-                "typeError": "NUMBER",
-                "required": "REQUIRED"
+                "typeError": "NUMBER"
             },
-            "allowNull": false
+            "allowNull": true
         },
         {
             "Service": "Job",

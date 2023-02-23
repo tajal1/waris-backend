@@ -60,7 +60,7 @@ export default class OperationBills implements IResComm {
         query = await billingQueryParser.parse(query);
         return isCollection
             ? db.OperationBill.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.OperationBill.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.OperationBill.getModel(query);
     }

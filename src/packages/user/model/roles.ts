@@ -60,7 +60,7 @@ export default class Roles implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.Role.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.Role.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.Role.getModel(query);
     }

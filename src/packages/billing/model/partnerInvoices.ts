@@ -61,7 +61,7 @@ export default class PartnerInvoices implements IResComm {
         query = await billingQueryParser.parse(query);
         return isCollection
             ? db.PartnerInvoice.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.PartnerInvoice.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PartnerInvoice.getModel(query);
     }

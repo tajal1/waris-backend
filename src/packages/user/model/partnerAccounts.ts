@@ -60,7 +60,7 @@ export default class PartnerAccounts implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccount.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.PartnerAccount.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PartnerAccount.getModel(query);
     }
