@@ -71,10 +71,13 @@ export default class PartnerAccountAgencies implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountAgency.getModelCollection(query)
-            : db.PartnerAccountAgency.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerAccountAgency.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PartnerAccountAgency.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

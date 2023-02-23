@@ -5,6 +5,11 @@ export const patchContractValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
+                partnerContractIntentionId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .nullable(),
                 contractType: Yup.mixed<string>()
                     .oneOf(Object.values(['fulltime', 'contract', 'dispatch', 'subcontracting']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -29,12 +34,12 @@ export const patchContractValidator = {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
                     .nullable(),
-                opsPeriodStart: Yup.number()
+                opsPeriodStart: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
                     .nullable(),
-                opsPeriodEnd: Yup.number()
+                opsPeriodEnd: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })

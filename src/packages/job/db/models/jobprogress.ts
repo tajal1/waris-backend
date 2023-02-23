@@ -36,6 +36,11 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'jobProgressId'
             });
+            JobProgress.hasMany(models.PartnerContractIntention, {
+                as: 'partnerContractIntentions',
+                sourceKey: 'id',
+                foreignKey: 'jobProgressId'
+            });
         }
 
         public static getModelById(id: number, include?: any) {

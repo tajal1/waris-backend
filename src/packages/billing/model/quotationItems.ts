@@ -56,10 +56,13 @@ export default class QuotationItems implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await billingQueryParser.parse(query);
         return isCollection
             ? db.QuotationItem.getModelCollection(query)
-            : db.QuotationItem.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.QuotationItem.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.QuotationItem.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

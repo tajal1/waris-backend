@@ -57,10 +57,13 @@ export default class PartnerAccountJobs implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountJob.getModelCollection(query)
-            : db.PartnerAccountJob.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerAccountJob.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PartnerAccountJob.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

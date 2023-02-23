@@ -26,13 +26,9 @@ export const postPartnerAccountJobValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                jobProgressId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                jobProgressId: Yup.number().typeError((object: any) => {
+                    return { ...validatorConstant.NUMBER, attribute: object.path };
+                }),
                 approach: Yup.mixed<string>()
                     .oneOf(Object.values(['recommendation', 'application']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

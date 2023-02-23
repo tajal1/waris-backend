@@ -78,3 +78,11 @@ export const partnerInvoiceOperationBills = {
     DELETE_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:id',
     GET_PARTNERINVOICEOPERATIONBILLS: '/api/partner_invoices/:partnerInvoiceId/operation_bills'
 };
+export const quotationPartners = {
+    GET_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
+    PUT_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
+    POST_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners',
+    PATCH_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
+    DELETE_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
+    GET_QUOTATIONPARTNERS: '/api/quotations/:quotationId/partners'
+};

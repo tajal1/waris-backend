@@ -86,13 +86,16 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountAgencyCounselingMemo.getModelCollection(query)
-            : db.PartnerAccountAgencyCounselingMemo.getModelById(
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerAccountAgencyCounselingMemo.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
-              );
+              )
+            : db.PartnerAccountAgencyCounselingMemo.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

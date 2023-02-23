@@ -57,10 +57,13 @@ export default class PartnerInvoices implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await billingQueryParser.parse(query);
         return isCollection
             ? db.PartnerInvoice.getModelCollection(query)
-            : db.PartnerInvoice.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerInvoice.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PartnerInvoice.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
