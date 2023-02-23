@@ -87,7 +87,7 @@ export default class AgencyJobActionSettingActionTransitions implements IResComm
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await jobQueryParser.parse(query);
         return isCollection
             ? db.AgencyJobActionSettingActionTransition.getModelCollection(query)
             : 'id' in query?.params

@@ -58,7 +58,7 @@ export default class AgencyChangeLogs implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await changelogQueryParser.parse(query);
         return isCollection
             ? db.AgencyChangeLog.getModelCollection(query)
             : 'id' in query?.params
