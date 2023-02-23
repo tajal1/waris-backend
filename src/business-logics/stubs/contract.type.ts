@@ -1,7 +1,7 @@
 export type TContract = {
     id: number;
     jobProgressId: number;
-    partnerContractIntentionId: number;
+    partnerContractIntentionId?: number;
     contractType: string;
     contractOpsType: string;
     contractDate: string;

@@ -576,7 +576,7 @@ module.exports = {
         await queryInterface.changeColumn('Contracts', 'opsPeriodEnd', { type: Sequelize.DATE, allowNull: false });
         await queryInterface.addColumn('Contracts', 'partnerContractIntentionId', {
             type: Sequelize.INTEGER,
-            allowNull: false,
+            allowNull: true,
             references: {
                 model: 'PartnerContractIntentions',
                 key: 'id'

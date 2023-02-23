@@ -5,13 +5,9 @@ export const postContractValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                partnerContractIntentionId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
+                partnerContractIntentionId: Yup.number().typeError((object: any) => {
+                    return { ...validatorConstant.NUMBER, attribute: object.path };
+                }),
                 contractType: Yup.mixed<string>()
                     .oneOf(Object.values(['fulltime', 'contract', 'dispatch', 'subcontracting']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

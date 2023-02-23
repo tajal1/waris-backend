@@ -22722,7 +22722,7 @@
                 "properties": {
                     "partnerContractIntentionId": {
                         "type": "integer",
-                        "description": "typeError:number,required:required,"
+                        "description": "typeError:number,"
                     },
                     "contractType": {
                         "type": "string",
