@@ -30,7 +30,7 @@ export const patchJobProgressFlowValidator = {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .nullable(),
-                authorAccountAgencyId: Yup.number()
+                authorAgentAccountAgencyId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

@@ -5,6 +5,8 @@ const Attributes = {
     jobId: DataTypes.STRING,
     agencyId: DataTypes.INTEGER,
     partnerAccountAgencyId: DataTypes.INTEGER,
+    partnerInvoiceUID: DataTypes.STRING,
+    isDraft: DataTypes.BOOLEAN,
     reviewStatus: DataTypes.ENUM('ok', 'fix', 'unconfirmed'),
     issuanceDate: DataTypes.DATE,
     remarks: DataTypes.TEXT
@@ -37,6 +39,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.jobId) model.jobId = data.jobId;
             if (data.agencyId) model.agencyId = +data.agencyId;
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
+            if (data.partnerInvoiceUID) model.partnerInvoiceUID = data.partnerInvoiceUID;
+            if ('isDraft' in data) model.isDraft = data.isDraft;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
             if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
             if (data.remarks) model.remarks = data.remarks;
@@ -48,6 +52,8 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.jobId) model.jobId = data.jobId;
             if (data.agencyId) model.agencyId = +data.agencyId;
             if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId;
+            if (data.partnerInvoiceUID) model.partnerInvoiceUID = data.partnerInvoiceUID;
+            if ('isDraft' in data) model.isDraft = data.isDraft;
             if (data.reviewStatus) model.reviewStatus = data.reviewStatus;
             if (data.issuanceDate) model.issuanceDate = data.issuanceDate;
             if (data.remarks) model.remarks = data.remarks;

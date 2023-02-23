@@ -56,10 +56,13 @@ export default class JobProgressMemos implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await jobQueryParser.parse(query);
         return isCollection
             ? db.JobProgressMemo.getModelCollection(query)
-            : db.JobProgressMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.JobProgressMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.JobProgressMemo.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

@@ -56,10 +56,13 @@ export default class OperationBillItems implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await billingQueryParser.parse(query);
         return isCollection
             ? db.OperationBillItem.getModelCollection(query)
-            : db.OperationBillItem.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.OperationBillItem.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.OperationBillItem.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

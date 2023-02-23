@@ -86,10 +86,13 @@ export default class ThreadMessageNotifications implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.ThreadMessageNotification.getModelCollection(query)
-            : db.ThreadMessageNotification.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.ThreadMessageNotification.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.ThreadMessageNotification.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

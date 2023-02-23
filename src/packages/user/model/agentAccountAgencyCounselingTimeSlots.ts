@@ -86,13 +86,16 @@ export default class AgentAccountAgencyCounselingTimeSlots implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountAgencyCounselingTimeSlot.getModelCollection(query)
-            : db.AgentAccountAgencyCounselingTimeSlot.getModelById(
+            : query?.params?.hasOwnProperty('id')
+            ? db.AgentAccountAgencyCounselingTimeSlot.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
-              );
+              )
+            : db.AgentAccountAgencyCounselingTimeSlot.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

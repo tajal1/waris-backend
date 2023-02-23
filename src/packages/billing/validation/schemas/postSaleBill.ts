@@ -5,13 +5,6 @@ export const postSaleBillValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                jobProgressId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    }),
                 jobId: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };

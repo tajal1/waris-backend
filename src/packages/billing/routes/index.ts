@@ -21,6 +21,8 @@ import partnerInvoicesRouter from './api/partnerInvoices';
 import partnerInvoicesValidationRouter from '../validation/routes/partnerInvoices';
 import partnerInvoiceOperationBillsRouter from './api/partnerInvoiceOperationBills';
 import partnerInvoiceOperationBillsValidationRouter from '../validation/routes/partnerInvoiceOperationBills';
+import quotationPartnersRouter from './api/quotationPartners';
+import quotationPartnersValidationRouter from '../validation/routes/quotationPartners';
 // add new route
 
 nodeServer.use(quotationsValidationRouter);
@@ -43,4 +45,6 @@ nodeServer.use(partnerInvoicesValidationRouter);
 nodeServer.use(partnerInvoicesRouter);
 nodeServer.use(partnerInvoiceOperationBillsValidationRouter);
 nodeServer.use(partnerInvoiceOperationBillsRouter);
+nodeServer.use(quotationPartnersValidationRouter);
+nodeServer.use(quotationPartnersRouter);
 // use new route

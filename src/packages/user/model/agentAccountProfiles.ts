@@ -56,10 +56,13 @@ export default class AgentAccountProfiles implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountProfile.getModelCollection(query)
-            : db.AgentAccountProfile.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.AgentAccountProfile.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgentAccountProfile.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

@@ -86,13 +86,16 @@ export default class AgencyChangeLogDetailAttributes implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await changelogQueryParser.parse(query);
         return isCollection
             ? db.AgencyChangeLogDetailAttribute.getModelCollection(query)
-            : db.AgencyChangeLogDetailAttribute.getModelById(
+            : query?.params?.hasOwnProperty('id')
+            ? db.AgencyChangeLogDetailAttribute.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
-              );
+              )
+            : db.AgencyChangeLogDetailAttribute.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

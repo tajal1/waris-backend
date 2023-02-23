@@ -23,7 +23,7 @@ const Attributes = {
     remarks: DataTypes.TEXT,
     contractPeriodStart: DataTypes.DATE,
     contractPeriodEnd: DataTypes.DATE,
-    reviewStatus: DataTypes.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
+    reviewStatus: DataTypes.ENUM('ok', 'ng', 'unconfirmed'),
     isArchived: DataTypes.BOOLEAN
 };
 
@@ -42,6 +42,11 @@ module.exports = (sequelize: any, DataTypes: any) => {
             });
             Quotation.hasMany(models.QuotationItem, {
                 as: 'quotationItems',
+                sourceKey: 'id',
+                foreignKey: 'quotationId'
+            });
+            Quotation.hasMany(models.QuotationPartner, {
+                as: 'quotationPartners',
                 sourceKey: 'id',
                 foreignKey: 'quotationId'
             });

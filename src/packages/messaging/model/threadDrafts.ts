@@ -56,10 +56,13 @@ export default class ThreadDrafts implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.ThreadDraft.getModelCollection(query)
-            : db.ThreadDraft.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.ThreadDraft.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.ThreadDraft.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

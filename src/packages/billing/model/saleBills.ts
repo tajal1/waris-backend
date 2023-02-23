@@ -56,10 +56,13 @@ export default class SaleBills implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await billingQueryParser.parse(query);
         return isCollection
             ? db.SaleBill.getModelCollection(query)
-            : db.SaleBill.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.SaleBill.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.SaleBill.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

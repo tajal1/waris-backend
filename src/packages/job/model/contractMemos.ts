@@ -56,10 +56,13 @@ export default class ContractMemos implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await jobQueryParser.parse(query);
         return isCollection
             ? db.ContractMemo.getModelCollection(query)
-            : db.ContractMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.ContractMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.ContractMemo.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

@@ -1,7 +1,7 @@
 export type TJobProgressEvaluation = {
     id: number;
     jobProgressId: number;
-    date: string;
+    date?: string;
     filter: string;
     evaluation: string;
 };

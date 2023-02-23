@@ -57,10 +57,13 @@ export default class TemporaryPartners implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.TemporaryPartner.getModelCollection(query)
-            : db.TemporaryPartner.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.TemporaryPartner.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.TemporaryPartner.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

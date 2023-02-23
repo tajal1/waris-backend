@@ -20,6 +20,16 @@ export const patchPartnerInvoiceValidator = {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .nullable(),
+                partnerInvoiceUID: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .nullable(),
+                isDraft: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .nullable(),
                 reviewStatus: Yup.mixed<string>()
                     .oneOf(Object.values(['ok', 'fix', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

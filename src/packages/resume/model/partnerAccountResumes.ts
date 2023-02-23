@@ -75,10 +75,13 @@ export default class PartnerAccountResumes implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await resumeQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountResume.getModelCollection(query)
-            : db.PartnerAccountResume.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerAccountResume.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PartnerAccountResume.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

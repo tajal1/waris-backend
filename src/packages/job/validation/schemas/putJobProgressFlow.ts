@@ -33,12 +33,9 @@ export const putJobProgressFlowValidator = {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
                     .nullable(),
-                authorAccountAgencyId: Yup.number()
+                authorAgentAccountAgencyId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 lastUpdateUserId: Yup.number()

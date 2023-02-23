@@ -7,14 +7,14 @@ export type TOperationBill = {
     agencyClientId: number;
     operationBillUID: string;
     isDraft: boolean;
-    opsReportFileURL: string;
+    opsReportFileURL?: string;
     filingDate: string;
     opsPeriodStart: string;
     opsPeriodEnd: string;
     reviewStatus: string;
-    remarks: string;
+    remarks?: string;
     isNoConsumptionTax: boolean;
     isNoWithholdingTax: boolean;
-    withholdingTaxRates: string;
-    file: string;
+    withholdingTaxRates?: string;
+    file?: string;
 };
