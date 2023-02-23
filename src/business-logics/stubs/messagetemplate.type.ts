@@ -2,7 +2,7 @@ export type TMessageTemplate = {
     id: number;
     agencyId: number;
     name: string;
-    tag: string;
+    tag?: string;
     isDefault: boolean;
     status: string;
     msgTitle: string;

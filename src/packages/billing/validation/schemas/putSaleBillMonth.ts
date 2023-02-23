@@ -21,7 +21,7 @@ export const putSaleBillMonthValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                expAmount: Yup.number()
+                expenseAmount: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

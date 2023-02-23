@@ -86,10 +86,13 @@ export default class JobProgressEvaluations implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.JobProgressEvaluation.getModelCollection(query)
-            : db.JobProgressEvaluation.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.JobProgressEvaluation.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.JobProgressEvaluation.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

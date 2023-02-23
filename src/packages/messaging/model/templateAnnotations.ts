@@ -57,10 +57,13 @@ export default class TemplateAnnotations implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.TemplateAnnotation.getModelCollection(query)
-            : db.TemplateAnnotation.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.TemplateAnnotation.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.TemplateAnnotation.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

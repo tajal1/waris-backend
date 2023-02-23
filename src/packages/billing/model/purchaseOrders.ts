@@ -56,10 +56,13 @@ export default class PurchaseOrders implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PurchaseOrder.getModelCollection(query)
-            : db.PurchaseOrder.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.PurchaseOrder.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PurchaseOrder.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

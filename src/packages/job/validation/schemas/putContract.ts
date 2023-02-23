@@ -5,6 +5,14 @@ export const putContractValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
+                partnerContractIntentionId: Yup.number()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    })
+                    .nullable(),
                 contractType: Yup.mixed<string>()
                     .oneOf(Object.values(['fulltime', 'contract', 'dispatch', 'subcontracting']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
@@ -38,7 +46,7 @@ export const putContractValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                opsPeriodStart: Yup.number()
+                opsPeriodStart: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
                     })
@@ -46,9 +54,12 @@ export const putContractValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
-                opsPeriodEnd: Yup.number()
+                opsPeriodEnd: Yup.string()
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 isFortyDayPriorAlert: Yup.boolean()

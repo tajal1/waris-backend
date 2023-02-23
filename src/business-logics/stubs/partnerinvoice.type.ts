@@ -3,7 +3,9 @@ export type TPartnerInvoice = {
     jobId: string;
     agencyId: number;
     partnerAccountAgencyId: number;
+    partnerInvoiceUID: string;
+    isDraft: boolean;
     reviewStatus: string;
-    issuanceDate: string;
-    remarks: string;
+    issuanceDate?: string;
+    remarks?: string;
 };

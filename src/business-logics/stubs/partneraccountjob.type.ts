@@ -3,7 +3,7 @@ export type TPartnerAccountJob = {
     partnerAccountId: number;
     partnerAccountAgencyId: number;
     jobId: string;
-    jobProgressId: number;
+    jobProgressId?: number;
     approach: string;
     expiry: string;
 };

@@ -57,10 +57,13 @@ export default class PermissionGroups implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PermissionGroup.getModelCollection(query)
-            : db.PermissionGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.PermissionGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PermissionGroup.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

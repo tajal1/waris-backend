@@ -56,10 +56,13 @@ export default class AgencyHolidays implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyHoliday.getModelCollection(query)
-            : db.AgencyHoliday.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.AgencyHoliday.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgencyHoliday.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

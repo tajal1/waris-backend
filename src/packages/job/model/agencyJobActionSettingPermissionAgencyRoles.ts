@@ -86,13 +86,16 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyJobActionSettingPermissionAgencyRole.getModelCollection(query)
-            : db.AgencyJobActionSettingPermissionAgencyRole.getModelById(
+            : 'id' in query?.params
+            ? db.AgencyJobActionSettingPermissionAgencyRole.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
-              );
+              )
+            : db.AgencyJobActionSettingPermissionAgencyRole.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

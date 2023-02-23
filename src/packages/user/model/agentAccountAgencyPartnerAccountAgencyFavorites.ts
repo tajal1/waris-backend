@@ -86,13 +86,16 @@ export default class AgentAccountAgencyPartnerAccountAgencyFavorites implements 
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModelCollection(query)
-            : db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModelById(
+            : 'id' in query?.params
+            ? db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
-              );
+              )
+            : db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

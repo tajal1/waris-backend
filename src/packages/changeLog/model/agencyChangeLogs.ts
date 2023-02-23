@@ -57,10 +57,13 @@ export default class AgencyChangeLogs implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyChangeLog.getModelCollection(query)
-            : db.AgencyChangeLog.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.AgencyChangeLog.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgencyChangeLog.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

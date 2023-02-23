@@ -26,6 +26,20 @@ export const postPartnerInvoiceValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
+                partnerInvoiceUID: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
+                isDraft: Yup.boolean()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.BOOLEAN, attribute: object.path };
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                    }),
                 reviewStatus: Yup.mixed<string>()
                     .oneOf(Object.values(['ok', 'fix', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };

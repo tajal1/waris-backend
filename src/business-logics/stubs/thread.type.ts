@@ -1,9 +1,9 @@
 export type TThread = {
     id: number;
     agencyId: number;
-    name: string;
+    name?: string;
     ownerId: number;
     group: string;
-    messageRecipientGroupId: number;
-    filterTag: string;
+    messageRecipientGroupId?: number;
+    filterTag?: string;
 };

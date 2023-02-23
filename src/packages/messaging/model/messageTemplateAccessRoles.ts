@@ -86,10 +86,13 @@ export default class MessageTemplateAccessRoles implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.MessageTemplateAccessRole.getModelCollection(query)
-            : db.MessageTemplateAccessRole.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.MessageTemplateAccessRole.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.MessageTemplateAccessRole.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

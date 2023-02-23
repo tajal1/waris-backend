@@ -4,7 +4,7 @@ export type TQuotation = {
     jobId: string;
     agencyClientId: number;
     agentAccountAgencyId: number;
-    partnerAccountAgencyIds: string;
+    partnerAccountAgencyIds?: string;
     clientName: string;
     issuanceDate: string;
     isIssued: boolean;
@@ -18,9 +18,9 @@ export type TQuotation = {
     costingRemarks: string;
     taxRate: number;
     tax: number;
-    remarks: string;
+    remarks?: string;
     contractPeriodStart: string;
-    contractPeriodEnd: string;
+    contractPeriodEnd?: string;
     reviewStatus: string;
     isArchived: boolean;
 };

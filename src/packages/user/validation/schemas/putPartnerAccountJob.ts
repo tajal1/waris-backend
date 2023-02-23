@@ -33,9 +33,6 @@ export const putPartnerAccountJobValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
-                    })
                     .nullable(),
                 approach: Yup.mixed<string>()
                     .oneOf(Object.values(['recommendation', 'application']), (object: any) => {

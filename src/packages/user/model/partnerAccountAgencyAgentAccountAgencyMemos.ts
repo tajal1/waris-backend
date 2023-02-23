@@ -86,13 +86,16 @@ export default class PartnerAccountAgencyAgentAccountAgencyMemos implements IRes
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountAgencyAgentAccountAgencyMemo.getModelCollection(query)
-            : db.PartnerAccountAgencyAgentAccountAgencyMemo.getModelById(
+            : 'id' in query?.params
+            ? db.PartnerAccountAgencyAgentAccountAgencyMemo.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null
-              );
+              )
+            : db.PartnerAccountAgencyAgentAccountAgencyMemo.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

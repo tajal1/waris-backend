@@ -4,6 +4,6 @@ export type TAgencyJobActionSetting = {
     agencyJobActionSettingGroupId: number;
     name: string;
     type: string;
-    description: string;
+    description?: string;
     isNotCloseable: boolean;
 };

@@ -4,7 +4,7 @@ export type TAgencyJobProgressStageState = {
     name: string;
     tag: string;
     notation: string;
-    description: string;
+    description?: string;
     isDefault: boolean;
     isDeletable: boolean;
 };

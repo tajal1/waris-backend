@@ -8,9 +8,9 @@ export type TAgencyClient = {
     salesforceId: string;
     companyURL: string;
     clientSourceName: string;
-    clientSourceComment: string;
+    clientSourceComment?: string;
     isIntroducedByPartnerAgency: boolean;
-    introducingPartnerAgency: string;
+    introducingPartnerAgency?: string;
     companyOverview: string;
     companySlogan: string;
     zipCode: string;
@@ -23,7 +23,7 @@ export type TAgencyClient = {
     industryMajor: string;
     industryMinor: string;
     phone: string;
-    contactPreferenceNote: string;
+    contactPreferenceNote?: string;
     monthEndDay: number;
     monthlyInvoiceDeadline: number;
     paymentMethod: string;

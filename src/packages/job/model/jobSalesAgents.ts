@@ -56,10 +56,13 @@ export default class JobSalesAgents implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.JobSalesAgent.getModelCollection(query)
-            : db.JobSalesAgent.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.JobSalesAgent.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.JobSalesAgent.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

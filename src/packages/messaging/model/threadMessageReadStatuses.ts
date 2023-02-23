@@ -86,10 +86,13 @@ export default class ThreadMessageReadStatuses implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.ThreadMessageReadStatus.getModelCollection(query)
-            : db.ThreadMessageReadStatus.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.ThreadMessageReadStatus.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.ThreadMessageReadStatus.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

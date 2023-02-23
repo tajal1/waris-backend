@@ -20864,6 +20864,785 @@
                     }
                 ]
             }
+        },
+        "/api/operation_reports/{id}": {
+            "get": {
+                "tags": ["OperationReports"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["OperationReports"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["OperationReports"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["OperationReports"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/operation_reports": {
+            "post": {
+                "tags": ["OperationReports"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OperationReports"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["OperationReports"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/partner_contract_intentions/{id}": {
+            "get": {
+                "tags": ["PartnerContractIntentions"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["PartnerContractIntentions"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["PartnerContractIntentions"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["PartnerContractIntentions"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/partner_contract_intentions": {
+            "post": {
+                "tags": ["PartnerContractIntentions"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerContractIntentions"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["PartnerContractIntentions"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/quotations/{quotationId}/partners/{id}": {
+            "get": {
+                "tags": ["QuotationPartners"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "quotationId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["QuotationPartners"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "quotationId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["QuotationPartners"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "quotationId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["QuotationPartners"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "quotationId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/quotations/{quotationId}/partners": {
+            "post": {
+                "tags": ["QuotationPartners"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "quotationId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/QuotationPartners"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["QuotationPartners"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "quotationId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -21412,7 +22191,7 @@
                     },
                     "jobProgressId": {
                         "type": "integer",
-                        "description": "typeError:number,required:required,"
+                        "description": "typeError:number,"
                     },
                     "approach": {
                         "type": "string",
@@ -21923,9 +22702,9 @@
                         "type": "string",
                         "description": "typeError:string,"
                     },
-                    "authorAccountAgencyId": {
+                    "authorAgentAccountAgencyId": {
                         "type": "integer",
-                        "description": "typeError:number,required:required,"
+                        "description": "typeError:number,"
                     },
                     "lastUpdateUserId": {
                         "type": "integer",
@@ -21941,6 +22720,10 @@
             "Contracts": {
                 "type": "object",
                 "properties": {
+                    "partnerContractIntentionId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
                     "contractType": {
                         "type": "string",
                         "enum": ["fulltime", "contract", "dispatch", "subcontracting"],
@@ -21956,12 +22739,12 @@
                         "description": "typeError:date,required:required,"
                     },
                     "opsPeriodStart": {
-                        "type": "integer",
+                        "type": "string",
                         "description": "typeError:date,required:required,"
                     },
                     "opsPeriodEnd": {
-                        "type": "integer",
-                        "description": "typeError:date,"
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
                     },
                     "isFortyDayPriorAlert": {
                         "type": "boolean",
@@ -22178,7 +22961,7 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": ["ok", "negotiating", "requesting", "unconfirmed"],
+                        "enum": ["ok", "ng", "unconfirmed"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isArchived": {
@@ -22232,10 +23015,6 @@
             "SaleBills": {
                 "type": "object",
                 "properties": {
-                    "jobProgressId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
                     "jobId": {
                         "type": "string",
                         "description": "typeError:number,required:required,"
@@ -22277,7 +23056,7 @@
                         "type": "number",
                         "description": "typeError:number,required:required,"
                     },
-                    "expAmount": {
+                    "expenseAmount": {
                         "type": "number",
                         "description": "typeError:number,required:required,"
                     },
@@ -22364,7 +23143,7 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": ["ok", "negotiating", "requesting", "unconfirmed"],
+                        "enum": ["ok", "ng", "unconfirmed"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isIssued": {
@@ -22554,6 +23333,14 @@
                     "partnerAccountAgencyId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
+                    },
+                    "partnerInvoiceUID": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "isDraft": {
+                        "type": "boolean",
+                        "description": "typeError:boolean,required:required,"
                     },
                     "reviewStatus": {
                         "type": "string",
@@ -23453,6 +24240,91 @@
                                 "type": "string"
                             }
                         }
+                    }
+                }
+            },
+            "OperationReports": {
+                "type": "object",
+                "properties": {
+                    "contractType": {
+                        "type": "string",
+                        "enum": ["fulltime", "contract", "dispatch", "subcontracting"],
+                        "description": "typeError:mixed,required:required,"
+                    },
+                    "period": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "jobId": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "jobTitle": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "jobProgressId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "agencyClientId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "clientName": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "partnerAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "partnerName": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": ["unconfirmed", "yes", "no"],
+                        "description": "typeError:mixed,required:required,"
+                    },
+                    "remarks": {
+                        "type": "string",
+                        "description": "typeError:string,"
+                    }
+                }
+            },
+            "PartnerContractIntentions": {
+                "type": "object",
+                "properties": {
+                    "jobProgressId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "partnerAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "opsPeriodStart": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "opsPeriodEnd": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "isIntended": {
+                        "type": "boolean",
+                        "description": "typeError:boolean,"
+                    }
+                }
+            },
+            "QuotationPartners": {
+                "type": "object",
+                "properties": {
+                    "partnerAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
                     }
                 }
             }

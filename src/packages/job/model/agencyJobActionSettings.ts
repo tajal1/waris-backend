@@ -90,10 +90,13 @@ export default class AgencyJobActionSettings implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyJobActionSetting.getModelCollection(query)
-            : db.AgencyJobActionSetting.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.AgencyJobActionSetting.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgencyJobActionSetting.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

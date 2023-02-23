@@ -56,10 +56,13 @@ export default class AgencyRoles implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyRole.getModelCollection(query)
-            : db.AgencyRole.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.AgencyRole.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgencyRole.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

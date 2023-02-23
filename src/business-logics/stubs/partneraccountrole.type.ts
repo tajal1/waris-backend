@@ -1,5 +1,5 @@
 export type TPartnerAccountRole = {
     id: number;
-    partnerAccountId: number;
+    partnerAccountId?: number;
     roleId: number;
 };

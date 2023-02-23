@@ -57,10 +57,13 @@ export default class MeetingSchedules implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.MeetingSchedule.getModelCollection(query)
-            : db.MeetingSchedule.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.MeetingSchedule.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.MeetingSchedule.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

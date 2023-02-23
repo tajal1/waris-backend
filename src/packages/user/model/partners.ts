@@ -56,10 +56,13 @@ export default class Partners implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.Partner.getModelCollection(query)
-            : db.Partner.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.Partner.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.Partner.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

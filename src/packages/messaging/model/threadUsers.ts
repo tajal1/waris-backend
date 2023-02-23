@@ -56,10 +56,13 @@ export default class ThreadUsers implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.ThreadUser.getModelCollection(query)
-            : db.ThreadUser.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.ThreadUser.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.ThreadUser.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

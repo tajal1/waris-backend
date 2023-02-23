@@ -57,10 +57,13 @@ export default class PermissionTables implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PermissionTable.getModelCollection(query)
-            : db.PermissionTable.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : 'id' in query?.params
+            ? db.PermissionTable.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PermissionTable.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
