@@ -8,7 +8,7 @@ const Attributes = {
     action: DataTypes.STRING,
     choices: DataTypes.JSON,
     comments: DataTypes.TEXT,
-    authorAccountAgencyId: DataTypes.INTEGER,
+    authorAgentAccountAgencyId: DataTypes.INTEGER,
     lastUpdateUserId: DataTypes.INTEGER,
     lastUpdateUserGroup: DataTypes.ENUM('system', 'agent', 'partner')
 };
@@ -52,7 +52,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.action) model.action = data.action;
             if (data.choices) model.choices = data.choices;
             if (data.comments) model.comments = data.comments;
-            if (data.authorAccountAgencyId) model.authorAccountAgencyId = +data.authorAccountAgencyId;
+            if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
             if (data.lastUpdateUserId) model.lastUpdateUserId = +data.lastUpdateUserId;
             if (data.lastUpdateUserGroup) model.lastUpdateUserGroup = data.lastUpdateUserGroup;
 
@@ -66,7 +66,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.action) model.action = data.action;
             if (data.choices) model.choices = data.choices;
             if (data.comments) model.comments = data.comments;
-            if (data.authorAccountAgencyId) model.authorAccountAgencyId = +data.authorAccountAgencyId;
+            if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
             if (data.lastUpdateUserId) model.lastUpdateUserId = +data.lastUpdateUserId;
             if (data.lastUpdateUserGroup) model.lastUpdateUserGroup = data.lastUpdateUserGroup;
 

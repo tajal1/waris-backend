@@ -9,9 +9,9 @@ export type TMeetingSchedule = {
     meetingUId: string;
     type: string;
     format: string;
-    scheduleRangeStart: string;
-    scheduleRangeEnd: string;
-    startTime: string;
+    scheduleRangeStart?: string;
+    scheduleRangeEnd?: string;
+    startTime?: string;
     minuteDuration: number;
     prepMinuteDuration: number;
     reviewMinuteDuration: number;
@@ -22,8 +22,8 @@ export type TMeetingSchedule = {
     clientStatus: string;
     clientDeclineReason: string;
     publicAccessPassword: string;
-    interviewInfo: string;
+    interviewInfo?: string;
     clientContactName: string;
-    emergencyContactDetails: string;
-    remarks: string;
+    emergencyContactDetails?: string;
+    remarks?: string;
 };

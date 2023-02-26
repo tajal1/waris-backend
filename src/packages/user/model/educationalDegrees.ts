@@ -57,10 +57,13 @@ export default class EducationalDegrees implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.EducationalDegree.getModelCollection(query)
-            : db.EducationalDegree.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.EducationalDegree.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.EducationalDegree.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

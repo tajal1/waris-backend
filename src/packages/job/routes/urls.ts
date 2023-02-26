@@ -122,3 +122,19 @@ export const contractMemos = {
     DELETE_CONTRACTMEMO: '/api/contracts/:contractId/memos/:id',
     GET_CONTRACTMEMOS: '/api/contracts/:contractId/memos'
 };
+export const operationReports = {
+    GET_OPERATIONREPORT: '/api/operation_reports/:id',
+    PUT_OPERATIONREPORT: '/api/operation_reports/:id',
+    POST_OPERATIONREPORT: '/api/operation_reports',
+    PATCH_OPERATIONREPORT: '/api/operation_reports/:id',
+    DELETE_OPERATIONREPORT: '/api/operation_reports/:id',
+    GET_OPERATIONREPORTS: '/api/operation_reports'
+};
+export const partnerContractIntentions = {
+    GET_PARTNERCONTRACTINTENTION: '/api/partner_contract_intentions/:id',
+    PUT_PARTNERCONTRACTINTENTION: '/api/partner_contract_intentions/:id',
+    POST_PARTNERCONTRACTINTENTION: '/api/partner_contract_intentions',
+    PATCH_PARTNERCONTRACTINTENTION: '/api/partner_contract_intentions/:id',
+    DELETE_PARTNERCONTRACTINTENTION: '/api/partner_contract_intentions/:id',
+    GET_PARTNERCONTRACTINTENTIONS: '/api/partner_contract_intentions'
+};

@@ -86,10 +86,13 @@ export default class AgentAccountProfileSharings implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountProfileSharing.getModelCollection(query)
-            : db.AgentAccountProfileSharing.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.AgentAccountProfileSharing.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgentAccountProfileSharing.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

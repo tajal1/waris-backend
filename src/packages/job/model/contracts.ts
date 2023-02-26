@@ -56,10 +56,13 @@ export default class Contracts implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await jobQueryParser.parse(query);
         return isCollection
             ? db.Contract.getModelCollection(query)
-            : db.Contract.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.Contract.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.Contract.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

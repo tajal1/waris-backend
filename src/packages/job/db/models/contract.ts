@@ -3,11 +3,12 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     jobProgressId: DataTypes.INTEGER,
+    partnerContractIntentionId: DataTypes.INTEGER,
     contractType: DataTypes.ENUM('fulltime', 'contract', 'dispatch', 'subcontracting'),
     contractOpsType: DataTypes.ENUM('intro', 'innom', 're-outsource', 'planning-orders', 'others'),
     contractDate: DataTypes.DATE,
-    opsPeriodStart: DataTypes.BIGINT,
-    opsPeriodEnd: DataTypes.BIGINT,
+    opsPeriodStart: DataTypes.DATE,
+    opsPeriodEnd: DataTypes.DATE,
     isFortyDayPriorAlert: DataTypes.BOOLEAN,
     alertDate: DataTypes.DATE,
     rewardUnit: DataTypes.ENUM('annual', 'monthly', 'daily', 'hourly'),
@@ -39,6 +40,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
             Contract.belongsTo(models.JobProgress, {
                 as: 'jobProgress'
             });
+            Contract.belongsTo(models.PartnerContractIntention, {
+                as: 'partnerContractIntention'
+            });
         }
 
         public static getModelById(id: number, include?: any) {
@@ -56,11 +60,12 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
+            if (data.partnerContractIntentionId) model.partnerContractIntentionId = +data.partnerContractIntentionId;
             if (data.contractType) model.contractType = data.contractType;
             if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
             if (data.contractDate) model.contractDate = data.contractDate;
-            if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
-            if (data.opsPeriodEnd) model.opsPeriodEnd = +data.opsPeriodEnd;
+            if (data.opsPeriodStart) model.opsPeriodStart = data.opsPeriodStart;
+            if (data.opsPeriodEnd) model.opsPeriodEnd = data.opsPeriodEnd;
             if ('isFortyDayPriorAlert' in data) model.isFortyDayPriorAlert = data.isFortyDayPriorAlert;
             if (data.alertDate) model.alertDate = data.alertDate;
             if (data.rewardUnit) model.rewardUnit = data.rewardUnit;
@@ -85,11 +90,12 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
+            if (data.partnerContractIntentionId) model.partnerContractIntentionId = +data.partnerContractIntentionId;
             if (data.contractType) model.contractType = data.contractType;
             if (data.contractOpsType) model.contractOpsType = data.contractOpsType;
             if (data.contractDate) model.contractDate = data.contractDate;
-            if (data.opsPeriodStart) model.opsPeriodStart = +data.opsPeriodStart;
-            if (data.opsPeriodEnd) model.opsPeriodEnd = +data.opsPeriodEnd;
+            if (data.opsPeriodStart) model.opsPeriodStart = data.opsPeriodStart;
+            if (data.opsPeriodEnd) model.opsPeriodEnd = data.opsPeriodEnd;
             if ('isFortyDayPriorAlert' in data) model.isFortyDayPriorAlert = data.isFortyDayPriorAlert;
             if (data.alertDate) model.alertDate = data.alertDate;
             if (data.rewardUnit) model.rewardUnit = data.rewardUnit;

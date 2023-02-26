@@ -28,6 +28,10 @@ import jobProgressMemosValidationRouter from '../validation/routes/jobProgressMe
 import jobsRouter from './api/jobs';
 import contractMemosRouter from './api/contractMemos';
 import contractMemosValidationRouter from '../validation/routes/contractMemos';
+import operationReportsRouter from './api/operationReports';
+import operationReportsValidationRouter from '../validation/routes/operationReports';
+import partnerContractIntentionsRouter from './api/partnerContractIntentions';
+import partnerContractIntentionsValidationRouter from '../validation/routes/partnerContractIntentions';
 // add new route
 
 nodeServer.use(jobSalesAgentsValidationRouter);
@@ -57,4 +61,8 @@ nodeServer.use(jobProgressMemosRouter);
 nodeServer.use(jobsRouter);
 nodeServer.use(contractMemosValidationRouter);
 nodeServer.use(contractMemosRouter);
+nodeServer.use(operationReportsValidationRouter);
+nodeServer.use(operationReportsRouter);
+nodeServer.use(partnerContractIntentionsValidationRouter);
+nodeServer.use(partnerContractIntentionsRouter);
 // use new route

@@ -57,10 +57,13 @@ export default class MessageTemplates implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.MessageTemplate.getModelCollection(query)
-            : db.MessageTemplate.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.MessageTemplate.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.MessageTemplate.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

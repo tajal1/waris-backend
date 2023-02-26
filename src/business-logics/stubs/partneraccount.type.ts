@@ -4,5 +4,5 @@ export type TPartnerAccount = {
     password: string;
     salt: string;
     domain: string;
-    lastLogin: number;
+    lastLogin?: number;
 };

@@ -90,10 +90,13 @@ export default class PartnerAccountExperiences implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await resumeQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountExperience.getModelCollection(query)
-            : db.PartnerAccountExperience.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerAccountExperience.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PartnerAccountExperience.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

@@ -56,10 +56,13 @@ export default class AgencyClientMemos implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyClientMemo.getModelCollection(query)
-            : db.AgencyClientMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.AgencyClientMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.AgencyClientMemo.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

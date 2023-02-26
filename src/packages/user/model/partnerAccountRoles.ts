@@ -56,10 +56,13 @@ export default class PartnerAccountRoles implements IResComm {
     }
 
     /************************************************************************************************/
-    get(query: any, isCollection: boolean = false) {
+    async get(query: any, isCollection: boolean = false) {
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountRole.getModelCollection(query)
-            : db.PartnerAccountRole.getModelById(query?.params?.id, 'include' in query ? query.include : null);
+            : query?.params?.hasOwnProperty('id')
+            ? db.PartnerAccountRole.getModelById(query?.params?.id, 'include' in query ? query.include : null)
+            : db.PartnerAccountRole.getModel(query);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {

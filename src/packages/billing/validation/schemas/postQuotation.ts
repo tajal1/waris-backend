@@ -157,7 +157,7 @@ export const postQuotationValidator = {
                     return { ...validatorConstant.DATE, attribute: object.path };
                 }),
                 reviewStatus: Yup.mixed<string>()
-                    .oneOf(Object.values(['ok', 'negotiating', 'requesting', 'unconfirmed']), (object: any) => {
+                    .oneOf(Object.values(['ok', 'ng', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
                     .typeError((object: any) => {

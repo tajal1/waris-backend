@@ -5,7 +5,7 @@ const Attributes = {
     saleBillId: DataTypes.INTEGER,
     expectedBillingDate: DataTypes.DATE,
     billAmount: DataTypes.FLOAT,
-    expAmount: DataTypes.FLOAT,
+    expenseAmount: DataTypes.FLOAT,
     memo: DataTypes.STRING,
     isSaleRequestConfirmed: DataTypes.BOOLEAN,
     isProcessed: DataTypes.BOOLEAN
@@ -36,7 +36,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.saleBillId) model.saleBillId = +data.saleBillId;
             if (data.expectedBillingDate) model.expectedBillingDate = data.expectedBillingDate;
             if (data.billAmount) model.billAmount = +data.billAmount;
-            if (data.expAmount) model.expAmount = +data.expAmount;
+            if (data.expenseAmount) model.expenseAmount = +data.expenseAmount;
             if (data.memo) model.memo = data.memo;
             if ('isSaleRequestConfirmed' in data) model.isSaleRequestConfirmed = data.isSaleRequestConfirmed;
             if ('isProcessed' in data) model.isProcessed = data.isProcessed;
@@ -48,7 +48,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
             if (data.saleBillId) model.saleBillId = +data.saleBillId;
             if (data.expectedBillingDate) model.expectedBillingDate = data.expectedBillingDate;
             if (data.billAmount) model.billAmount = +data.billAmount;
-            if (data.expAmount) model.expAmount = +data.expAmount;
+            if (data.expenseAmount) model.expenseAmount = +data.expenseAmount;
             if (data.memo) model.memo = data.memo;
             if ('isSaleRequestConfirmed' in data) model.isSaleRequestConfirmed = data.isSaleRequestConfirmed;
             if ('isProcessed' in data) model.isProcessed = data.isProcessed;
