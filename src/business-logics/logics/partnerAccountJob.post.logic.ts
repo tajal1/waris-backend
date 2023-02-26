@@ -1,12 +1,11 @@
-import { checkDateIsExpired } from '../functionals/checkDateIsExpired';
-import { TJobSalesAgent } from './../stubs/jobsalesagent.type';
-import { TJobProgress } from './../stubs/jobprogress.type';
-import { TAgencyJobActionSetting } from './../stubs/agencyjobactionsetting.type';
 import { IRC, IResComm } from 'lib-irc';
-import { Logic, Registerer, Method } from 'lib-logic-injection-interface';
+import { Logic, Method, Registerer } from 'lib-logic-injection-interface';
 import { Transaction } from 'sequelize';
-import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload';
 import { API_METHODS, JOB_APPROACH_TYPE, USER_GROUP } from '../../config/constant';
+import { checkDateIsExpired } from '../functionals/checkDateIsExpired';
+import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload';
+import { TAgencyJobActionSetting } from './../stubs/agencyjobactionsetting.type';
+import { TJobProgress } from './../stubs/jobprogress.type';
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params };
@@ -26,7 +25,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
 
             // STEP: 03 -Job Progress creation
             const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses');
-            const { jobId, partnerAccountAgencyId, partnerAccountId, approach, expiry } = data?.body;
+            const { jobId, partnerAccountAgencyId, partnerAccountId, approach, expiry } = data;
 
             const jobProgress: TJobProgress = await resJobProgresses?.transact(
                 API_METHODS.POST,
