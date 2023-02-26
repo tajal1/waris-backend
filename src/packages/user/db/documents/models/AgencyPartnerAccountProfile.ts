@@ -1,12 +1,12 @@
-import { Schema } from 'mongoose';
-import AgencyPartnerAccountProfiles from './../schemas/AgencyPartnerAccountProfileSchema';
+import {Schema} from 'mongoose';
+import AgencyPartnerAccountProfiles from '../schemas/AgencyPartnerAccountProfileSchema';
 
-class AgencyPartnerAccountProfile {
-    getModelById(id: Schema.Types.ObjectId) {
+export class AgencyPartnerAccountProfile {
+    public static getModelById(id: Schema.Types.ObjectId, include?: any) {
         return AgencyPartnerAccountProfiles.findById(id);
     }
 
-    getModel(query: any) {
+    public static getModel(query: any) {
         if (Array.isArray(query)) {
             return AgencyPartnerAccountProfiles.aggregate(query);
         } else {
@@ -14,7 +14,7 @@ class AgencyPartnerAccountProfile {
         }
     }
 
-    getModelCollection(query: any) {
+    public static getModelCollection(query: any) {
         if (Array.isArray(query)) {
             return AgencyPartnerAccountProfiles.aggregate(query);
         } else {
@@ -22,20 +22,18 @@ class AgencyPartnerAccountProfile {
         }
     }
 
-    createModel(data: any) {
+    public static createModel(data: any, transaction?: any) {
         const agencySchema = new AgencyPartnerAccountProfiles(data);
         return agencySchema.save();
     }
 
-    updateModel(id: Schema.Types.ObjectId, data: any) {
+    public static updateModel(id: Schema.Types.ObjectId, data: any, transaction?: any) {
         return AgencyPartnerAccountProfiles.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deleteModel(id: Schema.Types.ObjectId) {
+    public static deleteModel(id: Schema.Types.ObjectId, transaction?: any) {
         return AgencyPartnerAccountProfiles.findByIdAndRemove(id);
     }
 }
-
-export const agencyPartnerAccountProfile = new AgencyPartnerAccountProfile();

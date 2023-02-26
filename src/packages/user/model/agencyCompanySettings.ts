@@ -1,24 +1,38 @@
 import mongoose from 'mongoose';
-import { agencyCompanySetting } from '../db/documents/models/AgencyCompanySetting';
+import {AgencyCompanySetting} from '../db/documents/models/AgencyCompanySetting';
+import {IResComm} from 'lib-irc';
+import {Invoker, Method} from 'lib-logic-injection-interface';
 
 const mongooseAgencyCompanySettingTransform = require('lib-transform-to-mongoose-query');
 
-export class AgencyCompanySettings {
+export default class AgencyCompanySettings implements IResComm {
     public async createAgencyCompanySetting(req: any) {
-        const data = { ...req.body, ...req.params };
-        return agencyCompanySetting.createModel(data);
+        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.post, req, AgencyCompanySetting);
+        if (!res) {
+            const data = {...req.body, ...req.params};
+            res = await AgencyCompanySetting.createModel(data);
+        }
+        return res;
     }
 
     public async updateAgencyCompanySetting(req: any) {
-        const model = await this.getAgencyCompanySetting(req);
-        if (model === null) return Promise.resolve(null);
-        return agencyCompanySetting.updateModel(req?.params?._id, req?.body);
+        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.put, req, AgencyCompanySetting);
+        if (!res) {
+            const model = await this.getAgencyCompanySetting(req);
+            if (model === null) return Promise.resolve(null);
+            res = await AgencyCompanySetting.updateModel(req?.params?._id, req?.body);
+        }
+        return res;
     }
 
     public async patchAgencyCompanySetting(req: any) {
-        const model = await this.getAgencyCompanySetting(req);
-        if (model === null) return Promise.resolve(null);
-        return agencyCompanySetting.updateModel(req?.params?._id, req?.body);
+        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.patch, req, AgencyCompanySetting);
+        if (!res) {
+            const model = await this.getAgencyCompanySetting(req);
+            if (model === null) return Promise.resolve(null);
+            res = await AgencyCompanySetting.updateModel(req?.params?._id, req?.body);
+        }
+        return res;
     }
 
     public async getAgencyCompanySettings(req: any) {
@@ -39,14 +53,16 @@ export class AgencyCompanySettings {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({ $match: params });
+            mongooseQuery.unshift({$match: params});
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
             };
         }
 
-        return await agencyCompanySetting.getModelCollection(mongooseQuery);
+        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.gets, mongooseQuery, AgencyCompanySetting);
+        if (!res) res = AgencyCompanySetting.getModelCollection(mongooseQuery);
+        return res;
     }
 
     public async getAgencyCompanySetting(req: any) {
@@ -67,17 +83,48 @@ export class AgencyCompanySettings {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({ $match: params });
+            mongooseQuery.unshift({$match: params});
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
             };
         }
 
-        return await agencyCompanySetting.getModel(mongooseQuery);
+        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.get, mongooseQuery, AgencyCompanySetting);
+        if (!res) res = await AgencyCompanySetting.getModelById(mongooseQuery, 'include' in mongooseQuery ? mongooseQuery.include : null);
+        return res;
     }
 
     public async deleteAgencyCompanySetting(req: any) {
-        return agencyCompanySetting.deleteModel(req?.params?._id);
+        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.del, req, AgencyCompanySetting);
+        if (!res) res = AgencyCompanySetting.deleteModel(req?.params?._id);
+        return res;
+    }
+
+
+    /***************************************************** IRC *******************************************/
+    get(query: any, isCollection: boolean = false) {
+        return isCollection ? AgencyCompanySetting.getModelCollection(query) : AgencyCompanySetting.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+    }
+
+    async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
+        const res = await AgencyCompanySetting.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+        return validationLogic(res);
+    }
+
+    transact<T>(method: string, query: any, transaction: T, data?: any): any {
+        enum AllowedMethods {
+            post = 'POST', put = 'PUT', patch = 'PATCH', delete = 'DELETE'
+        }
+
+        switch (method) {
+            case AllowedMethods.post:
+                return AgencyCompanySetting.createModel(query);
+            case AllowedMethods.put:
+            case AllowedMethods.patch:
+                return AgencyCompanySetting.updateModel(query._id, data);
+            case AllowedMethods.delete:
+                return AgencyCompanySetting.deleteModel(query._id);
+        }
     }
 }

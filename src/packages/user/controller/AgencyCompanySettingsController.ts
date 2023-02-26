@@ -1,5 +1,5 @@
 import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-import { AgencyCompanySettings } from '../model/agencyCompanySettings';
+import AgencyCompanySettings from '../model/agencyCompanySettings';
 
 export const createAgencyCompanySetting = (req: any, res: any) => {
     return new AgencyCompanySettings()
