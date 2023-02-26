@@ -44,14 +44,14 @@ export const sendAnnotatedEmail = async (
         // taking help from a non-functional module
         const emailBody = replaceAnnotations(template.msgBody, annotations, annotationData);
         const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
-        await sendMail(emailBody, toEmail, PROJ_CONFIG.MAIL_SENDER_EMAIL, emailSubject);
+        await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
 
         return false;
     } catch (error) {
         await sendMail(
             PROJ_CONFIG.DEFAULT_EMAIL_BODY,
             toEmail,
-            PROJ_CONFIG.MAIL_SENDER_EMAIL,
+            fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
             PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
         );
         return Promise.reject(error);
