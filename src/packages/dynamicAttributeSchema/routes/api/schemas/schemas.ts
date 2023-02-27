@@ -1,7 +1,7 @@
 import { schemas } from '../../urls';
 import { NodeServer, IRouter } from 'lib-node-server';
 const schemasRouter: IRouter = NodeServer.server().router();
-const controller = require('../../../controller/AgencySchema/agencySchemaController');
+const controller = require('../../../controller/agencySchemaController');
 
 schemasRouter.post(schemas.POST_SCHEMA, controller.createAgencySchema);
 schemasRouter.put(schemas.PUT_SCHEMA, controller.updateAgencySchema);

@@ -1,12 +1,12 @@
-import { Schema } from 'mongoose';
+import {Schema} from 'mongoose';
 import AgencyCompanySettings from '../schemas/AgencyCompanySettingSchema';
 
-class AgencyCompanySetting {
-    getAgencyCompanySettingById(id: Schema.Types.ObjectId) {
+export class AgencyCompanySetting {
+    public static getModelById(id: Schema.Types.ObjectId, include?: any) {
         return AgencyCompanySettings.findById(id);
     }
 
-    getAgencyCompanySetting(query: any) {
+    public static getModel(query: any) {
         if (Array.isArray(query)) {
             return AgencyCompanySettings.aggregate(query);
         } else {
@@ -14,7 +14,7 @@ class AgencyCompanySetting {
         }
     }
 
-    getAgencyCompanySettings(query: any) {
+    public static getModelCollection(query: any) {
         if (Array.isArray(query)) {
             return AgencyCompanySettings.aggregate(query);
         } else {
@@ -22,20 +22,18 @@ class AgencyCompanySetting {
         }
     }
 
-    createAgencyCompanySetting(data: any) {
-        const agencyCompanySetting = new AgencyCompanySettings(data);
-        return agencyCompanySetting.save();
+    public static createModel(data: any, transaction?: any) {
+        const agencySchema = new AgencyCompanySettings(data);
+        return agencySchema.save();
     }
 
-    updateAgencyCompanySetting(id: Schema.Types.ObjectId, data: any) {
+    public static updateModel(id: Schema.Types.ObjectId, data: any, transaction?: any) {
         return AgencyCompanySettings.findByIdAndUpdate(id, data, {
             new: true
         });
     }
 
-    deleteAgencyCompanySetting(id: Schema.Types.ObjectId) {
+    public static deleteModel(id: Schema.Types.ObjectId, transaction?: any) {
         return AgencyCompanySettings.findByIdAndRemove(id);
     }
 }
-
-export const agencyCompanySetting = new AgencyCompanySetting();

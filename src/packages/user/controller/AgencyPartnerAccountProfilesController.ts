@@ -1,5 +1,5 @@
 import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-import { AgencyPartnerAccountProfiles } from '../model/agencyPartnerAccountProfiles';
+import AgencyPartnerAccountProfiles from '../model/agencyPartnerAccountProfiles';
 
 export const createAgencyPartnerAccountProfile = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()

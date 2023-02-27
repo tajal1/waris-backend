@@ -1,5 +1,5 @@
-import { ErrorHttpResponse } from '../../../../private-modules/error/errorHttpResponse.service';
-import { AgencySchemas } from '../../model/agencySchemas/agencySchemas';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgencySchemas from '../model/agencySchemas';
 
 export const createAgencySchema = (req: any, res: any) => {
     return new AgencySchemas()
