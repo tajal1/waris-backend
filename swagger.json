@@ -1200,536 +1200,6 @@
                 ]
             }
         },
-        "/api/permission_tables/{id}": {
-            "get": {
-                "tags": ["PermissionTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            },
-            "put": {
-                "tags": ["PermissionTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        }
-                    }
-                }
-            },
-            "patch": {
-                "tags": ["PermissionTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "tags": ["PermissionTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ]
-            }
-        },
-        "/api/permission_tables": {
-            "post": {
-                "tags": ["PermissionTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionTables"
-                            }
-                        }
-                    }
-                }
-            },
-            "get": {
-                "tags": ["PermissionTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            }
-        },
-        "/api/permission_groups/{permissionGroupId}/tables/{id}": {
-            "get": {
-                "tags": ["PermissionGroupTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "permissionGroupId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            },
-            "put": {
-                "tags": ["PermissionGroupTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "permissionGroupId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        }
-                    }
-                }
-            },
-            "patch": {
-                "tags": ["PermissionGroupTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "permissionGroupId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "tags": ["PermissionGroupTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "permissionGroupId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ]
-            }
-        },
-        "/api/permission_groups/{permissionGroupId}/tables": {
-            "post": {
-                "tags": ["PermissionGroupTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "permissionGroupId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PermissionGroupTables"
-                            }
-                        }
-                    }
-                }
-            },
-            "get": {
-                "tags": ["PermissionGroupTables"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "permissionGroupId",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            }
-        },
         "/api/roles/{id}": {
             "get": {
                 "tags": ["Roles"],
@@ -16038,536 +15508,6 @@
                 ]
             }
         },
-        "/api/message_templates/{id}": {
-            "get": {
-                "tags": ["MessageTemplates"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            },
-            "put": {
-                "tags": ["MessageTemplates"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        }
-                    }
-                }
-            },
-            "patch": {
-                "tags": ["MessageTemplates"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "tags": ["MessageTemplates"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ]
-            }
-        },
-        "/api/message_templates": {
-            "post": {
-                "tags": ["MessageTemplates"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplates"
-                            }
-                        }
-                    }
-                }
-            },
-            "get": {
-                "tags": ["MessageTemplates"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            }
-        },
-        "/api/message_templates/{messageTemplateId}/access_roles/{id}": {
-            "get": {
-                "tags": ["MessageTemplateAccessRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "messageTemplateId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            },
-            "put": {
-                "tags": ["MessageTemplateAccessRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "messageTemplateId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        }
-                    }
-                }
-            },
-            "patch": {
-                "tags": ["MessageTemplateAccessRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "messageTemplateId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "tags": ["MessageTemplateAccessRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "messageTemplateId",
-                        "required": true
-                    },
-                    {
-                        "in": "path",
-                        "name": "id",
-                        "required": true
-                    }
-                ]
-            }
-        },
-        "/api/message_templates/{messageTemplateId}/access_roles": {
-            "post": {
-                "tags": ["MessageTemplateAccessRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "messageTemplateId",
-                        "required": true
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        },
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/MessageTemplateAccessRoles"
-                            }
-                        }
-                    }
-                }
-            },
-            "get": {
-                "tags": ["MessageTemplateAccessRoles"],
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "responses": {},
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "messageTemplateId",
-                        "required": true
-                    },
-                    {
-                        "in": "query",
-                        "name": "fields",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "array"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "offset",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "sort_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "group_by",
-                        "description": "This is description",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "query",
-                        "description": "This is description",
-                        "schema": {}
-                    },
-                    {
-                        "in": "query",
-                        "name": "include",
-                        "description": "This is description",
-                        "schema": {}
-                    }
-                ]
-            }
-        },
         "/api/threads/{id}": {
             "get": {
                 "tags": ["Threads"],
@@ -21643,6 +20583,1999 @@
                     }
                 ]
             }
+        },
+        "/api/resources/{id}": {
+            "get": {
+                "tags": ["Resources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["Resources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["Resources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["Resources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/resources": {
+            "post": {
+                "tags": ["Resources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Resources"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["Resources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/permission_groups/{permissionGroupId}/resources/{id}": {
+            "get": {
+                "tags": ["PermissionGroupResources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "permissionGroupId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["PermissionGroupResources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "permissionGroupId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["PermissionGroupResources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "permissionGroupId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["PermissionGroupResources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "permissionGroupId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/permission_groups/{permissionGroupId}/resources": {
+            "post": {
+                "tags": ["PermissionGroupResources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "permissionGroupId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermissionGroupResources"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["PermissionGroupResources"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "permissionGroupId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/roles/{roleId}/s/{id}": {
+            "get": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/agencies/{agencyId}/roles/{roleId}/s": {
+            "post": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgencyRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgencyRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agencyId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/agent_accounts/{agentAccountId}/roles/{roleId}/s/{id}": {
+            "get": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/agent_accounts/{agentAccountId}/roles/{roleId}/s": {
+            "post": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgentAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["AgentAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "agentAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/roles/{roleId}/s/{id}": {
+            "get": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/partner_accounts/{partnerAccountId}/roles/{roleId}/s": {
+            "post": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartnerAccountRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["PartnerAccountRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "partnerAccountId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "roleId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/templates/{id}": {
+            "get": {
+                "tags": ["Templates"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["Templates"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["Templates"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["Templates"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/templates": {
+            "post": {
+                "tags": ["Templates"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Templates"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["Templates"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
+        },
+        "/api/templates/{templateId}/access_roles/{id}": {
+            "get": {
+                "tags": ["TemplateAccessRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            },
+            "put": {
+                "tags": ["TemplateAccessRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["TemplateAccessRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["TemplateAccessRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        "/api/templates/{templateId}/access_roles": {
+            "post": {
+                "tags": ["TemplateAccessRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        },
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateAccessRoles"
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "tags": ["TemplateAccessRoles"],
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "responses": {},
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "fields",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "array"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "group_by",
+                        "description": "This is description",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "description": "This is description",
+                        "schema": {}
+                    },
+                    {
+                        "in": "query",
+                        "name": "include",
+                        "description": "This is description",
+                        "schema": {}
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -21737,33 +22670,6 @@
                     }
                 }
             },
-            "PermissionTables": {
-                "type": "object",
-                "properties": {
-                    "name": {
-                        "type": "string",
-                        "description": "typeError:string,required:required,"
-                    },
-                    "type": {
-                        "type": "string",
-                        "enum": ["api", "model", "file", "page"],
-                        "description": "typeError:mixed,required:required,"
-                    },
-                    "attributes": {
-                        "type": "string",
-                        "description": "typeError:mixed,"
-                    }
-                }
-            },
-            "PermissionGroupTables": {
-                "type": "object",
-                "properties": {
-                    "permissionTableId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    }
-                }
-            },
             "Roles": {
                 "type": "object",
                 "properties": {
@@ -21797,7 +22703,7 @@
                     },
                     "action": {
                         "type": "string",
-                        "enum": ["read-write", "read", "write"],
+                        "enum": ["r--", "-w-", "--x", "rw-", "-wx", "r-x", "rwx"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "attributes": {
@@ -23397,57 +24303,6 @@
                     }
                 }
             },
-            "MessageTemplates": {
-                "type": "object",
-                "properties": {
-                    "agencyId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
-                    "name": {
-                        "type": "string",
-                        "description": "typeError:string,required:required,"
-                    },
-                    "tag": {
-                        "type": "string",
-                        "description": "typeError:string,"
-                    },
-                    "isDefault": {
-                        "type": "boolean",
-                        "description": "typeError:boolean,required:required,"
-                    },
-                    "status": {
-                        "type": "string",
-                        "enum": ["active", "inactive"],
-                        "description": "typeError:mixed,required:required,"
-                    },
-                    "msgTitle": {
-                        "type": "string",
-                        "description": "typeError:string,required:required,"
-                    },
-                    "msgBody": {
-                        "type": "string",
-                        "description": "typeError:date,required:required,"
-                    },
-                    "authorAgentAccountAgencyId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
-                    "lastUpdateAgentAccountAgencyId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    }
-                }
-            },
-            "MessageTemplateAccessRoles": {
-                "type": "object",
-                "properties": {
-                    "roleId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    }
-                }
-            },
             "Threads": {
                 "type": "object",
                 "properties": {
@@ -24323,6 +25178,84 @@
                 "type": "object",
                 "properties": {
                     "partnerAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    }
+                }
+            },
+            "Resources": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": ["api", "model", "file", "page"],
+                        "description": "typeError:mixed,required:required,"
+                    },
+                    "attributes": {
+                        "type": "string",
+                        "description": "typeError:mixed,"
+                    }
+                }
+            },
+            "PermissionGroupResources": {
+                "type": "object",
+                "properties": {
+                    "permissionTableId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    }
+                }
+            },
+            "Templates": {
+                "type": "object",
+                "properties": {
+                    "agencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "tag": {
+                        "type": "string",
+                        "description": "typeError:string,"
+                    },
+                    "isDefault": {
+                        "type": "boolean",
+                        "description": "typeError:boolean,required:required,"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": ["active", "inactive"],
+                        "description": "typeError:mixed,required:required,"
+                    },
+                    "msgTitle": {
+                        "type": "string",
+                        "description": "typeError:string,required:required,"
+                    },
+                    "msgBody": {
+                        "type": "string",
+                        "description": "typeError:date,required:required,"
+                    },
+                    "authorAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    },
+                    "lastUpdateAgentAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
+                    }
+                }
+            },
+            "TemplateAccessRoles": {
+                "type": "object",
+                "properties": {
+                    "roleId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     }

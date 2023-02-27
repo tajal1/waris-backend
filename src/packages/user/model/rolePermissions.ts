@@ -60,7 +60,7 @@ export default class RolePermissions implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.RolePermission.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.RolePermission.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.RolePermission.getModel(query);
     }

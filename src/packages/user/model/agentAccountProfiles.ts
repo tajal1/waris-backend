@@ -60,7 +60,7 @@ export default class AgentAccountProfiles implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountProfile.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgentAccountProfile.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.AgentAccountProfile.getModel(query);
     }

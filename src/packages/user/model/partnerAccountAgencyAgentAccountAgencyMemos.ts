@@ -90,7 +90,7 @@ export default class PartnerAccountAgencyAgentAccountAgencyMemos implements IRes
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountAgencyAgentAccountAgencyMemo.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.PartnerAccountAgencyAgentAccountAgencyMemo.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

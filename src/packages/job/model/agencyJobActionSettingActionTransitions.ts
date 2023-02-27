@@ -90,7 +90,7 @@ export default class AgencyJobActionSettingActionTransitions implements IResComm
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.AgencyJobActionSettingActionTransition.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgencyJobActionSettingActionTransition.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

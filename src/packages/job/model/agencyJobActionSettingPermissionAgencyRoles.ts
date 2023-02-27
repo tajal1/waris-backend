@@ -90,7 +90,7 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.AgencyJobActionSettingPermissionAgencyRole.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgencyJobActionSettingPermissionAgencyRole.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

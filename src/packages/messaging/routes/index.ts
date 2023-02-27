@@ -25,6 +25,10 @@ import threadMessageNotificationsRouter from './api/threadMessageNotifications';
 import threadMessageNotificationsValidationRouter from '../validation/routes/threadMessageNotifications';
 import templateAnnotationsRouter from './api/templateAnnotations';
 import templateAnnotationsValidationRouter from '../validation/routes/templateAnnotations';
+import templatesRouter from './api/templates';
+import templatesValidationRouter from '../validation/routes/templates';
+import templateAccessRolesRouter from './api/templateAccessRoles';
+import templateAccessRolesValidationRouter from '../validation/routes/templateAccessRoles';
 // add new route
 
 nodeServer.use(messageRecipientGroupsValidationRouter);
@@ -51,4 +55,8 @@ nodeServer.use(threadMessageNotificationsValidationRouter);
 nodeServer.use(threadMessageNotificationsRouter);
 nodeServer.use(templateAnnotationsValidationRouter);
 nodeServer.use(templateAnnotationsRouter);
+nodeServer.use(templatesValidationRouter);
+nodeServer.use(templatesRouter);
+nodeServer.use(templateAccessRolesValidationRouter);
+nodeServer.use(templateAccessRolesRouter);
 // use new route

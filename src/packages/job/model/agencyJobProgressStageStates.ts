@@ -90,7 +90,7 @@ export default class AgencyJobProgressStageStates implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.AgencyJobProgressStageState.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgencyJobProgressStageState.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.AgencyJobProgressStageState.getModel(query);
     }
