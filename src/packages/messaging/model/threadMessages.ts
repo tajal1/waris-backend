@@ -57,10 +57,10 @@ export default class ThreadMessages implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await messagingQueryParser.parse(query);
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.ThreadMessage.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.ThreadMessage.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ThreadMessage.getModel(query);
     }

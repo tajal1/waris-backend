@@ -87,10 +87,10 @@ export default class ThreadDraftAttachments implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await messagingQueryParser.parse(query);
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.ThreadDraftAttachment.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.ThreadDraftAttachment.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ThreadDraftAttachment.getModel(query);
     }

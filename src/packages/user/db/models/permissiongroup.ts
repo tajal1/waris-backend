@@ -9,7 +9,7 @@ const Attributes = {
 module.exports = (sequelize: any, DataTypes: any) => {
     class PermissionGroup extends Model {
         static associate(models: any) {
-            PermissionGroup.hasMany(models.PermissionGroupTable, {
+            PermissionGroup.hasMany(models.PermissionGroupResource, {
                 as: 'permissionGroupTables',
                 sourceKey: 'id',
                 foreignKey: 'permissionGroupId'

@@ -328,3 +328,19 @@ export const agencyHolidays = {
     DELETE_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
     GET_AGENCYHOLIDAYS: '/api/agencies/:agencyId/holIdays'
 };
+export const resources = {
+    GET_RESOURCE: '/api/resources/:id',
+    PUT_RESOURCE: '/api/resources/:id',
+    POST_RESOURCE: '/api/resources',
+    PATCH_RESOURCE: '/api/resources/:id',
+    DELETE_RESOURCE: '/api/resources/:id',
+    GET_RESOURCES: '/api/resources'
+};
+export const permissionGroupResources = {
+    GET_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
+    PUT_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
+    POST_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources',
+    PATCH_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
+    DELETE_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
+    GET_PERMISSIONGROUPRESOURCES: '/api/permission_groups/:permissionGroupId/resources'
+};

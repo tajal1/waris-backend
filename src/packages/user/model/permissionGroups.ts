@@ -61,7 +61,7 @@ export default class PermissionGroups implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.PermissionGroup.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.PermissionGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PermissionGroup.getModel(query);
     }

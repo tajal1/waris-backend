@@ -57,10 +57,10 @@ export default class PurchaseOrders implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await billingQueryParser.parse(query);
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.PurchaseOrder.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.PurchaseOrder.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PurchaseOrder.getModel(query);
     }

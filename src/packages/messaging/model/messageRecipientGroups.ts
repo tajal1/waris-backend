@@ -91,10 +91,10 @@ export default class MessageRecipientGroups implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await messagingQueryParser.parse(query);
+        query = await userQueryParser.parse(query);
         return isCollection
             ? db.MessageRecipientGroup.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.MessageRecipientGroup.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.MessageRecipientGroup.getModel(query);
     }
