@@ -60,7 +60,7 @@ export default class AgencyClients implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyClient.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgencyClient.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.AgencyClient.getModel(query);
     }

@@ -61,7 +61,7 @@ export default class TemporaryPartners implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.TemporaryPartner.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.TemporaryPartner.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.TemporaryPartner.getModel(query);
     }

@@ -61,7 +61,7 @@ export default class EducationalDegrees implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.EducationalDegree.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.EducationalDegree.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.EducationalDegree.getModel(query);
     }

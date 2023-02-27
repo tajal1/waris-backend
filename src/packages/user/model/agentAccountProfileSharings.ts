@@ -90,7 +90,7 @@ export default class AgentAccountProfileSharings implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountProfileSharing.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgentAccountProfileSharing.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.AgentAccountProfileSharing.getModel(query);
     }

@@ -79,7 +79,7 @@ export default class PartnerAccountResumes implements IResComm {
         query = await resumeQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountResume.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.PartnerAccountResume.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PartnerAccountResume.getModel(query);
     }

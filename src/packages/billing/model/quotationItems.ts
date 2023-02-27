@@ -60,7 +60,7 @@ export default class QuotationItems implements IResComm {
         query = await billingQueryParser.parse(query);
         return isCollection
             ? db.QuotationItem.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.QuotationItem.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.QuotationItem.getModel(query);
     }

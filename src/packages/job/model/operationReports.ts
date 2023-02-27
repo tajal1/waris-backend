@@ -61,7 +61,7 @@ export default class OperationReports implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.OperationReport.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.OperationReport.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.OperationReport.getModel(query);
     }

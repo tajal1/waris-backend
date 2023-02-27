@@ -60,7 +60,7 @@ export default class AgencyHolidays implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyHoliday.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.AgencyHoliday.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.AgencyHoliday.getModel(query);
     }
