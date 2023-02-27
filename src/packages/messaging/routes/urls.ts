@@ -94,3 +94,19 @@ export const templateAnnotations = {
     DELETE_TEMPLATEANNOTATION: '/api/template_annotations/:id',
     GET_TEMPLATEANNOTATIONS: '/api/template_annotations'
 };
+export const templates = {
+    GET_TEMPLATE: '/api/templates/:id',
+    PUT_TEMPLATE: '/api/templates/:id',
+    POST_TEMPLATE: '/api/templates',
+    PATCH_TEMPLATE: '/api/templates/:id',
+    DELETE_TEMPLATE: '/api/templates/:id',
+    GET_TEMPLATES: '/api/templates'
+};
+export const templateAccessRoles = {
+    GET_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
+    PUT_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
+    POST_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles',
+    PATCH_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
+    DELETE_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
+    GET_TEMPLATEACCESSROLES: '/api/templates/:templateId/access_roles'
+};
