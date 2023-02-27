@@ -57,7 +57,7 @@ export default class OperationBills implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await billingQueryParser.parse(query);
         return isCollection
             ? db.OperationBill.getModelCollection(query)
             : 'id' in query?.params

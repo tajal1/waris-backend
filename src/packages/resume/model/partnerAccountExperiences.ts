@@ -91,7 +91,7 @@ export default class PartnerAccountExperiences implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await resumeQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountExperience.getModelCollection(query)
             : 'id' in query?.params

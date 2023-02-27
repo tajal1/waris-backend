@@ -76,7 +76,7 @@ export default class PartnerAccountResumes implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await resumeQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountResume.getModelCollection(query)
             : 'id' in query?.params

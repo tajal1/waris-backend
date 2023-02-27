@@ -57,7 +57,7 @@ export default class Quotations implements IResComm {
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await billingQueryParser.parse(query);
         return isCollection
             ? db.Quotation.getModelCollection(query)
             : 'id' in query?.params
