@@ -28,24 +28,26 @@ export const sendAnnotatedEmail = async (
         //     templateAnnotations: [TTemplateAnnotation, annotations: TAnnotation],
         // }
         // TODO: declare type
-        const template: any = repoTemplates?.get({
-            where: JSON.stringify({ tag: withTemplate, agencyId: forAgency }),
-            include: JSON.stringify({
-                model: 'TemplateAnnotation',
-                as: 'templateAnnotations',
-                include: { model: 'Annotation', as: 'annotation' }
-            })
-        });
-        const annotations = [];
-        for (const templateAnnotation of template.templateAnnotations) {
-            annotations.push(templateAnnotation.annotation);
-        }
+        // FIXME: as there is not templates as of now, we have commented lines 32 to 48. and have sent a simple email.
+        // const template: any = repoTemplates?.get({
+        //     where: JSON.stringify({ tag: withTemplate, agencyId: forAgency }),
+        //     include: JSON.stringify({
+        //         model: 'TemplateAnnotation',
+        //         as: 'templateAnnotations',
+        //         include: { model: 'Annotation', as: 'annotation' }
+        //     })
+        // });
+        // const annotations = [];
+        // for (const templateAnnotation of template.templateAnnotations) {
+        //     annotations.push(templateAnnotation.annotation);
+        // }
+        //
+        // // taking help from a non-functional module
+        // const emailBody = replaceAnnotations(template.msgBody, annotations, annotationData);
+        // const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
+        // await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
 
-        // taking help from a non-functional module
-        const emailBody = replaceAnnotations(template.msgBody, annotations, annotationData);
-        const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
-        await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
-
+        await sendMail(PROJ_CONFIG.DEFAULT_EMAIL_BODY, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT);
         return false;
     } catch (error) {
         await sendMail(
