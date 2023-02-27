@@ -91,7 +91,7 @@ export default class AgencyCompanySettings implements IResComm {
         }
 
         let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.get, mongooseQuery, AgencyCompanySetting);
-        if (!res) res = await AgencyCompanySetting.getModelById(mongooseQuery, 'include' in mongooseQuery ? mongooseQuery.include : null);
+        if (!res) res = await AgencyCompanySetting.getModel(mongooseQuery);
         return res;
     }
 

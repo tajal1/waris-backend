@@ -91,7 +91,7 @@ export default class PartnerBasicProfiles implements IResComm {
         }
 
         let res: any = await Invoker.instance.invoke('PartnerBasicProfile', Method.get, mongooseQuery, PartnerBasicProfile);
-        if (!res) res = await PartnerBasicProfile.getModelById(mongooseQuery, 'include' in mongooseQuery ? mongooseQuery.include : null);
+        if (!res) res = await PartnerBasicProfile.getModel(mongooseQuery);
         return res;
     }
 

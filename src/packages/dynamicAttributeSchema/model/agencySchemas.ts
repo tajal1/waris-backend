@@ -91,7 +91,7 @@ export default class AgencySchemas implements IResComm {
         }
 
         let res: any = await Invoker.instance.invoke('AgencySchema', Method.get, mongooseQuery, AgencySchema);
-        if (!res) res = await AgencySchema.getModelById(mongooseQuery, 'include' in mongooseQuery ? mongooseQuery.include : null);
+        if (!res) res = await AgencySchema.getModel(mongooseQuery);
         return res;
     }
 

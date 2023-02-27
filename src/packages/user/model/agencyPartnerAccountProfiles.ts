@@ -91,7 +91,7 @@ export default class AgencyPartnerAccountProfiles implements IResComm {
         }
 
         let res: any = await Invoker.instance.invoke('AgencyPartnerAccountProfile', Method.get, mongooseQuery, AgencyPartnerAccountProfile);
-        if (!res) res = await AgencyPartnerAccountProfile.getModelById(mongooseQuery, 'include' in mongooseQuery ? mongooseQuery.include : null);
+        if (!res) res = await AgencyPartnerAccountProfile.getModel(mongooseQuery);
         return res;
     }
 

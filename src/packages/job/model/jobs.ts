@@ -92,7 +92,7 @@ export default class Jobs implements IResComm {
 
         let res: any = await Invoker.instance.invoke('Job', Method.get, mongooseQuery, Job);
         if (!res) {
-            res = await Job.getModelById(mongooseQuery, 'include' in mongooseQuery ? mongooseQuery.include : null);
+            res = await Job.getModel(mongooseQuery);
         }
         return res;
     }
