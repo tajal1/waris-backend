@@ -60,7 +60,7 @@ export default class ThreadDrafts implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.ThreadDraft.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.ThreadDraft.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ThreadDraft.getModel(query);
     }

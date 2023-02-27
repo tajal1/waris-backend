@@ -90,7 +90,7 @@ export default class ThreadMessageAttachments implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.ThreadMessageAttachment.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.ThreadMessageAttachment.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ThreadMessageAttachment.getModel(query);
     }

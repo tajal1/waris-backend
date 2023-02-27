@@ -60,7 +60,7 @@ export default class JobSalesAgents implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.JobSalesAgent.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.JobSalesAgent.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.JobSalesAgent.getModel(query);
     }

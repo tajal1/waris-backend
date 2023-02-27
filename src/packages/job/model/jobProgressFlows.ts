@@ -60,7 +60,7 @@ export default class JobProgressFlows implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.JobProgressFlow.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.JobProgressFlow.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.JobProgressFlow.getModel(query);
     }

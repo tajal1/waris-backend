@@ -60,7 +60,7 @@ export default class SaleBillMonths implements IResComm {
         query = await billingQueryParser.parse(query);
         return isCollection
             ? db.SaleBillMonth.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.SaleBillMonth.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.SaleBillMonth.getModel(query);
     }

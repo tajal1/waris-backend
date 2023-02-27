@@ -90,7 +90,7 @@ export default class PartnerAccountResumeAgencies implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountResumeAgency.getModelCollection(query)
-            : query?.params?.hasOwnProperty('id')
+            : 'id' in query?.params
             ? db.PartnerAccountResumeAgency.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PartnerAccountResumeAgency.getModel(query);
     }
