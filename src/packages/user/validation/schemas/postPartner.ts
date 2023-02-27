@@ -18,12 +18,21 @@ export const postPartnerValidator = {
                 isEmailVerified: Yup.boolean().typeError((object: any) => {
                     return { ...validatorConstant.BOOLEAN, attribute: object.path };
                 }),
+                // .required((object: any) => {
+                //     return { ...validatorConstant.REQUIRED, attribute: object.path };
+                // })
                 isAgreedTerms: Yup.boolean().typeError((object: any) => {
                     return { ...validatorConstant.BOOLEAN, attribute: object.path };
                 }),
+                // .required((object: any) => {
+                //     return { ...validatorConstant.REQUIRED, attribute: object.path };
+                // })
                 isAgreedPDSTerms: Yup.boolean().typeError((object: any) => {
                     return { ...validatorConstant.BOOLEAN, attribute: object.path };
                 })
+                // .required((object: any) => {
+                //     return { ...validatorConstant.REQUIRED, attribute: object.path };
+                // })
             })
         }
     },

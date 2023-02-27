@@ -94,7 +94,6 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         ///step:05 return profile data
         const rPartnerBasicProfiles = IRC.instance.getResource('PartnerBasicProfile');
         const profile: any = await rPartnerBasicProfiles?.transact('POST', req.body, null);
-        console.log('hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh', rPartnerBasicProfiles, profile);
         await t.commit();
         return {
             temporaryPartners,
