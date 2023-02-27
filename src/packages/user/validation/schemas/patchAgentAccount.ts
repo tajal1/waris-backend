@@ -9,7 +9,7 @@ export const patchAgentAccountValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.STRING, attribute: object.path };
                     })
-                    .max(20, (object: any) => {
+                    .max(120, (object: any) => {
                         const minMax = 'MAX characters should be 20';
                         return { minMax, attribute: object.path };
                     })
