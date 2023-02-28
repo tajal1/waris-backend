@@ -90,7 +90,7 @@ export default class MeetingScheduleCoordinations implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.MeetingScheduleCoordination.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.MeetingScheduleCoordination.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.MeetingScheduleCoordination.getModel(query);
     }

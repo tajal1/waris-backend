@@ -60,7 +60,7 @@ export default class TemplateAccessRoles implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.TemplateAccessRole.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.TemplateAccessRole.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.TemplateAccessRole.getModel(query);
     }

@@ -94,7 +94,7 @@ export default class PartnerContractIntentions implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.PartnerContractIntention.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.PartnerContractIntention.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PartnerContractIntention.getModel(query);
     }

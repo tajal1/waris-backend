@@ -60,7 +60,7 @@ export default class Contracts implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.Contract.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.Contract.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.Contract.getModel(query);
     }

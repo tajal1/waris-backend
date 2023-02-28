@@ -90,7 +90,7 @@ export default class AgentAccountAgencyPartnerAccountAgencyFavorites implements 
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.AgentAccountAgencyPartnerAccountAgencyFavorite.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

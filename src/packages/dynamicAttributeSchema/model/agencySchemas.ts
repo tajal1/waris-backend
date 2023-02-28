@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import {AgencySchema} from '../db/documents/models/AgencySchema';
-import {IResComm} from 'lib-irc';
-import {Invoker, Method} from 'lib-logic-injection-interface';
+import { AgencySchema } from '../db/documents/models/AgencySchema';
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
 
 const mongooseAgencySchemaTransform = require('lib-transform-to-mongoose-query');
 
@@ -9,7 +9,7 @@ export default class AgencySchemas implements IResComm {
     public async createAgencySchema(req: any) {
         let res: any = await Invoker.instance.invoke('AgencySchema', Method.post, req, AgencySchema);
         if (!res) {
-            const data = {...req.body, ...req.params};
+            const data = { ...req.body, ...req.params };
             res = await AgencySchema.createModel(data);
         }
         return res;
@@ -53,7 +53,7 @@ export default class AgencySchemas implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
@@ -83,7 +83,7 @@ export default class AgencySchemas implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
@@ -101,10 +101,11 @@ export default class AgencySchemas implements IResComm {
         return res;
     }
 
-
     /***************************************************** IRC *******************************************/
     get(query: any, isCollection: boolean = false) {
-        return isCollection ? AgencySchema.getModelCollection(query) : AgencySchema.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+        return isCollection
+            ? AgencySchema.getModelCollection(query)
+            : AgencySchema.getModelById(query?.params?._id, 'include' in query ? query.include : null);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
@@ -114,7 +115,10 @@ export default class AgencySchemas implements IResComm {
 
     transact<T>(method: string, query: any, transaction: T, data?: any): any {
         enum AllowedMethods {
-            post = 'POST', put = 'PUT', patch = 'PATCH', delete = 'DELETE'
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
         }
 
         switch (method) {

@@ -1,4 +1,4 @@
-import {Schema} from 'mongoose';
+import { Schema } from 'mongoose';
 import AgencySchemas from '../schemas/AgencySchema';
 
 export class AgencySchema {

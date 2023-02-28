@@ -1,4 +1,4 @@
-import {Schema} from 'mongoose';
+import { Schema } from 'mongoose';
 import JobSchema from './../schemas/JobSchema';
 
 export class Job {

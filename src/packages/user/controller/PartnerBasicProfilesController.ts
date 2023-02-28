@@ -1,5 +1,5 @@
 import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-import  PartnerBasicProfiles  from '../model/partnerBasicProfiles';
+import PartnerBasicProfiles from '../model/partnerBasicProfiles';
 
 export const createPartnerBasicProfile = (req: any, res: any) => {
     return new PartnerBasicProfiles()

@@ -1,4 +1,4 @@
-import {Schema} from 'mongoose';
+import { Schema } from 'mongoose';
 import PartnerBasicProfiles from '../schemas/PartnerBasicProfileSchema';
 
 export class PartnerBasicProfile {

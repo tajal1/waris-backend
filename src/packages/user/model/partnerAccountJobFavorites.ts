@@ -90,7 +90,7 @@ export default class PartnerAccountJobFavorites implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountJobFavorite.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.PartnerAccountJobFavorite.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.PartnerAccountJobFavorite.getModel(query);
     }

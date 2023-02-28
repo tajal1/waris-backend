@@ -47,7 +47,12 @@ export const sendAnnotatedEmail = async (
         // const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
         // await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
 
-        await sendMail(PROJ_CONFIG.DEFAULT_EMAIL_BODY, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT);
+        await sendMail(
+            PROJ_CONFIG.DEFAULT_EMAIL_BODY,
+            toEmail,
+            fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
+            PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
+        );
         return false;
     } catch (error) {
         await sendMail(
