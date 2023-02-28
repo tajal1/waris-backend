@@ -16,7 +16,6 @@ import { TRole } from '../stubs/role.type';
 // import { AttAgency } from '../stubs/att-agency.type';
 
 const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
-    console.log('invokinnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnggggggggggggggggggggggggggggggggggg', req.body.email);
     const t: Transaction = await Model.sequelize.transaction();
     //const t: Transaction = Sequelize.transaction();
     try {
@@ -92,7 +91,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         );
 
         ///step:05 return profile data
-        const rPartnerBasicProfiles = IRC.instance.getResource('PartnerBasicProfile');
+        const rPartnerBasicProfiles = IRC.instance.getResource('PartnerBasicProfiles');
         const profile: any = await rPartnerBasicProfiles?.transact('POST', req.body, null);
         await t.commit();
         return {
