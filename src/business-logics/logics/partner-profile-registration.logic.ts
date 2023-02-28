@@ -23,7 +23,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         const rTemporaryPartners = IRC.instance.getResource('TemporaryPartners');
         let temporaryPartners: { count: number; rows: TTemporaryPartner[] } = await rTemporaryPartners?.get(
             {
-                where: { email: req.body.email }
+                query: { query: JSON.stringify({ email: req.body.email }) }
             },
             true
         );
@@ -46,6 +46,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         delete partnerbody['id'];
         //const partner: TPartner = await rPartner?.transact('POST', partnerbody, t);
         const partner: TPartner = await Model.createModel(partnerbody, t);
+        req.body.partnerId = partner.id;
         //const partner: TPartner = await Model.createModel(partnerbody, t);
 
         ////transaction:02 delete tempoprary partner's data
@@ -61,13 +62,14 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
             domain: req.body.domain
         };
         const partnerAccount: TPartnerAccount = await rPartnerAccount?.transact('POST', partnerAccountBody, t);
+        req.body.partnerAccountId = partnerAccount.id;
         //const partnerAccount = await Model.createModel(partnerAccountBody, t);
 
         ///step:04 get role data where group is 'partner' and tag is 'default' to create partneraccountroles
         const rRoles = IRC.instance.getResource('Roles');
         const Role: { count: number; rows: TRole[] } = await rRoles?.get(
             {
-                where: { group: 'PARTNER', tag: 'DEFAULT' }
+                query: { query: JSON.stringify({ group: 'partner', tag: 'default' }) }
             },
             true
         );
