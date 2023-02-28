@@ -4,5 +4,5 @@ export const PROJ_CONFIG = Object.freeze({
     TAG_REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE: 'registration-page-link',
     LINK_REGISTRATION_PARTNER: 'https://waris.com/registration',
     DEFAULT_EMAIL_SUBJECT: 'WARIS mail',
-    DEFAULT_EMAIL_BODY: 'Hi, Thank you for here!'
+    DEFAULT_EMAIL_BODY: 'Hi, Welcome to Waris.\nYour Registration link is Here'
 });

@@ -1,7 +1,6 @@
-import { IRC } from 'lib-irc';
-import { PROJ_CONFIG } from '../../config/project.config';
-import { replaceAnnotations } from '../../private-modules/replaceAnnotations';
-import { sendEmail as sendMail } from './../../private-modules/email/email.service';
+import {IRC} from 'lib-irc';
+import {PROJ_CONFIG} from '../../config/project.config';
+import {sendEmail as sendMail} from './../../private-modules/email/email.service';
 
 /**
  *
@@ -13,14 +12,7 @@ import { sendEmail as sendMail } from './../../private-modules/email/email.servi
  * @param fromEmail?
  * @returns true when successful, Error when fails
  */
-export const sendAnnotatedEmail = async (
-    withTemplate: string,
-    forAgency: number | undefined,
-    isAnnotations: boolean,
-    annotationData: object,
-    toEmail: string,
-    fromEmail?: string
-): Promise<boolean | Error> => {
+export const sendAnnotatedEmail = async (withTemplate: string, forAgency: number | undefined, isAnnotations: boolean, annotationData: { [key: string]: any }, toEmail: string, fromEmail?: string): Promise<boolean | Error> => {
     try {
         const repoTemplates = IRC.instance.getResource('Templates');
         // type TTemplateWithAnnotations = {
@@ -47,20 +39,10 @@ export const sendAnnotatedEmail = async (
         // const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
         // await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
 
-        await sendMail(
-            PROJ_CONFIG.DEFAULT_EMAIL_BODY,
-            toEmail,
-            fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
-            PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
-        );
+        await sendMail(PROJ_CONFIG.DEFAULT_EMAIL_BODY + " \n" + annotationData?.registrationLink, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT);
         return false;
     } catch (error) {
-        await sendMail(
-            PROJ_CONFIG.DEFAULT_EMAIL_BODY,
-            toEmail,
-            fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
-            PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
-        );
+        await sendMail(PROJ_CONFIG.DEFAULT_EMAIL_BODY, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT);
         return Promise.reject(error);
     }
 };
