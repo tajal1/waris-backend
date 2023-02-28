@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import {Job} from '../db/documents/models/Job';
-import {IResComm} from "lib-irc";
-import {Invoker, Method} from "lib-logic-injection-interface";
+import { Job } from '../db/documents/models/Job';
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
 
 const mongooseJobTransform = require('lib-transform-to-mongoose-query');
 
@@ -9,7 +9,7 @@ export default class Jobs implements IResComm {
     public async createJob(req: any) {
         let res: any = await Invoker.instance.invoke('Job', Method.post, req, Job);
         if (!res) {
-            const data = {...req.body, ...req.params};
+            const data = { ...req.body, ...req.params };
             res = await Job.createModel(data);
         }
         return res;
@@ -53,7 +53,7 @@ export default class Jobs implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
@@ -83,7 +83,7 @@ export default class Jobs implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
@@ -102,7 +102,6 @@ export default class Jobs implements IResComm {
         if (!res) res = Job.deleteModel(req?.params?._id);
         return res;
     }
-
 
     /***************************************************** IRC *******************************************/
     get(query: any, isCollection: boolean = false) {

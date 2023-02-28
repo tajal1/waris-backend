@@ -90,7 +90,7 @@ export default class ThreadMessageReadStatuses implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.ThreadMessageReadStatus.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.ThreadMessageReadStatus.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ThreadMessageReadStatus.getModel(query);
     }

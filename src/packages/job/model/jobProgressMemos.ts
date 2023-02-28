@@ -60,7 +60,7 @@ export default class JobProgressMemos implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.JobProgressMemo.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.JobProgressMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.JobProgressMemo.getModel(query);
     }

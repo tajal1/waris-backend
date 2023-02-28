@@ -90,7 +90,7 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.PartnerAccountAgencyCounselingMemo.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.PartnerAccountAgencyCounselingMemo.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

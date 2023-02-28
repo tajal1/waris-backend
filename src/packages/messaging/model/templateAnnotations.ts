@@ -61,7 +61,7 @@ export default class TemplateAnnotations implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.TemplateAnnotation.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.TemplateAnnotation.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.TemplateAnnotation.getModel(query);
     }

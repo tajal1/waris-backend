@@ -60,7 +60,7 @@ export default class Templates implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.Template.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.Template.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.Template.getModel(query);
     }

@@ -90,7 +90,7 @@ export default class AgencyClientContactMemos implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgencyClientContactMemo.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.AgencyClientContactMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.AgencyClientContactMemo.getModel(query);
     }

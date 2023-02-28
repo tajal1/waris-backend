@@ -90,7 +90,7 @@ export default class AgentAccountAgencyCounselingTimeSlots implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.AgentAccountAgencyCounselingTimeSlot.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.AgentAccountAgencyCounselingTimeSlot.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

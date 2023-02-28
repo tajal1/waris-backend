@@ -60,7 +60,7 @@ export default class Resources implements IResComm {
         query = await userQueryParser.parse(query);
         return isCollection
             ? db.Resource.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.Resource.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.Resource.getModel(query);
     }

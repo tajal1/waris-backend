@@ -90,7 +90,7 @@ export default class AgencyChangeLogDetailAttributes implements IResComm {
         query = await changelogQueryParser.parse(query);
         return isCollection
             ? db.AgencyChangeLogDetailAttribute.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.AgencyChangeLogDetailAttribute.getModelById(
                   query?.params?.id,
                   'include' in query ? query.include : null

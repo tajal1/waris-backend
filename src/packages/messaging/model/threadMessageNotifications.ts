@@ -90,7 +90,7 @@ export default class ThreadMessageNotifications implements IResComm {
         query = await messagingQueryParser.parse(query);
         return isCollection
             ? db.ThreadMessageNotification.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.ThreadMessageNotification.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ThreadMessageNotification.getModel(query);
     }

@@ -60,7 +60,7 @@ export default class ContractMemos implements IResComm {
         query = await jobQueryParser.parse(query);
         return isCollection
             ? db.ContractMemo.getModelCollection(query)
-            : 'id' in query?.params
+            : query?.params?.hasOwnProperty('id')
             ? db.ContractMemo.getModelById(query?.params?.id, 'include' in query ? query.include : null)
             : db.ContractMemo.getModel(query);
     }

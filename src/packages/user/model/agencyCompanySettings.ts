@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import {AgencyCompanySetting} from '../db/documents/models/AgencyCompanySetting';
-import {IResComm} from 'lib-irc';
-import {Invoker, Method} from 'lib-logic-injection-interface';
+import { AgencyCompanySetting } from '../db/documents/models/AgencyCompanySetting';
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
 
 const mongooseAgencyCompanySettingTransform = require('lib-transform-to-mongoose-query');
 
@@ -9,7 +9,7 @@ export default class AgencyCompanySettings implements IResComm {
     public async createAgencyCompanySetting(req: any) {
         let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.post, req, AgencyCompanySetting);
         if (!res) {
-            const data = {...req.body, ...req.params};
+            const data = { ...req.body, ...req.params };
             res = await AgencyCompanySetting.createModel(data);
         }
         return res;
@@ -53,14 +53,19 @@ export default class AgencyCompanySettings implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
             };
         }
 
-        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.gets, mongooseQuery, AgencyCompanySetting);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyCompanySetting',
+            Method.gets,
+            mongooseQuery,
+            AgencyCompanySetting
+        );
         if (!res) res = AgencyCompanySetting.getModelCollection(mongooseQuery);
         return res;
     }
@@ -83,14 +88,19 @@ export default class AgencyCompanySettings implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
             };
         }
 
-        let res: any = await Invoker.instance.invoke('AgencyCompanySetting', Method.get, mongooseQuery, AgencyCompanySetting);
+        let res: any = await Invoker.instance.invoke(
+            'AgencyCompanySetting',
+            Method.get,
+            mongooseQuery,
+            AgencyCompanySetting
+        );
         if (!res) res = await AgencyCompanySetting.getModel(mongooseQuery);
         return res;
     }
@@ -101,20 +111,27 @@ export default class AgencyCompanySettings implements IResComm {
         return res;
     }
 
-
     /***************************************************** IRC *******************************************/
     get(query: any, isCollection: boolean = false) {
-        return isCollection ? AgencyCompanySetting.getModelCollection(query) : AgencyCompanySetting.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+        return isCollection
+            ? AgencyCompanySetting.getModelCollection(query)
+            : AgencyCompanySetting.getModelById(query?.params?._id, 'include' in query ? query.include : null);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
-        const res = await AgencyCompanySetting.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+        const res = await AgencyCompanySetting.getModelById(
+            query?.params?._id,
+            'include' in query ? query.include : null
+        );
         return validationLogic(res);
     }
 
     transact<T>(method: string, query: any, transaction: T, data?: any): any {
         enum AllowedMethods {
-            post = 'POST', put = 'PUT', patch = 'PATCH', delete = 'DELETE'
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
         }
 
         switch (method) {
