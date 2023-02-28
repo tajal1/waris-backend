@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import {PartnerBasicProfile} from '../db/documents/models/PartnerBasicProfile';
-import {IResComm} from 'lib-irc';
-import {Invoker, Method} from 'lib-logic-injection-interface';
+import { PartnerBasicProfile } from '../db/documents/models/PartnerBasicProfile';
+import { IResComm } from 'lib-irc';
+import { Invoker, Method } from 'lib-logic-injection-interface';
 
 const mongoosePartnerBasicProfileTransform = require('lib-transform-to-mongoose-query');
 
@@ -9,7 +9,7 @@ export default class PartnerBasicProfiles implements IResComm {
     public async createPartnerBasicProfile(req: any) {
         let res: any = await Invoker.instance.invoke('PartnerBasicProfile', Method.post, req, PartnerBasicProfile);
         if (!res) {
-            const data = {...req.body, ...req.params};
+            const data = { ...req.body, ...req.params };
             res = await PartnerBasicProfile.createModel(data);
         }
         return res;
@@ -53,14 +53,19 @@ export default class PartnerBasicProfiles implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
             };
         }
 
-        let res: any = await Invoker.instance.invoke('PartnerBasicProfile', Method.gets, mongooseQuery, PartnerBasicProfile);
+        let res: any = await Invoker.instance.invoke(
+            'PartnerBasicProfile',
+            Method.gets,
+            mongooseQuery,
+            PartnerBasicProfile
+        );
         if (!res) res = PartnerBasicProfile.getModelCollection(mongooseQuery);
         return res;
     }
@@ -83,14 +88,19 @@ export default class PartnerBasicProfiles implements IResComm {
         }
 
         if (Array.isArray(mongooseQuery)) {
-            mongooseQuery.unshift({$match: params});
+            mongooseQuery.unshift({ $match: params });
         } else if (typeof mongooseQuery === 'object') {
             mongooseQuery = {
                 $and: [mongooseQuery, params]
             };
         }
 
-        let res: any = await Invoker.instance.invoke('PartnerBasicProfile', Method.get, mongooseQuery, PartnerBasicProfile);
+        let res: any = await Invoker.instance.invoke(
+            'PartnerBasicProfile',
+            Method.get,
+            mongooseQuery,
+            PartnerBasicProfile
+        );
         if (!res) res = await PartnerBasicProfile.getModel(mongooseQuery);
         return res;
     }
@@ -101,20 +111,27 @@ export default class PartnerBasicProfiles implements IResComm {
         return res;
     }
 
-
     /***************************************************** IRC *******************************************/
     get(query: any, isCollection: boolean = false) {
-        return isCollection ? PartnerBasicProfile.getModelCollection(query) : PartnerBasicProfile.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+        return isCollection
+            ? PartnerBasicProfile.getModelCollection(query)
+            : PartnerBasicProfile.getModelById(query?.params?._id, 'include' in query ? query.include : null);
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
-        const res = await PartnerBasicProfile.getModelById(query?.params?._id, 'include' in query ? query.include : null);
+        const res = await PartnerBasicProfile.getModelById(
+            query?.params?._id,
+            'include' in query ? query.include : null
+        );
         return validationLogic(res);
     }
 
     transact<T>(method: string, query: any, transaction: T, data?: any): any {
         enum AllowedMethods {
-            post = 'POST', put = 'PUT', patch = 'PATCH', delete = 'DELETE'
+            post = 'POST',
+            put = 'PUT',
+            patch = 'PATCH',
+            delete = 'DELETE'
         }
 
         switch (method) {
