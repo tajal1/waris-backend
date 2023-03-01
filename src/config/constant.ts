@@ -5,17 +5,17 @@ export const USER_GROUP = Object.freeze({
 });
 
 export const JOB_APPROACH_TYPE = Object.freeze({
-    RECOMMENDATION: 'recemmendation',
-    APPLICATION: 'application',
-    UNDER_APPLICATION: 'under application'
+    RECOMMENDATION: 'recommendation',
+    UNDER_APPLICATION: 'under-application',
+    APPLICATION: 'application'
 });
 
 export const API_METHODS = Object.freeze({
-    POST: 'post',
-    GET: 'get',
-    PUT: 'put',
-    PATCH: 'patch',
-    DELETE: 'delete'
+    POST: 'POST',
+    GET: 'GET',
+    PUT: 'PUT',
+    PATCH: 'PATCH',
+    DELETE: 'DELETE'
 });
 
 export const TEMPLATE_TAGS = Object.freeze({
