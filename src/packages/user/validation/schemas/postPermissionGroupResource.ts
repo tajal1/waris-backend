@@ -5,7 +5,7 @@ export const postPermissionGroupResourceValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                permissionTableId: Yup.number()
+                resourceId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

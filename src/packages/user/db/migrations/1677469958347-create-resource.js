@@ -70,7 +70,7 @@
         {
             "method": "hasMany",
             "associatedModel": "PermissionGroupResources",
-            "foreign_key": "permissionTableId",
+            "foreign_key": "resourceId",
             "source_key": "id",
             "as": "permissionGroupTables"
         }

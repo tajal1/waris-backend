@@ -25,9 +25,7 @@
     "paths": {
         "/api/auth/partner/login": {
             "post": {
-                "tags": [
-                    "Partner Auth"
-                ],
+                "tags": ["Partner Auth"],
                 "responses": {},
                 "requestBody": {
                     "content": {
@@ -52,9 +50,7 @@
         },
         "/api/auth/partner/me": {
             "get": {
-                "tags": [
-                    "Partner Auth"
-                ],
+                "tags": ["Partner Auth"],
                 "responses": {},
                 "security": [
                     {
@@ -66,9 +62,7 @@
         },
         "/api/auth/partner/token": {
             "get": {
-                "tags": [
-                    "Partner Auth"
-                ],
+                "tags": ["Partner Auth"],
                 "responses": {},
                 "security": [
                     {
@@ -79,9 +73,7 @@
         },
         "/api/auth/partner/verify-token": {
             "get": {
-                "tags": [
-                    "Partner Auth"
-                ],
+                "tags": ["Partner Auth"],
                 "responses": {},
                 "security": [
                     {
@@ -92,9 +84,7 @@
         },
         "/api/auth/agent/login": {
             "post": {
-                "tags": [
-                    "Agent Auth"
-                ],
+                "tags": ["Agent Auth"],
                 "responses": {},
                 "requestBody": {
                     "content": {
@@ -119,9 +109,7 @@
         },
         "/api/auth/agent/me": {
             "get": {
-                "tags": [
-                    "Agent Auth"
-                ],
+                "tags": ["Agent Auth"],
                 "responses": {},
                 "security": [
                     {
@@ -132,9 +120,7 @@
         },
         "/api/auth/agent/token": {
             "get": {
-                "tags": [
-                    "Agent Auth"
-                ],
+                "tags": ["Agent Auth"],
                 "responses": {},
                 "security": [
                     {
@@ -145,9 +131,7 @@
         },
         "/api/auth/agent/verify-token": {
             "get": {
-                "tags": [
-                    "Agent Auth"
-                ],
+                "tags": ["Agent Auth"],
                 "responses": {},
                 "security": [
                     {
@@ -158,9 +142,7 @@
         },
         "/api/agents/{id}": {
             "get": {
-                "tags": [
-                    "Agents"
-                ],
+                "tags": ["Agents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -228,9 +210,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Agents"
-                ],
+                "tags": ["Agents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -265,9 +245,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Agents"
-                ],
+                "tags": ["Agents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -302,9 +280,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Agents"
-                ],
+                "tags": ["Agents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -322,9 +298,7 @@
         },
         "/api/agents": {
             "post": {
-                "tags": [
-                    "Agents"
-                ],
+                "tags": ["Agents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -352,9 +326,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Agents"
-                ],
+                "tags": ["Agents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -419,9 +391,7 @@
         },
         "/api/agents/{agentId}/accounts/{id}": {
             "get": {
-                "tags": [
-                    "AgentAccounts"
-                ],
+                "tags": ["AgentAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -494,9 +464,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccounts"
-                ],
+                "tags": ["AgentAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -536,9 +504,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccounts"
-                ],
+                "tags": ["AgentAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -578,9 +544,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccounts"
-                ],
+                "tags": ["AgentAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -603,9 +567,7 @@
         },
         "/api/agents/{agentId}/accounts": {
             "post": {
-                "tags": [
-                    "AgentAccounts"
-                ],
+                "tags": ["AgentAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -640,9 +602,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgentAccounts"
-                ],
+                "tags": ["AgentAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -712,9 +672,7 @@
         },
         "/api/agent_accounts/{agentAccountId}/profiles/{id}": {
             "get": {
-                "tags": [
-                    "AgentAccountProfiles"
-                ],
+                "tags": ["AgentAccountProfiles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -787,9 +745,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountProfiles"
-                ],
+                "tags": ["AgentAccountProfiles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -829,9 +785,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountProfiles"
-                ],
+                "tags": ["AgentAccountProfiles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -871,9 +825,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountProfiles"
-                ],
+                "tags": ["AgentAccountProfiles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -896,9 +848,7 @@
         },
         "/api/agent_accounts/{agentAccountId}/profiles": {
             "post": {
-                "tags": [
-                    "AgentAccountProfiles"
-                ],
+                "tags": ["AgentAccountProfiles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -933,9 +883,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgentAccountProfiles"
-                ],
+                "tags": ["AgentAccountProfiles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1005,9 +953,7 @@
         },
         "/api/permission_groups/{id}": {
             "get": {
-                "tags": [
-                    "PermissionGroups"
-                ],
+                "tags": ["PermissionGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1075,9 +1021,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PermissionGroups"
-                ],
+                "tags": ["PermissionGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1112,9 +1056,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PermissionGroups"
-                ],
+                "tags": ["PermissionGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1149,9 +1091,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PermissionGroups"
-                ],
+                "tags": ["PermissionGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1169,9 +1109,7 @@
         },
         "/api/permission_groups": {
             "post": {
-                "tags": [
-                    "PermissionGroups"
-                ],
+                "tags": ["PermissionGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1199,9 +1137,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PermissionGroups"
-                ],
+                "tags": ["PermissionGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1266,9 +1202,7 @@
         },
         "/api/roles/{id}": {
             "get": {
-                "tags": [
-                    "Roles"
-                ],
+                "tags": ["Roles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1336,9 +1270,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Roles"
-                ],
+                "tags": ["Roles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1373,9 +1305,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Roles"
-                ],
+                "tags": ["Roles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1410,9 +1340,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Roles"
-                ],
+                "tags": ["Roles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1430,9 +1358,7 @@
         },
         "/api/roles": {
             "post": {
-                "tags": [
-                    "Roles"
-                ],
+                "tags": ["Roles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1460,9 +1386,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Roles"
-                ],
+                "tags": ["Roles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1527,9 +1451,7 @@
         },
         "/api/roles/{roleId}/permissions/{id}": {
             "get": {
-                "tags": [
-                    "RolePermissions"
-                ],
+                "tags": ["RolePermissions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1602,9 +1524,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "RolePermissions"
-                ],
+                "tags": ["RolePermissions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1644,9 +1564,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "RolePermissions"
-                ],
+                "tags": ["RolePermissions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1686,9 +1604,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "RolePermissions"
-                ],
+                "tags": ["RolePermissions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1711,9 +1627,7 @@
         },
         "/api/roles/{roleId}/permissions": {
             "post": {
-                "tags": [
-                    "RolePermissions"
-                ],
+                "tags": ["RolePermissions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1748,9 +1662,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "RolePermissions"
-                ],
+                "tags": ["RolePermissions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1820,9 +1732,7 @@
         },
         "/api/agencies/{id}": {
             "get": {
-                "tags": [
-                    "Agencies"
-                ],
+                "tags": ["Agencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1890,9 +1800,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Agencies"
-                ],
+                "tags": ["Agencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1927,9 +1835,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Agencies"
-                ],
+                "tags": ["Agencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1964,9 +1870,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Agencies"
-                ],
+                "tags": ["Agencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -1984,9 +1888,7 @@
         },
         "/api/agencies": {
             "post": {
-                "tags": [
-                    "Agencies"
-                ],
+                "tags": ["Agencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2014,9 +1916,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Agencies"
-                ],
+                "tags": ["Agencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2081,9 +1981,7 @@
         },
         "/api/agencies/{agencyId}/roles/{roleId}": {
             "get": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2156,9 +2054,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2198,9 +2094,7 @@
                 }
             },
             "post": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2240,9 +2134,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2282,9 +2174,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2307,9 +2197,7 @@
         },
         "/api/agencies/{agencyId}/roles": {
             "get": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2379,9 +2267,7 @@
         },
         "/api/agencies/{agencyId}/agent_accounts/{agentAccountId}": {
             "get": {
-                "tags": [
-                    "AgentAccountAgencies"
-                ],
+                "tags": ["AgentAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2454,9 +2340,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountAgencies"
-                ],
+                "tags": ["AgentAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2496,9 +2380,7 @@
                 }
             },
             "post": {
-                "tags": [
-                    "AgentAccountAgencies"
-                ],
+                "tags": ["AgentAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2538,9 +2420,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountAgencies"
-                ],
+                "tags": ["AgentAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2580,9 +2460,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountAgencies"
-                ],
+                "tags": ["AgentAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2605,9 +2483,7 @@
         },
         "/api/agencies/{agencyId}/agent_accounts": {
             "get": {
-                "tags": [
-                    "AgentAccountAgencies"
-                ],
+                "tags": ["AgentAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2677,9 +2553,7 @@
         },
         "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots/{id}": {
             "get": {
-                "tags": [
-                    "AgentAccountAgencyCounselingTimeSlots"
-                ],
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2752,9 +2626,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountAgencyCounselingTimeSlots"
-                ],
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2794,9 +2666,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountAgencyCounselingTimeSlots"
-                ],
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2836,9 +2706,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountAgencyCounselingTimeSlots"
-                ],
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2861,9 +2729,7 @@
         },
         "/api/agent_account_agencies/{agentAccountAgencyId}/counseling_time_slots": {
             "post": {
-                "tags": [
-                    "AgentAccountAgencyCounselingTimeSlots"
-                ],
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2898,9 +2764,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgentAccountAgencyCounselingTimeSlots"
-                ],
+                "tags": ["AgentAccountAgencyCounselingTimeSlots"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -2970,9 +2834,7 @@
         },
         "/api/agent_accounts/{agentAccountId}/roles/{roleId}": {
             "get": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3045,9 +2907,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3087,9 +2947,7 @@
                 }
             },
             "post": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3129,9 +2987,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3171,9 +3027,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3196,9 +3050,7 @@
         },
         "/api/agent_accounts/{agentAccountId}/roles": {
             "get": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3268,9 +3120,7 @@
         },
         "/api/agencies/{agencyId}/clients/{id}": {
             "get": {
-                "tags": [
-                    "AgencyClients"
-                ],
+                "tags": ["AgencyClients"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3343,9 +3193,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyClients"
-                ],
+                "tags": ["AgencyClients"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3385,9 +3233,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyClients"
-                ],
+                "tags": ["AgencyClients"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3427,9 +3273,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyClients"
-                ],
+                "tags": ["AgencyClients"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3452,9 +3296,7 @@
         },
         "/api/agencies/{agencyId}/clients": {
             "post": {
-                "tags": [
-                    "AgencyClients"
-                ],
+                "tags": ["AgencyClients"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3489,9 +3331,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyClients"
-                ],
+                "tags": ["AgencyClients"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3561,9 +3401,7 @@
         },
         "/api/agency_clients/{agencyClientId}/contacts/{id}": {
             "get": {
-                "tags": [
-                    "AgencyClientContacts"
-                ],
+                "tags": ["AgencyClientContacts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3636,9 +3474,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyClientContacts"
-                ],
+                "tags": ["AgencyClientContacts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3678,9 +3514,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyClientContacts"
-                ],
+                "tags": ["AgencyClientContacts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3720,9 +3554,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyClientContacts"
-                ],
+                "tags": ["AgencyClientContacts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3745,9 +3577,7 @@
         },
         "/api/agency_clients/{agencyClientId}/contacts": {
             "post": {
-                "tags": [
-                    "AgencyClientContacts"
-                ],
+                "tags": ["AgencyClientContacts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3782,9 +3612,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyClientContacts"
-                ],
+                "tags": ["AgencyClientContacts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3854,9 +3682,7 @@
         },
         "/api/agency_clients/{agencyClientId}/memos/{id}": {
             "get": {
-                "tags": [
-                    "AgencyClientMemos"
-                ],
+                "tags": ["AgencyClientMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3929,9 +3755,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyClientMemos"
-                ],
+                "tags": ["AgencyClientMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -3971,9 +3795,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyClientMemos"
-                ],
+                "tags": ["AgencyClientMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4013,9 +3835,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyClientMemos"
-                ],
+                "tags": ["AgencyClientMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4038,9 +3858,7 @@
         },
         "/api/agency_clients/{agencyClientId}/memos": {
             "post": {
-                "tags": [
-                    "AgencyClientMemos"
-                ],
+                "tags": ["AgencyClientMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4075,9 +3893,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyClientMemos"
-                ],
+                "tags": ["AgencyClientMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4147,9 +3963,7 @@
         },
         "/api/agency_client_contacts/{agencyClientContactId}/memos/{id}": {
             "get": {
-                "tags": [
-                    "AgencyClientContactMemos"
-                ],
+                "tags": ["AgencyClientContactMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4222,9 +4036,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyClientContactMemos"
-                ],
+                "tags": ["AgencyClientContactMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4264,9 +4076,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyClientContactMemos"
-                ],
+                "tags": ["AgencyClientContactMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4306,9 +4116,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyClientContactMemos"
-                ],
+                "tags": ["AgencyClientContactMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4331,9 +4139,7 @@
         },
         "/api/agency_client_contacts/{agencyClientContactId}/memos": {
             "post": {
-                "tags": [
-                    "AgencyClientContactMemos"
-                ],
+                "tags": ["AgencyClientContactMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4368,9 +4174,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyClientContactMemos"
-                ],
+                "tags": ["AgencyClientContactMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4440,9 +4244,7 @@
         },
         "/api/agent_account_profiles/{agentAccountProfileId}/sharings/{id}": {
             "get": {
-                "tags": [
-                    "AgentAccountProfileSharings"
-                ],
+                "tags": ["AgentAccountProfileSharings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4515,9 +4317,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountProfileSharings"
-                ],
+                "tags": ["AgentAccountProfileSharings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4557,9 +4357,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountProfileSharings"
-                ],
+                "tags": ["AgentAccountProfileSharings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4599,9 +4397,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountProfileSharings"
-                ],
+                "tags": ["AgentAccountProfileSharings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4624,9 +4420,7 @@
         },
         "/api/agent_account_profiles/{agentAccountProfileId}/sharings": {
             "post": {
-                "tags": [
-                    "AgentAccountProfileSharings"
-                ],
+                "tags": ["AgentAccountProfileSharings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4661,9 +4455,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgentAccountProfileSharings"
-                ],
+                "tags": ["AgentAccountProfileSharings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4733,9 +4525,7 @@
         },
         "/api/temporary_partners/{id}": {
             "get": {
-                "tags": [
-                    "TemporaryPartners"
-                ],
+                "tags": ["TemporaryPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4803,9 +4593,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "TemporaryPartners"
-                ],
+                "tags": ["TemporaryPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4840,9 +4628,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "TemporaryPartners"
-                ],
+                "tags": ["TemporaryPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4877,9 +4663,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "TemporaryPartners"
-                ],
+                "tags": ["TemporaryPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4897,9 +4681,7 @@
         },
         "/api/temporary_partners": {
             "post": {
-                "tags": [
-                    "TemporaryPartners"
-                ],
+                "tags": ["TemporaryPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4927,9 +4709,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "TemporaryPartners"
-                ],
+                "tags": ["TemporaryPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -4994,9 +4774,7 @@
         },
         "/api/partners/{id}": {
             "get": {
-                "tags": [
-                    "Partners"
-                ],
+                "tags": ["Partners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5064,9 +4842,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Partners"
-                ],
+                "tags": ["Partners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5101,9 +4877,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Partners"
-                ],
+                "tags": ["Partners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5138,9 +4912,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Partners"
-                ],
+                "tags": ["Partners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5158,9 +4930,7 @@
         },
         "/api/partners": {
             "post": {
-                "tags": [
-                    "Partners"
-                ],
+                "tags": ["Partners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5188,9 +4958,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Partners"
-                ],
+                "tags": ["Partners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5255,9 +5023,7 @@
         },
         "/api/partners/{partnerId}/accounts/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccounts"
-                ],
+                "tags": ["PartnerAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5330,9 +5096,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccounts"
-                ],
+                "tags": ["PartnerAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5372,9 +5136,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccounts"
-                ],
+                "tags": ["PartnerAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5414,9 +5176,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccounts"
-                ],
+                "tags": ["PartnerAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5439,9 +5199,7 @@
         },
         "/api/partners/{partnerId}/accounts": {
             "post": {
-                "tags": [
-                    "PartnerAccounts"
-                ],
+                "tags": ["PartnerAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5476,9 +5234,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccounts"
-                ],
+                "tags": ["PartnerAccounts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5548,9 +5304,7 @@
         },
         "/api/partner_accounts/{partnerAccountId}/roles/{roleId}": {
             "get": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5623,9 +5377,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5665,9 +5417,7 @@
                 }
             },
             "post": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5707,9 +5457,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5749,9 +5497,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5774,9 +5520,7 @@
         },
         "/api/partner_accounts/{partnerAccountId}/roles": {
             "get": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5846,9 +5590,7 @@
         },
         "/api/agencies/{agencyId}/partner_accounts/{partnerAccountId}": {
             "get": {
-                "tags": [
-                    "PartnerAccountAgencies"
-                ],
+                "tags": ["PartnerAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5921,9 +5663,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountAgencies"
-                ],
+                "tags": ["PartnerAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -5963,9 +5703,7 @@
                 }
             },
             "post": {
-                "tags": [
-                    "PartnerAccountAgencies"
-                ],
+                "tags": ["PartnerAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6005,9 +5743,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountAgencies"
-                ],
+                "tags": ["PartnerAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6047,9 +5783,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountAgencies"
-                ],
+                "tags": ["PartnerAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6072,9 +5806,7 @@
         },
         "/api/agencies/{agencyId}/partner_accounts": {
             "get": {
-                "tags": [
-                    "PartnerAccountAgencies"
-                ],
+                "tags": ["PartnerAccountAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6144,9 +5876,7 @@
         },
         "/api/partner_account_agencies/{partnerAccountAgencyId}/agent_account_agencies/{agentAccountAgencyId}/memos/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountAgencyAgentAccountAgencyMemos"
-                ],
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6224,9 +5954,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountAgencyAgentAccountAgencyMemos"
-                ],
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6271,9 +5999,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountAgencyAgentAccountAgencyMemos"
-                ],
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6318,9 +6044,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountAgencyAgentAccountAgencyMemos"
-                ],
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6348,9 +6072,7 @@
         },
         "/api/partner_account_agencies/{partnerAccountAgencyId}/agent_account_agencies/{agentAccountAgencyId}/memos": {
             "post": {
-                "tags": [
-                    "PartnerAccountAgencyAgentAccountAgencyMemos"
-                ],
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6390,9 +6112,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountAgencyAgentAccountAgencyMemos"
-                ],
+                "tags": ["PartnerAccountAgencyAgentAccountAgencyMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6467,9 +6187,7 @@
         },
         "/api/educational_degrees/{id}": {
             "get": {
-                "tags": [
-                    "EducationalDegrees"
-                ],
+                "tags": ["EducationalDegrees"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6537,9 +6255,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "EducationalDegrees"
-                ],
+                "tags": ["EducationalDegrees"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6574,9 +6290,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "EducationalDegrees"
-                ],
+                "tags": ["EducationalDegrees"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6611,9 +6325,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "EducationalDegrees"
-                ],
+                "tags": ["EducationalDegrees"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6631,9 +6343,7 @@
         },
         "/api/educational_degrees": {
             "post": {
-                "tags": [
-                    "EducationalDegrees"
-                ],
+                "tags": ["EducationalDegrees"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6661,9 +6371,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "EducationalDegrees"
-                ],
+                "tags": ["EducationalDegrees"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6728,9 +6436,7 @@
         },
         "/api/partner_account_jobs/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountJobs"
-                ],
+                "tags": ["PartnerAccountJobs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6798,9 +6504,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountJobs"
-                ],
+                "tags": ["PartnerAccountJobs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6835,9 +6539,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountJobs"
-                ],
+                "tags": ["PartnerAccountJobs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6872,9 +6574,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountJobs"
-                ],
+                "tags": ["PartnerAccountJobs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6892,9 +6592,7 @@
         },
         "/api/partner_account_jobs": {
             "post": {
-                "tags": [
-                    "PartnerAccountJobs"
-                ],
+                "tags": ["PartnerAccountJobs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6922,9 +6620,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountJobs"
-                ],
+                "tags": ["PartnerAccountJobs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -6989,9 +6685,7 @@
         },
         "/api/partner_accounts/{partnerAccountId}/job_favorites/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountJobFavorites"
-                ],
+                "tags": ["PartnerAccountJobFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7064,9 +6758,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountJobFavorites"
-                ],
+                "tags": ["PartnerAccountJobFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7106,9 +6798,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountJobFavorites"
-                ],
+                "tags": ["PartnerAccountJobFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7148,9 +6838,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountJobFavorites"
-                ],
+                "tags": ["PartnerAccountJobFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7173,9 +6861,7 @@
         },
         "/api/partner_accounts/{partnerAccountId}/job_favorites": {
             "post": {
-                "tags": [
-                    "PartnerAccountJobFavorites"
-                ],
+                "tags": ["PartnerAccountJobFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7210,9 +6896,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountJobFavorites"
-                ],
+                "tags": ["PartnerAccountJobFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7282,9 +6966,7 @@
         },
         "/api/agencies/{agencyId}/partner_account_resumes/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountResumeAgencies"
-                ],
+                "tags": ["PartnerAccountResumeAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7357,9 +7039,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountResumeAgencies"
-                ],
+                "tags": ["PartnerAccountResumeAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7399,9 +7079,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountResumeAgencies"
-                ],
+                "tags": ["PartnerAccountResumeAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7441,9 +7119,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountResumeAgencies"
-                ],
+                "tags": ["PartnerAccountResumeAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7466,9 +7142,7 @@
         },
         "/api/agencies/{agencyId}/partner_account_resumes": {
             "post": {
-                "tags": [
-                    "PartnerAccountResumeAgencies"
-                ],
+                "tags": ["PartnerAccountResumeAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7503,9 +7177,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountResumeAgencies"
-                ],
+                "tags": ["PartnerAccountResumeAgencies"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7575,9 +7247,7 @@
         },
         "/api/agent_account_agencies/{agentAccountAgencyId}/partner_account_agency_favorites/{id}": {
             "get": {
-                "tags": [
-                    "AgentAccountAgencyPartnerAccountAgencyFavorites"
-                ],
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7650,9 +7320,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountAgencyPartnerAccountAgencyFavorites"
-                ],
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7692,9 +7360,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountAgencyPartnerAccountAgencyFavorites"
-                ],
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7734,9 +7400,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountAgencyPartnerAccountAgencyFavorites"
-                ],
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7759,9 +7423,7 @@
         },
         "/api/agent_account_agencies/{agentAccountAgencyId}/partner_account_agency_favorites": {
             "post": {
-                "tags": [
-                    "AgentAccountAgencyPartnerAccountAgencyFavorites"
-                ],
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7796,9 +7458,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgentAccountAgencyPartnerAccountAgencyFavorites"
-                ],
+                "tags": ["AgentAccountAgencyPartnerAccountAgencyFavorites"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7868,9 +7528,7 @@
         },
         "/api/meeting_schedules/{id}": {
             "get": {
-                "tags": [
-                    "MeetingSchedules"
-                ],
+                "tags": ["MeetingSchedules"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7938,9 +7596,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "MeetingSchedules"
-                ],
+                "tags": ["MeetingSchedules"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -7975,9 +7631,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "MeetingSchedules"
-                ],
+                "tags": ["MeetingSchedules"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8012,9 +7666,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "MeetingSchedules"
-                ],
+                "tags": ["MeetingSchedules"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8032,9 +7684,7 @@
         },
         "/api/meeting_schedules": {
             "post": {
-                "tags": [
-                    "MeetingSchedules"
-                ],
+                "tags": ["MeetingSchedules"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8062,9 +7712,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "MeetingSchedules"
-                ],
+                "tags": ["MeetingSchedules"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8129,9 +7777,7 @@
         },
         "/api/meeting_schedules/{meetingScheduleId}/coordinations/{id}": {
             "get": {
-                "tags": [
-                    "MeetingScheduleCoordinations"
-                ],
+                "tags": ["MeetingScheduleCoordinations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8204,9 +7850,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "MeetingScheduleCoordinations"
-                ],
+                "tags": ["MeetingScheduleCoordinations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8246,9 +7890,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "MeetingScheduleCoordinations"
-                ],
+                "tags": ["MeetingScheduleCoordinations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8288,9 +7930,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "MeetingScheduleCoordinations"
-                ],
+                "tags": ["MeetingScheduleCoordinations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8313,9 +7953,7 @@
         },
         "/api/meeting_schedules/{meetingScheduleId}/coordinations": {
             "post": {
-                "tags": [
-                    "MeetingScheduleCoordinations"
-                ],
+                "tags": ["MeetingScheduleCoordinations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8350,9 +7988,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "MeetingScheduleCoordinations"
-                ],
+                "tags": ["MeetingScheduleCoordinations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8422,9 +8058,7 @@
         },
         "/api/partner_account_agencies/{partnerAccountAgencyId}/counseling_memos/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountAgencyCounselingMemos"
-                ],
+                "tags": ["PartnerAccountAgencyCounselingMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8497,9 +8131,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountAgencyCounselingMemos"
-                ],
+                "tags": ["PartnerAccountAgencyCounselingMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8539,9 +8171,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountAgencyCounselingMemos"
-                ],
+                "tags": ["PartnerAccountAgencyCounselingMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8581,9 +8211,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountAgencyCounselingMemos"
-                ],
+                "tags": ["PartnerAccountAgencyCounselingMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8606,9 +8234,7 @@
         },
         "/api/partner_account_agencies/{partnerAccountAgencyId}/counseling_memos": {
             "post": {
-                "tags": [
-                    "PartnerAccountAgencyCounselingMemos"
-                ],
+                "tags": ["PartnerAccountAgencyCounselingMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8643,9 +8269,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountAgencyCounselingMemos"
-                ],
+                "tags": ["PartnerAccountAgencyCounselingMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8715,9 +8339,7 @@
         },
         "/api/agencies/{agencyId}/holIdays/{id}": {
             "get": {
-                "tags": [
-                    "AgencyHolidays"
-                ],
+                "tags": ["AgencyHolidays"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8790,9 +8412,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyHolidays"
-                ],
+                "tags": ["AgencyHolidays"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8832,9 +8452,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyHolidays"
-                ],
+                "tags": ["AgencyHolidays"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8874,9 +8492,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyHolidays"
-                ],
+                "tags": ["AgencyHolidays"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8899,9 +8515,7 @@
         },
         "/api/agencies/{agencyId}/holIdays": {
             "post": {
-                "tags": [
-                    "AgencyHolidays"
-                ],
+                "tags": ["AgencyHolidays"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -8936,9 +8550,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyHolidays"
-                ],
+                "tags": ["AgencyHolidays"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9008,9 +8620,7 @@
         },
         "/api/partner_account_resumes/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountResumes"
-                ],
+                "tags": ["PartnerAccountResumes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9078,9 +8688,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountResumes"
-                ],
+                "tags": ["PartnerAccountResumes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9115,9 +8723,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountResumes"
-                ],
+                "tags": ["PartnerAccountResumes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9152,9 +8758,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountResumes"
-                ],
+                "tags": ["PartnerAccountResumes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9172,9 +8776,7 @@
         },
         "/api/partner_account_resumes": {
             "post": {
-                "tags": [
-                    "PartnerAccountResumes"
-                ],
+                "tags": ["PartnerAccountResumes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9202,9 +8804,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountResumes"
-                ],
+                "tags": ["PartnerAccountResumes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9269,9 +8869,7 @@
         },
         "/api/partner_account_experiences/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountExperiences"
-                ],
+                "tags": ["PartnerAccountExperiences"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9339,9 +8937,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountExperiences"
-                ],
+                "tags": ["PartnerAccountExperiences"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9376,9 +8972,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountExperiences"
-                ],
+                "tags": ["PartnerAccountExperiences"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9413,9 +9007,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountExperiences"
-                ],
+                "tags": ["PartnerAccountExperiences"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9433,9 +9025,7 @@
         },
         "/api/partner_account_experiences": {
             "post": {
-                "tags": [
-                    "PartnerAccountExperiences"
-                ],
+                "tags": ["PartnerAccountExperiences"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9463,9 +9053,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountExperiences"
-                ],
+                "tags": ["PartnerAccountExperiences"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9530,9 +9118,7 @@
         },
         "/api/job_sales_agents/{id}": {
             "get": {
-                "tags": [
-                    "JobSalesAgents"
-                ],
+                "tags": ["JobSalesAgents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9600,9 +9186,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "JobSalesAgents"
-                ],
+                "tags": ["JobSalesAgents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9637,9 +9221,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "JobSalesAgents"
-                ],
+                "tags": ["JobSalesAgents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9674,9 +9256,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "JobSalesAgents"
-                ],
+                "tags": ["JobSalesAgents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9694,9 +9274,7 @@
         },
         "/api/job_sales_agents": {
             "post": {
-                "tags": [
-                    "JobSalesAgents"
-                ],
+                "tags": ["JobSalesAgents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9724,9 +9302,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "JobSalesAgents"
-                ],
+                "tags": ["JobSalesAgents"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9791,9 +9367,7 @@
         },
         "/api/agency_job_action_setting_groups/{id}": {
             "get": {
-                "tags": [
-                    "AgencyJobActionSettingGroups"
-                ],
+                "tags": ["AgencyJobActionSettingGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9861,9 +9435,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyJobActionSettingGroups"
-                ],
+                "tags": ["AgencyJobActionSettingGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9898,9 +9470,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyJobActionSettingGroups"
-                ],
+                "tags": ["AgencyJobActionSettingGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9935,9 +9505,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyJobActionSettingGroups"
-                ],
+                "tags": ["AgencyJobActionSettingGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9955,9 +9523,7 @@
         },
         "/api/agency_job_action_setting_groups": {
             "post": {
-                "tags": [
-                    "AgencyJobActionSettingGroups"
-                ],
+                "tags": ["AgencyJobActionSettingGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -9985,9 +9551,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyJobActionSettingGroups"
-                ],
+                "tags": ["AgencyJobActionSettingGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10052,9 +9616,7 @@
         },
         "/api/agency_job_progress_stages/{id}": {
             "get": {
-                "tags": [
-                    "AgencyJobProgressStages"
-                ],
+                "tags": ["AgencyJobProgressStages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10122,9 +9684,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyJobProgressStages"
-                ],
+                "tags": ["AgencyJobProgressStages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10159,9 +9719,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyJobProgressStages"
-                ],
+                "tags": ["AgencyJobProgressStages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10196,9 +9754,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyJobProgressStages"
-                ],
+                "tags": ["AgencyJobProgressStages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10216,9 +9772,7 @@
         },
         "/api/agency_job_progress_stages": {
             "post": {
-                "tags": [
-                    "AgencyJobProgressStages"
-                ],
+                "tags": ["AgencyJobProgressStages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10246,9 +9800,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyJobProgressStages"
-                ],
+                "tags": ["AgencyJobProgressStages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10313,9 +9865,7 @@
         },
         "/api/agency_job_progress_stages/{agencyJobProgressStageId}/states/{id}": {
             "get": {
-                "tags": [
-                    "AgencyJobProgressStageStates"
-                ],
+                "tags": ["AgencyJobProgressStageStates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10388,9 +9938,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyJobProgressStageStates"
-                ],
+                "tags": ["AgencyJobProgressStageStates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10430,9 +9978,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyJobProgressStageStates"
-                ],
+                "tags": ["AgencyJobProgressStageStates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10472,9 +10018,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyJobProgressStageStates"
-                ],
+                "tags": ["AgencyJobProgressStageStates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10497,9 +10041,7 @@
         },
         "/api/agency_job_progress_stages/{agencyJobProgressStageId}/states": {
             "post": {
-                "tags": [
-                    "AgencyJobProgressStageStates"
-                ],
+                "tags": ["AgencyJobProgressStageStates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10534,9 +10076,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyJobProgressStageStates"
-                ],
+                "tags": ["AgencyJobProgressStageStates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10606,9 +10146,7 @@
         },
         "/api/agency_job_action_settings/{id}": {
             "get": {
-                "tags": [
-                    "AgencyJobActionSettings"
-                ],
+                "tags": ["AgencyJobActionSettings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10676,9 +10214,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyJobActionSettings"
-                ],
+                "tags": ["AgencyJobActionSettings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10713,9 +10249,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyJobActionSettings"
-                ],
+                "tags": ["AgencyJobActionSettings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10750,9 +10284,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyJobActionSettings"
-                ],
+                "tags": ["AgencyJobActionSettings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10770,9 +10302,7 @@
         },
         "/api/agency_job_action_settings": {
             "post": {
-                "tags": [
-                    "AgencyJobActionSettings"
-                ],
+                "tags": ["AgencyJobActionSettings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10800,9 +10330,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyJobActionSettings"
-                ],
+                "tags": ["AgencyJobActionSettings"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10867,9 +10395,7 @@
         },
         "/api/agency_job_action_settings/{agencyJobActionSettingId}/action_transitions/{id}": {
             "get": {
-                "tags": [
-                    "AgencyJobActionSettingActionTransitions"
-                ],
+                "tags": ["AgencyJobActionSettingActionTransitions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10942,9 +10468,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyJobActionSettingActionTransitions"
-                ],
+                "tags": ["AgencyJobActionSettingActionTransitions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -10984,9 +10508,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyJobActionSettingActionTransitions"
-                ],
+                "tags": ["AgencyJobActionSettingActionTransitions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11026,9 +10548,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyJobActionSettingActionTransitions"
-                ],
+                "tags": ["AgencyJobActionSettingActionTransitions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11051,9 +10571,7 @@
         },
         "/api/agency_job_action_settings/{agencyJobActionSettingId}/action_transitions": {
             "post": {
-                "tags": [
-                    "AgencyJobActionSettingActionTransitions"
-                ],
+                "tags": ["AgencyJobActionSettingActionTransitions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11088,9 +10606,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyJobActionSettingActionTransitions"
-                ],
+                "tags": ["AgencyJobActionSettingActionTransitions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11160,9 +10676,7 @@
         },
         "/api/agency_job_action_settings/{agencyJobActionSettingId}/permission_agency_roles/{id}": {
             "get": {
-                "tags": [
-                    "AgencyJobActionSettingPermissionAgencyRoles"
-                ],
+                "tags": ["AgencyJobActionSettingPermissionAgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11235,9 +10749,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyJobActionSettingPermissionAgencyRoles"
-                ],
+                "tags": ["AgencyJobActionSettingPermissionAgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11277,9 +10789,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyJobActionSettingPermissionAgencyRoles"
-                ],
+                "tags": ["AgencyJobActionSettingPermissionAgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11319,9 +10829,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyJobActionSettingPermissionAgencyRoles"
-                ],
+                "tags": ["AgencyJobActionSettingPermissionAgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11344,9 +10852,7 @@
         },
         "/api/agency_job_action_settings/{agencyJobActionSettingId}/permission_agency_roles": {
             "post": {
-                "tags": [
-                    "AgencyJobActionSettingPermissionAgencyRoles"
-                ],
+                "tags": ["AgencyJobActionSettingPermissionAgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11381,9 +10887,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyJobActionSettingPermissionAgencyRoles"
-                ],
+                "tags": ["AgencyJobActionSettingPermissionAgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11453,9 +10957,7 @@
         },
         "/api/job_progresses/{id}": {
             "get": {
-                "tags": [
-                    "JobProgresses"
-                ],
+                "tags": ["JobProgresses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11523,9 +11025,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "JobProgresses"
-                ],
+                "tags": ["JobProgresses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11560,9 +11060,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "JobProgresses"
-                ],
+                "tags": ["JobProgresses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11597,9 +11095,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "JobProgresses"
-                ],
+                "tags": ["JobProgresses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11617,9 +11113,7 @@
         },
         "/api/job_progresses": {
             "post": {
-                "tags": [
-                    "JobProgresses"
-                ],
+                "tags": ["JobProgresses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11647,9 +11141,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "JobProgresses"
-                ],
+                "tags": ["JobProgresses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11714,9 +11206,7 @@
         },
         "/api/job_progresses/{jobProgressId}/flows/{id}": {
             "get": {
-                "tags": [
-                    "JobProgressFlows"
-                ],
+                "tags": ["JobProgressFlows"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11789,9 +11279,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "JobProgressFlows"
-                ],
+                "tags": ["JobProgressFlows"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11831,9 +11319,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "JobProgressFlows"
-                ],
+                "tags": ["JobProgressFlows"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11873,9 +11359,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "JobProgressFlows"
-                ],
+                "tags": ["JobProgressFlows"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11898,9 +11382,7 @@
         },
         "/api/job_progresses/{jobProgressId}/flows": {
             "post": {
-                "tags": [
-                    "JobProgressFlows"
-                ],
+                "tags": ["JobProgressFlows"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -11935,9 +11417,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "JobProgressFlows"
-                ],
+                "tags": ["JobProgressFlows"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12007,9 +11487,7 @@
         },
         "/api/job_progresses/{jobProgressId}/contracts/{id}": {
             "get": {
-                "tags": [
-                    "Contracts"
-                ],
+                "tags": ["Contracts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12082,9 +11560,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Contracts"
-                ],
+                "tags": ["Contracts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12124,9 +11600,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Contracts"
-                ],
+                "tags": ["Contracts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12166,9 +11640,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Contracts"
-                ],
+                "tags": ["Contracts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12191,9 +11663,7 @@
         },
         "/api/job_progresses/{jobProgressId}/contracts": {
             "post": {
-                "tags": [
-                    "Contracts"
-                ],
+                "tags": ["Contracts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12228,9 +11698,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Contracts"
-                ],
+                "tags": ["Contracts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12300,9 +11768,7 @@
         },
         "/api/contracts/{contractId}/memos/{id}": {
             "get": {
-                "tags": [
-                    "ContractMemos"
-                ],
+                "tags": ["ContractMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12375,9 +11841,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ContractMemos"
-                ],
+                "tags": ["ContractMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12417,9 +11881,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ContractMemos"
-                ],
+                "tags": ["ContractMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12459,9 +11921,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ContractMemos"
-                ],
+                "tags": ["ContractMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12484,9 +11944,7 @@
         },
         "/api/contracts/{contractId}/memos": {
             "post": {
-                "tags": [
-                    "ContractMemos"
-                ],
+                "tags": ["ContractMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12521,9 +11979,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ContractMemos"
-                ],
+                "tags": ["ContractMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12593,9 +12049,7 @@
         },
         "/api/job_progresses/{jobProgressId}/evaluations/{id}": {
             "get": {
-                "tags": [
-                    "JobProgressEvaluations"
-                ],
+                "tags": ["JobProgressEvaluations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12668,9 +12122,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "JobProgressEvaluations"
-                ],
+                "tags": ["JobProgressEvaluations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12710,9 +12162,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "JobProgressEvaluations"
-                ],
+                "tags": ["JobProgressEvaluations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12752,9 +12202,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "JobProgressEvaluations"
-                ],
+                "tags": ["JobProgressEvaluations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12777,9 +12225,7 @@
         },
         "/api/job_progresses/{jobProgressId}/evaluations": {
             "post": {
-                "tags": [
-                    "JobProgressEvaluations"
-                ],
+                "tags": ["JobProgressEvaluations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12814,9 +12260,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "JobProgressEvaluations"
-                ],
+                "tags": ["JobProgressEvaluations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12886,9 +12330,7 @@
         },
         "/api/job_progresses/{jobProgressId}/memos/{id}": {
             "get": {
-                "tags": [
-                    "JobProgressMemos"
-                ],
+                "tags": ["JobProgressMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -12961,9 +12403,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "JobProgressMemos"
-                ],
+                "tags": ["JobProgressMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13003,9 +12443,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "JobProgressMemos"
-                ],
+                "tags": ["JobProgressMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13045,9 +12483,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "JobProgressMemos"
-                ],
+                "tags": ["JobProgressMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13070,9 +12506,7 @@
         },
         "/api/job_progresses/{jobProgressId}/memos": {
             "post": {
-                "tags": [
-                    "JobProgressMemos"
-                ],
+                "tags": ["JobProgressMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13107,9 +12541,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "JobProgressMemos"
-                ],
+                "tags": ["JobProgressMemos"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13179,9 +12611,7 @@
         },
         "/api/quotations/{id}": {
             "get": {
-                "tags": [
-                    "Quotations"
-                ],
+                "tags": ["Quotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13249,9 +12679,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Quotations"
-                ],
+                "tags": ["Quotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13286,9 +12714,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Quotations"
-                ],
+                "tags": ["Quotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13323,9 +12749,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Quotations"
-                ],
+                "tags": ["Quotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13343,9 +12767,7 @@
         },
         "/api/quotations": {
             "post": {
-                "tags": [
-                    "Quotations"
-                ],
+                "tags": ["Quotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13373,9 +12795,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Quotations"
-                ],
+                "tags": ["Quotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13440,9 +12860,7 @@
         },
         "/api/quotations/{quotationId}/items/{id}": {
             "get": {
-                "tags": [
-                    "QuotationItems"
-                ],
+                "tags": ["QuotationItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13515,9 +12933,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "QuotationItems"
-                ],
+                "tags": ["QuotationItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13557,9 +12973,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "QuotationItems"
-                ],
+                "tags": ["QuotationItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13599,9 +13013,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "QuotationItems"
-                ],
+                "tags": ["QuotationItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13624,9 +13036,7 @@
         },
         "/api/quotations/{quotationId}/items": {
             "post": {
-                "tags": [
-                    "QuotationItems"
-                ],
+                "tags": ["QuotationItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13661,9 +13071,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "QuotationItems"
-                ],
+                "tags": ["QuotationItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13733,9 +13141,7 @@
         },
         "/api/sale_bills/{id}": {
             "get": {
-                "tags": [
-                    "SaleBills"
-                ],
+                "tags": ["SaleBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13803,9 +13209,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "SaleBills"
-                ],
+                "tags": ["SaleBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13840,9 +13244,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "SaleBills"
-                ],
+                "tags": ["SaleBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13877,9 +13279,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "SaleBills"
-                ],
+                "tags": ["SaleBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13897,9 +13297,7 @@
         },
         "/api/sale_bills": {
             "post": {
-                "tags": [
-                    "SaleBills"
-                ],
+                "tags": ["SaleBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13927,9 +13325,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "SaleBills"
-                ],
+                "tags": ["SaleBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -13994,9 +13390,7 @@
         },
         "/api/sale_bills/{saleBillId}/months/{id}": {
             "get": {
-                "tags": [
-                    "SaleBillMonths"
-                ],
+                "tags": ["SaleBillMonths"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14069,9 +13463,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "SaleBillMonths"
-                ],
+                "tags": ["SaleBillMonths"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14111,9 +13503,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "SaleBillMonths"
-                ],
+                "tags": ["SaleBillMonths"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14153,9 +13543,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "SaleBillMonths"
-                ],
+                "tags": ["SaleBillMonths"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14178,9 +13566,7 @@
         },
         "/api/sale_bills/{saleBillId}/months": {
             "post": {
-                "tags": [
-                    "SaleBillMonths"
-                ],
+                "tags": ["SaleBillMonths"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14215,9 +13601,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "SaleBillMonths"
-                ],
+                "tags": ["SaleBillMonths"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14287,9 +13671,7 @@
         },
         "/api/purchase_orders/{id}": {
             "get": {
-                "tags": [
-                    "PurchaseOrders"
-                ],
+                "tags": ["PurchaseOrders"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14357,9 +13739,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PurchaseOrders"
-                ],
+                "tags": ["PurchaseOrders"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14394,9 +13774,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PurchaseOrders"
-                ],
+                "tags": ["PurchaseOrders"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14431,9 +13809,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PurchaseOrders"
-                ],
+                "tags": ["PurchaseOrders"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14451,9 +13827,7 @@
         },
         "/api/purchase_orders": {
             "post": {
-                "tags": [
-                    "PurchaseOrders"
-                ],
+                "tags": ["PurchaseOrders"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14481,9 +13855,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PurchaseOrders"
-                ],
+                "tags": ["PurchaseOrders"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14548,9 +13920,7 @@
         },
         "/api/purchase_orders/{purchaseOrderId}/items/{id}": {
             "get": {
-                "tags": [
-                    "PurchaseOrderItems"
-                ],
+                "tags": ["PurchaseOrderItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14623,9 +13993,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PurchaseOrderItems"
-                ],
+                "tags": ["PurchaseOrderItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14665,9 +14033,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PurchaseOrderItems"
-                ],
+                "tags": ["PurchaseOrderItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14707,9 +14073,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PurchaseOrderItems"
-                ],
+                "tags": ["PurchaseOrderItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14732,9 +14096,7 @@
         },
         "/api/purchase_orders/{purchaseOrderId}/items": {
             "post": {
-                "tags": [
-                    "PurchaseOrderItems"
-                ],
+                "tags": ["PurchaseOrderItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14769,9 +14131,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PurchaseOrderItems"
-                ],
+                "tags": ["PurchaseOrderItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14841,9 +14201,7 @@
         },
         "/api/operation_bills/{id}": {
             "get": {
-                "tags": [
-                    "OperationBills"
-                ],
+                "tags": ["OperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14911,9 +14269,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "OperationBills"
-                ],
+                "tags": ["OperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14948,9 +14304,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "OperationBills"
-                ],
+                "tags": ["OperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -14985,9 +14339,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "OperationBills"
-                ],
+                "tags": ["OperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15005,9 +14357,7 @@
         },
         "/api/operation_bills": {
             "post": {
-                "tags": [
-                    "OperationBills"
-                ],
+                "tags": ["OperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15035,9 +14385,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "OperationBills"
-                ],
+                "tags": ["OperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15102,9 +14450,7 @@
         },
         "/api/operation_bills/{operationBillId}/items/{id}": {
             "get": {
-                "tags": [
-                    "OperationBillItems"
-                ],
+                "tags": ["OperationBillItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15177,9 +14523,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "OperationBillItems"
-                ],
+                "tags": ["OperationBillItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15219,9 +14563,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "OperationBillItems"
-                ],
+                "tags": ["OperationBillItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15261,9 +14603,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "OperationBillItems"
-                ],
+                "tags": ["OperationBillItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15286,9 +14626,7 @@
         },
         "/api/operation_bills/{operationBillId}/items": {
             "post": {
-                "tags": [
-                    "OperationBillItems"
-                ],
+                "tags": ["OperationBillItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15323,9 +14661,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "OperationBillItems"
-                ],
+                "tags": ["OperationBillItems"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15395,9 +14731,7 @@
         },
         "/api/partner_invoices/{id}": {
             "get": {
-                "tags": [
-                    "PartnerInvoices"
-                ],
+                "tags": ["PartnerInvoices"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15465,9 +14799,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerInvoices"
-                ],
+                "tags": ["PartnerInvoices"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15502,9 +14834,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerInvoices"
-                ],
+                "tags": ["PartnerInvoices"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15539,9 +14869,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerInvoices"
-                ],
+                "tags": ["PartnerInvoices"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15559,9 +14887,7 @@
         },
         "/api/partner_invoices": {
             "post": {
-                "tags": [
-                    "PartnerInvoices"
-                ],
+                "tags": ["PartnerInvoices"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15589,9 +14915,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerInvoices"
-                ],
+                "tags": ["PartnerInvoices"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15656,9 +14980,7 @@
         },
         "/api/partner_invoices/{partnerInvoiceId}/operation_bills/{id}": {
             "get": {
-                "tags": [
-                    "PartnerInvoiceOperationBills"
-                ],
+                "tags": ["PartnerInvoiceOperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15731,9 +15053,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerInvoiceOperationBills"
-                ],
+                "tags": ["PartnerInvoiceOperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15773,9 +15093,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerInvoiceOperationBills"
-                ],
+                "tags": ["PartnerInvoiceOperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15815,9 +15133,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerInvoiceOperationBills"
-                ],
+                "tags": ["PartnerInvoiceOperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15840,9 +15156,7 @@
         },
         "/api/partner_invoices/{partnerInvoiceId}/operation_bills": {
             "post": {
-                "tags": [
-                    "PartnerInvoiceOperationBills"
-                ],
+                "tags": ["PartnerInvoiceOperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15877,9 +15191,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerInvoiceOperationBills"
-                ],
+                "tags": ["PartnerInvoiceOperationBills"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -15949,9 +15261,7 @@
         },
         "/api/message_recipient_groups/{id}": {
             "get": {
-                "tags": [
-                    "MessageRecipientGroups"
-                ],
+                "tags": ["MessageRecipientGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16019,9 +15329,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "MessageRecipientGroups"
-                ],
+                "tags": ["MessageRecipientGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16056,9 +15364,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "MessageRecipientGroups"
-                ],
+                "tags": ["MessageRecipientGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16093,9 +15399,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "MessageRecipientGroups"
-                ],
+                "tags": ["MessageRecipientGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16113,9 +15417,7 @@
         },
         "/api/message_recipient_groups": {
             "post": {
-                "tags": [
-                    "MessageRecipientGroups"
-                ],
+                "tags": ["MessageRecipientGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16143,9 +15445,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "MessageRecipientGroups"
-                ],
+                "tags": ["MessageRecipientGroups"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16210,9 +15510,7 @@
         },
         "/api/threads/{id}": {
             "get": {
-                "tags": [
-                    "Threads"
-                ],
+                "tags": ["Threads"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16280,9 +15578,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Threads"
-                ],
+                "tags": ["Threads"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16317,9 +15613,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Threads"
-                ],
+                "tags": ["Threads"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16354,9 +15648,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Threads"
-                ],
+                "tags": ["Threads"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16374,9 +15666,7 @@
         },
         "/api/threads": {
             "post": {
-                "tags": [
-                    "Threads"
-                ],
+                "tags": ["Threads"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16404,9 +15694,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Threads"
-                ],
+                "tags": ["Threads"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16471,9 +15759,7 @@
         },
         "/api/threads/{threadId}/users/{id}": {
             "get": {
-                "tags": [
-                    "ThreadUsers"
-                ],
+                "tags": ["ThreadUsers"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16546,9 +15832,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadUsers"
-                ],
+                "tags": ["ThreadUsers"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16588,9 +15872,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadUsers"
-                ],
+                "tags": ["ThreadUsers"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16630,9 +15912,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadUsers"
-                ],
+                "tags": ["ThreadUsers"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16655,9 +15935,7 @@
         },
         "/api/threads/{threadId}/users": {
             "post": {
-                "tags": [
-                    "ThreadUsers"
-                ],
+                "tags": ["ThreadUsers"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16692,9 +15970,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadUsers"
-                ],
+                "tags": ["ThreadUsers"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16764,9 +16040,7 @@
         },
         "/api/threads/{threadId}/drafts/{id}": {
             "get": {
-                "tags": [
-                    "ThreadDrafts"
-                ],
+                "tags": ["ThreadDrafts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16839,9 +16113,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadDrafts"
-                ],
+                "tags": ["ThreadDrafts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16881,9 +16153,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadDrafts"
-                ],
+                "tags": ["ThreadDrafts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16923,9 +16193,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadDrafts"
-                ],
+                "tags": ["ThreadDrafts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16948,9 +16216,7 @@
         },
         "/api/threads/{threadId}/drafts": {
             "post": {
-                "tags": [
-                    "ThreadDrafts"
-                ],
+                "tags": ["ThreadDrafts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -16985,9 +16251,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadDrafts"
-                ],
+                "tags": ["ThreadDrafts"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17057,9 +16321,7 @@
         },
         "/api/thread_drafts/{threadDraftId}/attachments/{id}": {
             "get": {
-                "tags": [
-                    "ThreadDraftAttachments"
-                ],
+                "tags": ["ThreadDraftAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17132,9 +16394,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadDraftAttachments"
-                ],
+                "tags": ["ThreadDraftAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17174,9 +16434,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadDraftAttachments"
-                ],
+                "tags": ["ThreadDraftAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17216,9 +16474,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadDraftAttachments"
-                ],
+                "tags": ["ThreadDraftAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17241,9 +16497,7 @@
         },
         "/api/thread_drafts/{threadDraftId}/attachments": {
             "post": {
-                "tags": [
-                    "ThreadDraftAttachments"
-                ],
+                "tags": ["ThreadDraftAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17278,9 +16532,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadDraftAttachments"
-                ],
+                "tags": ["ThreadDraftAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17350,9 +16602,7 @@
         },
         "/api/threads/{threadId}/messages/{id}": {
             "get": {
-                "tags": [
-                    "ThreadMessages"
-                ],
+                "tags": ["ThreadMessages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17425,9 +16675,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadMessages"
-                ],
+                "tags": ["ThreadMessages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17467,9 +16715,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadMessages"
-                ],
+                "tags": ["ThreadMessages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17509,9 +16755,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadMessages"
-                ],
+                "tags": ["ThreadMessages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17534,9 +16778,7 @@
         },
         "/api/threads/{threadId}/messages": {
             "post": {
-                "tags": [
-                    "ThreadMessages"
-                ],
+                "tags": ["ThreadMessages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17571,9 +16813,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadMessages"
-                ],
+                "tags": ["ThreadMessages"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17643,9 +16883,7 @@
         },
         "/api/thread_messages/{threadMessageId}/attachments/{id}": {
             "get": {
-                "tags": [
-                    "ThreadMessageAttachments"
-                ],
+                "tags": ["ThreadMessageAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17718,9 +16956,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadMessageAttachments"
-                ],
+                "tags": ["ThreadMessageAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17760,9 +16996,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadMessageAttachments"
-                ],
+                "tags": ["ThreadMessageAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17802,9 +17036,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadMessageAttachments"
-                ],
+                "tags": ["ThreadMessageAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17827,9 +17059,7 @@
         },
         "/api/thread_messages/{threadMessageId}/attachments": {
             "post": {
-                "tags": [
-                    "ThreadMessageAttachments"
-                ],
+                "tags": ["ThreadMessageAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17864,9 +17094,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadMessageAttachments"
-                ],
+                "tags": ["ThreadMessageAttachments"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -17936,9 +17164,7 @@
         },
         "/api/thread_messages/{threadMessageId}/read_statuses/{id}": {
             "get": {
-                "tags": [
-                    "ThreadMessageReadStatuses"
-                ],
+                "tags": ["ThreadMessageReadStatuses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18011,9 +17237,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadMessageReadStatuses"
-                ],
+                "tags": ["ThreadMessageReadStatuses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18053,9 +17277,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadMessageReadStatuses"
-                ],
+                "tags": ["ThreadMessageReadStatuses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18095,9 +17317,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadMessageReadStatuses"
-                ],
+                "tags": ["ThreadMessageReadStatuses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18120,9 +17340,7 @@
         },
         "/api/thread_messages/{threadMessageId}/read_statuses": {
             "post": {
-                "tags": [
-                    "ThreadMessageReadStatuses"
-                ],
+                "tags": ["ThreadMessageReadStatuses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18157,9 +17375,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadMessageReadStatuses"
-                ],
+                "tags": ["ThreadMessageReadStatuses"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18229,9 +17445,7 @@
         },
         "/api/thread_messages/{threadMessageId}/notifications/{id}": {
             "get": {
-                "tags": [
-                    "ThreadMessageNotifications"
-                ],
+                "tags": ["ThreadMessageNotifications"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18304,9 +17518,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "ThreadMessageNotifications"
-                ],
+                "tags": ["ThreadMessageNotifications"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18346,9 +17558,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "ThreadMessageNotifications"
-                ],
+                "tags": ["ThreadMessageNotifications"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18388,9 +17598,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "ThreadMessageNotifications"
-                ],
+                "tags": ["ThreadMessageNotifications"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18413,9 +17621,7 @@
         },
         "/api/thread_messages/{threadMessageId}/notifications": {
             "post": {
-                "tags": [
-                    "ThreadMessageNotifications"
-                ],
+                "tags": ["ThreadMessageNotifications"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18450,9 +17656,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "ThreadMessageNotifications"
-                ],
+                "tags": ["ThreadMessageNotifications"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18522,9 +17726,7 @@
         },
         "/api/agency_change_logs/{id}": {
             "get": {
-                "tags": [
-                    "AgencyChangeLogs"
-                ],
+                "tags": ["AgencyChangeLogs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18592,9 +17794,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyChangeLogs"
-                ],
+                "tags": ["AgencyChangeLogs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18629,9 +17829,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyChangeLogs"
-                ],
+                "tags": ["AgencyChangeLogs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18666,9 +17864,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyChangeLogs"
-                ],
+                "tags": ["AgencyChangeLogs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18686,9 +17882,7 @@
         },
         "/api/agency_change_logs": {
             "post": {
-                "tags": [
-                    "AgencyChangeLogs"
-                ],
+                "tags": ["AgencyChangeLogs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18716,9 +17910,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyChangeLogs"
-                ],
+                "tags": ["AgencyChangeLogs"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18783,9 +17975,7 @@
         },
         "/api/agency_change_logs/{agencyChangeLogId}/details/{id}": {
             "get": {
-                "tags": [
-                    "AgencyChangeLogDetails"
-                ],
+                "tags": ["AgencyChangeLogDetails"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18858,9 +18048,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyChangeLogDetails"
-                ],
+                "tags": ["AgencyChangeLogDetails"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18900,9 +18088,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyChangeLogDetails"
-                ],
+                "tags": ["AgencyChangeLogDetails"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18942,9 +18128,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyChangeLogDetails"
-                ],
+                "tags": ["AgencyChangeLogDetails"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -18967,9 +18151,7 @@
         },
         "/api/agency_change_logs/{agencyChangeLogId}/details": {
             "post": {
-                "tags": [
-                    "AgencyChangeLogDetails"
-                ],
+                "tags": ["AgencyChangeLogDetails"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19004,9 +18186,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyChangeLogDetails"
-                ],
+                "tags": ["AgencyChangeLogDetails"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19076,9 +18256,7 @@
         },
         "/api/agency_change_log_details/{agencyChangeLogDetailId}/attributes/{id}": {
             "get": {
-                "tags": [
-                    "AgencyChangeLogDetailAttributes"
-                ],
+                "tags": ["AgencyChangeLogDetailAttributes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19151,9 +18329,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyChangeLogDetailAttributes"
-                ],
+                "tags": ["AgencyChangeLogDetailAttributes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19193,9 +18369,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyChangeLogDetailAttributes"
-                ],
+                "tags": ["AgencyChangeLogDetailAttributes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19235,9 +18409,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyChangeLogDetailAttributes"
-                ],
+                "tags": ["AgencyChangeLogDetailAttributes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19260,9 +18432,7 @@
         },
         "/api/agency_change_log_details/{agencyChangeLogDetailId}/attributes": {
             "post": {
-                "tags": [
-                    "AgencyChangeLogDetailAttributes"
-                ],
+                "tags": ["AgencyChangeLogDetailAttributes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19297,9 +18467,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyChangeLogDetailAttributes"
-                ],
+                "tags": ["AgencyChangeLogDetailAttributes"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -19369,9 +18537,7 @@
         },
         "/api/agencies/{agencyId}/schemas": {
             "post": {
-                "tags": [
-                    "AgencySchema"
-                ],
+                "tags": ["AgencySchema"],
                 "responses": {},
                 "security": [
                     {
@@ -19405,9 +18571,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencySchema"
-                ],
+                "tags": ["AgencySchema"],
                 "responses": {},
                 "security": [
                     {
@@ -19442,9 +18606,7 @@
         },
         "/api/agencies/{agencyId}/schemas/{id}": {
             "put": {
-                "tags": [
-                    "AgencySchema"
-                ],
+                "tags": ["AgencySchema"],
                 "responses": {},
                 "security": [
                     {
@@ -19482,9 +18644,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencySchema"
-                ],
+                "tags": ["AgencySchema"],
                 "responses": {},
                 "security": [
                     {
@@ -19522,9 +18682,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencySchema"
-                ],
+                "tags": ["AgencySchema"],
                 "responses": {},
                 "security": [
                     {
@@ -19561,9 +18719,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "AgencySchema"
-                ],
+                "tags": ["AgencySchema"],
                 "responses": {},
                 "security": [
                     {
@@ -19584,9 +18740,7 @@
         },
         "/api/agencies/{agencyId}/jobs": {
             "post": {
-                "tags": [
-                    "Job"
-                ],
+                "tags": ["Job"],
                 "responses": {},
                 "security": [
                     {
@@ -19621,9 +18775,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Job"
-                ],
+                "tags": ["Job"],
                 "responses": {},
                 "security": [
                     {
@@ -19659,9 +18811,7 @@
         },
         "/api/agencies/{agencyId}/jobs/{_id}": {
             "put": {
-                "tags": [
-                    "Job"
-                ],
+                "tags": ["Job"],
                 "responses": {},
                 "security": [
                     {
@@ -19700,9 +18850,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Job"
-                ],
+                "tags": ["Job"],
                 "responses": {},
                 "security": [
                     {
@@ -19741,9 +18889,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Job"
-                ],
+                "tags": ["Job"],
                 "responses": {},
                 "security": [
                     {
@@ -19781,9 +18927,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "Job"
-                ],
+                "tags": ["Job"],
                 "responses": {},
                 "security": [
                     {
@@ -19805,9 +18949,7 @@
         },
         "/api/agencies/{agencyId}/company_settings": {
             "post": {
-                "tags": [
-                    "AgencyCompanySetting"
-                ],
+                "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [
                     {
@@ -19841,9 +18983,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyCompanySetting"
-                ],
+                "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [
                     {
@@ -19878,9 +19018,7 @@
         },
         "/api/agencies/{agencyId}/company_settings/{_id}": {
             "put": {
-                "tags": [
-                    "AgencyCompanySetting"
-                ],
+                "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [
                     {
@@ -19918,9 +19056,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyCompanySetting"
-                ],
+                "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [
                     {
@@ -19958,9 +19094,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyCompanySetting"
-                ],
+                "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [
                     {
@@ -19997,9 +19131,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "AgencyCompanySetting"
-                ],
+                "tags": ["AgencyCompanySetting"],
                 "responses": {},
                 "security": [
                     {
@@ -20020,9 +19152,7 @@
         },
         "/api/partner/{partnerId}/profiles": {
             "post": {
-                "tags": [
-                    "PartnerBasicProfile"
-                ],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20056,9 +19186,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerBasicProfile"
-                ],
+                "tags": ["PartnerBasicProfile"],
                 "parameters": [
                     {
                         "in": "path",
@@ -20093,9 +19221,7 @@
         },
         "/api/partner/{partnerId}/profiles/{_id}": {
             "put": {
-                "tags": [
-                    "PartnerBasicProfile"
-                ],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20133,9 +19259,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerBasicProfile"
-                ],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20173,9 +19297,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerBasicProfile"
-                ],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20212,9 +19334,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "PartnerBasicProfile"
-                ],
+                "tags": ["PartnerBasicProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20235,9 +19355,7 @@
         },
         "/api/agencies/{agencyId}/partner_account_profiles": {
             "post": {
-                "tags": [
-                    "AgencyPartnerAccountProfile"
-                ],
+                "tags": ["AgencyPartnerAccountProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20271,9 +19389,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyPartnerAccountProfile"
-                ],
+                "tags": ["AgencyPartnerAccountProfile"],
                 "parameters": [
                     {
                         "in": "path",
@@ -20308,9 +19424,7 @@
         },
         "/api/agencies/{agencyId}/partner_account_profiles/{_id}": {
             "put": {
-                "tags": [
-                    "AgencyPartnerAccountProfile"
-                ],
+                "tags": ["AgencyPartnerAccountProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20348,9 +19462,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyPartnerAccountProfile"
-                ],
+                "tags": ["AgencyPartnerAccountProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20388,9 +19500,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyPartnerAccountProfile"
-                ],
+                "tags": ["AgencyPartnerAccountProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20427,9 +19537,7 @@
                 ]
             },
             "delete": {
-                "tags": [
-                    "AgencyPartnerAccountProfile"
-                ],
+                "tags": ["AgencyPartnerAccountProfile"],
                 "responses": {},
                 "security": [
                     {
@@ -20450,9 +19558,7 @@
         },
         "/api/operation_reports/{id}": {
             "get": {
-                "tags": [
-                    "OperationReports"
-                ],
+                "tags": ["OperationReports"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20520,9 +19626,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "OperationReports"
-                ],
+                "tags": ["OperationReports"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20557,9 +19661,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "OperationReports"
-                ],
+                "tags": ["OperationReports"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20594,9 +19696,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "OperationReports"
-                ],
+                "tags": ["OperationReports"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20614,9 +19714,7 @@
         },
         "/api/operation_reports": {
             "post": {
-                "tags": [
-                    "OperationReports"
-                ],
+                "tags": ["OperationReports"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20644,9 +19742,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "OperationReports"
-                ],
+                "tags": ["OperationReports"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20711,9 +19807,7 @@
         },
         "/api/partner_contract_intentions/{id}": {
             "get": {
-                "tags": [
-                    "PartnerContractIntentions"
-                ],
+                "tags": ["PartnerContractIntentions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20781,9 +19875,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerContractIntentions"
-                ],
+                "tags": ["PartnerContractIntentions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20818,9 +19910,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerContractIntentions"
-                ],
+                "tags": ["PartnerContractIntentions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20855,9 +19945,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerContractIntentions"
-                ],
+                "tags": ["PartnerContractIntentions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20875,9 +19963,7 @@
         },
         "/api/partner_contract_intentions": {
             "post": {
-                "tags": [
-                    "PartnerContractIntentions"
-                ],
+                "tags": ["PartnerContractIntentions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20905,9 +19991,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerContractIntentions"
-                ],
+                "tags": ["PartnerContractIntentions"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -20972,9 +20056,7 @@
         },
         "/api/quotations/{quotationId}/partners/{id}": {
             "get": {
-                "tags": [
-                    "QuotationPartners"
-                ],
+                "tags": ["QuotationPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21047,9 +20129,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "QuotationPartners"
-                ],
+                "tags": ["QuotationPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21089,9 +20169,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "QuotationPartners"
-                ],
+                "tags": ["QuotationPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21131,9 +20209,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "QuotationPartners"
-                ],
+                "tags": ["QuotationPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21156,9 +20232,7 @@
         },
         "/api/quotations/{quotationId}/partners": {
             "post": {
-                "tags": [
-                    "QuotationPartners"
-                ],
+                "tags": ["QuotationPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21193,9 +20267,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "QuotationPartners"
-                ],
+                "tags": ["QuotationPartners"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21265,9 +20337,7 @@
         },
         "/api/resources/{id}": {
             "get": {
-                "tags": [
-                    "Resources"
-                ],
+                "tags": ["Resources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21335,9 +20405,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Resources"
-                ],
+                "tags": ["Resources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21372,9 +20440,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Resources"
-                ],
+                "tags": ["Resources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21409,9 +20475,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Resources"
-                ],
+                "tags": ["Resources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21429,9 +20493,7 @@
         },
         "/api/resources": {
             "post": {
-                "tags": [
-                    "Resources"
-                ],
+                "tags": ["Resources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21459,9 +20521,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Resources"
-                ],
+                "tags": ["Resources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21526,9 +20586,7 @@
         },
         "/api/permission_groups/{permissionGroupId}/resources/{id}": {
             "get": {
-                "tags": [
-                    "PermissionGroupResources"
-                ],
+                "tags": ["PermissionGroupResources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21601,9 +20659,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PermissionGroupResources"
-                ],
+                "tags": ["PermissionGroupResources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21643,9 +20699,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PermissionGroupResources"
-                ],
+                "tags": ["PermissionGroupResources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21685,9 +20739,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PermissionGroupResources"
-                ],
+                "tags": ["PermissionGroupResources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21710,9 +20762,7 @@
         },
         "/api/permission_groups/{permissionGroupId}/resources": {
             "post": {
-                "tags": [
-                    "PermissionGroupResources"
-                ],
+                "tags": ["PermissionGroupResources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21747,9 +20797,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PermissionGroupResources"
-                ],
+                "tags": ["PermissionGroupResources"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21819,9 +20867,7 @@
         },
         "/api/agencies/{agencyId}/roles/{roleId}/s/{id}": {
             "get": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21899,9 +20945,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21946,9 +20990,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -21993,9 +21035,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22023,9 +21063,7 @@
         },
         "/api/agencies/{agencyId}/roles/{roleId}/s": {
             "post": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22065,9 +21103,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgencyRoles"
-                ],
+                "tags": ["AgencyRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22142,9 +21178,7 @@
         },
         "/api/agent_accounts/{agentAccountId}/roles/{roleId}/s/{id}": {
             "get": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22222,9 +21256,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22269,9 +21301,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22316,9 +21346,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22346,9 +21374,7 @@
         },
         "/api/agent_accounts/{agentAccountId}/roles/{roleId}/s": {
             "post": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22388,9 +21414,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "AgentAccountRoles"
-                ],
+                "tags": ["AgentAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22465,9 +21489,7 @@
         },
         "/api/partner_accounts/{partnerAccountId}/roles/{roleId}/s/{id}": {
             "get": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22545,9 +21567,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22592,9 +21612,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22639,9 +21657,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22669,9 +21685,7 @@
         },
         "/api/partner_accounts/{partnerAccountId}/roles/{roleId}/s": {
             "post": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22711,9 +21725,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "PartnerAccountRoles"
-                ],
+                "tags": ["PartnerAccountRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22788,9 +21800,7 @@
         },
         "/api/templates/{id}": {
             "get": {
-                "tags": [
-                    "Templates"
-                ],
+                "tags": ["Templates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22858,9 +21868,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Templates"
-                ],
+                "tags": ["Templates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22895,9 +21903,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Templates"
-                ],
+                "tags": ["Templates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22932,9 +21938,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Templates"
-                ],
+                "tags": ["Templates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22952,9 +21956,7 @@
         },
         "/api/templates": {
             "post": {
-                "tags": [
-                    "Templates"
-                ],
+                "tags": ["Templates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -22982,9 +21984,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Templates"
-                ],
+                "tags": ["Templates"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23049,9 +22049,7 @@
         },
         "/api/templates/{templateId}/access_roles/{id}": {
             "get": {
-                "tags": [
-                    "TemplateAccessRoles"
-                ],
+                "tags": ["TemplateAccessRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23124,9 +22122,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "TemplateAccessRoles"
-                ],
+                "tags": ["TemplateAccessRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23166,9 +22162,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "TemplateAccessRoles"
-                ],
+                "tags": ["TemplateAccessRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23208,9 +22202,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "TemplateAccessRoles"
-                ],
+                "tags": ["TemplateAccessRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23233,9 +22225,7 @@
         },
         "/api/templates/{templateId}/access_roles": {
             "post": {
-                "tags": [
-                    "TemplateAccessRoles"
-                ],
+                "tags": ["TemplateAccessRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23270,9 +22260,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "TemplateAccessRoles"
-                ],
+                "tags": ["TemplateAccessRoles"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23342,9 +22330,7 @@
         },
         "/api/annotations/{id}": {
             "get": {
-                "tags": [
-                    "Annotations"
-                ],
+                "tags": ["Annotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23412,9 +22398,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "Annotations"
-                ],
+                "tags": ["Annotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23449,9 +22433,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "Annotations"
-                ],
+                "tags": ["Annotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23486,9 +22468,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "Annotations"
-                ],
+                "tags": ["Annotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23506,9 +22486,7 @@
         },
         "/api/annotations": {
             "post": {
-                "tags": [
-                    "Annotations"
-                ],
+                "tags": ["Annotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23536,9 +22514,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "Annotations"
-                ],
+                "tags": ["Annotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23603,9 +22579,7 @@
         },
         "/api/templates/{templateId}/annotations/{id}": {
             "get": {
-                "tags": [
-                    "TemplateAnnotations"
-                ],
+                "tags": ["TemplateAnnotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23678,9 +22652,7 @@
                 ]
             },
             "put": {
-                "tags": [
-                    "TemplateAnnotations"
-                ],
+                "tags": ["TemplateAnnotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23720,9 +22692,7 @@
                 }
             },
             "patch": {
-                "tags": [
-                    "TemplateAnnotations"
-                ],
+                "tags": ["TemplateAnnotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23762,9 +22732,7 @@
                 }
             },
             "delete": {
-                "tags": [
-                    "TemplateAnnotations"
-                ],
+                "tags": ["TemplateAnnotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23787,9 +22755,7 @@
         },
         "/api/templates/{templateId}/annotations": {
             "post": {
-                "tags": [
-                    "TemplateAnnotations"
-                ],
+                "tags": ["TemplateAnnotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23824,9 +22790,7 @@
                 }
             },
             "get": {
-                "tags": [
-                    "TemplateAnnotations"
-                ],
+                "tags": ["TemplateAnnotations"],
                 "security": [
                     {
                         "BearerAuth": []
@@ -23982,13 +22946,7 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": [
-                            "public",
-                            "master",
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["public", "master", "system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     }
                 }
@@ -24002,21 +22960,12 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": [
-                            "public",
-                            "master",
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["public", "master", "system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "tag": {
                         "type": "string",
-                        "enum": [
-                            "default",
-                            "custom"
-                        ],
+                        "enum": ["default", "custom"],
                         "description": "typeError:mixed,required:required,"
                     }
                 }
@@ -24026,12 +22975,7 @@
                 "properties": {
                     "resourceType": {
                         "type": "string",
-                        "enum": [
-                            "api",
-                            "model",
-                            "file",
-                            "page"
-                        ],
+                        "enum": ["api", "model", "file", "page"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "resource": {
@@ -24040,15 +22984,7 @@
                     },
                     "action": {
                         "type": "string",
-                        "enum": [
-                            "r--",
-                            "-w-",
-                            "--x",
-                            "rw-",
-                            "-wx",
-                            "r-x",
-                            "rwx"
-                        ],
+                        "enum": ["r--", "-w-", "--x", "rw-", "-wx", "r-x", "rwx"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "attributes": {
@@ -24129,16 +23065,7 @@
                     },
                     "clientSourceName": {
                         "type": "string",
-                        "enum": [
-                            "others",
-                            "seminar_events",
-                            "referral",
-                            "waris",
-                            "media",
-                            "internet",
-                            "ad",
-                            "call"
-                        ],
+                        "enum": ["others", "seminar_events", "referral", "waris", "media", "internet", "ad", "call"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "clientSourceComment": {
@@ -24183,13 +23110,7 @@
                     },
                     "stockMarket": {
                         "type": "string",
-                        "enum": [
-                            "non_listing",
-                            "prime",
-                            "standard",
-                            "growth",
-                            "others"
-                        ],
+                        "enum": ["non_listing", "prime", "standard", "growth", "others"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "lastYearSales": {
@@ -24461,10 +23382,7 @@
                     },
                     "approach": {
                         "type": "string",
-                        "enum": [
-                            "recommendation",
-                            "application"
-                        ],
+                        "enum": ["recommendation", "application"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "expiry": {
@@ -24537,18 +23455,12 @@
                     },
                     "type": {
                         "type": "string",
-                        "enum": [
-                            "counseling",
-                            "interview"
-                        ],
+                        "enum": ["counseling", "interview"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "format": {
                         "type": "string",
-                        "enum": [
-                            "online",
-                            "physical"
-                        ],
+                        "enum": ["online", "physical"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "scheduleRangeStart": {
@@ -24581,14 +23493,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "enum": [
-                            "partnerConfirming",
-                            "interviewOk",
-                            "coordinating",
-                            "scheduled",
-                            "done",
-                            "canceled"
-                        ],
+                        "enum": ["partnerConfirming", "interviewOk", "coordinating", "scheduled", "done", "canceled"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "partnerStatus": {
@@ -24611,13 +23516,7 @@
                     },
                     "clientStatus": {
                         "type": "string",
-                        "enum": [
-                            "waitingForTimeSlot",
-                            "timeSlotSet",
-                            "confirmed",
-                            "canceled",
-                            "done"
-                        ],
+                        "enum": ["waitingForTimeSlot", "timeSlotSet", "confirmed", "canceled", "done"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "clientDeclineReason": {
@@ -24651,11 +23550,7 @@
                 "properties": {
                     "party": {
                         "type": "string",
-                        "enum": [
-                            "agent",
-                            "partner",
-                            "client"
-                        ],
+                        "enum": ["agent", "partner", "client"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "startTime": {
@@ -24706,13 +23601,7 @@
                     },
                     "repeat": {
                         "type": "string",
-                        "enum": [
-                            "never",
-                            "day",
-                            "week",
-                            "month",
-                            "year"
-                        ],
+                        "enum": ["never", "day", "week", "month", "year"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "repeatCycle": {
@@ -24742,10 +23631,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "enum": [
-                            "resume",
-                            "cv"
-                        ],
+                        "enum": ["resume", "cv"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "uploadDate": {
@@ -24892,11 +23778,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "enum": [
-                            "execution",
-                            "time",
-                            "custom"
-                        ],
+                        "enum": ["execution", "time", "custom"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "description": {
@@ -25017,11 +23899,7 @@
                     },
                     "lastUpdateUserGroup": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     }
                 }
@@ -25035,23 +23913,12 @@
                     },
                     "contractType": {
                         "type": "string",
-                        "enum": [
-                            "fulltime",
-                            "contract",
-                            "dispatch",
-                            "subcontracting"
-                        ],
+                        "enum": ["fulltime", "contract", "dispatch", "subcontracting"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "contractOpsType": {
                         "type": "string",
-                        "enum": [
-                            "intro",
-                            "innom",
-                            "re-outsource",
-                            "planning-orders",
-                            "others"
-                        ],
+                        "enum": ["intro", "innom", "re-outsource", "planning-orders", "others"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "contractDate": {
@@ -25076,12 +23943,7 @@
                     },
                     "rewardUnit": {
                         "type": "string",
-                        "enum": [
-                            "annual",
-                            "monthly",
-                            "daily",
-                            "hourly"
-                        ],
+                        "enum": ["annual", "monthly", "daily", "hourly"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "rewardUnitRemarks": {
@@ -25286,11 +24148,7 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": [
-                            "ok",
-                            "ng",
-                            "unconfirmed"
-                        ],
+                        "enum": ["ok", "ng", "unconfirmed"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isArchived": {
@@ -25316,12 +24174,7 @@
                     },
                     "unit": {
                         "type": "string",
-                        "enum": [
-                            "subject",
-                            "month",
-                            "time",
-                            "day"
-                        ],
+                        "enum": ["subject", "month", "time", "day"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isTaxed": {
@@ -25477,11 +24330,7 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": [
-                            "ok",
-                            "ng",
-                            "unconfirmed"
-                        ],
+                        "enum": ["ok", "ng", "unconfirmed"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isIssued": {
@@ -25511,12 +24360,7 @@
                     },
                     "unit": {
                         "type": "string",
-                        "enum": [
-                            "subject",
-                            "month",
-                            "time",
-                            "day"
-                        ],
+                        "enum": ["subject", "month", "time", "day"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isTaxed": {
@@ -25590,11 +24434,7 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": [
-                            "ok",
-                            "ng",
-                            "unconfirmed"
-                        ],
+                        "enum": ["ok", "ng", "unconfirmed"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "remarks": {
@@ -25624,10 +24464,7 @@
                 "properties": {
                     "type": {
                         "type": "string",
-                        "enum": [
-                            "job",
-                            "expense"
-                        ],
+                        "enum": ["job", "expense"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "name": {
@@ -25648,12 +24485,7 @@
                     },
                     "unit": {
                         "type": "string",
-                        "enum": [
-                            "subject",
-                            "month",
-                            "time",
-                            "day"
-                        ],
+                        "enum": ["subject", "month", "time", "day"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "taxRate": {
@@ -25699,11 +24531,7 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": [
-                            "ok",
-                            "fix",
-                            "unconfirmed"
-                        ],
+                        "enum": ["ok", "fix", "unconfirmed"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "issuanceDate": {
@@ -25738,11 +24566,7 @@
                     },
                     "accessGroups": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "receiverAgentAccountAgencyIds": {
@@ -25751,10 +24575,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "enum": [
-                            "active",
-                            "inactive"
-                        ],
+                        "enum": ["active", "inactive"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isDefault": {
@@ -25780,11 +24601,7 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "messageRecipientGroupId": {
@@ -25806,19 +24623,12 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "actions": {
                         "type": "string",
-                        "enum": [
-                            "read",
-                            "write"
-                        ],
+                        "enum": ["read", "write"],
                         "description": "typeError:mixed,required:required,"
                     }
                 }
@@ -25832,11 +24642,7 @@
                     },
                     "senderGroup": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "message": {
@@ -25871,11 +24677,7 @@
                     },
                     "senderGroup": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "message": {
@@ -25910,11 +24712,7 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "isRead": {
@@ -25958,20 +24756,12 @@
                     },
                     "group": {
                         "type": "string",
-                        "enum": [
-                            "system",
-                            "agent",
-                            "partner"
-                        ],
+                        "enum": ["system", "agent", "partner"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "actions": {
                         "type": "string",
-                        "enum": [
-                            "create",
-                            "update",
-                            "delete"
-                        ],
+                        "enum": ["create", "update", "delete"],
                         "description": "typeError:mixed,required:required,"
                     }
                 }
@@ -26047,10 +24837,7 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": [
-                                        "Software Engineer",
-                                        "Lawyer"
-                                    ]
+                                    "example": ["Software Engineer", "Lawyer"]
                                 },
                                 "validation": {
                                     "type": "string",
@@ -26094,10 +24881,7 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": [
-                                        "Screent section 01",
-                                        "Screent section 02"
-                                    ]
+                                    "example": ["Screent section 01", "Screent section 02"]
                                 },
                                 "page": {
                                     "type": "string",
@@ -26144,10 +24928,7 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": [
-                                        "Software Engineer",
-                                        "Lawyer"
-                                    ]
+                                    "example": ["Software Engineer", "Lawyer"]
                                 },
                                 "validation": {
                                     "type": "string",
@@ -26191,10 +24972,7 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": [
-                                        "Screent section 01",
-                                        "Screent section 02"
-                                    ]
+                                    "example": ["Screent section 01", "Screent section 02"]
                                 },
                                 "page": {
                                     "type": "string",
@@ -26241,10 +25019,7 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": [
-                                        "Software Engineer",
-                                        "Lawyer"
-                                    ]
+                                    "example": ["Software Engineer", "Lawyer"]
                                 },
                                 "validation": {
                                     "type": "string",
@@ -26288,10 +25063,7 @@
                                     "items": {
                                         "type": "string"
                                     },
-                                    "example": [
-                                        "Screent section 01",
-                                        "Screent section 02"
-                                    ]
+                                    "example": ["Screent section 01", "Screent section 02"]
                                 },
                                 "page": {
                                     "type": "string",
@@ -26612,12 +25384,7 @@
                 "properties": {
                     "contractType": {
                         "type": "string",
-                        "enum": [
-                            "fulltime",
-                            "contract",
-                            "dispatch",
-                            "subcontracting"
-                        ],
+                        "enum": ["fulltime", "contract", "dispatch", "subcontracting"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "period": {
@@ -26654,11 +25421,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "enum": [
-                            "unconfirmed",
-                            "yes",
-                            "no"
-                        ],
+                        "enum": ["unconfirmed", "yes", "no"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "remarks": {
@@ -26710,12 +25473,7 @@
                     },
                     "type": {
                         "type": "string",
-                        "enum": [
-                            "api",
-                            "model",
-                            "file",
-                            "page"
-                        ],
+                        "enum": ["api", "model", "file", "page"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "attributes": {
@@ -26727,7 +25485,7 @@
             "PermissionGroupResources": {
                 "type": "object",
                 "properties": {
-                    "permissionTableId": {
+                    "resourceId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     }
@@ -26754,10 +25512,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "enum": [
-                            "active",
-                            "inactive"
-                        ],
+                        "enum": ["active", "inactive"],
                         "description": "typeError:mixed,required:required,"
                     },
                     "msgTitle": {

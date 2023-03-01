@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     permissionGroupId: DataTypes.INTEGER,
-    permissionTableId: DataTypes.INTEGER
+    resourceId: DataTypes.INTEGER
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -13,7 +13,7 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 as: 'permissionGroup'
             });
             PermissionGroupResource.belongsTo(models.Resource, {
-                as: 'permissionTable'
+                as: 'resource'
             });
         }
 
@@ -32,14 +32,14 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.permissionGroupId) model.permissionGroupId = +data.permissionGroupId;
-            if (data.permissionTableId) model.permissionTableId = +data.permissionTableId;
+            if (data.resourceId) model.resourceId = +data.resourceId;
 
             return PermissionGroupResource.create(model, { transaction });
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.permissionGroupId) model.permissionGroupId = +data.permissionGroupId;
-            if (data.permissionTableId) model.permissionTableId = +data.permissionTableId;
+            if (data.resourceId) model.resourceId = +data.resourceId;
 
             return model.save({ transaction });
         }

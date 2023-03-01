@@ -3,10 +3,6 @@ const nodeServer = NodeServer.server();
 
 import messageRecipientGroupsRouter from './api/messageRecipientGroups';
 import messageRecipientGroupsValidationRouter from '../validation/routes/messageRecipientGroups';
-import messageTemplatesRouter from './api/messageTemplates';
-import messageTemplatesValidationRouter from '../validation/routes/messageTemplates';
-import messageTemplateAccessRolesRouter from './api/messageTemplateAccessRoles';
-import messageTemplateAccessRolesValidationRouter from '../validation/routes/messageTemplateAccessRoles';
 import threadsRouter from './api/threads';
 import threadsValidationRouter from '../validation/routes/threads';
 import threadUsersRouter from './api/threadUsers';
@@ -35,10 +31,6 @@ import annotationsValidationRouter from '../validation/routes/annotations';
 
 nodeServer.use(messageRecipientGroupsValidationRouter);
 nodeServer.use(messageRecipientGroupsRouter);
-nodeServer.use(messageTemplatesValidationRouter);
-nodeServer.use(messageTemplatesRouter);
-nodeServer.use(messageTemplateAccessRolesValidationRouter);
-nodeServer.use(messageTemplateAccessRolesRouter);
 nodeServer.use(threadsValidationRouter);
 nodeServer.use(threadsRouter);
 nodeServer.use(threadUsersValidationRouter);

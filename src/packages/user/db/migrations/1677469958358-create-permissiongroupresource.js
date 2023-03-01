@@ -23,7 +23,7 @@
         },
         {
             "Service": "User",
-            "column": "permissionTableId",
+            "column": "resourceId",
             "type": "INT",
             "length": null,
             "autoIncrement": false,
@@ -53,7 +53,7 @@
         {
             "method": "belongsTo",
             "associatedModel": "Resources",
-            "foreignKey": "permissionTableId",
+            "foreignKey": "resourceId",
             "sourceKey": "id",
             "as": "permissionTable"
         }
@@ -107,11 +107,11 @@ module.exports = {
                 onDelete: 'CASCADE',
                 onUpdate: 'CASCADE'
             },
-            permissionTableId: {
+            resourceId: {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 references: {
-                    model: 'PermissionTables',
+                    model: 'Resources',
                     key: 'id'
                 },
                 onDelete: 'CASCADE',

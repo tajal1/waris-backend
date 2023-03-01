@@ -11,9 +11,9 @@ module.exports = (sequelize: any, DataTypes: any) => {
     class Resource extends Model {
         static associate(models: any) {
             Resource.hasMany(models.PermissionGroupResource, {
-                as: 'permissionGroupTables',
+                as: 'permissionGroupResource',
                 sourceKey: 'id',
-                foreignKey: 'permissionTableId'
+                foreignKey: 'resourceId'
             });
         }
 
