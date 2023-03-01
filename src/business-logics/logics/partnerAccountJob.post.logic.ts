@@ -1,91 +1,165 @@
+import { checkDateIsExpired } from '../functionals/checkDateIsExpired';
+import { TJobSalesAgent } from './../stubs/jobsalesagent.type';
+import { TJobProgress } from './../stubs/jobprogress.type';
 import { IRC, IResComm } from 'lib-irc';
 import { Logic, Method, Registerer } from 'lib-logic-injection-interface';
 import { Transaction } from 'sequelize';
-import { API_METHODS, JOB_APPROACH_TYPE, USER_GROUP } from '../../config/constant';
-import { checkDateIsExpired } from '../functionals/checkDateIsExpired';
 import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload';
-import { TAgencyJobActionSetting } from './../stubs/agencyjobactionsetting.type';
-import { TJobProgress } from './../stubs/jobprogress.type';
+import { API_METHODS, JOB_APPROACH_TYPE, TEMPLATE_TAGS, USER_GROUP } from '../../config/constant';
+import { sendThreadMessage } from '../functionals/sendthreadMessage';
+import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail';
+import { TPartner } from '../stubs/partner.type';
+import { TTemplate } from '../stubs/template.type';
+import { TPartnerAccount } from '../stubs/partneraccount.type';
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params };
     const transaction: Transaction = await Model.sequelize.transaction();
 
+    // STEP: 01 - Get jobs data for agencyId, agentClientId
+    const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs');
+    const job: any = await resJobs?.get({ params: { _id: data?.jobId } }, false);
+
+    const { agencyId, agencyClientId, authorAgentAccountAgencyId } = job;
+
+    // Common function for recommend/application
+    const handleJobStatus = async (approach: string) => {
+        // STEP: 01 - Fetch job salesAgent
+        const resJobSalesAgent: IResComm | undefined = IRC.instance.getResource('JobSalesAgents');
+        const jobSalesAgent: TJobSalesAgent = await resJobSalesAgent?.get(
+            JSON.stringify({ where: { jobId: data?.jobId } }),
+            false
+        );
+
+        const salesAgentAccountAgencyId = jobSalesAgent?.id;
+
+        // STEP: 02 -Job Progress creation
+        const { jobId, partnerAccountAgencyId, partnerAccountId, expiry } = data;
+        const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses');
+
+        const jobProgress: TJobProgress = await resJobProgresses?.transact(
+            API_METHODS.POST,
+            {
+                jobId,
+                partnerAccountAgencyId,
+                agencyId,
+                agencyClientId,
+                salesAgentAccountAgencyId,
+                isRecommended: true
+            },
+            transaction
+        );
+
+        const jobProgressId = jobProgress?.id;
+
+        // STEP: 03 - Get agencyJobProgressStageStates where tag is 'recommendation' for create jobProgressFlow
+        const rAgencyJobActionSettings: IResComm | undefined = IRC.instance.getResource('AgencyJobActionSettings');
+
+        const agencyJobActionSetting: { count: any; rows: any } = await rAgencyJobActionSettings?.get(
+            {
+                include: JSON.stringify({
+                    model: 'AgencyJobProgressStageState',
+                    as: 'srcJobProgressStageState',
+                    where: {
+                        tag:
+                            approach === JOB_APPROACH_TYPE.RECOMMENDATION
+                                ? JOB_APPROACH_TYPE.RECOMMENDATION
+                                : JOB_APPROACH_TYPE.UNDER_APPLICATION
+                    }
+                })
+            },
+            true
+        );
+
+        const agencyJobActionSettingId = agencyJobActionSetting?.rows?.[0]?.id;
+
+        // STEP: 04 - Create Job Progress Flow
+        const resJobProgressFlow: IResComm | undefined = IRC.instance.getResource('JobProgressFlows');
+
+        await resJobProgressFlow?.transact(
+            API_METHODS.POST,
+            {
+                jobProgressId,
+                agencyJobActionSettingId,
+                authorAgentAccountAgencyId,
+                lastUpdateUserId: getUserIdFromTokenPayload(req?.headers?.token),
+                lastUpdateUserGroup: USER_GROUP.AGENT
+            },
+            transaction
+        );
+
+        // STEP: 05 - Create partner account job
+        const partnerAccountJob = await Model.createModel(
+            {
+                partnerAccountId,
+                jobId,
+                approach,
+                expiry: approach === JOB_APPROACH_TYPE.RECOMMENDATION ? expiry : null,
+                jobProgressId,
+                partnerAccountAgencyId
+            },
+            transaction
+        );
+
+        await transaction.commit();
+
+        return partnerAccountJob;
+    };
+
     try {
-        if (!checkDateIsExpired(data?.expiry)) {
-            // STEP: 01 - Get jobs data for agencyId, agentClientId
-            const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs');
-            const job: any = await resJobs?.get({ params: { _id: data?.jobId } }, false);
+        const isDateExpired = !checkDateIsExpired(data?.expiry);
+        const isRecommended = data?.approach === JOB_APPROACH_TYPE.RECOMMENDATION;
+        const isApplication = data?.approach === JOB_APPROACH_TYPE.APPLICATION;
 
-            // STEP: 02 - Fetch job salesAgent
-            const resJobSalesAgent: IResComm | undefined = IRC.instance.getResource('JobSalesAgents');
-            const jobSalesAgent = await resJobSalesAgent?.get({ where: { jobId: data?.jobId } }, false);
+        if (isDateExpired && isRecommended) {
+            const partnerAccountJob = await handleJobStatus(data?.approach);
 
-            const salesAgentAccountAgencyId = jobSalesAgent?.id;
+            return partnerAccountJob;
+        } else if (isApplication) {
+            const partnerAccountJob = await handleJobStatus(data?.approach);
 
-            // STEP: 03 -Job Progress creation
-            const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses');
-            const { jobId, partnerAccountAgencyId, partnerAccountId, approach, expiry } = data;
-
-            const jobProgress: TJobProgress = await resJobProgresses?.transact(
-                API_METHODS.POST,
-                {
-                    jobId,
-                    partnerAccountAgencyId,
-                    agencyId: job?.agencyId,
-                    agencyClientId: job?.agencyClientId,
-                    salesAgentAccountAgencyId,
-                    isRecommended: true
-                },
-                transaction
-            );
-
-            const jobProgressId = jobProgress?.id;
-
-            // STEP: 04 - Get agencyJobProgressStageStates where tag is 'recommendation' for create jobProgressFlow
-            const rAgencyJobActionSettings: IResComm | undefined = IRC.instance.getResource('AgencyJobActionSettings');
-
-            const agencyJobActionSettings: TAgencyJobActionSetting = await rAgencyJobActionSettings?.get(
-                {
-                    include: JSON.stringify({
-                        model: 'AgencyJobProgressStageState',
-                        as: 'srcJobProgressStageState',
-                        where: { tag: JOB_APPROACH_TYPE.RECOMMENDATION }
-                    })
-                },
+            /**
+             * SEND EMAIL TO USER
+             */
+            // STEP: 01
+            const resPartnerBasicProfiles: IResComm | undefined = IRC.instance.getResource('PartnerAccounts');
+            const partnerAccount: TPartnerAccount = await resPartnerBasicProfiles?.get(
+                { query: { query: JSON.stringify({ id: data?.partnerAccountId }) } },
                 false
             );
 
-            const agencyJobActionSettingId = agencyJobActionSettings?.id;
+            const partnerId: number = partnerAccount?.partnerId;
 
-            // STEP: 04 - Create Job Progress Flow
-            const resJobProgressFlow: IResComm | undefined = IRC.instance.getResource('JobProgressFlows');
-            await resJobProgressFlow?.transact(
-                API_METHODS.POST,
-                {
-                    jobProgressId,
-                    agencyJobActionSettingId,
-                    authorAgentAccountAgencyId: job?.authorAgentAccountAgencyId,
-                    lastUpdateUserId: getUserIdFromTokenPayload(req?.headers?.token),
-                    lastUpdateUserGroup: USER_GROUP.AGENT
-                },
-                transaction
+            //STEP: 02
+            const respartner: IResComm | undefined = IRC.instance.getResource('Partners');
+            const partnerInfo: TPartner = await respartner?.get({ id: partnerId }, false);
+
+            const partnerEmail: string = partnerInfo?.email;
+
+            // STEP: 03
+            const repoTemplates: IResComm | undefined = IRC.instance.getResource('Templates');
+
+            const templates: TTemplate = await repoTemplates?.get(
+                { query: { query: JSON.stringify({ tag: TEMPLATE_TAGS.SYSTEM }) } },
+                false
             );
 
-            // STEP: 05 - Create partner account job
-            const partnerAccountJob = await Model.createModel(
-                {
-                    partnerAccountId,
-                    jobId,
-                    approach,
-                    expiry,
-                    jobProgressId,
-                    partnerAccountAgencyId
-                },
-                transaction
-            );
+            const messageBody: string = templates?.msgBody;
 
-            await transaction.commit();
+            //STEP: 03 prepare data for send mail
+            sendAnnotatedEmail(messageBody, agencyId, true, {}, partnerEmail);
+
+            /**
+             * SEND MESSAGE TO USER
+             */
+            sendThreadMessage(
+                {
+                    partnerAccountId: data?.partnerAccountId,
+                    jobId: data?.jobId,
+                    templateTag: TEMPLATE_TAGS.SYSTEM
+                },
+                Model
+            );
 
             return partnerAccountJob;
         } else {

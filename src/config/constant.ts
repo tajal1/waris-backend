@@ -6,7 +6,8 @@ export const USER_GROUP = Object.freeze({
 
 export const JOB_APPROACH_TYPE = Object.freeze({
     RECOMMENDATION: 'recemmendation',
-    APPLICATION: 'application'
+    APPLICATION: 'application',
+    UNDER_APPLICATION: 'under application'
 });
 
 export const API_METHODS = Object.freeze({
@@ -15,4 +16,8 @@ export const API_METHODS = Object.freeze({
     PUT: 'put',
     PATCH: 'patch',
     DELETE: 'delete'
+});
+
+export const TEMPLATE_TAGS = Object.freeze({
+    SYSTEM: 'waris'
 });
