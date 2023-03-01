@@ -1,5 +1,5 @@
 export type TTemplateAnnotation = {
     id: number;
-    placeholder: string;
-    variable: string;
+    templeteId: number;
+    templateAnotationId: number;
 };

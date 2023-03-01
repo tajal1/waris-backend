@@ -21,6 +21,11 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 sourceKey: 'id',
                 foreignKey: 'templateId'
             });
+            Template.hasMany(models.TemplateAnnotation, {
+                as: 'templateAnnotations',
+                sourceKey: 'id',
+                foreignKey: 'templateId'
+            });
         }
 
         public static getModelById(id: number, include?: any) {

@@ -110,3 +110,11 @@ export const templateAccessRoles = {
     DELETE_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
     GET_TEMPLATEACCESSROLES: '/api/templates/:templateId/access_roles'
 };
+export const annotations = {
+    GET_ANNOTATION: '/api/annotations/:id',
+    PUT_ANNOTATION: '/api/annotations/:id',
+    POST_ANNOTATION: '/api/annotations',
+    PATCH_ANNOTATION: '/api/annotations/:id',
+    DELETE_ANNOTATION: '/api/annotations/:id',
+    GET_ANNOTATIONS: '/api/annotations'
+};

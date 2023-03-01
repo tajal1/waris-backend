@@ -2,13 +2,20 @@
 import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
-    placeholder: DataTypes.STRING,
-    variable: DataTypes.STRING
+    templeteId: DataTypes.INTEGER,
+    templateAnotationId: DataTypes.INTEGER
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
     class TemplateAnnotation extends Model {
-        static associate(models: any) {}
+        static associate(models: any) {
+            TemplateAnnotation.belongsTo(models.Template, {
+                as: 'template'
+            });
+            TemplateAnnotation.belongsTo(models.Annotation, {
+                as: 'annotation'
+            });
+        }
 
         public static getModelById(id: number, include?: any) {
             return TemplateAnnotation.findByPk(id, { include });
@@ -24,15 +31,15 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
-            if (data.placeholder) model.placeholder = data.placeholder;
-            if (data.variable) model.variable = data.variable;
+            if (data.templeteId) model.templeteId = +data.templeteId;
+            if (data.templateAnotationId) model.templateAnotationId = +data.templateAnotationId;
 
             return TemplateAnnotation.create(model, { transaction });
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
-            if (data.placeholder) model.placeholder = data.placeholder;
-            if (data.variable) model.variable = data.variable;
+            if (data.templeteId) model.templeteId = +data.templeteId;
+            if (data.templateAnotationId) model.templateAnotationId = +data.templateAnotationId;
 
             return model.save({ transaction });
         }
