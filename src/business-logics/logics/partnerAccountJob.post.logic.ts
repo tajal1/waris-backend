@@ -6,7 +6,7 @@ import { Logic, Method, Registerer } from 'lib-logic-injection-interface';
 import { Transaction } from 'sequelize';
 import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload';
 import { API_METHODS, JOB_APPROACH_TYPE, TEMPLATE_TAGS, USER_GROUP } from '../../config/constant';
-import { sendThreadMessage } from '../functionals/sendthreadMessage';
+import { sendThreadMessage } from '../functionals/sendThreadMessage';
 import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail';
 import { TPartner } from '../stubs/partner.type';
 import { TTemplate } from '../stubs/template.type';
