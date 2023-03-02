@@ -11,7 +11,7 @@ export type TOperationBill = {
     filingDate: string;
     opsPeriodStart: string;
     opsPeriodEnd: string;
-    reviewStatus: string;
+    reviewStatus?: string;
     remarks?: string;
     isNoConsumptionTax: boolean;
     isNoWithholdingTax: boolean;

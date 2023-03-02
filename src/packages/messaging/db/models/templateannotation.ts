@@ -3,7 +3,7 @@ import { Model, DataTypes, Transaction } from 'sequelize';
 
 const Attributes = {
     templeteId: DataTypes.INTEGER,
-    templateAnotationId: DataTypes.INTEGER
+    anotationId: DataTypes.INTEGER
 };
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -32,14 +32,14 @@ module.exports = (sequelize: any, DataTypes: any) => {
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {};
             if (data.templeteId) model.templeteId = +data.templeteId;
-            if (data.templateAnotationId) model.templateAnotationId = +data.templateAnotationId;
+            if (data.anotationId) model.anotationId = +data.anotationId;
 
             return TemplateAnnotation.create(model, { transaction });
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
             if (data.templeteId) model.templeteId = +data.templeteId;
-            if (data.templateAnotationId) model.templateAnotationId = +data.templateAnotationId;
+            if (data.anotationId) model.anotationId = +data.anotationId;
 
             return model.save({ transaction });
         }

@@ -84,9 +84,6 @@ export const postOperationBillValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
                 remarks: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.STRING, attribute: object.path };

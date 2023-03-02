@@ -12,7 +12,7 @@ export const postTemplateAnnotationValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path };
                     }),
-                templateAnotationId: Yup.number()
+                anotationId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

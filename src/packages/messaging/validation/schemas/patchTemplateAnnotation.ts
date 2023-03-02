@@ -10,7 +10,7 @@ export const patchTemplateAnnotationValidator = {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })
                     .nullable(),
-                templateAnotationId: Yup.number()
+                anotationId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path };
                     })

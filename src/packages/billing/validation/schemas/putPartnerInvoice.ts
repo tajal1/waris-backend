@@ -46,14 +46,11 @@ export const putPartnerInvoiceValidator = {
                     })
                     .nullable(),
                 reviewStatus: Yup.mixed<string>()
-                    .oneOf(Object.values(['ok', 'fix', 'unconfirmed']), (object: any) => {
+                    .oneOf(Object.values(['ok', 'ng', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path };
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path };
-                    })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
                     })
                     .nullable(),
                 issuanceDate: Yup.string()

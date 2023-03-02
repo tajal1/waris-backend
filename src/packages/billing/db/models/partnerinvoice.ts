@@ -7,7 +7,7 @@ const Attributes = {
     partnerAccountAgencyId: DataTypes.INTEGER,
     partnerInvoiceUID: DataTypes.STRING,
     isDraft: DataTypes.BOOLEAN,
-    reviewStatus: DataTypes.ENUM('ok', 'fix', 'unconfirmed'),
+    reviewStatus: DataTypes.ENUM('ok', 'ng', 'unconfirmed'),
     issuanceDate: DataTypes.DATE,
     remarks: DataTypes.TEXT
 };

@@ -24434,8 +24434,13 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": ["ok", "ng", "unconfirmed"],
-                        "description": "typeError:mixed,required:required,"
+                        "enum": [
+                            "ok",
+                            "ng",
+                            "unconfirmed"
+                        ],
+                        "description": "typeError:mixed,"
+
                     },
                     "remarks": {
                         "type": "string",
@@ -24531,8 +24536,12 @@
                     },
                     "reviewStatus": {
                         "type": "string",
-                        "enum": ["ok", "fix", "unconfirmed"],
-                        "description": "typeError:mixed,required:required,"
+                        "enum": [
+                            "ok",
+                            "ng",
+                            "unconfirmed"
+                        ],
+                        "description": "typeError:mixed,"
                     },
                     "issuanceDate": {
                         "type": "string",
@@ -24737,7 +24746,7 @@
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     },
-                    "templateAnotationId": {
+                    "anotationId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     }
