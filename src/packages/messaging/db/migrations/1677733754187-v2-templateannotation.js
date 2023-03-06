@@ -87,7 +87,7 @@
     "name": "TemplateAnnotations"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -99,11 +99,11 @@ module.exports = {
                 model: 'Annotations',
                 key: 'id'
             }
-        });
-        await queryInterface.removeColumn('TemplateAnnotations', 'templateAnotationId');
+        })
+        await queryInterface.removeColumn('TemplateAnnotations', 'templateAnotationId')
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('TemplateAnnotations', 'anotationId');
+        await queryInterface.removeColumn('TemplateAnnotations', 'anotationId')
         await queryInterface.addColumn('TemplateAnnotations', 'templateAnotationId', {
             type: Sequelize.INTEGER,
             allowNull: false,
@@ -111,6 +111,6 @@ module.exports = {
                 model: 'Annotations',
                 key: 'id'
             }
-        });
+        })
     }
-};
+}

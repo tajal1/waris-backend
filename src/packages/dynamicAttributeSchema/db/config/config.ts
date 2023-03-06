@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+const mongoose = require('mongoose')
 
 const config: any = {
     NODE_ENV: process.env.NODE_ENV || 'production',
@@ -20,15 +20,15 @@ const config: any = {
         NOSQL_DB_PORT: process.env.NOSQL_DB_PORT,
         MONGODB_CLOUD_URL: process.env.MONGODB_CLOUD_URL
     }
-};
+}
 
-const env: any = config[config.NODE_ENV];
-const mongodbCloudUrl = env.MONGODB_CLOUD_URL;
+const env: any = config[config.NODE_ENV]
+const mongodbCloudUrl = env.MONGODB_CLOUD_URL
 
 const uri =
     mongodbCloudUrl && mongodbCloudUrl.length > 0
         ? env.MONGODB_CLOUD_URL
-        : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`;
+        : `mongodb://${env.NOSQL_DB_HOST}:${env.NOSQL_DB_PORT}/${env.NOSQL_DB_NAME}`
 
 export const connectWithMongoDB = async () => {
     try {
@@ -40,11 +40,11 @@ export const connectWithMongoDB = async () => {
             // sslValidate: false,
             connectTimeoutMS: 100000,
             keepAlive: true
-        };
+        }
 
-        mongoose.set('strictQuery', true);
-        await mongoose.connect(uri, options);
+        mongoose.set('strictQuery', true)
+        await mongoose.connect(uri, options)
     } catch (error) {
-        console.debug('Cannot connect to the database!', error);
+        console.debug('Cannot connect to the database!', error)
     }
-};
+}

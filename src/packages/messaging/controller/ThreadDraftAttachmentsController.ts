@@ -1,5 +1,5 @@
-import ThreadDraftAttachments from '../model/threadDraftAttachments';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import ThreadDraftAttachments from '../model/threadDraftAttachments'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getThreadDraftAttachment = (req: any, res: any) => {
     return new ThreadDraftAttachments()
         .getThreadDraftAttachment(req)
@@ -8,13 +8,13 @@ export const getThreadDraftAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadDraftAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadDraftAttachment fetch succeeded.',
                     data: threadDraftAttachments
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getThreadDraftAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadDraftAttachment fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateThreadDraftAttachment = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadDraftAttachment creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadDraftAttachments()
@@ -42,13 +42,13 @@ export const updateThreadDraftAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadDraftAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadDraftAttachment update succeeded.',
                     data: threadDraftAttachments
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateThreadDraftAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadDraftAttachment update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createThreadDraftAttachment = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadDraftAttachment creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadDraftAttachments()
@@ -76,24 +76,24 @@ export const createThreadDraftAttachment = (req: any, res: any) => {
                 success: true,
                 message: 'ThreadDraftAttachment creation succeeded.',
                 data: threadDraftAttachments
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadDraftAttachment creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchThreadDraftAttachment = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadDraftAttachment creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadDraftAttachments()
@@ -103,13 +103,13 @@ export const patchThreadDraftAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadDraftAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadDraftAttachment patch succeeded.',
                     data: threadDraftAttachments
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchThreadDraftAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadDraftAttachment patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteThreadDraftAttachment = (req: any, res: any) => {
     return new ThreadDraftAttachments()
         .deleteThreadDraftAttachment(req)
@@ -128,12 +128,12 @@ export const deleteThreadDraftAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadDraftAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadDraftAttachment delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteThreadDraftAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadDraftAttachment delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getThreadDraftAttachments = (req: any, res: any) => {
     return new ThreadDraftAttachments()
         .getThreadDraftAttachments(req)
@@ -152,13 +152,13 @@ export const getThreadDraftAttachments = (req: any, res: any) => {
                 success: true,
                 message: 'ThreadDraftAttachments fetch succeeded.',
                 data: threadDraftAttachments
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadDraftAttachments fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

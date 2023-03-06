@@ -21,4 +21,4 @@ export const emailResponseConstant = {
         MESSAGE: 'Invalid email address',
         CODE: '0005'
     }
-};
+}

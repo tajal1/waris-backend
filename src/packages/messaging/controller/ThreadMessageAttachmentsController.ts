@@ -1,5 +1,5 @@
-import ThreadMessageAttachments from '../model/threadMessageAttachments';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import ThreadMessageAttachments from '../model/threadMessageAttachments'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getThreadMessageAttachment = (req: any, res: any) => {
     return new ThreadMessageAttachments()
         .getThreadMessageAttachment(req)
@@ -8,13 +8,13 @@ export const getThreadMessageAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageAttachment fetch succeeded.',
                     data: threadMessageAttachments
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getThreadMessageAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageAttachment fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateThreadMessageAttachment = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadMessageAttachment creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadMessageAttachments()
@@ -42,13 +42,13 @@ export const updateThreadMessageAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageAttachment update succeeded.',
                     data: threadMessageAttachments
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateThreadMessageAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageAttachment update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createThreadMessageAttachment = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadMessageAttachment creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadMessageAttachments()
@@ -76,24 +76,24 @@ export const createThreadMessageAttachment = (req: any, res: any) => {
                 success: true,
                 message: 'ThreadMessageAttachment creation succeeded.',
                 data: threadMessageAttachments
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessageAttachment creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchThreadMessageAttachment = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadMessageAttachment creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadMessageAttachments()
@@ -103,13 +103,13 @@ export const patchThreadMessageAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageAttachment patch succeeded.',
                     data: threadMessageAttachments
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchThreadMessageAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageAttachment patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteThreadMessageAttachment = (req: any, res: any) => {
     return new ThreadMessageAttachments()
         .deleteThreadMessageAttachment(req)
@@ -128,12 +128,12 @@ export const deleteThreadMessageAttachment = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageAttachment reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageAttachment delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteThreadMessageAttachment = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageAttachment delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getThreadMessageAttachments = (req: any, res: any) => {
     return new ThreadMessageAttachments()
         .getThreadMessageAttachments(req)
@@ -152,13 +152,13 @@ export const getThreadMessageAttachments = (req: any, res: any) => {
                 success: true,
                 message: 'ThreadMessageAttachments fetch succeeded.',
                 data: threadMessageAttachments
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessageAttachments fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

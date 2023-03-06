@@ -1,5 +1,5 @@
 export type TAgencyJobActionSettingGroup = {
-    id: number;
-    agencyId: number;
-    name: string;
-};
+    id: number
+    agencyId: number
+    name: string
+}

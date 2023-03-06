@@ -1,5 +1,5 @@
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-import AgencySchemas from '../model/agencySchemas';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
+import AgencySchemas from '../model/agencySchemas'
 
 export const createAgencySchema = (req: any, res: any) => {
     return new AgencySchemas()
@@ -9,16 +9,16 @@ export const createAgencySchema = (req: any, res: any) => {
                 success: true,
                 message: 'Schema creation succeeded.',
                 data: schema
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Schema creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgencySchema = (req: any, res: any) => {
     return new AgencySchemas()
         .updateAgencySchema(req)
@@ -27,13 +27,13 @@ export const updateAgencySchema = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Schema reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Schema update succeeded.',
                     data: schema
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -41,9 +41,9 @@ export const updateAgencySchema = (req: any, res: any) => {
                 success: false,
                 message: 'Schema update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgencySchema = (req: any, res: any) => {
     return new AgencySchemas()
         .patchAgencySchema(req)
@@ -52,13 +52,13 @@ export const patchAgencySchema = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Schema reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Schema patch succeeded.',
                     data: schema
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -66,9 +66,9 @@ export const patchAgencySchema = (req: any, res: any) => {
                 success: false,
                 message: 'Schema patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgencySchemas = (req: any, res: any) => {
     return new AgencySchemas()
         .getAgencySchemas(req)
@@ -77,16 +77,16 @@ export const getAgencySchemas = (req: any, res: any) => {
                 success: true,
                 message: 'Schemas fetch succeeded.',
                 data: schema
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Schemas fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const getAgencySchema = (req: any, res: any) => {
     return new AgencySchemas()
@@ -96,13 +96,13 @@ export const getAgencySchema = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Schema reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Schema fetch succeeded.',
                     data: schema
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -110,9 +110,9 @@ export const getAgencySchema = (req: any, res: any) => {
                 success: false,
                 message: 'Schema fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgencySchema = (req: any, res: any) => {
     return new AgencySchemas()
         .deleteAgencySchema(req)
@@ -121,12 +121,12 @@ export const deleteAgencySchema = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Schema reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Schema delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -134,6 +134,6 @@ export const deleteAgencySchema = (req: any, res: any) => {
                 success: false,
                 message: 'Schema delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

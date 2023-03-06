@@ -152,22 +152,22 @@
     "name": "RolePermissions"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('RolePermissions', 'resource', { type: Sequelize.STRING, allowNull: false });
+        await queryInterface.changeColumn('RolePermissions', 'resource', { type: Sequelize.STRING, allowNull: false })
         await queryInterface.changeColumn('RolePermissions', 'action', {
             type: Sequelize.ENUM('r--', '-w-', '--x', 'rw-', '-wx', 'r-x', 'rwx'),
             allowNull: false
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('RolePermissions', 'resource', { type: Sequelize.STRING, allowNull: false });
+        await queryInterface.changeColumn('RolePermissions', 'resource', { type: Sequelize.STRING, allowNull: false })
         await queryInterface.changeColumn('RolePermissions', 'action', {
             type: Sequelize.ENUM('read-write', 'read', 'write'),
             allowNull: false
-        });
+        })
     }
-};
+}

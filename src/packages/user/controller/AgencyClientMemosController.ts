@@ -1,5 +1,5 @@
-import AgencyClientMemos from '../model/agencyClientMemos';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgencyClientMemos from '../model/agencyClientMemos'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getAgencyClientMemo = (req: any, res: any) => {
     return new AgencyClientMemos()
         .getAgencyClientMemo(req)
@@ -8,13 +8,13 @@ export const getAgencyClientMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientMemo fetch succeeded.',
                     data: agencyClientMemos
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getAgencyClientMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientMemo fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgencyClientMemo = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClientMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClientMemos()
@@ -42,13 +42,13 @@ export const updateAgencyClientMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientMemo update succeeded.',
                     data: agencyClientMemos
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateAgencyClientMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientMemo update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createAgencyClientMemo = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClientMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClientMemos()
@@ -76,24 +76,24 @@ export const createAgencyClientMemo = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyClientMemo creation succeeded.',
                 data: agencyClientMemos
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyClientMemo creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgencyClientMemo = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClientMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClientMemos()
@@ -103,13 +103,13 @@ export const patchAgencyClientMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientMemo patch succeeded.',
                     data: agencyClientMemos
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchAgencyClientMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientMemo patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgencyClientMemo = (req: any, res: any) => {
     return new AgencyClientMemos()
         .deleteAgencyClientMemo(req)
@@ -128,12 +128,12 @@ export const deleteAgencyClientMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientMemo delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteAgencyClientMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientMemo delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgencyClientMemos = (req: any, res: any) => {
     return new AgencyClientMemos()
         .getAgencyClientMemos(req)
@@ -152,13 +152,13 @@ export const getAgencyClientMemos = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyClientMemos fetch succeeded.',
                 data: agencyClientMemos
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyClientMemos fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

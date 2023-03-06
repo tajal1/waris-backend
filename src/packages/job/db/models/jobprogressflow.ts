@@ -1,5 +1,5 @@
-'use strict';
-import { Model, DataTypes, Transaction } from 'sequelize';
+'use strict'
+import { Model, DataTypes, Transaction } from 'sequelize'
 
 const Attributes = {
     jobProgressId: DataTypes.INTEGER,
@@ -11,7 +11,7 @@ const Attributes = {
     authorAgentAccountAgencyId: DataTypes.INTEGER,
     lastUpdateUserId: DataTypes.INTEGER,
     lastUpdateUserGroup: DataTypes.ENUM('system', 'agent', 'partner')
-};
+}
 
 module.exports = (sequelize: any, DataTypes: any) => {
     class JobProgressFlow extends Model {
@@ -20,66 +20,66 @@ module.exports = (sequelize: any, DataTypes: any) => {
                 as: 'nextJobProgressFlow',
                 sourceKey: 'id',
                 foreignKey: 'previousJobProgressFlowId'
-            });
+            })
             JobProgressFlow.belongsTo(models.AgencyJobActionSetting, {
                 as: 'agencyJobActionSetting'
-            });
+            })
             JobProgressFlow.belongsTo(models.JobProgress, {
                 as: 'jobProgress'
-            });
+            })
             JobProgressFlow.belongsTo(models.JobProgressFlow, {
                 as: 'previousJobProgressFlow'
-            });
+            })
         }
 
         public static getModelById(id: number, include?: any) {
-            return JobProgressFlow.findByPk(id, { include });
+            return JobProgressFlow.findByPk(id, { include })
         }
 
         public static getModel(query: any) {
-            return JobProgressFlow.findOne(query);
+            return JobProgressFlow.findOne(query)
         }
 
         public static getModelCollection(query: any) {
-            return JobProgressFlow.findAndCountAll(query);
+            return JobProgressFlow.findAndCountAll(query)
         }
 
         public static createModel(data: any, transaction?: Transaction) {
-            const model: any = {};
-            if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-            if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
-            if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
-            if (data.action) model.action = data.action;
-            if (data.choices) model.choices = data.choices;
-            if (data.comments) model.comments = data.comments;
-            if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.lastUpdateUserId) model.lastUpdateUserId = +data.lastUpdateUserId;
-            if (data.lastUpdateUserGroup) model.lastUpdateUserGroup = data.lastUpdateUserGroup;
+            const model: any = {}
+            if (data.jobProgressId) model.jobProgressId = +data.jobProgressId
+            if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId
+            if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId
+            if (data.action) model.action = data.action
+            if (data.choices) model.choices = data.choices
+            if (data.comments) model.comments = data.comments
+            if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId
+            if (data.lastUpdateUserId) model.lastUpdateUserId = +data.lastUpdateUserId
+            if (data.lastUpdateUserGroup) model.lastUpdateUserGroup = data.lastUpdateUserGroup
 
-            return JobProgressFlow.create(model, { transaction });
+            return JobProgressFlow.create(model, { transaction })
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
-            if (data.jobProgressId) model.jobProgressId = +data.jobProgressId;
-            if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId;
-            if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId;
-            if (data.action) model.action = data.action;
-            if (data.choices) model.choices = data.choices;
-            if (data.comments) model.comments = data.comments;
-            if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId;
-            if (data.lastUpdateUserId) model.lastUpdateUserId = +data.lastUpdateUserId;
-            if (data.lastUpdateUserGroup) model.lastUpdateUserGroup = data.lastUpdateUserGroup;
+            if (data.jobProgressId) model.jobProgressId = +data.jobProgressId
+            if (data.agencyJobActionSettingId) model.agencyJobActionSettingId = +data.agencyJobActionSettingId
+            if (data.previousJobProgressFlowId) model.previousJobProgressFlowId = +data.previousJobProgressFlowId
+            if (data.action) model.action = data.action
+            if (data.choices) model.choices = data.choices
+            if (data.comments) model.comments = data.comments
+            if (data.authorAgentAccountAgencyId) model.authorAgentAccountAgencyId = +data.authorAgentAccountAgencyId
+            if (data.lastUpdateUserId) model.lastUpdateUserId = +data.lastUpdateUserId
+            if (data.lastUpdateUserGroup) model.lastUpdateUserGroup = data.lastUpdateUserGroup
 
-            return model.save({ transaction });
+            return model.save({ transaction })
         }
 
         public static deleteModel(where: any, transaction?: Transaction) {
-            return JobProgressFlow.destroy({ where, transaction });
+            return JobProgressFlow.destroy({ where, transaction })
         }
     }
     JobProgressFlow.init(Attributes, {
         sequelize,
         modelName: 'JobProgressFlow'
-    });
-    return JobProgressFlow;
-};
+    })
+    return JobProgressFlow
+}

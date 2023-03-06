@@ -5,7 +5,7 @@ export const quotations = {
     PATCH_QUOTATION: '/api/quotations/:id',
     DELETE_QUOTATION: '/api/quotations/:id',
     GET_QUOTATIONS: '/api/quotations'
-};
+}
 export const quotationItems = {
     GET_QUOTATIONITEM: '/api/quotations/:quotationId/items/:id',
     PUT_QUOTATIONITEM: '/api/quotations/:quotationId/items/:id',
@@ -13,7 +13,7 @@ export const quotationItems = {
     PATCH_QUOTATIONITEM: '/api/quotations/:quotationId/items/:id',
     DELETE_QUOTATIONITEM: '/api/quotations/:quotationId/items/:id',
     GET_QUOTATIONITEMS: '/api/quotations/:quotationId/items'
-};
+}
 export const saleBills = {
     GET_SALEBILL: '/api/sale_bills/:id',
     PUT_SALEBILL: '/api/sale_bills/:id',
@@ -21,7 +21,7 @@ export const saleBills = {
     PATCH_SALEBILL: '/api/sale_bills/:id',
     DELETE_SALEBILL: '/api/sale_bills/:id',
     GET_SALEBILLS: '/api/sale_bills'
-};
+}
 export const saleBillMonths = {
     GET_SALEBILLMONTH: '/api/sale_bills/:saleBillId/months/:id',
     PUT_SALEBILLMONTH: '/api/sale_bills/:saleBillId/months/:id',
@@ -29,7 +29,7 @@ export const saleBillMonths = {
     PATCH_SALEBILLMONTH: '/api/sale_bills/:saleBillId/months/:id',
     DELETE_SALEBILLMONTH: '/api/sale_bills/:saleBillId/months/:id',
     GET_SALEBILLMONTHS: '/api/sale_bills/:saleBillId/months'
-};
+}
 export const purchaseOrders = {
     GET_PURCHASEORDER: '/api/purchase_orders/:id',
     PUT_PURCHASEORDER: '/api/purchase_orders/:id',
@@ -37,7 +37,7 @@ export const purchaseOrders = {
     PATCH_PURCHASEORDER: '/api/purchase_orders/:id',
     DELETE_PURCHASEORDER: '/api/purchase_orders/:id',
     GET_PURCHASEORDERS: '/api/purchase_orders'
-};
+}
 export const purchaseOrderItems = {
     GET_PURCHASEORDERITEM: '/api/purchase_orders/:purchaseOrderId/items/:id',
     PUT_PURCHASEORDERITEM: '/api/purchase_orders/:purchaseOrderId/items/:id',
@@ -45,7 +45,7 @@ export const purchaseOrderItems = {
     PATCH_PURCHASEORDERITEM: '/api/purchase_orders/:purchaseOrderId/items/:id',
     DELETE_PURCHASEORDERITEM: '/api/purchase_orders/:purchaseOrderId/items/:id',
     GET_PURCHASEORDERITEMS: '/api/purchase_orders/:purchaseOrderId/items'
-};
+}
 export const operationBills = {
     GET_OPERATIONBILL: '/api/operation_bills/:id',
     PUT_OPERATIONBILL: '/api/operation_bills/:id',
@@ -53,7 +53,7 @@ export const operationBills = {
     PATCH_OPERATIONBILL: '/api/operation_bills/:id',
     DELETE_OPERATIONBILL: '/api/operation_bills/:id',
     GET_OPERATIONBILLS: '/api/operation_bills'
-};
+}
 export const operationBillItems = {
     GET_OPERATIONBILLITEM: '/api/operation_bills/:operationBillId/items/:id',
     PUT_OPERATIONBILLITEM: '/api/operation_bills/:operationBillId/items/:id',
@@ -61,7 +61,7 @@ export const operationBillItems = {
     PATCH_OPERATIONBILLITEM: '/api/operation_bills/:operationBillId/items/:id',
     DELETE_OPERATIONBILLITEM: '/api/operation_bills/:operationBillId/items/:id',
     GET_OPERATIONBILLITEMS: '/api/operation_bills/:operationBillId/items'
-};
+}
 export const partnerInvoices = {
     GET_PARTNERINVOICE: '/api/partner_invoices/:id',
     PUT_PARTNERINVOICE: '/api/partner_invoices/:id',
@@ -69,7 +69,7 @@ export const partnerInvoices = {
     PATCH_PARTNERINVOICE: '/api/partner_invoices/:id',
     DELETE_PARTNERINVOICE: '/api/partner_invoices/:id',
     GET_PARTNERINVOICES: '/api/partner_invoices'
-};
+}
 export const partnerInvoiceOperationBills = {
     GET_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:id',
     PUT_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:id',
@@ -77,7 +77,7 @@ export const partnerInvoiceOperationBills = {
     PATCH_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:id',
     DELETE_PARTNERINVOICEOPERATIONBILL: '/api/partner_invoices/:partnerInvoiceId/operation_bills/:id',
     GET_PARTNERINVOICEOPERATIONBILLS: '/api/partner_invoices/:partnerInvoiceId/operation_bills'
-};
+}
 export const quotationPartners = {
     GET_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
     PUT_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
@@ -85,4 +85,4 @@ export const quotationPartners = {
     PATCH_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
     DELETE_QUOTATIONPARTNER: '/api/quotations/:quotationId/partners/:id',
     GET_QUOTATIONPARTNERS: '/api/quotations/:quotationId/partners'
-};
+}

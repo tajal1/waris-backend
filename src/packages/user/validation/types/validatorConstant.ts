@@ -1,7 +1,7 @@
 export const RISK_STATUS = {
     MIN: 2,
     MAX: 32
-};
+}
 export const validatorConstant = {
     REQUIRED: {
         msg: 'Field is required',
@@ -75,4 +75,4 @@ export const validatorConstant = {
         msg: 'Risk status must be less than or equal to max character',
         code: 'VAL-1026'
     }
-};
+}

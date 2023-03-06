@@ -1,5 +1,5 @@
-import PermissionGroupResources from '../model/permissionGroupResources';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import PermissionGroupResources from '../model/permissionGroupResources'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getPermissionGroupResource = (req: any, res: any) => {
     return new PermissionGroupResources()
         .getPermissionGroupResource(req)
@@ -8,13 +8,13 @@ export const getPermissionGroupResource = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PermissionGroupResource reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PermissionGroupResource fetch succeeded.',
                     data: permissionGroupResources
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getPermissionGroupResource = (req: any, res: any) => {
                 success: false,
                 message: 'PermissionGroupResource fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updatePermissionGroupResource = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PermissionGroupResource creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PermissionGroupResources()
@@ -42,13 +42,13 @@ export const updatePermissionGroupResource = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PermissionGroupResource reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PermissionGroupResource update succeeded.',
                     data: permissionGroupResources
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updatePermissionGroupResource = (req: any, res: any) => {
                 success: false,
                 message: 'PermissionGroupResource update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createPermissionGroupResource = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PermissionGroupResource creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PermissionGroupResources()
@@ -76,24 +76,24 @@ export const createPermissionGroupResource = (req: any, res: any) => {
                 success: true,
                 message: 'PermissionGroupResource creation succeeded.',
                 data: permissionGroupResources
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PermissionGroupResource creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchPermissionGroupResource = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PermissionGroupResource creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PermissionGroupResources()
@@ -103,13 +103,13 @@ export const patchPermissionGroupResource = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PermissionGroupResource reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PermissionGroupResource patch succeeded.',
                     data: permissionGroupResources
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchPermissionGroupResource = (req: any, res: any) => {
                 success: false,
                 message: 'PermissionGroupResource patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deletePermissionGroupResource = (req: any, res: any) => {
     return new PermissionGroupResources()
         .deletePermissionGroupResource(req)
@@ -128,12 +128,12 @@ export const deletePermissionGroupResource = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PermissionGroupResource reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PermissionGroupResource delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deletePermissionGroupResource = (req: any, res: any) => {
                 success: false,
                 message: 'PermissionGroupResource delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getPermissionGroupResources = (req: any, res: any) => {
     return new PermissionGroupResources()
         .getPermissionGroupResources(req)
@@ -152,13 +152,13 @@ export const getPermissionGroupResources = (req: any, res: any) => {
                 success: true,
                 message: 'PermissionGroupResources fetch succeeded.',
                 data: permissionGroupResources
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PermissionGroupResources fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

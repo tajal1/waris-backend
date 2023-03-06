@@ -1,5 +1,5 @@
-import AgentAccountAgencyPartnerAccountAgencyFavorites from '../model/agentAccountAgencyPartnerAccountAgencyFavorites';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgentAccountAgencyPartnerAccountAgencyFavorites from '../model/agentAccountAgencyPartnerAccountAgencyFavorites'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
         .getAgentAccountAgencyPartnerAccountAgencyFavorite(req)
@@ -8,13 +8,13 @@ export const getAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res:
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite fetch succeeded.',
                     data: agentAccountAgencyPartnerAccountAgencyFavorites
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res:
                 success: false,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorite fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
@@ -42,13 +42,13 @@ export const updateAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite update succeeded.',
                     data: agentAccountAgencyPartnerAccountAgencyFavorites
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
                 success: false,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorite update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
@@ -76,24 +76,24 @@ export const createAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
                 success: true,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation succeeded.',
                 data: agentAccountAgencyPartnerAccountAgencyFavorites
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgentAccountAgencyPartnerAccountAgencyFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
@@ -103,13 +103,13 @@ export const patchAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, re
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite patch succeeded.',
                     data: agentAccountAgencyPartnerAccountAgencyFavorites
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, re
                 success: false,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorite patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, res: any) => {
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
         .deleteAgentAccountAgencyPartnerAccountAgencyFavorite(req)
@@ -128,12 +128,12 @@ export const deleteAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountAgencyPartnerAccountAgencyFavorite delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteAgentAccountAgencyPartnerAccountAgencyFavorite = (req: any, r
                 success: false,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorite delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgentAccountAgencyPartnerAccountAgencyFavorites = (req: any, res: any) => {
     return new AgentAccountAgencyPartnerAccountAgencyFavorites()
         .getAgentAccountAgencyPartnerAccountAgencyFavorites(req)
@@ -152,13 +152,13 @@ export const getAgentAccountAgencyPartnerAccountAgencyFavorites = (req: any, res
                 success: true,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorites fetch succeeded.',
                 data: agentAccountAgencyPartnerAccountAgencyFavorites
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountAgencyPartnerAccountAgencyFavorites fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

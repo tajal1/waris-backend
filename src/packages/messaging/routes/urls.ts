@@ -5,7 +5,7 @@ export const messageRecipientGroups = {
     PATCH_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
     DELETE_MESSAGERECIPIENTGROUP: '/api/message_recipient_groups/:id',
     GET_MESSAGERECIPIENTGROUPS: '/api/message_recipient_groups'
-};
+}
 export const threads = {
     GET_THREAD: '/api/threads/:id',
     PUT_THREAD: '/api/threads/:id',
@@ -13,7 +13,7 @@ export const threads = {
     PATCH_THREAD: '/api/threads/:id',
     DELETE_THREAD: '/api/threads/:id',
     GET_THREADS: '/api/threads'
-};
+}
 export const threadUsers = {
     GET_THREADUSER: '/api/threads/:threadId/users/:id',
     PUT_THREADUSER: '/api/threads/:threadId/users/:id',
@@ -21,7 +21,7 @@ export const threadUsers = {
     PATCH_THREADUSER: '/api/threads/:threadId/users/:id',
     DELETE_THREADUSER: '/api/threads/:threadId/users/:id',
     GET_THREADUSERS: '/api/threads/:threadId/users'
-};
+}
 export const threadDrafts = {
     GET_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
     PUT_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
@@ -29,7 +29,7 @@ export const threadDrafts = {
     PATCH_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
     DELETE_THREADDRAFT: '/api/threads/:threadId/drafts/:id',
     GET_THREADDRAFTS: '/api/threads/:threadId/drafts'
-};
+}
 export const threadDraftAttachments = {
     GET_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
     PUT_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
@@ -37,7 +37,7 @@ export const threadDraftAttachments = {
     PATCH_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
     DELETE_THREADDRAFTATTACHMENT: '/api/thread_drafts/:threadDraftId/attachments/:id',
     GET_THREADDRAFTATTACHMENTS: '/api/thread_drafts/:threadDraftId/attachments'
-};
+}
 export const threadMessages = {
     GET_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
     PUT_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
@@ -45,7 +45,7 @@ export const threadMessages = {
     PATCH_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
     DELETE_THREADMESSAGE: '/api/threads/:threadId/messages/:id',
     GET_THREADMESSAGES: '/api/threads/:threadId/messages'
-};
+}
 export const threadMessageAttachments = {
     GET_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
     PUT_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
@@ -53,7 +53,7 @@ export const threadMessageAttachments = {
     PATCH_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
     DELETE_THREADMESSAGEATTACHMENT: '/api/thread_messages/:threadMessageId/attachments/:id',
     GET_THREADMESSAGEATTACHMENTS: '/api/thread_messages/:threadMessageId/attachments'
-};
+}
 export const threadMessageReadStatuses = {
     GET_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
     PUT_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
@@ -61,7 +61,7 @@ export const threadMessageReadStatuses = {
     PATCH_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
     DELETE_THREADMESSAGEREADSTATUS: '/api/thread_messages/:threadMessageId/read_statuses/:id',
     GET_THREADMESSAGEREADSTATUSES: '/api/thread_messages/:threadMessageId/read_statuses'
-};
+}
 export const threadMessageNotifications = {
     GET_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
     PUT_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
@@ -69,7 +69,7 @@ export const threadMessageNotifications = {
     PATCH_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
     DELETE_THREADMESSAGENOTIFICATION: '/api/thread_messages/:threadMessageId/notifications/:id',
     GET_THREADMESSAGENOTIFICATIONS: '/api/thread_messages/:threadMessageId/notifications'
-};
+}
 export const templateAnnotations = {
     GET_TEMPLATEANNOTATION: '/api/template_annotations/:id',
     PUT_TEMPLATEANNOTATION: '/api/template_annotations/:id',
@@ -77,7 +77,7 @@ export const templateAnnotations = {
     PATCH_TEMPLATEANNOTATION: '/api/template_annotations/:id',
     DELETE_TEMPLATEANNOTATION: '/api/template_annotations/:id',
     GET_TEMPLATEANNOTATIONS: '/api/template_annotations'
-};
+}
 export const templates = {
     GET_TEMPLATE: '/api/templates/:id',
     PUT_TEMPLATE: '/api/templates/:id',
@@ -85,7 +85,7 @@ export const templates = {
     PATCH_TEMPLATE: '/api/templates/:id',
     DELETE_TEMPLATE: '/api/templates/:id',
     GET_TEMPLATES: '/api/templates'
-};
+}
 export const templateAccessRoles = {
     GET_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
     PUT_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
@@ -93,7 +93,7 @@ export const templateAccessRoles = {
     PATCH_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
     DELETE_TEMPLATEACCESSROLE: '/api/templates/:templateId/access_roles/:id',
     GET_TEMPLATEACCESSROLES: '/api/templates/:templateId/access_roles'
-};
+}
 export const annotations = {
     GET_ANNOTATION: '/api/annotations/:id',
     PUT_ANNOTATION: '/api/annotations/:id',
@@ -101,4 +101,4 @@ export const annotations = {
     PATCH_ANNOTATION: '/api/annotations/:id',
     DELETE_ANNOTATION: '/api/annotations/:id',
     GET_ANNOTATIONS: '/api/annotations'
-};
+}

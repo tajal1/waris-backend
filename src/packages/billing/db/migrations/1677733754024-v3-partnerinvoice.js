@@ -201,7 +201,7 @@
     "name": "PartnerInvoices"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -210,13 +210,13 @@ module.exports = {
             type: Sequelize.ENUM('ok', 'ng', 'unconfirmed'),
             allowNull: true,
             defaultValue: 'unconfirmed'
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
         await queryInterface.changeColumn('PartnerInvoices', 'reviewStatus', {
             type: Sequelize.ENUM('ok', 'fix', 'unconfirmed'),
             allowNull: true,
             defaultValue: 'unconfirmed'
-        });
+        })
     }
-};
+}

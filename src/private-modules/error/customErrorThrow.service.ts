@@ -1,4 +1,4 @@
-import { CodedError, CustomError } from './customError.service';
+import { CodedError, CustomError } from './customError.service'
 
 export const throwVerificationErrorMsg = (msg: string, code: string) => {
     const errors: [CodedError] = [
@@ -6,18 +6,18 @@ export const throwVerificationErrorMsg = (msg: string, code: string) => {
             msg,
             code
         }
-    ];
+    ]
 
-    return new CustomError(errors);
-};
+    return new CustomError(errors)
+}
 
 export const throwValidationErrorMsg = (error: any) => {
     if (error?.errors) {
-        return error?.errors[0]?.message?.split('.')?.pop();
+        return error?.errors[0]?.message?.split('.')?.pop()
     } else {
-        return error?.message;
+        return error?.message
     }
-};
+}
 
 export function throwError(msg: string, code: string) {
     const errors: [CodedError] = [
@@ -25,7 +25,7 @@ export function throwError(msg: string, code: string) {
             msg,
             code
         }
-    ];
+    ]
 
-    throw new CustomError(errors);
+    throw new CustomError(errors)
 }

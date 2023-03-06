@@ -1,6 +1,6 @@
-export const routePath = `/routes`;
-export const resourcePath = `/model`;
-export const microservicesPath = `../packages`;
+export const routePath = '/routes'
+export const resourcePath = '/model'
+export const microservicesPath = '../packages'
 export const microservices = {
     user: {
         name: 'User',
@@ -30,4 +30,4 @@ export const microservices = {
         name: 'DynamicAttributeSchema',
         path: '/dynamicAttributeSchema'
     }
-};
+}

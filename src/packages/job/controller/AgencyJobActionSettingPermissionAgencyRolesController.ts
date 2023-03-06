@@ -1,5 +1,5 @@
-import AgencyJobActionSettingPermissionAgencyRoles from '../model/agencyJobActionSettingPermissionAgencyRoles';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgencyJobActionSettingPermissionAgencyRoles from '../model/agencyJobActionSettingPermissionAgencyRoles'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
     return new AgencyJobActionSettingPermissionAgencyRoles()
         .getAgencyJobActionSettingPermissionAgencyRole(req)
@@ -8,13 +8,13 @@ export const getAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobActionSettingPermissionAgencyRole reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobActionSettingPermissionAgencyRole fetch succeeded.',
                     data: agencyJobActionSettingPermissionAgencyRoles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any
                 success: false,
                 message: 'AgencyJobActionSettingPermissionAgencyRole fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyJobActionSettingPermissionAgencyRoles()
@@ -42,13 +42,13 @@ export const updateAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobActionSettingPermissionAgencyRole reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobActionSettingPermissionAgencyRole update succeeded.',
                     data: agencyJobActionSettingPermissionAgencyRoles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
                 success: false,
                 message: 'AgencyJobActionSettingPermissionAgencyRole update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyJobActionSettingPermissionAgencyRoles()
@@ -76,24 +76,24 @@ export const createAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
                 success: true,
                 message: 'AgencyJobActionSettingPermissionAgencyRole creation succeeded.',
                 data: agencyJobActionSettingPermissionAgencyRoles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyJobActionSettingPermissionAgencyRole creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyJobActionSettingPermissionAgencyRoles()
@@ -103,13 +103,13 @@ export const patchAgencyJobActionSettingPermissionAgencyRole = (req: any, res: a
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobActionSettingPermissionAgencyRole reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobActionSettingPermissionAgencyRole patch succeeded.',
                     data: agencyJobActionSettingPermissionAgencyRoles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchAgencyJobActionSettingPermissionAgencyRole = (req: any, res: a
                 success: false,
                 message: 'AgencyJobActionSettingPermissionAgencyRole patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgencyJobActionSettingPermissionAgencyRole = (req: any, res: any) => {
     return new AgencyJobActionSettingPermissionAgencyRoles()
         .deleteAgencyJobActionSettingPermissionAgencyRole(req)
@@ -128,12 +128,12 @@ export const deleteAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
                 res.status(404).send({
                     success: false,
                     message: 'AgencyJobActionSettingPermissionAgencyRole reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyJobActionSettingPermissionAgencyRole delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteAgencyJobActionSettingPermissionAgencyRole = (req: any, res: 
                 success: false,
                 message: 'AgencyJobActionSettingPermissionAgencyRole delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgencyJobActionSettingPermissionAgencyRoles = (req: any, res: any) => {
     return new AgencyJobActionSettingPermissionAgencyRoles()
         .getAgencyJobActionSettingPermissionAgencyRoles(req)
@@ -152,13 +152,13 @@ export const getAgencyJobActionSettingPermissionAgencyRoles = (req: any, res: an
                 success: true,
                 message: 'AgencyJobActionSettingPermissionAgencyRoles fetch succeeded.',
                 data: agencyJobActionSettingPermissionAgencyRoles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyJobActionSettingPermissionAgencyRoles fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

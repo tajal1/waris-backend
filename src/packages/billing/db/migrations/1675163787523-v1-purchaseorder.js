@@ -428,14 +428,14 @@
     "name": "PurchaseOrders"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.addColumn('PurchaseOrders', 'contractType', { type: Sequelize.STRING, allowNull: true });
+        await queryInterface.addColumn('PurchaseOrders', 'contractType', { type: Sequelize.STRING, allowNull: true })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('PurchaseOrders', 'contractType');
+        await queryInterface.removeColumn('PurchaseOrders', 'contractType')
     }
-};
+}

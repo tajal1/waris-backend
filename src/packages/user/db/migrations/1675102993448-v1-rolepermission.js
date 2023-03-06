@@ -148,7 +148,7 @@
     "name": "RolePermissions"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -156,12 +156,12 @@ module.exports = {
         await queryInterface.changeColumn('RolePermissions', 'resourceType', {
             type: Sequelize.ENUM('api', 'model', 'file', 'page'),
             allowNull: false
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
         await queryInterface.changeColumn('RolePermissions', 'resourceType', {
             type: Sequelize.ENUM('api', 'model', 'file'),
             allowNull: false
-        });
+        })
     }
-};
+}

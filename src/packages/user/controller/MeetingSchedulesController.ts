@@ -1,5 +1,5 @@
-import MeetingSchedules from '../model/meetingSchedules';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import MeetingSchedules from '../model/meetingSchedules'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getMeetingSchedule = (req: any, res: any) => {
     return new MeetingSchedules()
         .getMeetingSchedule(req)
@@ -8,13 +8,13 @@ export const getMeetingSchedule = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MeetingSchedule reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MeetingSchedule fetch succeeded.',
                     data: meetingSchedules
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getMeetingSchedule = (req: any, res: any) => {
                 success: false,
                 message: 'MeetingSchedule fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateMeetingSchedule = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'MeetingSchedule creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new MeetingSchedules()
@@ -42,13 +42,13 @@ export const updateMeetingSchedule = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MeetingSchedule reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MeetingSchedule update succeeded.',
                     data: meetingSchedules
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateMeetingSchedule = (req: any, res: any) => {
                 success: false,
                 message: 'MeetingSchedule update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createMeetingSchedule = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'MeetingSchedule creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new MeetingSchedules()
@@ -76,24 +76,24 @@ export const createMeetingSchedule = (req: any, res: any) => {
                 success: true,
                 message: 'MeetingSchedule creation succeeded.',
                 data: meetingSchedules
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MeetingSchedule creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchMeetingSchedule = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'MeetingSchedule creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new MeetingSchedules()
@@ -103,13 +103,13 @@ export const patchMeetingSchedule = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MeetingSchedule reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MeetingSchedule patch succeeded.',
                     data: meetingSchedules
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchMeetingSchedule = (req: any, res: any) => {
                 success: false,
                 message: 'MeetingSchedule patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteMeetingSchedule = (req: any, res: any) => {
     return new MeetingSchedules()
         .deleteMeetingSchedule(req)
@@ -128,12 +128,12 @@ export const deleteMeetingSchedule = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MeetingSchedule reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MeetingSchedule delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteMeetingSchedule = (req: any, res: any) => {
                 success: false,
                 message: 'MeetingSchedule delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getMeetingSchedules = (req: any, res: any) => {
     return new MeetingSchedules()
         .getMeetingSchedules(req)
@@ -152,13 +152,13 @@ export const getMeetingSchedules = (req: any, res: any) => {
                 success: true,
                 message: 'MeetingSchedules fetch succeeded.',
                 data: meetingSchedules
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MeetingSchedules fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

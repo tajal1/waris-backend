@@ -1,6 +1,6 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose'
 
-const { Types } = Schema;
+const { Types } = Schema
 
 const itemSchema: Schema = new Schema({
     name: Types.String,
@@ -22,7 +22,7 @@ const itemSchema: Schema = new Schema({
     page: Types.String,
     placeholder: Types.String,
     hint: Types.String
-});
+})
 
 const AgencySchema: Schema = new Schema(
     {
@@ -32,6 +32,6 @@ const AgencySchema: Schema = new Schema(
         AgencyPartnerAccountProfileDocSchema: [itemSchema]
     },
     { strict: false, timestamps: true }
-);
+)
 
-export default mongoose.model('AgencySchema', AgencySchema);
+export default mongoose.model('AgencySchema', AgencySchema)

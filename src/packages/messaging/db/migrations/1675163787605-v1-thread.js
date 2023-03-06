@@ -175,14 +175,14 @@
     "name": "Threads"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('Threads', 'filterTag', { type: Sequelize.STRING, allowNull: true });
+        await queryInterface.changeColumn('Threads', 'filterTag', { type: Sequelize.STRING, allowNull: true })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('Threads', 'filterTag', { type: Sequelize.STRING, allowNull: false });
+        await queryInterface.changeColumn('Threads', 'filterTag', { type: Sequelize.STRING, allowNull: false })
     }
-};
+}

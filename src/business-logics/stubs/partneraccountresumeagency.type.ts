@@ -1,5 +1,5 @@
 export type TPartnerAccountResumeAgency = {
-    id: number;
-    partnerAccountResumeId: number;
-    agencyId: number;
-};
+    id: number
+    partnerAccountResumeId: number
+    agencyId: number
+}

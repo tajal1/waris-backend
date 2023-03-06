@@ -1,7 +1,7 @@
 export const RISK_STATUS = {
     MIN: 2,
     MAX: 32
-};
+}
 export const validatorConstant = {
     MIXED: {
         msg: 'Please enter a valid selection',
@@ -79,4 +79,4 @@ export const validatorConstant = {
         msg: 'Risk status must be greater than or equal to ',
         code: 'VAL-1025'
     }
-};
+}

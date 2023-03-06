@@ -1,5 +1,5 @@
 export type TQuotationPartner = {
-    id: number;
-    quotationId: number;
-    partnerAccountAgencyId: number;
-};
+    id: number
+    quotationId: number
+    partnerAccountAgencyId: number
+}

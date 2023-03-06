@@ -1,6 +1,6 @@
 // Important for loading environment variables
 // when running migrations and seeders
-require('dotenv-flow').config({ path: `${process.cwd()}/../../../../` });
+require('dotenv-flow').config({ path: `${process.cwd()}/../../../../` })
 
 const DB_CONFIG = Object.freeze({
     DB_USERNAME: process.env.DB_USERNAME,
@@ -9,7 +9,7 @@ const DB_CONFIG = Object.freeze({
     DB_HOST: process.env.DB_HOST ?? '127.0.0.1',
     DB_PORT: process.env.DB_PORT ?? '3306',
     DB_CONNECTION: process.env.DB_CONNECTION ?? 'mysql'
-});
+})
 
 module.exports = {
     development: {
@@ -36,4 +36,4 @@ module.exports = {
         port: DB_CONFIG.DB_PORT,
         dialect: DB_CONFIG.DB_CONNECTION
     }
-};
+}

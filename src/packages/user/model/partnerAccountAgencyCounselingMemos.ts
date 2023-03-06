@@ -1,7 +1,7 @@
-const db = require('../db/models');
-const userQueryParser = require('../queryParser/queryParser');
-import { IResComm } from 'lib-irc';
-import { Invoker, Method } from 'lib-logic-injection-interface';
+const db = require('../db/models')
+const userQueryParser = require('../queryParser/queryParser')
+import { IResComm } from 'lib-irc'
+import { Invoker, Method } from 'lib-logic-injection-interface'
 
 export default class PartnerAccountAgencyCounselingMemos implements IResComm {
     async createPartnerAccountAgencyCounselingMemo(req: any) {
@@ -10,12 +10,12 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
             Method.post,
             req,
             db.PartnerAccountAgencyCounselingMemo
-        );
+        )
         if (!res) {
-            const data = { ...req.body, ...req.params };
-            res = await db.PartnerAccountAgencyCounselingMemo.createModel(data);
+            const data = { ...req.body, ...req.params }
+            res = await db.PartnerAccountAgencyCounselingMemo.createModel(data)
         }
-        return res;
+        return res
     }
 
     async updatePartnerAccountAgencyCounselingMemo(req: any) {
@@ -24,13 +24,13 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
             Method.put,
             req,
             db.PartnerAccountAgencyCounselingMemo
-        );
+        )
         if (!res) {
-            const model = await this.getPartnerAccountAgencyCounselingMemo(req);
-            if (model === null) return Promise.resolve(null);
-            res = await db.PartnerAccountAgencyCounselingMemo.updateModel(model, req.body);
+            const model = await this.getPartnerAccountAgencyCounselingMemo(req)
+            if (model === null) return Promise.resolve(null)
+            res = await db.PartnerAccountAgencyCounselingMemo.updateModel(model, req.body)
         }
-        return res;
+        return res
     }
 
     async patchPartnerAccountAgencyCounselingMemo(req: any) {
@@ -39,39 +39,39 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
             Method.patch,
             req,
             db.PartnerAccountAgencyCounselingMemo
-        );
+        )
         if (!res) {
-            const model = await this.getPartnerAccountAgencyCounselingMemo(req);
-            if (model === null) return Promise.resolve(null);
-            res = await db.PartnerAccountAgencyCounselingMemo.updateModel(model, req.body);
+            const model = await this.getPartnerAccountAgencyCounselingMemo(req)
+            if (model === null) return Promise.resolve(null)
+            res = await db.PartnerAccountAgencyCounselingMemo.updateModel(model, req.body)
         }
-        return res;
+        return res
     }
 
     async getPartnerAccountAgencyCounselingMemos(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
+        const query = await userQueryParser.parse(req)
+        query.where = { ...query.where, ...req.params }
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyCounselingMemo',
             Method.gets,
             query,
             db.PartnerAccountAgencyCounselingMemo
-        );
-        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.getModelCollection(query);
-        return res;
+        )
+        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.getModelCollection(query)
+        return res
     }
 
     async getPartnerAccountAgencyCounselingMemo(req: any) {
-        const query = await userQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
+        const query = await userQueryParser.parse(req)
+        query.where = { ...query.where, ...req.params }
         let res: any = await Invoker.instance.invoke(
             'PartnerAccountAgencyCounselingMemo',
             Method.get,
             query,
             db.PartnerAccountAgencyCounselingMemo
-        );
-        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.getModel(query);
-        return res;
+        )
+        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.getModel(query)
+        return res
     }
 
     async deletePartnerAccountAgencyCounselingMemo(req: any) {
@@ -80,14 +80,14 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
             Method.del,
             req,
             db.PartnerAccountAgencyCounselingMemo
-        );
-        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.deleteModel(req.params);
-        return res;
+        )
+        if (!res) res = await db.PartnerAccountAgencyCounselingMemo.deleteModel(req.params)
+        return res
     }
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await userQueryParser.parse(query);
+        query = await userQueryParser.parse(query)
         return isCollection
             ? db.PartnerAccountAgencyCounselingMemo.getModelCollection(query)
             : query?.params?.hasOwnProperty('id')
@@ -95,15 +95,15 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
                   query?.params?.id,
                   'include' in query ? query.include : null
               )
-            : db.PartnerAccountAgencyCounselingMemo.getModel(query);
+            : db.PartnerAccountAgencyCounselingMemo.getModel(query)
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
         const res = await db.PartnerAccountAgencyCounselingMemo.getModelById(
             query?.params?.id,
             'include' in query ? query.include : null
-        );
-        return validationLogic(res);
+        )
+        return validationLogic(res)
     }
 
     transact<T>(method: string, query: any, transaction: T, data?: any): any {
@@ -116,12 +116,12 @@ export default class PartnerAccountAgencyCounselingMemos implements IResComm {
 
         switch (method) {
             case AllowedMethods.post:
-                return db.PartnerAccountAgencyCounselingMemo.createModel(query, transaction);
+                return db.PartnerAccountAgencyCounselingMemo.createModel(query, transaction)
             case AllowedMethods.put:
             case AllowedMethods.patch:
-                return db.PartnerAccountAgencyCounselingMemo.updateModel(data, query, transaction);
+                return db.PartnerAccountAgencyCounselingMemo.updateModel(data, query, transaction)
             case AllowedMethods.delete:
-                return db.PartnerAccountAgencyCounselingMemo.deleteModel(query, transaction);
+                return db.PartnerAccountAgencyCounselingMemo.deleteModel(query, transaction)
         }
     }
     /************************************************************************************************/

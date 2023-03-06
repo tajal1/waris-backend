@@ -566,13 +566,13 @@
     "name": "Contracts"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('Contracts', 'opsPeriodStart', { type: Sequelize.DATE, allowNull: false });
-        await queryInterface.changeColumn('Contracts', 'opsPeriodEnd', { type: Sequelize.DATE, allowNull: false });
+        await queryInterface.changeColumn('Contracts', 'opsPeriodStart', { type: Sequelize.DATE, allowNull: false })
+        await queryInterface.changeColumn('Contracts', 'opsPeriodEnd', { type: Sequelize.DATE, allowNull: false })
         await queryInterface.addColumn('Contracts', 'partnerContractIntentionId', {
             type: Sequelize.INTEGER,
             allowNull: true,
@@ -580,11 +580,11 @@ module.exports = {
                 model: 'PartnerContractIntentions',
                 key: 'id'
             }
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('Contracts', 'opsPeriodStart', { type: Sequelize.BIGINT, allowNull: false });
-        await queryInterface.changeColumn('Contracts', 'opsPeriodEnd', { type: Sequelize.BIGINT, allowNull: false });
-        await queryInterface.removeColumn('Contracts', 'partnerContractIntentionId');
+        await queryInterface.changeColumn('Contracts', 'opsPeriodStart', { type: Sequelize.BIGINT, allowNull: false })
+        await queryInterface.changeColumn('Contracts', 'opsPeriodEnd', { type: Sequelize.BIGINT, allowNull: false })
+        await queryInterface.removeColumn('Contracts', 'partnerContractIntentionId')
     }
-};
+}

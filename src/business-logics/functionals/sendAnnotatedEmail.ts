@@ -1,6 +1,6 @@
-import { IRC } from 'lib-irc';
-import { PROJ_CONFIG } from '../../config/project.config';
-import { sendEmail as sendMail } from './../../private-modules/email/email.service';
+import { IRC } from 'lib-irc'
+import { PROJ_CONFIG } from '../../config/project.config'
+import { sendEmail as sendMail } from './../../private-modules/email/email.service'
 
 /**
  *
@@ -21,7 +21,7 @@ export const sendAnnotatedEmail = async (
     fromEmail?: string
 ): Promise<boolean | Error> => {
     try {
-        const repoTemplates = IRC.instance.getResource('Templates');
+        const repoTemplates = IRC.instance.getResource('Templates')
         // type TTemplateWithAnnotations = {
         //     TMessageTemplate,
         //     templateAnnotations: [TTemplateAnnotation, annotations: TAnnotation],
@@ -51,15 +51,15 @@ export const sendAnnotatedEmail = async (
             toEmail,
             fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
             PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
-        );
-        return false;
+        )
+        return false
     } catch (error) {
         await sendMail(
             PROJ_CONFIG.DEFAULT_EMAIL_BODY,
             toEmail,
             fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
             PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
-        );
-        return Promise.reject(error);
+        )
+        return Promise.reject(error)
     }
-};
+}

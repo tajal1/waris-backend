@@ -1,5 +1,5 @@
 export type TPermissionGroupTable = {
-    id: number;
-    permissionGroupId: number;
-    resourceId: number;
-};
+    id: number
+    permissionGroupId: number
+    resourceId: number
+}

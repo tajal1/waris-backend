@@ -169,7 +169,7 @@
     "name": "PartnerAccountJobs"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -177,12 +177,12 @@ module.exports = {
         await queryInterface.changeColumn('PartnerAccountJobs', 'jobProgressId', {
             type: Sequelize.INTEGER,
             allowNull: true
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
         await queryInterface.changeColumn('PartnerAccountJobs', 'jobProgressId', {
             type: Sequelize.INTEGER,
             allowNull: false
-        });
+        })
     }
-};
+}

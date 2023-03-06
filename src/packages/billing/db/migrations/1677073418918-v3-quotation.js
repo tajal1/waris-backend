@@ -526,7 +526,7 @@
     "name": "Quotations"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -535,13 +535,13 @@ module.exports = {
             type: Sequelize.ENUM('ok', 'ng', 'unconfirmed'),
             allowNull: false,
             defaultValue: 'unconfirmed'
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
         await queryInterface.changeColumn('Quotations', 'reviewStatus', {
             type: Sequelize.ENUM('ok', 'negotiating', 'requesting', 'unconfirmed'),
             allowNull: false,
             defaultValue: 'unconfirmed'
-        });
+        })
     }
-};
+}

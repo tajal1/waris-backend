@@ -1,5 +1,5 @@
-import AgencyClients from '../model/agencyClients';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgencyClients from '../model/agencyClients'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getAgencyClient = (req: any, res: any) => {
     return new AgencyClients()
         .getAgencyClient(req)
@@ -8,13 +8,13 @@ export const getAgencyClient = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClient reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClient fetch succeeded.',
                     data: agencyClients
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getAgencyClient = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClient fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgencyClient = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClient creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClients()
@@ -42,13 +42,13 @@ export const updateAgencyClient = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClient reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClient update succeeded.',
                     data: agencyClients
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateAgencyClient = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClient update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createAgencyClient = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClient creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClients()
@@ -76,24 +76,24 @@ export const createAgencyClient = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyClient creation succeeded.',
                 data: agencyClients
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyClient creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgencyClient = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClient creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClients()
@@ -103,13 +103,13 @@ export const patchAgencyClient = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClient reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClient patch succeeded.',
                     data: agencyClients
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchAgencyClient = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClient patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgencyClient = (req: any, res: any) => {
     return new AgencyClients()
         .deleteAgencyClient(req)
@@ -128,12 +128,12 @@ export const deleteAgencyClient = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClient reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClient delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteAgencyClient = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClient delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgencyClients = (req: any, res: any) => {
     return new AgencyClients()
         .getAgencyClients(req)
@@ -152,13 +152,13 @@ export const getAgencyClients = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyClients fetch succeeded.',
                 data: agencyClients
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyClients fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

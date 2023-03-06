@@ -18,7 +18,7 @@ export const auth = {
     FORGOT_PASSWORD: '/api/auth/forgot-password',
     RESET_PASSWORD: '/api/auth/reset-password',
     UPDATE_ME: '/api/auth/me'
-};
+}
 export const agencyCompanySettings = {
     POST_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings',
     PUT_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
@@ -26,7 +26,7 @@ export const agencyCompanySettings = {
     GET_AGENCYCOMPANYSETTINGS: '/api/agencies/:agencyId/company_settings',
     GET_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id',
     DELETE_AGENCYCOMPANYSETTING: '/api/agencies/:agencyId/company_settings/:_id'
-};
+}
 export const partnerBasicProfiles = {
     POST_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles',
     PUT_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
@@ -34,7 +34,7 @@ export const partnerBasicProfiles = {
     GET_PARTNERBASICPROFILES: '/api/partner/:partnerId/profiles',
     GET_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id',
     DELETE_PARTNERBASICPROFILE: '/api/partner/:partnerId/profiles/:_id'
-};
+}
 export const agencyPartnerAccountProfiles = {
     POST_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles',
     PUT_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id',
@@ -42,7 +42,7 @@ export const agencyPartnerAccountProfiles = {
     GET_AGENCYPARTNERACCOUNTPROFILES: '/api/agencies/:agencyId/partner_account_profiles',
     GET_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id',
     DELETE_AGENCYPARTNERACCOUNTPROFILE: '/api/agencies/:agencyId/partner_account_profiles/:_id'
-};
+}
 export const agents = {
     GET_AGENT: '/api/agents/:id',
     PUT_AGENT: '/api/agents/:id',
@@ -50,7 +50,7 @@ export const agents = {
     PATCH_AGENT: '/api/agents/:id',
     DELETE_AGENT: '/api/agents/:id',
     GET_AGENTS: '/api/agents'
-};
+}
 export const agentAccounts = {
     GET_AGENTACCOUNT: '/api/agents/:agentId/accounts/:id',
     PUT_AGENTACCOUNT: '/api/agents/:agentId/accounts/:id',
@@ -58,7 +58,7 @@ export const agentAccounts = {
     PATCH_AGENTACCOUNT: '/api/agents/:agentId/accounts/:id',
     DELETE_AGENTACCOUNT: '/api/agents/:agentId/accounts/:id',
     GET_AGENTACCOUNTS: '/api/agents/:agentId/accounts'
-};
+}
 export const agentAccountProfiles = {
     GET_AGENTACCOUNTPROFILE: '/api/agent_accounts/:agentAccountId/profiles/:id',
     PUT_AGENTACCOUNTPROFILE: '/api/agent_accounts/:agentAccountId/profiles/:id',
@@ -66,7 +66,7 @@ export const agentAccountProfiles = {
     PATCH_AGENTACCOUNTPROFILE: '/api/agent_accounts/:agentAccountId/profiles/:id',
     DELETE_AGENTACCOUNTPROFILE: '/api/agent_accounts/:agentAccountId/profiles/:id',
     GET_AGENTACCOUNTPROFILES: '/api/agent_accounts/:agentAccountId/profiles'
-};
+}
 export const permissionGroups = {
     GET_PERMISSIONGROUP: '/api/permission_groups/:id',
     PUT_PERMISSIONGROUP: '/api/permission_groups/:id',
@@ -74,7 +74,7 @@ export const permissionGroups = {
     PATCH_PERMISSIONGROUP: '/api/permission_groups/:id',
     DELETE_PERMISSIONGROUP: '/api/permission_groups/:id',
     GET_PERMISSIONGROUPS: '/api/permission_groups'
-};
+}
 export const roles = {
     GET_ROLE: '/api/roles/:id',
     PUT_ROLE: '/api/roles/:id',
@@ -82,7 +82,7 @@ export const roles = {
     PATCH_ROLE: '/api/roles/:id',
     DELETE_ROLE: '/api/roles/:id',
     GET_ROLES: '/api/roles'
-};
+}
 export const rolePermissions = {
     GET_ROLEPERMISSION: '/api/roles/:roleId/permissions/:id',
     PUT_ROLEPERMISSION: '/api/roles/:roleId/permissions/:id',
@@ -90,7 +90,7 @@ export const rolePermissions = {
     PATCH_ROLEPERMISSION: '/api/roles/:roleId/permissions/:id',
     DELETE_ROLEPERMISSION: '/api/roles/:roleId/permissions/:id',
     GET_ROLEPERMISSIONS: '/api/roles/:roleId/permissions'
-};
+}
 export const agencies = {
     GET_AGENCY: '/api/agencies/:id',
     PUT_AGENCY: '/api/agencies/:id',
@@ -98,7 +98,7 @@ export const agencies = {
     PATCH_AGENCY: '/api/agencies/:id',
     DELETE_AGENCY: '/api/agencies/:id',
     GET_AGENCIES: '/api/agencies'
-};
+}
 export const agencyRoles = {
     GET_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
     PUT_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
@@ -106,7 +106,7 @@ export const agencyRoles = {
     PATCH_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
     DELETE_AGENCYROLE: '/api/agencies/:agencyId/roles/:roleId',
     GET_AGENCYROLES: '/api/agencies/:agencyId/roles'
-};
+}
 export const agentAccountAgencies = {
     GET_AGENTACCOUNTAGENCY: '/api/agencies/:agencyId/agent_accounts/:agentAccountId',
     PUT_AGENTACCOUNTAGENCY: '/api/agencies/:agencyId/agent_accounts/:agentAccountId',
@@ -114,7 +114,7 @@ export const agentAccountAgencies = {
     PATCH_AGENTACCOUNTAGENCY: '/api/agencies/:agencyId/agent_accounts/:agentAccountId',
     DELETE_AGENTACCOUNTAGENCY: '/api/agencies/:agencyId/agent_accounts/:agentAccountId',
     GET_AGENTACCOUNTAGENCIES: '/api/agencies/:agencyId/agent_accounts'
-};
+}
 export const agentAccountAgencyCounselingTimeSlots = {
     GET_AGENTACCOUNTAGENCYCOUNSELINGTIMESLOT:
         '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id',
@@ -127,7 +127,7 @@ export const agentAccountAgencyCounselingTimeSlots = {
     DELETE_AGENTACCOUNTAGENCYCOUNSELINGTIMESLOT:
         '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots/:id',
     GET_AGENTACCOUNTAGENCYCOUNSELINGTIMESLOTS: '/api/agent_account_agencies/:agentAccountAgencyId/counseling_time_slots'
-};
+}
 export const agentAccountRoles = {
     GET_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
     PUT_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
@@ -135,7 +135,7 @@ export const agentAccountRoles = {
     PATCH_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
     DELETE_AGENTACCOUNTROLE: '/api/agent_accounts/:agentAccountId/roles/:roleId',
     GET_AGENTACCOUNTROLES: '/api/agent_accounts/:agentAccountId/roles'
-};
+}
 export const agencyClients = {
     GET_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
     PUT_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
@@ -143,7 +143,7 @@ export const agencyClients = {
     PATCH_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
     DELETE_AGENCYCLIENT: '/api/agencies/:agencyId/clients/:id',
     GET_AGENCYCLIENTS: '/api/agencies/:agencyId/clients'
-};
+}
 export const agencyClientContacts = {
     GET_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id',
     PUT_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id',
@@ -151,7 +151,7 @@ export const agencyClientContacts = {
     PATCH_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id',
     DELETE_AGENCYCLIENTCONTACT: '/api/agency_clients/:agencyClientId/contacts/:id',
     GET_AGENCYCLIENTCONTACTS: '/api/agency_clients/:agencyClientId/contacts'
-};
+}
 export const agencyClientMemos = {
     GET_AGENCYCLIENTMEMO: '/api/agency_clients/:agencyClientId/memos/:id',
     PUT_AGENCYCLIENTMEMO: '/api/agency_clients/:agencyClientId/memos/:id',
@@ -159,7 +159,7 @@ export const agencyClientMemos = {
     PATCH_AGENCYCLIENTMEMO: '/api/agency_clients/:agencyClientId/memos/:id',
     DELETE_AGENCYCLIENTMEMO: '/api/agency_clients/:agencyClientId/memos/:id',
     GET_AGENCYCLIENTMEMOS: '/api/agency_clients/:agencyClientId/memos'
-};
+}
 export const agencyClientContactMemos = {
     GET_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
     PUT_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
@@ -167,7 +167,7 @@ export const agencyClientContactMemos = {
     PATCH_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
     DELETE_AGENCYCLIENTCONTACTMEMO: '/api/agency_client_contacts/:agencyClientContactId/memos/:id',
     GET_AGENCYCLIENTCONTACTMEMOS: '/api/agency_client_contacts/:agencyClientContactId/memos'
-};
+}
 export const agentAccountProfileSharings = {
     GET_AGENTACCOUNTPROFILESHARING: '/api/agent_account_profiles/:agentAccountProfileId/sharings/:id',
     PUT_AGENTACCOUNTPROFILESHARING: '/api/agent_account_profiles/:agentAccountProfileId/sharings/:id',
@@ -175,7 +175,7 @@ export const agentAccountProfileSharings = {
     PATCH_AGENTACCOUNTPROFILESHARING: '/api/agent_account_profiles/:agentAccountProfileId/sharings/:id',
     DELETE_AGENTACCOUNTPROFILESHARING: '/api/agent_account_profiles/:agentAccountProfileId/sharings/:id',
     GET_AGENTACCOUNTPROFILESHARINGS: '/api/agent_account_profiles/:agentAccountProfileId/sharings'
-};
+}
 export const temporaryPartners = {
     GET_TEMPORARYPARTNER: '/api/temporary_partners/:id',
     PUT_TEMPORARYPARTNER: '/api/temporary_partners/:id',
@@ -183,7 +183,7 @@ export const temporaryPartners = {
     PATCH_TEMPORARYPARTNER: '/api/temporary_partners/:id',
     DELETE_TEMPORARYPARTNER: '/api/temporary_partners/:id',
     GET_TEMPORARYPARTNERS: '/api/temporary_partners'
-};
+}
 export const partners = {
     GET_PARTNER: '/api/partners/:id',
     PUT_PARTNER: '/api/partners/:id',
@@ -191,7 +191,7 @@ export const partners = {
     PATCH_PARTNER: '/api/partners/:id',
     DELETE_PARTNER: '/api/partners/:id',
     GET_PARTNERS: '/api/partners'
-};
+}
 export const partnerAccounts = {
     GET_PARTNERACCOUNT: '/api/partners/:partnerId/accounts/:id',
     PUT_PARTNERACCOUNT: '/api/partners/:partnerId/accounts/:id',
@@ -199,7 +199,7 @@ export const partnerAccounts = {
     PATCH_PARTNERACCOUNT: '/api/partners/:partnerId/accounts/:id',
     DELETE_PARTNERACCOUNT: '/api/partners/:partnerId/accounts/:id',
     GET_PARTNERACCOUNTS: '/api/partners/:partnerId/accounts'
-};
+}
 export const partnerAccountRoles = {
     GET_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
     PUT_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
@@ -207,7 +207,7 @@ export const partnerAccountRoles = {
     PATCH_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
     DELETE_PARTNERACCOUNTROLE: '/api/partner_accounts/:partnerAccountId/roles/:roleId',
     GET_PARTNERACCOUNTROLES: '/api/partner_accounts/:partnerAccountId/roles'
-};
+}
 export const partnerAccountAgencies = {
     GET_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId',
     PUT_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId',
@@ -215,7 +215,7 @@ export const partnerAccountAgencies = {
     PATCH_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId',
     DELETE_PARTNERACCOUNTAGENCY: '/api/agencies/:agencyId/partner_accounts/:partnerAccountId',
     GET_PARTNERACCOUNTAGENCIES: '/api/agencies/:agencyId/partner_accounts'
-};
+}
 export const partnerAccountAgencyAgentAccountAgencyMemos = {
     GET_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMO:
         '/api/partner_account_agencies/:partnerAccountAgencyId/agent_account_agencies/:agentAccountAgencyId/memos/:id',
@@ -229,7 +229,7 @@ export const partnerAccountAgencyAgentAccountAgencyMemos = {
         '/api/partner_account_agencies/:partnerAccountAgencyId/agent_account_agencies/:agentAccountAgencyId/memos/:id',
     GET_PARTNERACCOUNTAGENCYAGENTACCOUNTAGENCYMEMOS:
         '/api/partner_account_agencies/:partnerAccountAgencyId/agent_account_agencies/:agentAccountAgencyId/memos'
-};
+}
 export const educationalDegrees = {
     GET_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
     PUT_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
@@ -237,7 +237,7 @@ export const educationalDegrees = {
     PATCH_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
     DELETE_EDUCATIONALDEGREE: '/api/educational_degrees/:id',
     GET_EDUCATIONALDEGREES: '/api/educational_degrees'
-};
+}
 export const partnerAccountJobs = {
     GET_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
     PUT_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
@@ -245,7 +245,7 @@ export const partnerAccountJobs = {
     PATCH_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
     DELETE_PARTNERACCOUNTJOB: '/api/partner_account_jobs/:id',
     GET_PARTNERACCOUNTJOBS: '/api/partner_account_jobs'
-};
+}
 export const partnerAccountJobFavorites = {
     GET_PARTNERACCOUNTJOBFAVORITE: '/api/partner_accounts/:partnerAccountId/job_favorites/:id',
     PUT_PARTNERACCOUNTJOBFAVORITE: '/api/partner_accounts/:partnerAccountId/job_favorites/:id',
@@ -253,7 +253,7 @@ export const partnerAccountJobFavorites = {
     PATCH_PARTNERACCOUNTJOBFAVORITE: '/api/partner_accounts/:partnerAccountId/job_favorites/:id',
     DELETE_PARTNERACCOUNTJOBFAVORITE: '/api/partner_accounts/:partnerAccountId/job_favorites/:id',
     GET_PARTNERACCOUNTJOBFAVORITES: '/api/partner_accounts/:partnerAccountId/job_favorites'
-};
+}
 export const partnerAccountResumeAgencies = {
     GET_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id',
     PUT_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id',
@@ -261,7 +261,7 @@ export const partnerAccountResumeAgencies = {
     PATCH_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id',
     DELETE_PARTNERACCOUNTRESUMEAGENCY: '/api/agencies/:agencyId/partner_account_resumes/:id',
     GET_PARTNERACCOUNTRESUMEAGENCIES: '/api/agencies/:agencyId/partner_account_resumes'
-};
+}
 export const agentAccountAgencyPartnerAccountAgencyFavorites = {
     GET_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITE:
         '/api/agent_account_agencies/:agentAccountAgencyId/partner_account_agency_favorites/:id',
@@ -275,7 +275,7 @@ export const agentAccountAgencyPartnerAccountAgencyFavorites = {
         '/api/agent_account_agencies/:agentAccountAgencyId/partner_account_agency_favorites/:id',
     GET_AGENTACCOUNTAGENCYPARTNERACCOUNTAGENCYFAVORITES:
         '/api/agent_account_agencies/:agentAccountAgencyId/partner_account_agency_favorites'
-};
+}
 export const meetingSchedules = {
     GET_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
     PUT_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
@@ -283,7 +283,7 @@ export const meetingSchedules = {
     PATCH_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
     DELETE_MEETINGSCHEDULE: '/api/meeting_schedules/:id',
     GET_MEETINGSCHEDULES: '/api/meeting_schedules'
-};
+}
 export const meetingScheduleCoordinations = {
     GET_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
     PUT_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
@@ -291,7 +291,7 @@ export const meetingScheduleCoordinations = {
     PATCH_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
     DELETE_MEETINGSCHEDULECOORDINATION: '/api/meeting_schedules/:meetingScheduleId/coordinations/:id',
     GET_MEETINGSCHEDULECOORDINATIONS: '/api/meeting_schedules/:meetingScheduleId/coordinations'
-};
+}
 export const partnerAccountAgencyCounselingMemos = {
     GET_PARTNERACCOUNTAGENCYCOUNSELINGMEMO:
         '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos/:id',
@@ -303,7 +303,7 @@ export const partnerAccountAgencyCounselingMemos = {
     DELETE_PARTNERACCOUNTAGENCYCOUNSELINGMEMO:
         '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos/:id',
     GET_PARTNERACCOUNTAGENCYCOUNSELINGMEMOS: '/api/partner_account_agencies/:partnerAccountAgencyId/counseling_memos'
-};
+}
 export const agencyHolidays = {
     GET_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
     PUT_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
@@ -311,7 +311,7 @@ export const agencyHolidays = {
     PATCH_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
     DELETE_AGENCYHOLIDAY: '/api/agencies/:agencyId/holIdays/:id',
     GET_AGENCYHOLIDAYS: '/api/agencies/:agencyId/holIdays'
-};
+}
 export const resources = {
     GET_RESOURCE: '/api/resources/:id',
     PUT_RESOURCE: '/api/resources/:id',
@@ -319,7 +319,7 @@ export const resources = {
     PATCH_RESOURCE: '/api/resources/:id',
     DELETE_RESOURCE: '/api/resources/:id',
     GET_RESOURCES: '/api/resources'
-};
+}
 export const permissionGroupResources = {
     GET_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
     PUT_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
@@ -327,4 +327,4 @@ export const permissionGroupResources = {
     PATCH_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
     DELETE_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
     GET_PERMISSIONGROUPRESOURCES: '/api/permission_groups/:permissionGroupId/resources'
-};
+}

@@ -1,10 +1,10 @@
 export type TSaleBill = {
-    id: number;
-    jobId: string;
-    agencyId: number;
-    quotationId?: number;
-    saleBillUID: string;
-    invoiceTitle: string;
-    issueDate: string;
-    remarks?: string;
-};
+    id: number
+    jobId: string
+    agencyId: number
+    quotationId?: number
+    saleBillUID: string
+    invoiceTitle: string
+    issueDate: string
+    remarks?: string
+}

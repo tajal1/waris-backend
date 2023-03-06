@@ -1,5 +1,4 @@
-import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
-import * as Yup from 'yup';
+import * as Yup from 'yup'
 
 export const patchAgentAccountAgencyValidator = {
     schema: {
@@ -8,4 +7,4 @@ export const patchAgentAccountAgencyValidator = {
         }
     },
     method: 'PATCH'
-};
+}

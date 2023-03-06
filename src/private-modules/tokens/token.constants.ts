@@ -38,4 +38,4 @@ export const TOKEN_CONSTANTS = Object.freeze({
         ARTIFACT: 'artifact',
         JWT: 'jwt'
     }
-});
+})

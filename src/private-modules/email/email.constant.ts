@@ -1,4 +1,4 @@
-export const EmailRegexp = /\S+@\S+\.\S+/;
+export const EmailRegexp = /\S+@\S+\.\S+/
 export const emailConstant = {
     EMAIL_MESSAGE: {
         REGISTER_REQUEST: {
@@ -10,4 +10,4 @@ export const emailConstant = {
             JP: 'このリンクをクリックしてプロファイルを登録してください'
         }
     }
-};
+}

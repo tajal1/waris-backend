@@ -5,4 +5,4 @@ export const schemas = {
     GET_SCHEMAS: '/api/agencies/:agencyId/schemas',
     GET_SCHEMA: '/api/agencies/:agencyId/schemas/:_id',
     DELETE_SCHEMA: '/api/agencies/:agencyId/schemas/:_id'
-};
+}

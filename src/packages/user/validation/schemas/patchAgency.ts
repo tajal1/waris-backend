@@ -1,5 +1,5 @@
-import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
-import * as Yup from 'yup';
+import { validatorConstant } from '../types/responseConstant'
+import * as Yup from 'yup'
 
 export const patchAgencyValidator = {
     schema: {
@@ -7,15 +7,15 @@ export const patchAgencyValidator = {
             yupSchema: Yup.object().shape({
                 domain: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path }
                     })
                     .max(2000, (object: any) => {
-                        const minMax = 'MAX characters should be 2000';
-                        return { minMax, attribute: object.path };
+                        const minMax = 'MAX characters should be 2000'
+                        return { minMax, attribute: object.path }
                     })
                     .nullable()
             })
         }
     },
     method: 'PATCH'
-};
+}

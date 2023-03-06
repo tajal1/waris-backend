@@ -1,6 +1,6 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose'
 
-const { Types } = Schema;
+const { Types } = Schema
 
 const AgencyPartnerAccountProfileSchema: Schema = new Schema(
     {
@@ -18,6 +18,6 @@ const AgencyPartnerAccountProfileSchema: Schema = new Schema(
         }
     },
     { strict: false, timestamps: true }
-);
+)
 
-export default mongoose.model('AgencyPartnerAccountProfiles', AgencyPartnerAccountProfileSchema);
+export default mongoose.model('AgencyPartnerAccountProfiles', AgencyPartnerAccountProfileSchema)

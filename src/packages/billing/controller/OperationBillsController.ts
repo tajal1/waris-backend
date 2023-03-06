@@ -1,5 +1,5 @@
-import OperationBills from '../model/operationBills';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import OperationBills from '../model/operationBills'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getOperationBill = (req: any, res: any) => {
     return new OperationBills()
         .getOperationBill(req)
@@ -8,13 +8,13 @@ export const getOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'OperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'OperationBill fetch succeeded.',
                     data: operationBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'OperationBill fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateOperationBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'OperationBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new OperationBills()
@@ -42,13 +42,13 @@ export const updateOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'OperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'OperationBill update succeeded.',
                     data: operationBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'OperationBill update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createOperationBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'OperationBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new OperationBills()
@@ -76,24 +76,24 @@ export const createOperationBill = (req: any, res: any) => {
                 success: true,
                 message: 'OperationBill creation succeeded.',
                 data: operationBills
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'OperationBill creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchOperationBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'OperationBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new OperationBills()
@@ -103,13 +103,13 @@ export const patchOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'OperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'OperationBill patch succeeded.',
                     data: operationBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'OperationBill patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteOperationBill = (req: any, res: any) => {
     return new OperationBills()
         .deleteOperationBill(req)
@@ -128,12 +128,12 @@ export const deleteOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'OperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'OperationBill delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'OperationBill delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getOperationBills = (req: any, res: any) => {
     return new OperationBills()
         .getOperationBills(req)
@@ -152,13 +152,13 @@ export const getOperationBills = (req: any, res: any) => {
                 success: true,
                 message: 'OperationBills fetch succeeded.',
                 data: operationBills
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'OperationBills fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

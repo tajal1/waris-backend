@@ -1,6 +1,6 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose'
 
-const { Types } = Schema;
+const { Types } = Schema
 
 const PartnerBasicProfileSchema: Schema = new Schema(
     {
@@ -41,6 +41,6 @@ const PartnerBasicProfileSchema: Schema = new Schema(
         ]
     },
     { strict: true, timestamps: true }
-);
+)
 
-export default mongoose.model('PartnerBasicProfiles', PartnerBasicProfileSchema);
+export default mongoose.model('PartnerBasicProfiles', PartnerBasicProfileSchema)

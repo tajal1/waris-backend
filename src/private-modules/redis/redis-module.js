@@ -1,65 +1,65 @@
 class Redis {
-    #database;
+    #database
 
     #getCurrentTimePerSecond() {
-        return Math.ceil(new Date().getTime() / 1000);
+        return Math.ceil(new Date().getTime() / 1000)
     }
 
     tickEverySecond() {
         setInterval(() => {
-            const currentTimePerSecond = this.#getCurrentTimePerSecond();
+            const currentTimePerSecond = this.#getCurrentTimePerSecond()
 
             if (this.expirationMap.has(currentTimePerSecond)) {
                 // expirationMap keys are time stamps
-                const valuesToDelete = this.expirationMap.get(currentTimePerSecond);
+                const valuesToDelete = this.expirationMap.get(currentTimePerSecond)
 
                 // against expirationMap[time] we have array of keys that will expire in given time
-                valuesToDelete.forEach((key) => this.database.delete(key));
+                valuesToDelete.forEach(key => this.database.delete(key))
 
                 // optionally delete expirationMap[time]
-                this.expirationMap.delete(currentTimePerSecond);
+                this.expirationMap.delete(currentTimePerSecond)
             }
-        }, 1000); // tick every second
+        }, 1000) // tick every second
     }
 
     appendKeyInExpirationMap(duration, key) {
-        const list = this.expirationMap[duration];
+        const list = this.expirationMap[duration]
 
         if (list) {
-            list.push(key);
-            return;
+            list.push(key)
+            return
         }
 
-        this.expirationMap.set(duration, [key]);
+        this.expirationMap.set(duration, [key])
     }
 
     constructor() {
-        this.database = new Map();
-        this.expirationMap = new Map();
-        this.tickEverySecond();
+        this.database = new Map()
+        this.expirationMap = new Map()
+        this.tickEverySecond()
     }
 
     set(key, value, ex, duration) {
-        this.database.set(key, value);
-        const currentTimePerSecond = this.#getCurrentTimePerSecond();
-        this.appendKeyInExpirationMap(currentTimePerSecond + duration, key);
+        this.database.set(key, value)
+        const currentTimePerSecond = this.#getCurrentTimePerSecond()
+        this.appendKeyInExpirationMap(currentTimePerSecond + duration, key)
     }
 
     get(key) {
-        return this.database.get(key);
+        return this.database.get(key)
     }
 
     del(key) {
-        this.database.delete(key);
+        this.database.delete(key)
     }
 
     quit() {
-        this.database.clear();
+        this.database.clear()
     }
 
     getAllKeys() {
-        return this.database.keys();
+        return this.database.keys()
     }
 }
 
-export default new Redis();
+export default new Redis()

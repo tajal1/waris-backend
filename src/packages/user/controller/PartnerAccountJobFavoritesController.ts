@@ -1,5 +1,5 @@
-import PartnerAccountJobFavorites from '../model/partnerAccountJobFavorites';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import PartnerAccountJobFavorites from '../model/partnerAccountJobFavorites'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getPartnerAccountJobFavorite = (req: any, res: any) => {
     return new PartnerAccountJobFavorites()
         .getPartnerAccountJobFavorite(req)
@@ -8,13 +8,13 @@ export const getPartnerAccountJobFavorite = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountJobFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountJobFavorite fetch succeeded.',
                     data: partnerAccountJobFavorites
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getPartnerAccountJobFavorite = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountJobFavorite fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updatePartnerAccountJobFavorite = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerAccountJobFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerAccountJobFavorites()
@@ -42,13 +42,13 @@ export const updatePartnerAccountJobFavorite = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountJobFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountJobFavorite update succeeded.',
                     data: partnerAccountJobFavorites
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updatePartnerAccountJobFavorite = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountJobFavorite update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createPartnerAccountJobFavorite = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerAccountJobFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerAccountJobFavorites()
@@ -76,24 +76,24 @@ export const createPartnerAccountJobFavorite = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerAccountJobFavorite creation succeeded.',
                 data: partnerAccountJobFavorites
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountJobFavorite creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchPartnerAccountJobFavorite = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerAccountJobFavorite creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerAccountJobFavorites()
@@ -103,13 +103,13 @@ export const patchPartnerAccountJobFavorite = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountJobFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountJobFavorite patch succeeded.',
                     data: partnerAccountJobFavorites
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchPartnerAccountJobFavorite = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountJobFavorite patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deletePartnerAccountJobFavorite = (req: any, res: any) => {
     return new PartnerAccountJobFavorites()
         .deletePartnerAccountJobFavorite(req)
@@ -128,12 +128,12 @@ export const deletePartnerAccountJobFavorite = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountJobFavorite reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountJobFavorite delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deletePartnerAccountJobFavorite = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountJobFavorite delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getPartnerAccountJobFavorites = (req: any, res: any) => {
     return new PartnerAccountJobFavorites()
         .getPartnerAccountJobFavorites(req)
@@ -152,13 +152,13 @@ export const getPartnerAccountJobFavorites = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerAccountJobFavorites fetch succeeded.',
                 data: partnerAccountJobFavorites
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountJobFavorites fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

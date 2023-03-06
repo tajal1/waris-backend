@@ -1,5 +1,5 @@
-import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
-import * as Yup from 'yup';
+import { validatorConstant } from '../types/responseConstant'
+import * as Yup from 'yup'
 
 export const postAgencyJobActionSettingPermissionAgencyRoleValidator = {
     schema: {
@@ -7,13 +7,13 @@ export const postAgencyJobActionSettingPermissionAgencyRoleValidator = {
             yupSchema: Yup.object().shape({
                 agencyRoleId: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path }
                     })
                     .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
                     })
             })
         }
     },
     method: 'POST'
-};
+}

@@ -1,26 +1,26 @@
-import { agencyJobActionSettingPermissionAgencyRoles } from '../../routes/urls';
-import { Validator } from 'lib-form-validator';
-import { NodeServer, IRouter } from 'lib-node-server';
-const agencyJobActionSettingPermissionAgencyRolesValidationRouter: IRouter = NodeServer.server().router();
+import { agencyJobActionSettingPermissionAgencyRoles } from '../../routes/urls'
+import { Validator } from 'lib-form-validator'
+import { NodeServer, IRouter } from 'lib-node-server'
+const agencyJobActionSettingPermissionAgencyRolesValidationRouter: IRouter = NodeServer.server().router()
 
-import { postAgencyJobActionSettingPermissionAgencyRoleValidator } from '../schemas/postAgencyJobActionSettingPermissionAgencyRole';
-import { putAgencyJobActionSettingPermissionAgencyRoleValidator } from '../schemas/putAgencyJobActionSettingPermissionAgencyRole';
-import { patchAgencyJobActionSettingPermissionAgencyRoleValidator } from '../schemas/patchAgencyJobActionSettingPermissionAgencyRole';
+import { postAgencyJobActionSettingPermissionAgencyRoleValidator } from '../schemas/postAgencyJobActionSettingPermissionAgencyRole'
+import { putAgencyJobActionSettingPermissionAgencyRoleValidator } from '../schemas/putAgencyJobActionSettingPermissionAgencyRole'
+import { patchAgencyJobActionSettingPermissionAgencyRoleValidator } from '../schemas/patchAgencyJobActionSettingPermissionAgencyRole'
 
 agencyJobActionSettingPermissionAgencyRolesValidationRouter.post(
     agencyJobActionSettingPermissionAgencyRoles.POST_AGENCYJOBACTIONSETTINGPERMISSIONAGENCYROLE,
     (req: any, res: any, next: any) =>
         Validator.validate(req, res, next, postAgencyJobActionSettingPermissionAgencyRoleValidator)
-);
+)
 agencyJobActionSettingPermissionAgencyRolesValidationRouter.put(
     agencyJobActionSettingPermissionAgencyRoles.PUT_AGENCYJOBACTIONSETTINGPERMISSIONAGENCYROLE,
     (req: any, res: any, next: any) =>
         Validator.validate(req, res, next, putAgencyJobActionSettingPermissionAgencyRoleValidator)
-);
+)
 agencyJobActionSettingPermissionAgencyRolesValidationRouter.patch(
     agencyJobActionSettingPermissionAgencyRoles.PATCH_AGENCYJOBACTIONSETTINGPERMISSIONAGENCYROLE,
     (req: any, res: any, next: any) =>
         Validator.validate(req, res, next, patchAgencyJobActionSettingPermissionAgencyRoleValidator)
-);
+)
 
-export default agencyJobActionSettingPermissionAgencyRolesValidationRouter;
+export default agencyJobActionSettingPermissionAgencyRolesValidationRouter

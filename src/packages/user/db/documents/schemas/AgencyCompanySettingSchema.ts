@@ -1,6 +1,6 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema } from 'mongoose'
 
-const { Types } = Schema;
+const { Types } = Schema
 
 const AgencyCompanySettingSchema: Schema = new Schema(
     {
@@ -26,6 +26,6 @@ const AgencyCompanySettingSchema: Schema = new Schema(
         colorScheme: { type: Types.Mixed, required: true }
     },
     { strict: false, timestamps: true }
-);
+)
 
-export default mongoose.model('AgencyCompanySetting', AgencyCompanySettingSchema);
+export default mongoose.model('AgencyCompanySetting', AgencyCompanySettingSchema)

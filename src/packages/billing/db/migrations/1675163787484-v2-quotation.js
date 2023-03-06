@@ -520,14 +520,14 @@
     "name": "Quotations"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('Quotations', 'contractType');
+        await queryInterface.removeColumn('Quotations', 'contractType')
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.addColumn('Quotations', 'contractType', { type: Sequelize.STRING, allowNull: true });
+        await queryInterface.addColumn('Quotations', 'contractType', { type: Sequelize.STRING, allowNull: true })
     }
-};
+}

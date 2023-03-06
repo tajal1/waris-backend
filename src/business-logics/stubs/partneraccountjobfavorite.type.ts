@@ -1,5 +1,5 @@
 export type TPartnerAccountJobFavorite = {
-    id: number;
-    partnerAccountId: number;
-    jobId: string;
-};
+    id: number
+    partnerAccountId: number
+    jobId: string
+}

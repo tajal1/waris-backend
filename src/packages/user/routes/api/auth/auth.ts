@@ -1,19 +1,19 @@
-import { auth } from '../../urls';
-import { NodeServer, IRouter } from 'lib-node-server';
+import { auth } from '../../urls'
+import { NodeServer, IRouter } from 'lib-node-server'
 
-const authRouter: IRouter = NodeServer.server().router();
-const partnerController = require('./../../../controller/auth/AuthController');
-const agentController = require('./../../../controller/auth/AgencyAuthController');
+const authRouter: IRouter = NodeServer.server().router()
+const partnerController = require('./../../../controller/auth/AuthController')
+const agentController = require('./../../../controller/auth/AgencyAuthController')
 
 // TODO: remove apply of validator middleware, we  need to find a better approach to apply middleware
 // Partner API
-authRouter.post(auth.PARTNER_LOGIN, partnerController.login);
+authRouter.post(auth.PARTNER_LOGIN, partnerController.login)
 
 // Agency API
-authRouter.post(auth.AGENCY_LOGIN, agentController.login);
+authRouter.post(auth.AGENCY_LOGIN, agentController.login)
 
-authRouter.post(auth.REGISTER, partnerController.register);
-authRouter.post(auth.RESEND_VERIFICATION, partnerController.resendVerificationToken);
-authRouter.post(auth.FORGOT_PASSWORD, partnerController.forgetPassword);
+authRouter.post(auth.REGISTER, partnerController.register)
+authRouter.post(auth.RESEND_VERIFICATION, partnerController.resendVerificationToken)
+authRouter.post(auth.FORGOT_PASSWORD, partnerController.forgetPassword)
 
-export default authRouter;
+export default authRouter

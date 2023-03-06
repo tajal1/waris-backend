@@ -1,5 +1,5 @@
-import SaleBills from '../model/saleBills';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import SaleBills from '../model/saleBills'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getSaleBill = (req: any, res: any) => {
     return new SaleBills()
         .getSaleBill(req)
@@ -8,13 +8,13 @@ export const getSaleBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'SaleBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'SaleBill fetch succeeded.',
                     data: saleBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getSaleBill = (req: any, res: any) => {
                 success: false,
                 message: 'SaleBill fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateSaleBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'SaleBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new SaleBills()
@@ -42,13 +42,13 @@ export const updateSaleBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'SaleBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'SaleBill update succeeded.',
                     data: saleBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateSaleBill = (req: any, res: any) => {
                 success: false,
                 message: 'SaleBill update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createSaleBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'SaleBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new SaleBills()
@@ -76,24 +76,24 @@ export const createSaleBill = (req: any, res: any) => {
                 success: true,
                 message: 'SaleBill creation succeeded.',
                 data: saleBills
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'SaleBill creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchSaleBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'SaleBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new SaleBills()
@@ -103,13 +103,13 @@ export const patchSaleBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'SaleBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'SaleBill patch succeeded.',
                     data: saleBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchSaleBill = (req: any, res: any) => {
                 success: false,
                 message: 'SaleBill patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteSaleBill = (req: any, res: any) => {
     return new SaleBills()
         .deleteSaleBill(req)
@@ -128,12 +128,12 @@ export const deleteSaleBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'SaleBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'SaleBill delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteSaleBill = (req: any, res: any) => {
                 success: false,
                 message: 'SaleBill delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getSaleBills = (req: any, res: any) => {
     return new SaleBills()
         .getSaleBills(req)
@@ -152,13 +152,13 @@ export const getSaleBills = (req: any, res: any) => {
                 success: true,
                 message: 'SaleBills fetch succeeded.',
                 data: saleBills
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'SaleBills fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

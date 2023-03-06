@@ -1,8 +1,8 @@
-import { throwVerificationErrorMsg } from '../../../../private-modules/error/customErrorThrow.service';
-import { ErrorHttpResponse } from '../../../../private-modules/error/errorHttpResponse.service';
-import { ErrorResponseTypes } from '../../../../private-modules/error/errorResponseTypes';
-import { responseConstant } from '../../constants/response.constant';
-import Auth from '../../model/auth/auth';
+import { throwVerificationErrorMsg } from '../../../../private-modules/error/customErrorThrow.service'
+import { ErrorHttpResponse } from '../../../../private-modules/error/errorHttpResponse.service'
+import { ErrorResponseTypes } from '../../../../private-modules/error/errorResponseTypes'
+import { responseConstant } from '../../constants/response.constant'
+import Auth from '../../model/auth/auth'
 
 export const login = async (req: any, res: any) => {
     new Auth()
@@ -13,7 +13,7 @@ export const login = async (req: any, res: any) => {
                 message: responseConstant.AUTH.LOGIN.SUCCESS.MESSAGE,
                 code: responseConstant.AUTH.LOGIN.SUCCESS.CODE,
                 data: response
-            });
+            })
         })
         .catch((errors: any) => {
             const errorResponse: ErrorResponseTypes = {
@@ -21,28 +21,28 @@ export const login = async (req: any, res: any) => {
                 message: responseConstant.AUTH.LOGIN.ERROR.MESSAGE,
                 code: responseConstant.AUTH.LOGIN.ERROR.CODE,
                 errors: new ErrorHttpResponse(errors).generate()
-            };
+            }
 
-            res.status(400).send(errorResponse);
-        });
-};
+            res.status(400).send(errorResponse)
+        })
+}
 
-export const logout = async (req: any, res: any) => {};
+export const logout = async (req: any, res: any) => {}
 
-export const register = async (req: any, res: any) => {};
+export const register = async (req: any, res: any) => {}
 
 export const token = async (req: any, res: any) => {
-    const decodeToken = req?.headers?.token;
+    const decodeToken = req?.headers?.token
 
     new Auth()
         .token(decodeToken)
-        .then((response) => {
+        .then(response => {
             res.status(200).send({
                 success: true,
                 message: responseConstant.AUTH.TOKEN.SUCCESS.MESSAGE,
                 code: responseConstant.AUTH.TOKEN.SUCCESS.CODE,
                 data: response
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
@@ -50,12 +50,12 @@ export const token = async (req: any, res: any) => {
                 message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
                 code: responseConstant.AUTH.TOKEN.ERROR.CODE,
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const verifyToken = async (req: any, res: any) => {
-    const isValid: any = await new Auth().verifyToken(req);
+    const isValid: any = await new Auth().verifyToken(req)
 
     if (isValid) {
         res.status(200).send({
@@ -63,30 +63,30 @@ export const verifyToken = async (req: any, res: any) => {
             message: responseConstant.AUTH.TOKEN.VALID_TOKEN.MESSAGE,
             code: responseConstant.AUTH.TOKEN.VALID_TOKEN.CODE,
             data: null
-        });
+        })
     } else {
-        const errors = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-        const error = throwVerificationErrorMsg(errors.MESSAGE, errors.CODE);
+        const errors = responseConstant.AUTH.TOKEN.INVALID_TOKEN
+        const error = throwVerificationErrorMsg(errors.MESSAGE, errors.CODE)
 
         res.status(401).send({
             success: false,
             message: responseConstant.AUTH.TOKEN.INVALID_TOKEN.MESSAGE,
             code: responseConstant.AUTH.TOKEN.INVALID_TOKEN.CODE,
             errors: new ErrorHttpResponse(error).generate()
-        });
+        })
     }
-};
+}
 
-export const setPassword = async (req: any, res: any) => {};
+export const setPassword = async (req: any, res: any) => {}
 
-export const resendVerificationToken = async (req: any, res: any) => {};
+export const resendVerificationToken = async (req: any, res: any) => {}
 
-export const forgetPassword = async (req: any, res: any) => {};
+export const forgetPassword = async (req: any, res: any) => {}
 
-export const resetPassword = async (req: any, res: any) => {};
+export const resetPassword = async (req: any, res: any) => {}
 
 export const getMe = async (req: any, res: any) => {
-    const { email } = req?.headers?.token;
+    const { email } = req?.headers?.token
 
     new Auth()
         .getMe({ email })
@@ -96,7 +96,7 @@ export const getMe = async (req: any, res: any) => {
                 message: responseConstant.AUTH.ME.SUCCESS.MESSAGE,
                 code: responseConstant.AUTH.ME.SUCCESS.CODE,
                 data: response
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
@@ -104,8 +104,8 @@ export const getMe = async (req: any, res: any) => {
                 message: responseConstant.AUTH.ME.ERROR.MESSAGE,
                 code: responseConstant.AUTH.ME.ERROR.CODE,
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
-export const updateMe = async (req: any, res: any) => {};
+export const updateMe = async (req: any, res: any) => {}

@@ -1,11 +1,11 @@
-import { Logic, Registerer, Method } from 'lib-logic-injection-interface';
-import { checkIfReqHeaderHasTokenPayload } from '../functionals/checkIfReqHeaderHasTokenPayload';
-import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload';
+import { Logic, Registerer, Method } from 'lib-logic-injection-interface'
+import { checkIfReqHeaderHasTokenPayload } from '../functionals/checkIfReqHeaderHasTokenPayload'
+import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload'
 
 export const createAgencyClientContacts: Logic<any> = async (req: any, Model: any) => {
     if (checkIfReqHeaderHasTokenPayload(req)) {
-        const token = req.headers.token;
-        const authorId = getUserIdFromTokenPayload(token);
+        const token = req.headers.token
+        const authorId = getUserIdFromTokenPayload(token)
 
         if (authorId) {
             try {
@@ -13,12 +13,12 @@ export const createAgencyClientContacts: Logic<any> = async (req: any, Model: an
                     ...req?.body,
                     authorAgentAccountAgencyId: authorId,
                     lastAuthorAgentAccountAgencyId: authorId
-                });
+                })
             } catch (error) {
-                return Promise.reject(error);
+                return Promise.reject(error)
             }
         }
     }
-};
+}
 
-Registerer.instance.register('AgencyClientContact', Method.post, createAgencyClientContacts);
+Registerer.instance.register('AgencyClientContact', Method.post, createAgencyClientContacts)

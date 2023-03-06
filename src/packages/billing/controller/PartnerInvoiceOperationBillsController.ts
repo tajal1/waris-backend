@@ -1,5 +1,5 @@
-import PartnerInvoiceOperationBills from '../model/partnerInvoiceOperationBills';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import PartnerInvoiceOperationBills from '../model/partnerInvoiceOperationBills'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getPartnerInvoiceOperationBill = (req: any, res: any) => {
     return new PartnerInvoiceOperationBills()
         .getPartnerInvoiceOperationBill(req)
@@ -8,13 +8,13 @@ export const getPartnerInvoiceOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoiceOperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoiceOperationBill fetch succeeded.',
                     data: partnerInvoiceOperationBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getPartnerInvoiceOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoiceOperationBill fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updatePartnerInvoiceOperationBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerInvoiceOperationBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerInvoiceOperationBills()
@@ -42,13 +42,13 @@ export const updatePartnerInvoiceOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoiceOperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoiceOperationBill update succeeded.',
                     data: partnerInvoiceOperationBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updatePartnerInvoiceOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoiceOperationBill update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createPartnerInvoiceOperationBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerInvoiceOperationBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerInvoiceOperationBills()
@@ -76,24 +76,24 @@ export const createPartnerInvoiceOperationBill = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerInvoiceOperationBill creation succeeded.',
                 data: partnerInvoiceOperationBills
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerInvoiceOperationBill creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchPartnerInvoiceOperationBill = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerInvoiceOperationBill creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerInvoiceOperationBills()
@@ -103,13 +103,13 @@ export const patchPartnerInvoiceOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoiceOperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoiceOperationBill patch succeeded.',
                     data: partnerInvoiceOperationBills
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchPartnerInvoiceOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoiceOperationBill patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deletePartnerInvoiceOperationBill = (req: any, res: any) => {
     return new PartnerInvoiceOperationBills()
         .deletePartnerInvoiceOperationBill(req)
@@ -128,12 +128,12 @@ export const deletePartnerInvoiceOperationBill = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoiceOperationBill reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoiceOperationBill delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deletePartnerInvoiceOperationBill = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoiceOperationBill delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getPartnerInvoiceOperationBills = (req: any, res: any) => {
     return new PartnerInvoiceOperationBills()
         .getPartnerInvoiceOperationBills(req)
@@ -152,13 +152,13 @@ export const getPartnerInvoiceOperationBills = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerInvoiceOperationBills fetch succeeded.',
                 data: partnerInvoiceOperationBills
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerInvoiceOperationBills fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

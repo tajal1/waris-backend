@@ -1,12 +1,12 @@
-import { MailDataRequired } from '@sendgrid/helpers/classes/mail';
-import sgMail from '@sendgrid/mail';
-import { CodedError, CustomError } from '../error/customError.service';
-import { emailResponseConstant } from './email.response.constant';
-import { emailConstant } from './email.constant';
+import { MailDataRequired } from '@sendgrid/helpers/classes/mail'
+import sgMail from '@sendgrid/mail'
+import { CodedError, CustomError } from '../error/customError.service'
+import { emailResponseConstant } from './email.response.constant'
+import { emailConstant } from './email.constant'
 
 export class EmailService {
     constructor() {
-        const key = process.env.SENDGRID_API_KEY ?? undefined;
+        const key = process.env.SENDGRID_API_KEY ?? undefined
 
         if (key === undefined) {
             const errors: [CodedError] = [
@@ -14,20 +14,20 @@ export class EmailService {
                     msg: emailResponseConstant.EMAIL_MISSING_KEY.MASSAGE,
                     code: emailResponseConstant.EMAIL_MISSING_KEY.CODE
                 }
-            ];
+            ]
 
-            throw new CustomError(errors);
+            throw new CustomError(errors)
         }
 
-        sgMail.setApiKey(key);
+        sgMail.setApiKey(key)
     }
 
     async sendMail(emailData: MailDataRequired) {
         try {
-            await sgMail.send(emailData);
-            return true;
+            await sgMail.send(emailData)
+            return true
         } catch (error: any) {
-            throw new Error(error);
+            throw new Error(error)
         }
     }
 }
@@ -43,7 +43,7 @@ export const sendEmail = async (
         from: from ? from : (process.env.MAIL_SENDER_EMAIL as string),
         subject: subject ? subject : emailConstant.EMAIL_MESSAGE.REGISTER_REQUEST.SUBJECT.JP,
         text: message
-    };
+    }
 
-    return !!(await new EmailService().sendMail(emailPayload));
-};
+    return !!(await new EmailService().sendMail(emailPayload))
+}

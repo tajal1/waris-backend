@@ -239,7 +239,7 @@
     "name": "JobProgresses"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -247,14 +247,14 @@ module.exports = {
         await queryInterface.addColumn('JobProgresses', 'salesAgentAccountAgencyId', {
             type: Sequelize.INTEGER,
             allowNull: false
-        });
+        })
         await queryInterface.addColumn('JobProgresses', 'counselorAgentAccountAgencyId', {
             type: Sequelize.INTEGER,
             allowNull: true
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('JobProgresses', 'salesAgentAccountAgencyId');
-        await queryInterface.removeColumn('JobProgresses', 'counselorAgentAccountAgencyId');
+        await queryInterface.removeColumn('JobProgresses', 'salesAgentAccountAgencyId')
+        await queryInterface.removeColumn('JobProgresses', 'counselorAgentAccountAgencyId')
     }
-};
+}

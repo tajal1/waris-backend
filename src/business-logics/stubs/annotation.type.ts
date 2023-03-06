@@ -1,5 +1,5 @@
 export type TAnnotation = {
-    id: number;
-    placeHolder: string;
-    variable: string;
-};
+    id: number
+    placeHolder: string
+    variable: string
+}

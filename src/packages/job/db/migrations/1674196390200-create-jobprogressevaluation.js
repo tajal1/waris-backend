@@ -119,7 +119,7 @@
     "name": "JobProgressEvaluations"
 }
 */
-'use strict';
+'use strict'
 module.exports = {
     async up(queryInterface, Sequelize) {
         await queryInterface.createTable('JobProgressEvaluations', {
@@ -152,9 +152,9 @@ module.exports = {
                 type: Sequelize.DATE,
                 defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
             }
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.dropTable('JobProgressEvaluations');
+        await queryInterface.dropTable('JobProgressEvaluations')
     }
-};
+}

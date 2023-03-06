@@ -1,5 +1,5 @@
-import AgentAccountProfiles from '../model/agentAccountProfiles';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgentAccountProfiles from '../model/agentAccountProfiles'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getAgentAccountProfile = (req: any, res: any) => {
     return new AgentAccountProfiles()
         .getAgentAccountProfile(req)
@@ -8,13 +8,13 @@ export const getAgentAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountProfile fetch succeeded.',
                     data: agentAccountProfiles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getAgentAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgentAccountProfile fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgentAccountProfile = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgentAccountProfile creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgentAccountProfiles()
@@ -42,13 +42,13 @@ export const updateAgentAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountProfile update succeeded.',
                     data: agentAccountProfiles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateAgentAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgentAccountProfile update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createAgentAccountProfile = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgentAccountProfile creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgentAccountProfiles()
@@ -76,24 +76,24 @@ export const createAgentAccountProfile = (req: any, res: any) => {
                 success: true,
                 message: 'AgentAccountProfile creation succeeded.',
                 data: agentAccountProfiles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountProfile creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgentAccountProfile = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgentAccountProfile creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgentAccountProfiles()
@@ -103,13 +103,13 @@ export const patchAgentAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountProfile patch succeeded.',
                     data: agentAccountProfiles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchAgentAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgentAccountProfile patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgentAccountProfile = (req: any, res: any) => {
     return new AgentAccountProfiles()
         .deleteAgentAccountProfile(req)
@@ -128,12 +128,12 @@ export const deleteAgentAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgentAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgentAccountProfile delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteAgentAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgentAccountProfile delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgentAccountProfiles = (req: any, res: any) => {
     return new AgentAccountProfiles()
         .getAgentAccountProfiles(req)
@@ -152,13 +152,13 @@ export const getAgentAccountProfiles = (req: any, res: any) => {
                 success: true,
                 message: 'AgentAccountProfiles fetch succeeded.',
                 data: agentAccountProfiles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgentAccountProfiles fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

@@ -141,7 +141,7 @@
     "name": "PartnerAccountAgencies"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -153,9 +153,9 @@ module.exports = {
                 model: 'AgentAccountAgencies',
                 key: 'id'
             }
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('PartnerAccountAgencies', 'counselorAgentAccountAgencyId');
+        await queryInterface.removeColumn('PartnerAccountAgencies', 'counselorAgentAccountAgencyId')
     }
-};
+}

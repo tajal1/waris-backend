@@ -1,4 +1,4 @@
 export type TAgency = {
-    id: number;
-    domain: string;
-};
+    id: number
+    domain: string
+}

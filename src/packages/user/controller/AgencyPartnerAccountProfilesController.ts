@@ -1,5 +1,5 @@
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-import AgencyPartnerAccountProfiles from '../model/agencyPartnerAccountProfiles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
+import AgencyPartnerAccountProfiles from '../model/agencyPartnerAccountProfiles'
 
 export const createAgencyPartnerAccountProfile = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()
@@ -9,16 +9,16 @@ export const createAgencyPartnerAccountProfile = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyPartnerAccountProfile creation succeeded.',
                 data: AgencyPartnerAccountProfile
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyPartnerAccountProfile creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const updateAgencyPartnerAccountProfile = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()
@@ -28,13 +28,13 @@ export const updateAgencyPartnerAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyPartnerAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyPartnerAccountProfile update succeeded.',
                     data: AgencyPartnerAccountProfile
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -42,9 +42,9 @@ export const updateAgencyPartnerAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyPartnerAccountProfile update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const patchAgencyPartnerAccountProfile = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()
@@ -54,13 +54,13 @@ export const patchAgencyPartnerAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyPartnerAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyPartnerAccountProfile patch succeeded.',
                     data: AgencyPartnerAccountProfile
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -68,9 +68,9 @@ export const patchAgencyPartnerAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyPartnerAccountProfile patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const getAgencyPartnerAccountProfiles = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()
@@ -80,16 +80,16 @@ export const getAgencyPartnerAccountProfiles = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyPartnerAccountProfiles fetch succeeded.',
                 data: AgencyPartnerAccountProfiles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyPartnerAccountProfiles fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const getAgencyPartnerAccountProfile = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()
@@ -99,13 +99,13 @@ export const getAgencyPartnerAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyPartnerAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyPartnerAccountProfile fetch succeeded.',
                     data: AgencyPartnerAccountProfile
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -113,9 +113,9 @@ export const getAgencyPartnerAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyPartnerAccountProfile fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const deleteAgencyPartnerAccountProfile = (req: any, res: any) => {
     return new AgencyPartnerAccountProfiles()
@@ -125,12 +125,12 @@ export const deleteAgencyPartnerAccountProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyPartnerAccountProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyPartnerAccountProfile delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -138,6 +138,6 @@ export const deleteAgencyPartnerAccountProfile = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyPartnerAccountProfile delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

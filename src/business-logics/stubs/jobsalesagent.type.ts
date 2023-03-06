@@ -1,5 +1,5 @@
 export type TJobSalesAgent = {
-    id: number;
-    jobId: string;
-    agentAccountAgencyId: number;
-};
+    id: number
+    jobId: string
+    agentAccountAgencyId: number
+}

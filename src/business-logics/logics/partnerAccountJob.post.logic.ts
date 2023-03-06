@@ -1,41 +1,41 @@
-import { checkDateIsExpired } from '../functionals/checkDateIsExpired';
-import { TJobSalesAgent } from './../stubs/jobsalesagent.type';
-import { TJobProgress } from './../stubs/jobprogress.type';
-import { IRC, IResComm } from 'lib-irc';
-import { Logic, Method, Registerer } from 'lib-logic-injection-interface';
-import { Transaction } from 'sequelize';
-import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload';
-import { API_METHODS, JOB_APPROACH_TYPE, TEMPLATE_TAGS, USER_GROUP } from '../../config/constant';
-import { sendThreadMessage } from '../functionals/sendThreadMessage';
-import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail';
-import { TPartner } from '../stubs/partner.type';
-import { TTemplate } from '../stubs/template.type';
-import { TPartnerAccount } from '../stubs/partneraccount.type';
+import { checkDateIsExpired } from '../functionals/checkDateIsExpired'
+import { TJobSalesAgent } from './../stubs/jobsalesagent.type'
+import { TJobProgress } from './../stubs/jobprogress.type'
+import { IRC, IResComm } from 'lib-irc'
+import { Logic, Method, Registerer } from 'lib-logic-injection-interface'
+import { Transaction } from 'sequelize'
+import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload'
+import { API_METHODS, JOB_APPROACH_TYPE, TEMPLATE_TAGS, USER_GROUP } from '../../config/constant'
+import { sendThreadMessage } from '../functionals/sendThreadMessage'
+import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
+import { TPartner } from '../stubs/partner.type'
+import { TTemplate } from '../stubs/template.type'
+import { TPartnerAccount } from '../stubs/partneraccount.type'
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
-    const data = { ...req?.body, ...req?.params };
-    const transaction: Transaction = await Model.sequelize.transaction();
+    const data = { ...req?.body, ...req?.params }
+    const transaction: Transaction = await Model.sequelize.transaction()
 
     // STEP: 01 - Get jobs data for agencyId, agentClientId
-    const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs');
-    const job: any = await resJobs?.get({ params: { _id: data?.jobId } }, false);
+    const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs')
+    const job: any = await resJobs?.get({ params: { _id: data?.jobId } }, false)
 
-    const { agencyId, agencyClientId, authorAgentAccountAgencyId } = job;
+    const { agencyId, agencyClientId, authorAgentAccountAgencyId } = job
 
     // Common function for recommend/application
     const handleJobStatus = async (approach: string) => {
         // STEP: 01 - Fetch job salesAgent
-        const resJobSalesAgent: IResComm | undefined = IRC.instance.getResource('JobSalesAgents');
+        const resJobSalesAgent: IResComm | undefined = IRC.instance.getResource('JobSalesAgents')
         const jobSalesAgent: TJobSalesAgent = await resJobSalesAgent?.get(
             JSON.stringify({ where: { jobId: data?.jobId } }),
             false
-        );
+        )
 
-        const salesAgentAccountAgencyId = jobSalesAgent?.id;
+        const salesAgentAccountAgencyId = jobSalesAgent?.id
 
         // STEP: 02 -Job Progress creation
-        const { jobId, partnerAccountAgencyId, partnerAccountId, expiry } = data;
-        const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses');
+        const { jobId, partnerAccountAgencyId, partnerAccountId, expiry } = data
+        const resJobProgresses: IResComm | undefined = IRC.instance.getResource('JobProgresses')
 
         const jobProgress: TJobProgress = await resJobProgresses?.transact(
             API_METHODS.POST,
@@ -48,12 +48,12 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                 isRecommended: true
             },
             transaction
-        );
+        )
 
-        const jobProgressId = jobProgress?.id;
+        const jobProgressId = jobProgress?.id
 
         // STEP: 03 - Get agencyJobProgressStageStates where tag is 'recommendation' for create jobProgressFlow
-        const rAgencyJobActionSettings: IResComm | undefined = IRC.instance.getResource('AgencyJobActionSettings');
+        const rAgencyJobActionSettings: IResComm | undefined = IRC.instance.getResource('AgencyJobActionSettings')
 
         const agencyJobActionSetting: { count: any; rows: any } = await rAgencyJobActionSettings?.get(
             {
@@ -69,12 +69,12 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                 })
             },
             true
-        );
+        )
 
-        const agencyJobActionSettingId = agencyJobActionSetting?.rows?.[0]?.id;
+        const agencyJobActionSettingId = agencyJobActionSetting?.rows?.[0]?.id
 
         // STEP: 04 - Create Job Progress Flow
-        const resJobProgressFlow: IResComm | undefined = IRC.instance.getResource('JobProgressFlows');
+        const resJobProgressFlow: IResComm | undefined = IRC.instance.getResource('JobProgressFlows')
 
         await resJobProgressFlow?.transact(
             API_METHODS.POST,
@@ -86,7 +86,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                 lastUpdateUserGroup: USER_GROUP.AGENT
             },
             transaction
-        );
+        )
 
         // STEP: 05 - Create partner account job
         const partnerAccountJob = await Model.createModel(
@@ -99,55 +99,55 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                 partnerAccountAgencyId
             },
             transaction
-        );
+        )
 
-        await transaction.commit();
+        await transaction.commit()
 
-        return partnerAccountJob;
-    };
+        return partnerAccountJob
+    }
 
     try {
-        const isDateExpired = !checkDateIsExpired(data?.expiry);
-        const isRecommended = data?.approach === JOB_APPROACH_TYPE.RECOMMENDATION;
-        const isApplication = data?.approach === JOB_APPROACH_TYPE.APPLICATION;
+        const isDateExpired = !checkDateIsExpired(data?.expiry)
+        const isRecommended = data?.approach === JOB_APPROACH_TYPE.RECOMMENDATION
+        const isApplication = data?.approach === JOB_APPROACH_TYPE.APPLICATION
 
         if (isDateExpired && isRecommended) {
-            const partnerAccountJob = await handleJobStatus(data?.approach);
+            const partnerAccountJob = await handleJobStatus(data?.approach)
 
-            return partnerAccountJob;
+            return partnerAccountJob
         } else if (isApplication) {
-            const partnerAccountJob = await handleJobStatus(data?.approach);
+            const partnerAccountJob = await handleJobStatus(data?.approach)
 
             /**
              * SEND EMAIL TO USER
              */
             // STEP: 01
-            const resPartnerBasicProfiles: IResComm | undefined = IRC.instance.getResource('PartnerAccounts');
+            const resPartnerBasicProfiles: IResComm | undefined = IRC.instance.getResource('PartnerAccounts')
             const partnerAccount: TPartnerAccount = await resPartnerBasicProfiles?.get(
                 { query: { query: JSON.stringify({ id: data?.partnerAccountId }) } },
                 false
-            );
+            )
 
-            const partnerId: number = partnerAccount?.partnerId;
+            const partnerId: number = partnerAccount?.partnerId
 
             //STEP: 02
-            const respartner: IResComm | undefined = IRC.instance.getResource('Partners');
-            const partnerInfo: TPartner = await respartner?.get({ id: partnerId }, false);
+            const respartner: IResComm | undefined = IRC.instance.getResource('Partners')
+            const partnerInfo: TPartner = await respartner?.get({ id: partnerId }, false)
 
-            const partnerEmail: string = partnerInfo?.email;
+            const partnerEmail: string = partnerInfo?.email
 
             // STEP: 03
-            const repoTemplates: IResComm | undefined = IRC.instance.getResource('Templates');
+            const repoTemplates: IResComm | undefined = IRC.instance.getResource('Templates')
 
             const templates: TTemplate = await repoTemplates?.get(
                 { query: { query: JSON.stringify({ tag: TEMPLATE_TAGS.SYSTEM }) } },
                 false
-            );
+            )
 
-            const messageBody: string = templates?.msgBody;
+            const messageBody: string = templates?.msgBody
 
             //STEP: 03 prepare data for send mail
-            sendAnnotatedEmail(messageBody, agencyId, true, {}, partnerEmail);
+            sendAnnotatedEmail(messageBody, agencyId, true, {}, partnerEmail)
 
             /**
              * SEND MESSAGE TO USER
@@ -159,16 +159,16 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                     templateTag: TEMPLATE_TAGS.SYSTEM
                 },
                 Model
-            );
+            )
 
-            return partnerAccountJob;
+            return partnerAccountJob
         } else {
-            throw new Error('Recommendation date has been expired!');
+            throw new Error('Recommendation date has been expired!')
         }
     } catch (error) {
-        await transaction.rollback();
-        return Promise.reject(error);
+        await transaction.rollback()
+        return Promise.reject(error)
     }
-};
+}
 
-Registerer.instance.register('PartnerAccountJob', Method.post, createPartnerAccountJob);
+Registerer.instance.register('PartnerAccountJob', Method.post, createPartnerAccountJob)

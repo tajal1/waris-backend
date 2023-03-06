@@ -110,7 +110,7 @@
     "name": "TemporaryPartners"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -119,9 +119,9 @@ module.exports = {
             type: Sequelize.STRING,
             unique: true,
             allowNull: false
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.changeColumn('TemporaryPartners', 'email', { type: Sequelize.STRING, allowNull: false });
+        await queryInterface.changeColumn('TemporaryPartners', 'email', { type: Sequelize.STRING, allowNull: false })
     }
-};
+}

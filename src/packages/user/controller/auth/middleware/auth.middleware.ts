@@ -1,16 +1,16 @@
-import express from 'express';
-import { NextFunction } from 'express';
-import { auth } from '../../../routes/urls';
-import { throwVerificationErrorMsg } from '../../../../../private-modules/error/customErrorThrow.service';
-import { ErrorHttpResponse } from '../../../../../private-modules/error/errorHttpResponse.service';
-import AuthRedis from '../../../../../private-modules/redis/auth-redis';
-import { responseConstant } from '../../../constants/response.constant';
-import { TOKEN_CONSTANTS } from '../../../../../private-modules/tokens/token.constants';
-import TokenService from '../../../../../private-modules/tokens/tokens';
+import express from 'express'
+import { NextFunction } from 'express'
+import { auth } from '../../../routes/urls'
+import { throwVerificationErrorMsg } from '../../../../../private-modules/error/customErrorThrow.service'
+import { ErrorHttpResponse } from '../../../../../private-modules/error/errorHttpResponse.service'
+import AuthRedis from '../../../../../private-modules/redis/auth-redis'
+import { responseConstant } from '../../../constants/response.constant'
+import { TOKEN_CONSTANTS } from '../../../../../private-modules/tokens/token.constants'
+import TokenService from '../../../../../private-modules/tokens/tokens'
 
 export class AuthMiddleware {
     async use(req: express.Request, res: express.Response, next: NextFunction) {
-        let token = `${req.headers.authorization}`;
+        let token = `${req.headers.authorization}`
 
         // if (
         //     (process.env.MASTER_ACCESS === 'YES' || process.env.MASTER_ACCESS === 'true') &&
@@ -21,114 +21,114 @@ export class AuthMiddleware {
         // }
 
         if (!token || !token.startsWith('Bearer ')) {
-            const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-            const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+            const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN
+            const errors = throwVerificationErrorMsg(MESSAGE, CODE)
 
             return res.status(401).send({
                 success: false,
                 message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
                 code: responseConstant.AUTH.TOKEN.ERROR.CODE,
                 errors: new ErrorHttpResponse(errors).generate()
-            });
+            })
         } else {
-            token = token.replace('Bearer ', '');
+            token = token.replace('Bearer ', '')
 
             if (await new TokenService().verifyToken(token)) {
-                const decoded: any = await new TokenService().decodeToken(token);
+                const decoded: any = await new TokenService().decodeToken(token)
 
                 if (decoded === null) {
-                    const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                    const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                    const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN
+                    const errors = throwVerificationErrorMsg(MESSAGE, CODE)
 
                     return res.status(401).send({
                         success: false,
                         message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
                         code: responseConstant.AUTH.TOKEN.ERROR.CODE,
                         errors: new ErrorHttpResponse(errors).generate()
-                    });
+                    })
                 } else {
                     // TODO : refactor when use use multiple subject of token
-                    const tokenInfo = await new AuthRedis().getToken(decoded.email);
+                    const tokenInfo = await new AuthRedis().getToken(decoded.email)
 
                     if (!tokenInfo || JSON.parse(tokenInfo).tokenId !== decoded.tokenId) {
-                        const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                        const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                        const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN
+                        const errors = throwVerificationErrorMsg(MESSAGE, CODE)
                         return res.status(401).send({
                             success: false,
                             message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
                             code: responseConstant.AUTH.TOKEN.ERROR.CODE,
                             errors: new ErrorHttpResponse(errors).generate()
-                        });
+                        })
                     } else {
-                        req.headers.token = decoded;
-                        return next();
+                        req.headers.token = decoded
+                        return next()
                     }
                 }
             } else {
-                token = token.replace('Bearer ', '');
-                const redisInfo = await new AuthRedis().getToken(token);
+                token = token.replace('Bearer ', '')
+                const redisInfo = await new AuthRedis().getToken(token)
 
                 if (redisInfo) {
-                    const decoded = JSON.parse(redisInfo);
+                    const decoded = JSON.parse(redisInfo)
 
                     if (decoded.subject !== TOKEN_CONSTANTS.SUBJECT.LOGIN) {
                         const addDecodedToken = (): void => {
-                            req.headers.token = decoded;
-                            return next();
-                        };
+                            req.headers.token = decoded
+                            return next()
+                        }
                         switch (true) {
                             case req.url === auth.PARTNER_VERIFY_TOKEN || req.url === auth.AGENCY_VERIFY_TOKEN: {
-                                addDecodedToken();
-                                break;
+                                addDecodedToken()
+                                break
                             }
                             case (decoded.subject === TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN &&
                                 req.url === auth.PARTNER_TOKEN) ||
                                 (decoded.subject === TOKEN_CONSTANTS.SUBJECT.REFRESH_TOKEN &&
                                     req.url === auth.AGENCY_TOKEN): {
-                                addDecodedToken();
-                                break;
+                                addDecodedToken()
+                                break
                             }
                             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.FORGOT_PASSWORD &&
                                 req.url === auth.RESET_PASSWORD: {
-                                addDecodedToken();
-                                break;
+                                addDecodedToken()
+                                break
                             }
                             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.REGISTER_REQUEST &&
                                 req.url === auth.SET_PASSWORD: {
-                                addDecodedToken();
-                                break;
+                                addDecodedToken()
+                                break
                             }
                             case decoded.subject === TOKEN_CONSTANTS.SUBJECT.EMPLOYEE_REQUEST &&
                                 req.url === auth.SET_PASSWORD: {
-                                addDecodedToken();
-                                break;
+                                addDecodedToken()
+                                break
                             }
                             default: {
-                                const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                                const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                                const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN
+                                const errors = throwVerificationErrorMsg(MESSAGE, CODE)
                                 res.status(401).send({
                                     success: false,
                                     message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
                                     code: responseConstant.AUTH.TOKEN.ERROR.CODE,
                                     errors: new ErrorHttpResponse(errors).generate()
-                                });
-                                break;
+                                })
+                                break
                             }
                         }
                     }
                 } else {
-                    const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN;
-                    const errors = throwVerificationErrorMsg(MESSAGE, CODE);
+                    const { MESSAGE, CODE } = responseConstant.AUTH.TOKEN.INVALID_TOKEN
+                    const errors = throwVerificationErrorMsg(MESSAGE, CODE)
                     res.status(401).send({
                         success: false,
                         message: responseConstant.AUTH.TOKEN.ERROR.MESSAGE,
                         code: responseConstant.AUTH.TOKEN.ERROR.CODE,
                         errors: new ErrorHttpResponse(errors).generate()
-                    });
+                    })
                 }
             }
         }
     }
 }
 
-export const authenticate = new AuthMiddleware().use;
+export const authenticate = new AuthMiddleware().use

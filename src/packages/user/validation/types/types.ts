@@ -1,9 +1,9 @@
 export interface IUserOperationsStrategy {
-    getUser(where: object, childAccount?: boolean, scope?: string | null): Promise<any>;
-    getUserById(id: number): Promise<any>;
-    createUser(where: object): Promise<any>;
+    getUser(where: object, childAccount?: boolean, scope?: string | null): Promise<any>
+    getUserById(id: number): Promise<any>
+    createUser(where: object): Promise<any>
     // TODO: Need to remove type any
-    updateUser(model: any, data: object): Promise<any>;
+    updateUser(model: any, data: object): Promise<any>
 }
 
 export enum Roles {
@@ -28,16 +28,16 @@ export enum RoleGroup {
     EMPLOYEE = 'employee'
 }
 
-export const MASTER_ACCOUNT_EMAIL = 'master@otsuki.co.jp';
+export const MASTER_ACCOUNT_EMAIL = 'master@otsuki.co.jp'
 
 export enum UserRole {
     // eslint-disable-next-line no-unused-vars
     PATIENT = 'patient'
 }
 
-export type VerificationType = 'mobile' | 'email';
+export type VerificationType = 'mobile' | 'email'
 
 export type resetPasswordRequestType = {
-    username: string;
-    password: string;
-};
+    username: string
+    password: string
+}

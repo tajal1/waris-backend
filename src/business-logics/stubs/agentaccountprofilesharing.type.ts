@@ -1,5 +1,5 @@
 export type TAgentAccountProfileSharing = {
-    id: number;
-    agentAccountProfileId: number;
-    sharedAgentAccountProfileId: number;
-};
+    id: number
+    agentAccountProfileId: number
+    sharedAgentAccountProfileId: number
+}

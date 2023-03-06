@@ -1,5 +1,5 @@
-import MessageRecipientGroups from '../model/messageRecipientGroups';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import MessageRecipientGroups from '../model/messageRecipientGroups'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getMessageRecipientGroup = (req: any, res: any) => {
     return new MessageRecipientGroups()
         .getMessageRecipientGroup(req)
@@ -8,13 +8,13 @@ export const getMessageRecipientGroup = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MessageRecipientGroup reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MessageRecipientGroup fetch succeeded.',
                     data: messageRecipientGroups
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getMessageRecipientGroup = (req: any, res: any) => {
                 success: false,
                 message: 'MessageRecipientGroup fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateMessageRecipientGroup = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'MessageRecipientGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new MessageRecipientGroups()
@@ -42,13 +42,13 @@ export const updateMessageRecipientGroup = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MessageRecipientGroup reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MessageRecipientGroup update succeeded.',
                     data: messageRecipientGroups
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateMessageRecipientGroup = (req: any, res: any) => {
                 success: false,
                 message: 'MessageRecipientGroup update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createMessageRecipientGroup = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'MessageRecipientGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new MessageRecipientGroups()
@@ -76,24 +76,24 @@ export const createMessageRecipientGroup = (req: any, res: any) => {
                 success: true,
                 message: 'MessageRecipientGroup creation succeeded.',
                 data: messageRecipientGroups
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MessageRecipientGroup creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchMessageRecipientGroup = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'MessageRecipientGroup creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new MessageRecipientGroups()
@@ -103,13 +103,13 @@ export const patchMessageRecipientGroup = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MessageRecipientGroup reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MessageRecipientGroup patch succeeded.',
                     data: messageRecipientGroups
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchMessageRecipientGroup = (req: any, res: any) => {
                 success: false,
                 message: 'MessageRecipientGroup patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteMessageRecipientGroup = (req: any, res: any) => {
     return new MessageRecipientGroups()
         .deleteMessageRecipientGroup(req)
@@ -128,12 +128,12 @@ export const deleteMessageRecipientGroup = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'MessageRecipientGroup reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'MessageRecipientGroup delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteMessageRecipientGroup = (req: any, res: any) => {
                 success: false,
                 message: 'MessageRecipientGroup delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getMessageRecipientGroups = (req: any, res: any) => {
     return new MessageRecipientGroups()
         .getMessageRecipientGroups(req)
@@ -152,13 +152,13 @@ export const getMessageRecipientGroups = (req: any, res: any) => {
                 success: true,
                 message: 'MessageRecipientGroups fetch succeeded.',
                 data: messageRecipientGroups
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'MessageRecipientGroups fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

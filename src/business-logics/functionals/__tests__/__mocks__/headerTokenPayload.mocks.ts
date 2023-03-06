@@ -1,4 +1,3 @@
-import { token } from './../../../../packages/user/controller/auth/AgencyAuthController';
 export const headerTokenPayload = {
     headers: {
         token: {
@@ -11,6 +10,6 @@ export const headerTokenPayload = {
             exp: 1673777190
         }
     }
-};
+}
 
-export const headerTokenShape = ['email', 'subject', 'userId', 'tokenId', 'createdAt', 'iat', 'exp'];
+export const headerTokenShape = ['email', 'subject', 'userId', 'tokenId', 'createdAt', 'iat', 'exp']

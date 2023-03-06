@@ -179,16 +179,16 @@
     "name": "SaleBillMonths"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     async up(queryInterface, Sequelize) {
-        await queryInterface.addColumn('SaleBillMonths', 'expenseAmount', { type: Sequelize.FLOAT, allowNull: false });
-        await queryInterface.removeColumn('SaleBillMonths', 'expAmount');
+        await queryInterface.addColumn('SaleBillMonths', 'expenseAmount', { type: Sequelize.FLOAT, allowNull: false })
+        await queryInterface.removeColumn('SaleBillMonths', 'expAmount')
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('SaleBillMonths', 'expenseAmount');
-        await queryInterface.addColumn('SaleBillMonths', 'expAmount', { type: Sequelize.FLOAT, allowNull: false });
+        await queryInterface.removeColumn('SaleBillMonths', 'expenseAmount')
+        await queryInterface.addColumn('SaleBillMonths', 'expAmount', { type: Sequelize.FLOAT, allowNull: false })
     }
-};
+}

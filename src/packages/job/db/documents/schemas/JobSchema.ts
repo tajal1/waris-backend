@@ -1,5 +1,5 @@
-import mongoose, { Schema } from 'mongoose';
-const { Types } = Schema;
+import mongoose, { Schema } from 'mongoose'
+const { Types } = Schema
 
 const JobSchema: Schema = new Schema(
     {
@@ -13,6 +13,6 @@ const JobSchema: Schema = new Schema(
         url: { type: Types.String, required: true }
     },
     { strict: false, timestamps: true }
-);
+)
 
-export default mongoose.model('Jobs', JobSchema);
+export default mongoose.model('Jobs', JobSchema)

@@ -1,20 +1,20 @@
-import { CustomError } from './customError.service';
-import { ERROR_CONSTANTS } from './error.constants';
+import { CustomError } from './customError.service'
+import { ERROR_CONSTANTS } from './error.constants'
 
 export class ErrorHttpResponse {
-    error: any;
+    error: any
 
     constructor(error: any) {
-        this.error = error;
+        this.error = error
     }
 
     public generate(): any {
-        let response: any;
+        let response: any
 
         if (Array.isArray(this.error) === true) {
-            response = this.error;
+            response = this.error
         } else if (this.error instanceof CustomError || this.error.errors) {
-            response = this.error.errors;
+            response = this.error.errors
         } else {
             response = [
                 {
@@ -26,9 +26,9 @@ export class ErrorHttpResponse {
                         }
                     ]
                 }
-            ];
+            ]
         }
 
-        return response;
+        return response
     }
 }

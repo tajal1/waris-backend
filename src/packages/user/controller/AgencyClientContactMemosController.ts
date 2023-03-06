@@ -1,5 +1,5 @@
-import AgencyClientContactMemos from '../model/agencyClientContactMemos';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import AgencyClientContactMemos from '../model/agencyClientContactMemos'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getAgencyClientContactMemo = (req: any, res: any) => {
     return new AgencyClientContactMemos()
         .getAgencyClientContactMemo(req)
@@ -8,13 +8,13 @@ export const getAgencyClientContactMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientContactMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientContactMemo fetch succeeded.',
                     data: agencyClientContactMemos
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getAgencyClientContactMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientContactMemo fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateAgencyClientContactMemo = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClientContactMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClientContactMemos()
@@ -42,13 +42,13 @@ export const updateAgencyClientContactMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientContactMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientContactMemo update succeeded.',
                     data: agencyClientContactMemos
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateAgencyClientContactMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientContactMemo update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createAgencyClientContactMemo = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClientContactMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClientContactMemos()
@@ -76,24 +76,24 @@ export const createAgencyClientContactMemo = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyClientContactMemo creation succeeded.',
                 data: agencyClientContactMemos
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyClientContactMemo creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchAgencyClientContactMemo = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'AgencyClientContactMemo creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new AgencyClientContactMemos()
@@ -103,13 +103,13 @@ export const patchAgencyClientContactMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientContactMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientContactMemo patch succeeded.',
                     data: agencyClientContactMemos
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchAgencyClientContactMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientContactMemo patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteAgencyClientContactMemo = (req: any, res: any) => {
     return new AgencyClientContactMemos()
         .deleteAgencyClientContactMemo(req)
@@ -128,12 +128,12 @@ export const deleteAgencyClientContactMemo = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'AgencyClientContactMemo reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'AgencyClientContactMemo delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteAgencyClientContactMemo = (req: any, res: any) => {
                 success: false,
                 message: 'AgencyClientContactMemo delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getAgencyClientContactMemos = (req: any, res: any) => {
     return new AgencyClientContactMemos()
         .getAgencyClientContactMemos(req)
@@ -152,13 +152,13 @@ export const getAgencyClientContactMemos = (req: any, res: any) => {
                 success: true,
                 message: 'AgencyClientContactMemos fetch succeeded.',
                 data: agencyClientContactMemos
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'AgencyClientContactMemos fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

@@ -1,5 +1,5 @@
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
-import PartnerBasicProfiles from '../model/partnerBasicProfiles';
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
+import PartnerBasicProfiles from '../model/partnerBasicProfiles'
 
 export const createPartnerBasicProfile = (req: any, res: any) => {
     return new PartnerBasicProfiles()
@@ -9,16 +9,16 @@ export const createPartnerBasicProfile = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerBasicProfile creation succeeded.',
                 data: PartnerBasicProfile
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerBasicProfile creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const updatePartnerBasicProfile = (req: any, res: any) => {
     return new PartnerBasicProfiles()
@@ -28,13 +28,13 @@ export const updatePartnerBasicProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerBasicProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerBasicProfile update succeeded.',
                     data: PartnerBasicProfile
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -42,9 +42,9 @@ export const updatePartnerBasicProfile = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerBasicProfile update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const patchPartnerBasicProfile = (req: any, res: any) => {
     return new PartnerBasicProfiles()
@@ -54,13 +54,13 @@ export const patchPartnerBasicProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerBasicProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerBasicProfile patch succeeded.',
                     data: PartnerBasicProfile
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -68,9 +68,9 @@ export const patchPartnerBasicProfile = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerBasicProfile patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const getPartnerBasicProfiles = (req: any, res: any) => {
     return new PartnerBasicProfiles()
@@ -80,16 +80,16 @@ export const getPartnerBasicProfiles = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerBasicProfiles fetch succeeded.',
                 data: PartnerBasicProfiles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerBasicProfiles fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const getPartnerBasicProfile = (req: any, res: any) => {
     return new PartnerBasicProfiles()
@@ -99,13 +99,13 @@ export const getPartnerBasicProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerBasicProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerBasicProfile fetch succeeded.',
                     data: PartnerBasicProfile
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -113,9 +113,9 @@ export const getPartnerBasicProfile = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerBasicProfile fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 
 export const deletePartnerBasicProfile = (req: any, res: any) => {
     return new PartnerBasicProfiles()
@@ -125,12 +125,12 @@ export const deletePartnerBasicProfile = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerBasicProfile reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerBasicProfile delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -138,6 +138,6 @@ export const deletePartnerBasicProfile = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerBasicProfile delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

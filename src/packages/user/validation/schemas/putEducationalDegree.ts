@@ -1,5 +1,5 @@
-import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
-import * as Yup from 'yup';
+import { validatorConstant } from '../types/responseConstant'
+import * as Yup from 'yup'
 
 export const putEducationalDegreeValidator = {
     schema: {
@@ -7,18 +7,18 @@ export const putEducationalDegreeValidator = {
             yupSchema: Yup.object().shape({
                 name: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.STRING, attribute: object.path };
+                        return { ...validatorConstant.STRING, attribute: object.path }
                     })
                     .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
                     })
                     .max(128, (object: any) => {
-                        const minMax = 'MAX characters should be 128';
-                        return { minMax, attribute: object.path };
+                        const minMax = 'MAX characters should be 128'
+                        return { minMax, attribute: object.path }
                     })
                     .nullable()
             })
         }
     },
     method: 'PUT'
-};
+}

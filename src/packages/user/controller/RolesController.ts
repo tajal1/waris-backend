@@ -1,5 +1,5 @@
-import Roles from '../model/roles';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import Roles from '../model/roles'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getRole = (req: any, res: any) => {
     return new Roles()
         .getRole(req)
@@ -8,13 +8,13 @@ export const getRole = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Role reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Role fetch succeeded.',
                     data: roles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getRole = (req: any, res: any) => {
                 success: false,
                 message: 'Role fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateRole = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'Role creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new Roles()
@@ -42,13 +42,13 @@ export const updateRole = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Role reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Role update succeeded.',
                     data: roles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateRole = (req: any, res: any) => {
                 success: false,
                 message: 'Role update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createRole = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'Role creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new Roles()
@@ -76,24 +76,24 @@ export const createRole = (req: any, res: any) => {
                 success: true,
                 message: 'Role creation succeeded.',
                 data: roles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Role creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchRole = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'Role creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new Roles()
@@ -103,13 +103,13 @@ export const patchRole = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Role reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Role patch succeeded.',
                     data: roles
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchRole = (req: any, res: any) => {
                 success: false,
                 message: 'Role patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteRole = (req: any, res: any) => {
     return new Roles()
         .deleteRole(req)
@@ -128,12 +128,12 @@ export const deleteRole = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'Role reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'Role delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteRole = (req: any, res: any) => {
                 success: false,
                 message: 'Role delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getRoles = (req: any, res: any) => {
     return new Roles()
         .getRoles(req)
@@ -152,13 +152,13 @@ export const getRoles = (req: any, res: any) => {
                 success: true,
                 message: 'Roles fetch succeeded.',
                 data: roles
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'Roles fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

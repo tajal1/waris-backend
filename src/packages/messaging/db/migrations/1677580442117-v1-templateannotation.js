@@ -87,7 +87,7 @@
     "name": "TemplateAnnotations"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -95,7 +95,7 @@ module.exports = {
         await queryInterface.addColumn('TemplateAnnotations', 'templeteId', {
             type: Sequelize.INTEGER,
             allowNull: false
-        });
+        })
         await queryInterface.addColumn('TemplateAnnotations', 'templateAnotationId', {
             type: Sequelize.INTEGER,
             allowNull: false,
@@ -103,17 +103,17 @@ module.exports = {
                 model: 'Annotations',
                 key: 'id'
             }
-        });
-        await queryInterface.removeColumn('TemplateAnnotations', 'placeholder');
-        await queryInterface.removeColumn('TemplateAnnotations', 'variable');
+        })
+        await queryInterface.removeColumn('TemplateAnnotations', 'placeholder')
+        await queryInterface.removeColumn('TemplateAnnotations', 'variable')
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('TemplateAnnotations', 'templeteId');
-        await queryInterface.removeColumn('TemplateAnnotations', 'templateAnotationId');
+        await queryInterface.removeColumn('TemplateAnnotations', 'templeteId')
+        await queryInterface.removeColumn('TemplateAnnotations', 'templateAnotationId')
         await queryInterface.addColumn('TemplateAnnotations', 'placeholder', {
             type: Sequelize.STRING,
             allowNull: false
-        });
-        await queryInterface.addColumn('TemplateAnnotations', 'variable', { type: Sequelize.STRING, allowNull: false });
+        })
+        await queryInterface.addColumn('TemplateAnnotations', 'variable', { type: Sequelize.STRING, allowNull: false })
     }
-};
+}

@@ -1,5 +1,5 @@
-import PartnerInvoices from '../model/partnerInvoices';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import PartnerInvoices from '../model/partnerInvoices'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getPartnerInvoice = (req: any, res: any) => {
     return new PartnerInvoices()
         .getPartnerInvoice(req)
@@ -8,13 +8,13 @@ export const getPartnerInvoice = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoice reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoice fetch succeeded.',
                     data: partnerInvoices
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getPartnerInvoice = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoice fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updatePartnerInvoice = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerInvoice creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerInvoices()
@@ -42,13 +42,13 @@ export const updatePartnerInvoice = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoice reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoice update succeeded.',
                     data: partnerInvoices
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updatePartnerInvoice = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoice update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createPartnerInvoice = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerInvoice creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerInvoices()
@@ -76,24 +76,24 @@ export const createPartnerInvoice = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerInvoice creation succeeded.',
                 data: partnerInvoices
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerInvoice creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchPartnerInvoice = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerInvoice creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerInvoices()
@@ -103,13 +103,13 @@ export const patchPartnerInvoice = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoice reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoice patch succeeded.',
                     data: partnerInvoices
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchPartnerInvoice = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoice patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deletePartnerInvoice = (req: any, res: any) => {
     return new PartnerInvoices()
         .deletePartnerInvoice(req)
@@ -128,12 +128,12 @@ export const deletePartnerInvoice = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerInvoice reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerInvoice delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deletePartnerInvoice = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerInvoice delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getPartnerInvoices = (req: any, res: any) => {
     return new PartnerInvoices()
         .getPartnerInvoices(req)
@@ -152,13 +152,13 @@ export const getPartnerInvoices = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerInvoices fetch succeeded.',
                 data: partnerInvoices
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerInvoices fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

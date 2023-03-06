@@ -1,5 +1,5 @@
 export type TPartnerInvoiceOperationBill = {
-    id: number;
-    partnerInvoiceId: number;
-    operationBillId: number;
-};
+    id: number
+    partnerInvoiceId: number
+    operationBillId: number
+}

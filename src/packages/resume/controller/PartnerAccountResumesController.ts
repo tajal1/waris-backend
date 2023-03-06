@@ -1,5 +1,5 @@
-import PartnerAccountResumes from '../model/partnerAccountResumes';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import PartnerAccountResumes from '../model/partnerAccountResumes'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getPartnerAccountResume = (req: any, res: any) => {
     return new PartnerAccountResumes()
         .getPartnerAccountResume(req)
@@ -8,13 +8,13 @@ export const getPartnerAccountResume = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountResume reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountResume fetch succeeded.',
                     data: partnerAccountResumes
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getPartnerAccountResume = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountResume fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updatePartnerAccountResume = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerAccountResume creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerAccountResumes()
@@ -42,13 +42,13 @@ export const updatePartnerAccountResume = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountResume reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountResume update succeeded.',
                     data: partnerAccountResumes
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updatePartnerAccountResume = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountResume update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createPartnerAccountResume = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerAccountResume creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerAccountResumes()
@@ -76,24 +76,24 @@ export const createPartnerAccountResume = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerAccountResume creation succeeded.',
                 data: partnerAccountResumes
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountResume creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchPartnerAccountResume = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'PartnerAccountResume creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new PartnerAccountResumes()
@@ -103,13 +103,13 @@ export const patchPartnerAccountResume = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountResume reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountResume patch succeeded.',
                     data: partnerAccountResumes
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchPartnerAccountResume = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountResume patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deletePartnerAccountResume = (req: any, res: any) => {
     return new PartnerAccountResumes()
         .deletePartnerAccountResume(req)
@@ -128,12 +128,12 @@ export const deletePartnerAccountResume = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'PartnerAccountResume reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'PartnerAccountResume delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deletePartnerAccountResume = (req: any, res: any) => {
                 success: false,
                 message: 'PartnerAccountResume delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getPartnerAccountResumes = (req: any, res: any) => {
     return new PartnerAccountResumes()
         .getPartnerAccountResumes(req)
@@ -152,13 +152,13 @@ export const getPartnerAccountResumes = (req: any, res: any) => {
                 success: true,
                 message: 'PartnerAccountResumes fetch succeeded.',
                 data: partnerAccountResumes
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'PartnerAccountResumes fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

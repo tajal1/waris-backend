@@ -7,4 +7,4 @@ export const ERROR_CONSTANTS = Object.freeze({
         MESSAGE: 'Entry is not editable.',
         CODE: '1424'
     }
-});
+})

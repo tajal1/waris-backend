@@ -6,4 +6,4 @@ export const PROJ_CONFIG = Object.freeze({
     LINK_EMAIL_VERIFICATION_PARTNER: `http://${process.env.APP_HOST}:${process.env.PORT}/api/temporary_partners/1`,
     DEFAULT_EMAIL_SUBJECT: 'WARIS mail',
     DEFAULT_EMAIL_BODY: 'Hi, Welcome to Waris.\nYour Registration link is Here'
-});
+})

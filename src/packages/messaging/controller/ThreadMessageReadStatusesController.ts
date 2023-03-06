@@ -1,5 +1,5 @@
-import ThreadMessageReadStatuses from '../model/threadMessageReadStatuses';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import ThreadMessageReadStatuses from '../model/threadMessageReadStatuses'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getThreadMessageReadStatus = (req: any, res: any) => {
     return new ThreadMessageReadStatuses()
         .getThreadMessageReadStatus(req)
@@ -8,13 +8,13 @@ export const getThreadMessageReadStatus = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageReadStatus reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageReadStatus fetch succeeded.',
                     data: threadMessageReadStatuses
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getThreadMessageReadStatus = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageReadStatus fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateThreadMessageReadStatus = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadMessageReadStatus creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadMessageReadStatuses()
@@ -42,13 +42,13 @@ export const updateThreadMessageReadStatus = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageReadStatus reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageReadStatus update succeeded.',
                     data: threadMessageReadStatuses
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateThreadMessageReadStatus = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageReadStatus update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createThreadMessageReadStatus = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadMessageReadStatus creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadMessageReadStatuses()
@@ -76,24 +76,24 @@ export const createThreadMessageReadStatus = (req: any, res: any) => {
                 success: true,
                 message: 'ThreadMessageReadStatus creation succeeded.',
                 data: threadMessageReadStatuses
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessageReadStatus creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchThreadMessageReadStatus = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'ThreadMessageReadStatus creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new ThreadMessageReadStatuses()
@@ -103,13 +103,13 @@ export const patchThreadMessageReadStatus = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageReadStatus reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageReadStatus patch succeeded.',
                     data: threadMessageReadStatuses
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchThreadMessageReadStatus = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageReadStatus patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteThreadMessageReadStatus = (req: any, res: any) => {
     return new ThreadMessageReadStatuses()
         .deleteThreadMessageReadStatus(req)
@@ -128,12 +128,12 @@ export const deleteThreadMessageReadStatus = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'ThreadMessageReadStatus reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'ThreadMessageReadStatus delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteThreadMessageReadStatus = (req: any, res: any) => {
                 success: false,
                 message: 'ThreadMessageReadStatus delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getThreadMessageReadStatuses = (req: any, res: any) => {
     return new ThreadMessageReadStatuses()
         .getThreadMessageReadStatuses(req)
@@ -152,13 +152,13 @@ export const getThreadMessageReadStatuses = (req: any, res: any) => {
                 success: true,
                 message: 'ThreadMessageReadStatuses fetch succeeded.',
                 data: threadMessageReadStatuses
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'ThreadMessageReadStatuses fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

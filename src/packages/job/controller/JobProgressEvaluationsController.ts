@@ -1,5 +1,5 @@
-import JobProgressEvaluations from '../model/jobProgressEvaluations';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import JobProgressEvaluations from '../model/jobProgressEvaluations'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getJobProgressEvaluation = (req: any, res: any) => {
     return new JobProgressEvaluations()
         .getJobProgressEvaluation(req)
@@ -8,13 +8,13 @@ export const getJobProgressEvaluation = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'JobProgressEvaluation reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'JobProgressEvaluation fetch succeeded.',
                     data: jobProgressEvaluations
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getJobProgressEvaluation = (req: any, res: any) => {
                 success: false,
                 message: 'JobProgressEvaluation fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateJobProgressEvaluation = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'JobProgressEvaluation creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new JobProgressEvaluations()
@@ -42,13 +42,13 @@ export const updateJobProgressEvaluation = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'JobProgressEvaluation reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'JobProgressEvaluation update succeeded.',
                     data: jobProgressEvaluations
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateJobProgressEvaluation = (req: any, res: any) => {
                 success: false,
                 message: 'JobProgressEvaluation update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createJobProgressEvaluation = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'JobProgressEvaluation creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new JobProgressEvaluations()
@@ -76,24 +76,24 @@ export const createJobProgressEvaluation = (req: any, res: any) => {
                 success: true,
                 message: 'JobProgressEvaluation creation succeeded.',
                 data: jobProgressEvaluations
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'JobProgressEvaluation creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchJobProgressEvaluation = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'JobProgressEvaluation creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new JobProgressEvaluations()
@@ -103,13 +103,13 @@ export const patchJobProgressEvaluation = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'JobProgressEvaluation reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'JobProgressEvaluation patch succeeded.',
                     data: jobProgressEvaluations
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchJobProgressEvaluation = (req: any, res: any) => {
                 success: false,
                 message: 'JobProgressEvaluation patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteJobProgressEvaluation = (req: any, res: any) => {
     return new JobProgressEvaluations()
         .deleteJobProgressEvaluation(req)
@@ -128,12 +128,12 @@ export const deleteJobProgressEvaluation = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'JobProgressEvaluation reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'JobProgressEvaluation delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteJobProgressEvaluation = (req: any, res: any) => {
                 success: false,
                 message: 'JobProgressEvaluation delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getJobProgressEvaluations = (req: any, res: any) => {
     return new JobProgressEvaluations()
         .getJobProgressEvaluations(req)
@@ -152,13 +152,13 @@ export const getJobProgressEvaluations = (req: any, res: any) => {
                 success: true,
                 message: 'JobProgressEvaluations fetch succeeded.',
                 data: jobProgressEvaluations
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'JobProgressEvaluations fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

@@ -1,5 +1,5 @@
-import RolePermissions from '../model/rolePermissions';
-import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service';
+import RolePermissions from '../model/rolePermissions'
+import { ErrorHttpResponse } from '../../../private-modules/error/errorHttpResponse.service'
 export const getRolePermission = (req: any, res: any) => {
     return new RolePermissions()
         .getRolePermission(req)
@@ -8,13 +8,13 @@ export const getRolePermission = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'RolePermission reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'RolePermission fetch succeeded.',
                     data: rolePermissions
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -22,17 +22,17 @@ export const getRolePermission = (req: any, res: any) => {
                 success: false,
                 message: 'RolePermission fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const updateRolePermission = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'RolePermission creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new RolePermissions()
@@ -42,13 +42,13 @@ export const updateRolePermission = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'RolePermission reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'RolePermission update succeeded.',
                     data: rolePermissions
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -56,17 +56,17 @@ export const updateRolePermission = (req: any, res: any) => {
                 success: false,
                 message: 'RolePermission update failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const createRolePermission = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'RolePermission creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new RolePermissions()
@@ -76,24 +76,24 @@ export const createRolePermission = (req: any, res: any) => {
                 success: true,
                 message: 'RolePermission creation succeeded.',
                 data: rolePermissions
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'RolePermission creation failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const patchRolePermission = (req: any, res: any) => {
-    const validationResult: any = req.validationResult;
+    const validationResult: any = req.validationResult
     if (validationResult?.length > 0) {
         return res.status(400).send({
             success: false,
             message: 'RolePermission creation failed.',
             errors: new ErrorHttpResponse(validationResult).generate()
-        });
+        })
     }
 
     return new RolePermissions()
@@ -103,13 +103,13 @@ export const patchRolePermission = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'RolePermission reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'RolePermission patch succeeded.',
                     data: rolePermissions
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -117,9 +117,9 @@ export const patchRolePermission = (req: any, res: any) => {
                 success: false,
                 message: 'RolePermission patch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const deleteRolePermission = (req: any, res: any) => {
     return new RolePermissions()
         .deleteRolePermission(req)
@@ -128,12 +128,12 @@ export const deleteRolePermission = (req: any, res: any) => {
                 res.status(404).send({
                     success: false,
                     message: 'RolePermission reference not found.'
-                });
+                })
             } else {
                 res.status(200).send({
                     success: true,
                     message: 'RolePermission delete succeeded.'
-                });
+                })
             }
         })
         .catch((errors: any) => {
@@ -141,9 +141,9 @@ export const deleteRolePermission = (req: any, res: any) => {
                 success: false,
                 message: 'RolePermission delete failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}
 export const getRolePermissions = (req: any, res: any) => {
     return new RolePermissions()
         .getRolePermissions(req)
@@ -152,13 +152,13 @@ export const getRolePermissions = (req: any, res: any) => {
                 success: true,
                 message: 'RolePermissions fetch succeeded.',
                 data: rolePermissions
-            });
+            })
         })
         .catch((errors: any) => {
             res.status(400).send({
                 success: false,
                 message: 'RolePermissions fetch failed.',
                 errors: new ErrorHttpResponse(errors).generate()
-            });
-        });
-};
+            })
+        })
+}

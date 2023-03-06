@@ -202,7 +202,7 @@
     "name": "PartnerInvoices"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -210,11 +210,11 @@ module.exports = {
         await queryInterface.addColumn('PartnerInvoices', 'partnerInvoiceUID', {
             type: Sequelize.STRING,
             allowNull: false
-        });
-        await queryInterface.addColumn('PartnerInvoices', 'isDraft', { type: Sequelize.BOOLEAN, allowNull: false });
+        })
+        await queryInterface.addColumn('PartnerInvoices', 'isDraft', { type: Sequelize.BOOLEAN, allowNull: false })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('PartnerInvoices', 'partnerInvoiceUID');
-        await queryInterface.removeColumn('PartnerInvoices', 'isDraft');
+        await queryInterface.removeColumn('PartnerInvoices', 'partnerInvoiceUID')
+        await queryInterface.removeColumn('PartnerInvoices', 'isDraft')
     }
-};
+}

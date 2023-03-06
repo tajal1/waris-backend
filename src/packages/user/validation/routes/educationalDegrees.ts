@@ -1,20 +1,20 @@
-import { educationalDegrees } from '../../routes/urls';
-import { Validator } from 'lib-form-validator';
-import { NodeServer, IRouter } from 'lib-node-server';
-const educationalDegreesValidationRouter: IRouter = NodeServer.server().router();
+import { educationalDegrees } from '../../routes/urls'
+import { Validator } from 'lib-form-validator'
+import { NodeServer, IRouter } from 'lib-node-server'
+const educationalDegreesValidationRouter: IRouter = NodeServer.server().router()
 
-import { postEducationalDegreeValidator } from '../schemas/postEducationalDegree';
-import { putEducationalDegreeValidator } from '../schemas/putEducationalDegree';
-import { patchEducationalDegreeValidator } from '../schemas/patchEducationalDegree';
+import { postEducationalDegreeValidator } from '../schemas/postEducationalDegree'
+import { putEducationalDegreeValidator } from '../schemas/putEducationalDegree'
+import { patchEducationalDegreeValidator } from '../schemas/patchEducationalDegree'
 
 educationalDegreesValidationRouter.post(educationalDegrees.POST_EDUCATIONALDEGREE, (req: any, res: any, next: any) =>
     Validator.validate(req, res, next, postEducationalDegreeValidator)
-);
+)
 educationalDegreesValidationRouter.put(educationalDegrees.PUT_EDUCATIONALDEGREE, (req: any, res: any, next: any) =>
     Validator.validate(req, res, next, putEducationalDegreeValidator)
-);
+)
 educationalDegreesValidationRouter.patch(educationalDegrees.PATCH_EDUCATIONALDEGREE, (req: any, res: any, next: any) =>
     Validator.validate(req, res, next, patchEducationalDegreeValidator)
-);
+)
 
-export default educationalDegreesValidationRouter;
+export default educationalDegreesValidationRouter

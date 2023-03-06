@@ -1,8 +1,8 @@
-import fs from 'fs';
-import { IRC } from 'lib-irc';
-import path from 'path';
-import { connectWithMongoDB } from '../packages/dynamicAttributeSchema/db/config/config';
-import { microservices, microservicesPath, resourcePath, routePath } from './config';
+import fs from 'fs'
+import { IRC } from 'lib-irc'
+import path from 'path'
+import { connectWithMongoDB } from '../packages/dynamicAttributeSchema/db/config/config'
+import { microservices, microservicesPath, resourcePath, routePath } from './config'
 
 // sequence in array is important
 const initServices = [
@@ -47,36 +47,36 @@ const initServices = [
         name: 'DefaultResponse',
         routePath: './defaultResponse'
     }
-];
+]
 
 /**
  * Loads all the service-models (repositories) into the local IRC instance
  */
 const addServiceResourcesToIRCResPool = (modelsDir: string) => {
     fs.readdirSync(path.join(__dirname, modelsDir))
-        .filter((file) => {
-            return file.indexOf('.') !== 0 && (file.slice(-3) === '.ts' || file.slice(-3) === '.js');
+        .filter(file => {
+            return file.indexOf('.') !== 0 && (file.slice(-3) === '.ts' || file.slice(-3) === '.js')
         })
-        .forEach((file) => {
-            const className = file.charAt(0).toUpperCase() + file.slice(0, -3).slice(1);
-            const Class = require(path.join(modelsDir, file));
-            if (Class.default) IRC.instance.addToResPool(className, new Class.default());
-        });
-};
+        .forEach(file => {
+            const className = file.charAt(0).toUpperCase() + file.slice(0, -3).slice(1)
+            const Class = require(path.join(modelsDir, file))
+            if (Class.default) IRC.instance.addToResPool(className, new Class.default())
+        })
+}
 
 const importServicesPackagesRoutes = () => {
     initServices.forEach((services: any) => {
-        const { name, routePath, resourcePath } = services;
+        const { name, routePath, resourcePath } = services
 
         // Add service routers to the app server
-        import(routePath);
+        import(routePath)
 
         // Load resources into IRC
-        if (resourcePath) addServiceResourcesToIRCResPool(resourcePath);
+        if (resourcePath) addServiceResourcesToIRCResPool(resourcePath)
 
         // Connect to nosql db
-        if (name === 'DynamicAttributeSchema') connectWithMongoDB();
-    });
-};
+        if (name === 'DynamicAttributeSchema') connectWithMongoDB()
+    })
+}
 
-export const USE_CONFIGURED_SERVICE_PACKAGE_ROUTES = importServicesPackagesRoutes;
+export const USE_CONFIGURED_SERVICE_PACKAGE_ROUTES = importServicesPackagesRoutes

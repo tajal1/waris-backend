@@ -1,5 +1,5 @@
-import { validatorConstant, RISK_STATUS } from '../types/responseConstant';
-import * as Yup from 'yup';
+import { validatorConstant } from '../types/responseConstant'
+import * as Yup from 'yup'
 
 export const postPartnerInvoiceOperationBillValidator = {
     schema: {
@@ -7,13 +7,13 @@ export const postPartnerInvoiceOperationBillValidator = {
             yupSchema: Yup.object().shape({
                 operationBillId: Yup.number()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path };
+                        return { ...validatorConstant.NUMBER, attribute: object.path }
                     })
                     .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path };
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
                     })
             })
         }
     },
     method: 'POST'
-};
+}

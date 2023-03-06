@@ -6,4 +6,4 @@ export const REDIS_CONSTANTS = Object.freeze({
         }
     },
     REDIS_CONNECTION_FAILED: 'Redis connection failed'
-});
+})

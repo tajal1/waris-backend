@@ -120,7 +120,7 @@
     "name": "JobProgressMemos"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -128,15 +128,15 @@ module.exports = {
         await queryInterface.addColumn('JobProgressMemos', 'agentAccountAgencyId', {
             type: Sequelize.INTEGER,
             allowNull: false
-        });
+        })
         await queryInterface.addColumn('JobProgressMemos', 'timeStamp', {
             type: Sequelize.DATE,
             allowNull: false,
             defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
-        await queryInterface.removeColumn('JobProgressMemos', 'agentAccountAgencyId');
-        await queryInterface.removeColumn('JobProgressMemos', 'timeStamp');
+        await queryInterface.removeColumn('JobProgressMemos', 'agentAccountAgencyId')
+        await queryInterface.removeColumn('JobProgressMemos', 'timeStamp')
     }
-};
+}

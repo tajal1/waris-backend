@@ -1,7 +1,7 @@
-const db = require('../db/models');
-const jobQueryParser = require('../queryParser/queryParser');
-import { IResComm } from 'lib-irc';
-import { Invoker, Method } from 'lib-logic-injection-interface';
+const db = require('../db/models')
+const jobQueryParser = require('../queryParser/queryParser')
+import { IResComm } from 'lib-irc'
+import { Invoker, Method } from 'lib-logic-injection-interface'
 
 export default class AgencyJobActionSettingPermissionAgencyRoles implements IResComm {
     async createAgencyJobActionSettingPermissionAgencyRole(req: any) {
@@ -10,12 +10,12 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
             Method.post,
             req,
             db.AgencyJobActionSettingPermissionAgencyRole
-        );
+        )
         if (!res) {
-            const data = { ...req.body, ...req.params };
-            res = await db.AgencyJobActionSettingPermissionAgencyRole.createModel(data);
+            const data = { ...req.body, ...req.params }
+            res = await db.AgencyJobActionSettingPermissionAgencyRole.createModel(data)
         }
-        return res;
+        return res
     }
 
     async updateAgencyJobActionSettingPermissionAgencyRole(req: any) {
@@ -24,13 +24,13 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
             Method.put,
             req,
             db.AgencyJobActionSettingPermissionAgencyRole
-        );
+        )
         if (!res) {
-            const model = await this.getAgencyJobActionSettingPermissionAgencyRole(req);
-            if (model === null) return Promise.resolve(null);
-            res = await db.AgencyJobActionSettingPermissionAgencyRole.updateModel(model, req.body);
+            const model = await this.getAgencyJobActionSettingPermissionAgencyRole(req)
+            if (model === null) return Promise.resolve(null)
+            res = await db.AgencyJobActionSettingPermissionAgencyRole.updateModel(model, req.body)
         }
-        return res;
+        return res
     }
 
     async patchAgencyJobActionSettingPermissionAgencyRole(req: any) {
@@ -39,39 +39,39 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
             Method.patch,
             req,
             db.AgencyJobActionSettingPermissionAgencyRole
-        );
+        )
         if (!res) {
-            const model = await this.getAgencyJobActionSettingPermissionAgencyRole(req);
-            if (model === null) return Promise.resolve(null);
-            res = await db.AgencyJobActionSettingPermissionAgencyRole.updateModel(model, req.body);
+            const model = await this.getAgencyJobActionSettingPermissionAgencyRole(req)
+            if (model === null) return Promise.resolve(null)
+            res = await db.AgencyJobActionSettingPermissionAgencyRole.updateModel(model, req.body)
         }
-        return res;
+        return res
     }
 
     async getAgencyJobActionSettingPermissionAgencyRoles(req: any) {
-        const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
+        const query = await jobQueryParser.parse(req)
+        query.where = { ...query.where, ...req.params }
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingPermissionAgencyRole',
             Method.gets,
             query,
             db.AgencyJobActionSettingPermissionAgencyRole
-        );
-        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.getModelCollection(query);
-        return res;
+        )
+        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.getModelCollection(query)
+        return res
     }
 
     async getAgencyJobActionSettingPermissionAgencyRole(req: any) {
-        const query = await jobQueryParser.parse(req);
-        query.where = { ...query.where, ...req.params };
+        const query = await jobQueryParser.parse(req)
+        query.where = { ...query.where, ...req.params }
         let res: any = await Invoker.instance.invoke(
             'AgencyJobActionSettingPermissionAgencyRole',
             Method.get,
             query,
             db.AgencyJobActionSettingPermissionAgencyRole
-        );
-        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.getModel(query);
-        return res;
+        )
+        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.getModel(query)
+        return res
     }
 
     async deleteAgencyJobActionSettingPermissionAgencyRole(req: any) {
@@ -80,14 +80,14 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
             Method.del,
             req,
             db.AgencyJobActionSettingPermissionAgencyRole
-        );
-        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.deleteModel(req.params);
-        return res;
+        )
+        if (!res) res = await db.AgencyJobActionSettingPermissionAgencyRole.deleteModel(req.params)
+        return res
     }
 
     /************************************************************************************************/
     async get(query: any, isCollection: boolean = false) {
-        query = await jobQueryParser.parse(query);
+        query = await jobQueryParser.parse(query)
         return isCollection
             ? db.AgencyJobActionSettingPermissionAgencyRole.getModelCollection(query)
             : query?.params?.hasOwnProperty('id')
@@ -95,15 +95,15 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
                   query?.params?.id,
                   'include' in query ? query.include : null
               )
-            : db.AgencyJobActionSettingPermissionAgencyRole.getModel(query);
+            : db.AgencyJobActionSettingPermissionAgencyRole.getModel(query)
     }
 
     async validate(query: any, validationLogic: (data: any) => boolean): Promise<boolean> {
         const res = await db.AgencyJobActionSettingPermissionAgencyRole.getModelById(
             query?.params?.id,
             'include' in query ? query.include : null
-        );
-        return validationLogic(res);
+        )
+        return validationLogic(res)
     }
 
     transact<T>(method: string, query: any, transaction: T, data?: any): any {
@@ -116,12 +116,12 @@ export default class AgencyJobActionSettingPermissionAgencyRoles implements IRes
 
         switch (method) {
             case AllowedMethods.post:
-                return db.AgencyJobActionSettingPermissionAgencyRole.createModel(query, transaction);
+                return db.AgencyJobActionSettingPermissionAgencyRole.createModel(query, transaction)
             case AllowedMethods.put:
             case AllowedMethods.patch:
-                return db.AgencyJobActionSettingPermissionAgencyRole.updateModel(data, query, transaction);
+                return db.AgencyJobActionSettingPermissionAgencyRole.updateModel(data, query, transaction)
             case AllowedMethods.delete:
-                return db.AgencyJobActionSettingPermissionAgencyRole.deleteModel(query, transaction);
+                return db.AgencyJobActionSettingPermissionAgencyRole.deleteModel(query, transaction)
         }
     }
     /************************************************************************************************/

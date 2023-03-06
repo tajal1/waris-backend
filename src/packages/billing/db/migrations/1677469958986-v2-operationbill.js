@@ -387,7 +387,7 @@
     "name": "OperationBills"
 }
 */
-'use strict';
+'use strict'
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -395,13 +395,13 @@ module.exports = {
         await queryInterface.changeColumn('OperationBills', 'reviewStatus', {
             type: Sequelize.ENUM('ok', 'ng', 'unconfirmed'),
             allowNull: true
-        });
+        })
     },
     async down(queryInterface, Sequelize) {
         await queryInterface.changeColumn('OperationBills', 'reviewStatus', {
             type: Sequelize.ENUM('ok', 'ng', 'unconfirmed'),
             allowNull: false,
             defaultValue: 'unconfirmed'
-        });
+        })
     }
-};
+}
