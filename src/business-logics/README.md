@@ -8,7 +8,7 @@
 │   └── __tests__
 │       └── <function-name>.test.ts
 ├── logics
-│   └── <model>.<method>.ts
+│   └── <model>.<method>.logic.ts
 ├── stubs
 │   └── <model>.type.ts
 └── use-cases
