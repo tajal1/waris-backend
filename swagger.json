@@ -25221,6 +25221,10 @@
                         },
                         "description": "Reuired:undefined"
                     },
+                    "email": {
+                        "type": "string",
+                        "description": "typeError:string,email:email,required:required,"
+                    },
                     "firstName": {
                         "type": "string",
                         "description": "Reuired"
@@ -25281,7 +25285,7 @@
                         "type": "string",
                         "description": "Reuired"
                     },
-                    "eductions": {
+                    "educations": {
                         "type": "object",
                         "properties": {
                             "degree": {
