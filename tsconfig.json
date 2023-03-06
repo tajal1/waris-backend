@@ -10,12 +10,9 @@
         "skipLibCheck": true,
         "strictNullChecks": true,
         "noImplicitThis": false,
-        "noImplicitReturns": false,
-        "noUnusedLocals": true,
-        "noUnusedParameters": false,
         "resolveJsonModule": true,
         "strict": true,
-        "esModuleInterop": true,
+        "esModuleInterop": true
     },
     "include": ["src/**/*"],
     "exclude": ["**/*.test.{js,ts}", "**/*.test.ts", "node_modules"]
