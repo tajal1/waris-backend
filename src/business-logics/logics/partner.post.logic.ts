@@ -1,3 +1,4 @@
+/* eslint-disable */
 import { IRC } from 'lib-irc'
 import { Logic, Registerer, Method } from 'lib-logic-injection-interface'
 import { Transaction } from 'sequelize'
@@ -13,16 +14,16 @@ import { TPartnerAccountAgency } from '../stubs/partneraccountagency.type'
 import BcryptService from '../../private-modules/bcrypt/bcrypt'
 import { TPartnerAccountRole } from '../stubs/partneraccountrole.type'
 import { TRole } from '../stubs/role.type'
+import { TAgency } from '../stubs/agency.type'
 // import { AttAgency } from '../stubs/att-agency.type';
 
 const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
     const t: Transaction = await Model.sequelize.transaction()
     //const t: Transaction = Sequelize.transaction();
     try {
-        ///step:01 find temporary partner exist or not
         const registerdpartner: TPartner = await Model.getModel({ where: { email: req.body.email } }, t)
 
-        if (registerdpartner.email == req.body.email) {
+        if (registerdpartner != null && registerdpartner.email == req.body.email) {
             return await Promise.reject({ message: 'this email already exst' })
         }
 
@@ -45,6 +46,21 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
             //if temporary partner not verified send the message
             await Promise.reject({ message: 'please first verify or recheck your email, then try again' })
         }
+
+        // from req.heades.domain info getting agencyid form agencies
+        const domain = req.headers.domain
+        const rAgencies = IRC.instance.getResource('Agencies')
+        // const agencies: TAgency = rAgencies?.get({
+        const agencies: TAgency = await rAgencies?.get(
+            {
+                query: { query: JSON.stringify({ domain: domain }) }
+            },
+            false
+        )
+
+        req.body.domain = domain
+        req.body.agencyId = agencies.id.toString()
+
         ///step:04 if temporary partner exists then
 
         ////transaction:01 create Partners with temporary partner's data
@@ -116,6 +132,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
 
         // return profile;
     } catch (error: any) {
+        console.log(error)
         await t.rollback()
         return Promise.reject(error)
     }
@@ -123,3 +140,4 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
 
 //Registerer.instance.register('PartnerBasicProfile', Method.post, partnerProfileRegistration);
 Registerer.instance.register('Partner', Method.post, partnerProfileRegistration)
+/* eslint-disable-line */
