@@ -25291,7 +25291,7 @@
                             "ng",
                             "unconfirmed"
                         ],
-                        "description": "typeError:mixed,required:required,"
+                        "description": "typeError:mixed,"
                     },
                     "isArchived": {
                         "type": "boolean",
@@ -25482,7 +25482,7 @@
                             "ng",
                             "unconfirmed"
                         ],
-                        "description": "typeError:mixed,required:required,"
+                        "description": "typeError:mixed,"
                     },
                     "isIssued": {
                         "type": "boolean",

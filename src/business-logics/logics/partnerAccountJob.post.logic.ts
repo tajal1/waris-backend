@@ -11,7 +11,6 @@ import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { TPartner } from '../stubs/partner.type'
 import { TTemplate } from '../stubs/template.type'
 import { TPartnerAccount } from '../stubs/partneraccount.type'
-import { TPartnerAccountJob } from '../stubs/partneraccountjob.type'
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params }

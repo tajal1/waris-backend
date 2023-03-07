@@ -1,6 +1,6 @@
 import { IRC } from 'lib-irc'
 import { Logic, Registerer, Method } from 'lib-logic-injection-interface'
-import { Transaction, Sequelize } from 'sequelize'
+import { Transaction } from 'sequelize'
 // import {} from '../stubs/temporarypartner.type'
 // import {} from '../stubs/partner.type'
 // import {} from '../stubs/partneraccount.type'
