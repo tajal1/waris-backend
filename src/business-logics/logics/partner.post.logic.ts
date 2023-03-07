@@ -1,6 +1,6 @@
 import { IRC } from 'lib-irc'
 import { Logic, Registerer, Method } from 'lib-logic-injection-interface'
-import { Transaction } from 'sequelize'
+import { Transaction, Sequelize } from 'sequelize'
 // import {} from '../stubs/temporarypartner.type'
 // import {} from '../stubs/partner.type'
 // import {} from '../stubs/partneraccount.type'
@@ -20,6 +20,13 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
     //const t: Transaction = Sequelize.transaction();
     try {
         ///step:01 find temporary partner exist or not
+        const registerdpartner: TPartner = await Model.getModel({ where: { email: req.body.email } }, t)
+
+        if (registerdpartner.email == req.body.email) {
+            return await Promise.reject({ message: 'this email already exst' })
+        }
+
+        ///step:02 find temporary partner exist or not
         const rTemporaryPartners = IRC.instance.getResource('TemporaryPartners')
         let temporaryPartners: { count: number; rows: TTemporaryPartner[] } = await rTemporaryPartners?.get(
             {
@@ -29,7 +36,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         )
         temporaryPartners = JSON.parse(JSON.stringify(temporaryPartners))
 
-        ///step:02 if temporary partner dosen't exist reject whole operation
+        ///step:03 if temporary partner dosen't exist reject whole operation
 
         if (!temporaryPartners.count) {
             //if no temporary partner found then send the message
@@ -38,10 +45,10 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
             //if temporary partner not verified send the message
             await Promise.reject({ message: 'please first verify or recheck your email, then try again' })
         }
-        ///step:03 if temporary partner exists then
+        ///step:04 if temporary partner exists then
 
         ////transaction:01 create Partners with temporary partner's data
-        const rPartner = IRC.instance.getResource('Partners')
+        //const rPartner = IRC.instance.getResource('Partners');
         let partnerbody: any = { ...temporaryPartners.rows[0] }
         delete partnerbody['id']
         //const partner: TPartner = await rPartner?.transact('POST', partnerbody, t);
@@ -65,7 +72,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         req.body.partnerAccountId = partnerAccount.id
         //const partnerAccount = await Model.createModel(partnerAccountBody, t);
 
-        ///step:04 get role data where group is 'partner' and tag is 'default' to create partneraccountroles
+        ///step:05 get role data where group is 'partner' and tag is 'default' to create partneraccountroles
         const rRoles = IRC.instance.getResource('Roles')
         const Role: { count: number; rows: TRole[] } = await rRoles?.get(
             {
@@ -92,7 +99,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
             t
         )
 
-        ///step:05 return profile data
+        ///step:06 return profile data
         const rPartnerBasicProfiles = IRC.instance.getResource('PartnerBasicProfiles')
         const profile: any = await rPartnerBasicProfiles?.transact('POST', req.body, null)
         await t.commit()
