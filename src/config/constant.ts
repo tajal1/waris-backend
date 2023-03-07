@@ -27,4 +27,3 @@ export enum REVIEW_STATUSES {
     'NEGOTIATING' = 'ng',
     'UNCONFIRMED' = 'unconfirmed'
 }
-

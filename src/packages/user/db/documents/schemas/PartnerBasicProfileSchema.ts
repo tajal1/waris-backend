@@ -1,17 +1,12 @@
 import mongoose, { Schema } from 'mongoose'
 
 const { Types } = Schema
-const FKHelper= (model: mongoose.Model<any, unknown, unknown, unknown, any>, id: { toString: () => any }) => {
+const FKHelper = (model: mongoose.Model<any, unknown, unknown, unknown, any>, id: { toString: () => any }) => {
     return new Promise((resolve, reject) => {
         model.findOne({ _id: id }, (err: any, result: any) => {
             if (result) {
                 return resolve(true)
-            } else
-                return reject(
-                    new Error(
-                        `FK Constraint 'checkObjectsExists' for '${id.toString()}' failed`
-                    )
-                )
+            } else return reject(new Error(`FK Constraint 'checkObjectsExists' for '${id.toString()}' failed`))
         })
     })
 }
@@ -19,13 +14,20 @@ const PartnerBasicProfileSchema: Schema = new Schema(
     {
         partnerId: { type: Types.Number, required: true },
         email: { type: Types.String, required: true },
-        partnerAccountAgencyProfileIds: [{ type: Types.ObjectId, ref: 'AgencyPartnerAccountProfiles', required:true, validate: {
-                isAsync: true,
-                validator: function(id: { toString: () => any }) {
-                    return FKHelper(mongoose.model("AgencyPartnerAccountProfiles"), id)
-                },
-                message: `Tag doesn't exist`
-            } }],
+        partnerAccountAgencyProfileIds: [
+            {
+                type: Types.ObjectId,
+                ref: 'AgencyPartnerAccountProfiles',
+                required: true,
+                validate: {
+                    isAsync: true,
+                    validator: function (id: { toString: () => any }) {
+                        return FKHelper(mongoose.model('AgencyPartnerAccountProfiles'), id)
+                    },
+                    message: "Tag doesn't exist"
+                }
+            }
+        ],
         firstName: { type: Types.String, required: true },
         lastName: { type: Types.String, required: true },
         firstNameFurigana: { type: Types.String, required: true },

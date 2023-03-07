@@ -1,46 +1,46 @@
-import { IRC, IResComm } from 'lib-irc';
-import { Logic, Method, Registerer } from 'lib-logic-injection-interface';
-import { Transaction } from 'sequelize';
-import { TThreadUser } from '../stubs/threaduser.type';
-import { TThread } from '../stubs/thread.type';
-import { TMessageRecipientGroup } from '../stubs/messagerecipientgroup.type';
-import { TAgentAccountAgency } from '../stubs/agentaccountagency.type';
+import { IRC, IResComm } from 'lib-irc'
+import { Logic, Method, Registerer } from 'lib-logic-injection-interface'
+import { Transaction } from 'sequelize'
+import { TThreadUser } from '../stubs/threaduser.type'
+import { TThread } from '../stubs/thread.type'
+import { TMessageRecipientGroup } from '../stubs/messagerecipientgroup.type'
+import { TAgentAccountAgency } from '../stubs/agentaccountagency.type'
 
 const logic: Logic<any> = async (req: any, dbThread: any) => {
-    const data: { [key: string]: any } = { ...req.params, ...req.body };
+    const data: { [key: string]: any } = { ...req.params, ...req.body }
     //STEP 01: Initiate transaction
-    const transaction: Transaction = await dbThread.sequelize.transaction();
+    const transaction: Transaction = await dbThread.sequelize.transaction()
     try {
-        const rMessageRecipientGroup: IResComm | undefined = IRC.instance.getResource('MessageRecipientGroups');
-        const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers');
-        const rAgentAccountAgency: IResComm | undefined = IRC.instance.getResource('AgentAccountAgencies');
+        const rMessageRecipientGroup: IResComm | undefined = IRC.instance.getResource('MessageRecipientGroups')
+        const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers')
+        const rAgentAccountAgency: IResComm | undefined = IRC.instance.getResource('AgentAccountAgencies')
 
         //STEP 02: if messageRecipientGroupId not exist, create Thread then return;
         if (!data.messageRecipientGroupId && data.group && data.agencyId) {
-            const thread: TThread = await dbThread.createModel(data);
-            return thread;
+            const thread: TThread = await dbThread.createModel(data)
+            return thread
         }
 
         //STEP 03: if messageRecipientGroupId in `req.body` get messageRecipientGroup
         const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
             params: { id: data.messageRecipientGroupId }
-        });
-        const receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds);
+        })
+        const receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
 
         //STEP 03.01. validate all agentAccountAgencyIds in receiverAgentAccountAgencyIds JSON. Reject if fails.
         const agentAccountAgency: TAgentAccountAgency | any = await rAgentAccountAgency?.get(
             { query: { query: JSON.stringify({ id: receiverAgentAccountAgencyIds }) } },
             true
-        );
+        )
 
         if (agentAccountAgency.count != receiverAgentAccountAgencyIds.length)
-            await Promise.reject({ msg: 'agentAccountAgency dose not exist' });
+            await Promise.reject({ msg: 'agentAccountAgency dose not exist' })
 
         // Create thread with messageRecipientGroup
-        let thread: TThread = await dbThread.createModel(data, transaction);
+        let thread: TThread = await dbThread.createModel(data, transaction)
 
         //STEP 03.02: add one request in transaction for every receiverAgentAccountAgencyId in receiverAgentAccountAgencyIds JSON
-        const threadUsers = [];
+        const threadUsers = []
         for (let i = 0; i < receiverAgentAccountAgencyIds.length; i++) {
             const threadUser: TThreadUser = await rThreadUser?.transact(
                 'POST',
@@ -52,18 +52,18 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
                     // actions: data.actions,  // TODO: where do I get actions?
                 },
                 transaction
-            );
-            threadUsers.push(threadUser);
+            )
+            threadUsers.push(threadUser)
         }
 
         //STEP 04: Commit transaction.
-        await transaction.commit();
+        await transaction.commit()
         //STEP 05: Return thread and thread.threadUsers.
-        return { ...JSON.parse(JSON.stringify(thread)), threadUsers };
+        return { ...JSON.parse(JSON.stringify(thread)), threadUsers }
     } catch (error: any) {
-        await transaction.rollback();
-        return Promise.reject(error);
+        await transaction.rollback()
+        return Promise.reject(error)
     }
-};
+}
 
-Registerer.instance.register('Thread', Method.post, logic);
+Registerer.instance.register('Thread', Method.post, logic)

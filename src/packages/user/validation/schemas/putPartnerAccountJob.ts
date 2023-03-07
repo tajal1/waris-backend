@@ -49,9 +49,6 @@ export const putPartnerAccountJobValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.DATE, attribute: object.path }
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path }
-                    })
                     .nullable()
             })
         }
