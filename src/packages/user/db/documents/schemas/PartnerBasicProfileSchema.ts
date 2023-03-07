@@ -24,7 +24,7 @@ const PartnerBasicProfileSchema: Schema = new Schema(
                     validator: function (id: { toString: () => any }) {
                         return FKHelper(mongoose.model('AgencyPartnerAccountProfiles'), id)
                     },
-                    message: "Tag doesn't exist"
+                    message: `Tag doesn't exist`
                 }
             }
         ],

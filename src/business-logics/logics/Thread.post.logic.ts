@@ -23,7 +23,7 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
 
         //STEP 03: if messageRecipientGroupId in `req.body` get messageRecipientGroup
         const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
-            params: { id: data.messageRecipientGroupId }
+            query: { query: JSON.stringify({ id: data.messageRecipientGroupId }) }
         })
         const receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
 
