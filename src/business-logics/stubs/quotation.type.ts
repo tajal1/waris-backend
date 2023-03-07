@@ -21,6 +21,6 @@ export type TQuotation = {
     remarks?: string
     contractPeriodStart: string
     contractPeriodEnd?: string
-    reviewStatus: string
+    reviewStatus?: string
     isArchived: boolean
 }

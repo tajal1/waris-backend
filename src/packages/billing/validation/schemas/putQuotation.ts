@@ -187,9 +187,6 @@ export const putQuotationValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path }
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path }
-                    })
                     .nullable(),
                 isArchived: Yup.boolean()
                     .typeError((object: any) => {

@@ -131,9 +131,6 @@ export const putPurchaseOrderValidator = {
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path }
                     })
-                    .required((object: any) => {
-                        return { ...validatorConstant.REQUIRED, attribute: object.path }
-                    })
                     .nullable(),
                 isIssued: Yup.boolean()
                     .typeError((object: any) => {

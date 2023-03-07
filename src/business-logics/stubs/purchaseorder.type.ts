@@ -16,7 +16,7 @@ export type TPurchaseOrder = {
     periodEnd: string
     issueDate: string
     contractType?: string
-    reviewStatus: string
+    reviewStatus?: string
     isIssued: boolean
     remarks?: string
 }
