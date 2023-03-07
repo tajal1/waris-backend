@@ -35,7 +35,7 @@ const logic: Logic<any> = async (req: any, Model: any) => {
             // if partner not exist then send `registration-page-link` mail to partner using MessageTemplate.
             const token = await tokenService.getJWTToken({ email: data.email })
             const annotationData = {
-                registrationLink: req.headers.registrationlink + `?token=${token}&email=${data.email}`
+                registrationLink: req.headers.redirection_url + `?token=${token}&email=${data.email}`
             }
             await sendAnnotatedEmail(
                 PROJ_CONFIG.TAG_REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE,
