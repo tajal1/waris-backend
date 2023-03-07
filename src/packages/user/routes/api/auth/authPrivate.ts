@@ -7,7 +7,6 @@ const agencyController = require('./../../../controller/auth/AgencyAuthControlle
 
 // Partner API
 authPrivateRouter.get(auth.PARTNER_TOKEN, controller.token)
-authPrivateRouter.get(auth.PARTNER_VERIFY_TOKEN, controller.verifyToken)
 authPrivateRouter.get(auth.PARTNER_GET_ME, controller.getMe)
 
 // Agency API

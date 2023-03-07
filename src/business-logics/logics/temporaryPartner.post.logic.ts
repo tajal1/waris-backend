@@ -3,6 +3,7 @@ import { Logic, Method, Registerer } from 'lib-logic-injection-interface'
 import { PROJ_CONFIG } from '../../config/project.config'
 import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { TTemporaryPartner } from '../stubs/temporarypartner.type'
+import TokensService from '../../private-modules/tokens/tokens'
 import TokenService from '../../private-modules/tokens/tokens'
 const logic: Logic<any> = async (req: any, Model: any) => {
     const data: (TTemporaryPartner & { agencyId?: number }) | undefined = { ...req.body, ...req.params }
@@ -34,7 +35,7 @@ const logic: Logic<any> = async (req: any, Model: any) => {
             // if partner not exist then send `registration-page-link` mail to partner using MessageTemplate.
             const token = await tokenService.getJWTToken({ email: data.email })
             const annotationData = {
-                registrationLink: PROJ_CONFIG.LINK_EMAIL_VERIFICATION_PARTNER + `?token=${token}`
+                registrationLink: req.headers.registrationlink + `?token=${token}&email=${data.email}`
             }
             await sendAnnotatedEmail(
                 PROJ_CONFIG.TAG_REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE,

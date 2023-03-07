@@ -1,4 +1,3 @@
-import { throwVerificationErrorMsg } from '../../../../private-modules/error/customErrorThrow.service'
 import { ErrorHttpResponse } from '../../../../private-modules/error/errorHttpResponse.service'
 import { ErrorResponseTypes } from '../../../../private-modules/error/errorResponseTypes'
 import { responseConstant } from '../../constants/response.constant'
@@ -55,26 +54,24 @@ export const token = async (req: any, res: any) => {
 }
 
 export const verifyToken = async (req: any, res: any) => {
-    const isValid: any = await new Auth().verifyToken(req)
-
-    if (isValid) {
-        res.status(200).send({
-            success: true,
-            message: responseConstant.AUTH.TOKEN.VALID_TOKEN.MESSAGE,
-            code: responseConstant.AUTH.TOKEN.VALID_TOKEN.CODE,
-            data: null
+    new Auth()
+        .verifyToken(req)
+        .then(response => {
+            res.status(200).send({
+                success: true,
+                message: responseConstant.AUTH.TOKEN.VALID_TOKEN.MESSAGE,
+                code: responseConstant.AUTH.TOKEN.VALID_TOKEN.CODE,
+                data: response
+            })
         })
-    } else {
-        const errors = responseConstant.AUTH.TOKEN.INVALID_TOKEN
-        const error = throwVerificationErrorMsg(errors.MESSAGE, errors.CODE)
-
-        res.status(401).send({
-            success: false,
-            message: responseConstant.AUTH.TOKEN.INVALID_TOKEN.MESSAGE,
-            code: responseConstant.AUTH.TOKEN.INVALID_TOKEN.CODE,
-            errors: new ErrorHttpResponse(error).generate()
+        .catch((errors: any) => {
+            res.status(401).send({
+                success: false,
+                message: responseConstant.AUTH.TOKEN.INVALID_TOKEN.MESSAGE,
+                code: responseConstant.AUTH.TOKEN.INVALID_TOKEN.CODE,
+                errors: new ErrorHttpResponse(errors).generate()
+            })
         })
-    }
 }
 
 export const setPassword = async (req: any, res: any) => {}

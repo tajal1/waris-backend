@@ -160,8 +160,37 @@ export default class Auth {
     }
 
     public async verifyToken(req: any) {
-        const token = req?.headers?.token
-        return !!token
+        const token = req.headers.token
+        const emailVerify = req.headers?.email_verify == 'true' || req.headers?.email_verify == true
+
+        try {
+            const isValidToken = await this.tokenService.verifyToken(token)
+            if (isValidToken) {
+                if (emailVerify) {
+                    const decodeTokenData: any = await this.tokenService.decodeToken(token)
+                    let temporaryPartner = await db.TemporaryPartner.getModel({
+                        where: { email: decodeTokenData.email }
+                    })
+                    if (temporaryPartner) {
+                        const updatedTemporaryPartner = await db.TemporaryPartner.updateModel(temporaryPartner, {
+                            isEmailVerified: true
+                        })
+                        const { isEmailVerified } = updatedTemporaryPartner
+                        return { isEmailVerified }
+                    } else {
+                        throwError('TemporaryPartner not found.', '404')
+                    }
+                }
+                return {}
+            } else {
+                throwError(
+                    responseConstant.AUTH.TOKEN.INVALID_TOKEN.MESSAGE,
+                    responseConstant.AUTH.TOKEN.INVALID_TOKEN.CODE
+                )
+            }
+        } catch (error) {
+            return Promise.reject(error)
+        }
     }
 
     public async setPassword(req: any) {}
