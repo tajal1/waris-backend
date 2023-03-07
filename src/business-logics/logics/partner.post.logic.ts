@@ -2,11 +2,7 @@
 import { IRC } from 'lib-irc'
 import { Logic, Registerer, Method } from 'lib-logic-injection-interface'
 import { Transaction } from 'sequelize'
-// import {} from '../stubs/temporarypartner.type'
-// import {} from '../stubs/partner.type'
-// import {} from '../stubs/partneraccount.type'
-// import {} from '../stubs/partneraccountagency.type'
-// import {} from '../stubs/temporarypartner.type'
+const crypto = require('crypto')
 import { TTemporaryPartner } from '../stubs/temporarypartner.type'
 import { TPartner } from '../stubs/partner.type'
 import { TPartnerAccount } from '../stubs/partneraccount.type'
@@ -15,16 +11,18 @@ import BcryptService from '../../private-modules/bcrypt/bcrypt'
 import { TPartnerAccountRole } from '../stubs/partneraccountrole.type'
 import { TRole } from '../stubs/role.type'
 import { TAgency } from '../stubs/agency.type'
-// import { AttAgency } from '../stubs/att-agency.type';
 
 const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
     const t: Transaction = await Model.sequelize.transaction()
     //const t: Transaction = Sequelize.transaction();
     try {
+
+        ///step:01 find with email partner already exist or not
         const registerdpartner: TPartner = await Model.getModel({ where: { email: req.body.email } }, t)
 
         if (registerdpartner != null && registerdpartner.email == req.body.email) {
-            return await Promise.reject({ message: 'this email already exst' })
+            return await Promise.reject({ message: 'this email already exist' })
+
         }
 
         ///step:02 find temporary partner exist or not
@@ -44,7 +42,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
             await Promise.reject({ message: 'please first verify or recheck your email, then try again' })
         } else if (!temporaryPartners.rows[0].isEmailVerified) {
             //if temporary partner not verified send the message
-            await Promise.reject({ message: 'please first verify or recheck your email, then try again' })
+            await Promise.reject({ message: 'please check your email to verify your mail' })
         }
 
         // from req.heades.domain info getting agencyid form agencies
@@ -75,13 +73,21 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         ////transaction:02 delete tempoprary partner's data
         const deletePartner = await rTemporaryPartners?.transact('DELETE', { id: temporaryPartners.rows[0].id }, t)
 
+        const generateSalt = (length: number) => {
+            return crypto
+                .randomBytes(Math.ceil(length / 2))
+                .toString('hex')
+                .slice(0, length)
+        }
+        const salt = generateSalt(8) // Generate a salt of length 16
+        console.log(salt)
         ////transaction:03 create partner account with partner id and password
         req.body.password = await BcryptService.getHash(req.body.password.trim()) // password hasihing
         const rPartnerAccount = IRC.instance.getResource('PartnerAccounts')
         const partnerAccountBody = {
             partnerId: partner.id,
             password: req.body.password,
-            salt: req.body.salt,
+            salt: salt,
             domain: req.body.domain
         }
         const partnerAccount: TPartnerAccount = await rPartnerAccount?.transact('POST', partnerAccountBody, t)
@@ -119,16 +125,7 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
         const rPartnerBasicProfiles = IRC.instance.getResource('PartnerBasicProfiles')
         const profile: any = await rPartnerBasicProfiles?.transact('POST', req.body, null)
         await t.commit()
-        return {
-            temporaryPartners,
-            partner,
-            deletePartner,
-            partnerAccount,
-            Role,
-            partnerAccountRoles,
-            partnerAccountAgencies,
-            profile
-        }
+        return partner
 
         // return profile;
     } catch (error: any) {
