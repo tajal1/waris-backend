@@ -11,10 +11,14 @@ import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { TPartner } from '../stubs/partner.type'
 import { TTemplate } from '../stubs/template.type'
 import { TPartnerAccount } from '../stubs/partneraccount.type'
+import { TPartnerAccountJob } from '../stubs/partneraccountjob.type'
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params }
     const transaction: Transaction = await Model.sequelize.transaction()
+    const isDateExpired = !checkDateIsExpired(data?.expiry)
+    const isRecommended = data?.approach === JOB_APPROACH_TYPE.RECOMMENDATION
+    const isApplication = data?.approach === JOB_APPROACH_TYPE.APPLICATION
 
     // STEP: 01 - Get jobs data for agencyId, agentClientId
     const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs')
@@ -23,7 +27,9 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const { agencyId, agencyClientId, authorAgentAccountAgencyId } = job
 
     // Common function for recommend/application
-    const handleJobStatus = async (approach: string) => {
+    const handleJobStatus = async () => {
+        const approach = data?.approach
+
         // STEP: 01 - Fetch job salesAgent
         const resJobSalesAgent: IResComm | undefined = IRC.instance.getResource('JobSalesAgents')
         const jobSalesAgent: TJobSalesAgent = await resJobSalesAgent?.get(
@@ -106,64 +112,88 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
         return partnerAccountJob
     }
 
-    try {
-        const isDateExpired = !checkDateIsExpired(data?.expiry)
-        const isRecommended = data?.approach === JOB_APPROACH_TYPE.RECOMMENDATION
-        const isApplication = data?.approach === JOB_APPROACH_TYPE.APPLICATION
-
-        if (isDateExpired && isRecommended) {
-            const partnerAccountJob = await handleJobStatus(data?.approach)
-
-            return partnerAccountJob
-        } else if (isApplication) {
-            const partnerAccountJob = await handleJobStatus(data?.approach)
-
-            /**
-             * SEND EMAIL TO USER
-             */
-            // STEP: 01
-            const resPartnerBasicProfiles: IResComm | undefined = IRC.instance.getResource('PartnerAccounts')
-            const partnerAccount: TPartnerAccount = await resPartnerBasicProfiles?.get(
-                { query: { query: JSON.stringify({ id: data?.partnerAccountId }) } },
-                false
-            )
-
-            const partnerId: number = partnerAccount?.partnerId
-
-            //STEP: 02
-            const respartner: IResComm | undefined = IRC.instance.getResource('Partners')
-            const partnerInfo: TPartner = await respartner?.get({ id: partnerId }, false)
-
-            const partnerEmail: string = partnerInfo?.email
-
-            // STEP: 03
-            const repoTemplates: IResComm | undefined = IRC.instance.getResource('Templates')
-
-            const templates: TTemplate = await repoTemplates?.get(
-                { query: { query: JSON.stringify({ tag: TEMPLATE_TAGS.SYSTEM }) } },
-                false
-            )
-
-            const messageBody: string = templates?.msgBody
-
-            //STEP: 03 prepare data for send mail
-            sendAnnotatedEmail(messageBody, agencyId, true, {}, partnerEmail)
-
-            /**
-             * SEND MESSAGE TO USER
-             */
-            sendThreadMessage(
-                {
-                    partnerAccountId: data?.partnerAccountId,
+    // Check partner job already exit or not
+    const handlePartnerJobCreatable = async () => {
+        try {
+            const partnerAccountJob = await Model.getModel({
+                where: {
                     jobId: data?.jobId,
-                    templateTag: TEMPLATE_TAGS.SYSTEM
-                },
-                Model
-            )
+                    partnerAccountId: data?.partnerAccountId,
+                    approach: data?.approach
+                }
+            })
 
-            return partnerAccountJob
+            if (partnerAccountJob !== null) {
+                if (isRecommended && checkDateIsExpired(partnerAccountJob?.expiry)) return true
+                return false
+            }
+
+            return true
+        } catch (error) {
+            return error
+        }
+    }
+
+    try {
+        const isPartnerJobCreatable = await handlePartnerJobCreatable()
+
+        if (isPartnerJobCreatable) {
+            if (isDateExpired && isRecommended) {
+                const partnerAccountJob = await handleJobStatus()
+
+                return partnerAccountJob
+            } else if (isApplication) {
+                const partnerAccountJob = await handleJobStatus()
+
+                /**
+                 * SEND EMAIL TO USER
+                 */
+                // STEP: 01
+                const resPartnerBasicProfiles: IResComm | undefined = IRC.instance.getResource('PartnerAccounts')
+                const partnerAccount: TPartnerAccount = await resPartnerBasicProfiles?.get(
+                    { query: { query: JSON.stringify({ id: data?.partnerAccountId }) } },
+                    false
+                )
+
+                const partnerId: number = partnerAccount?.partnerId
+
+                //STEP: 02
+                const respartner: IResComm | undefined = IRC.instance.getResource('Partners')
+                const partnerInfo: TPartner = await respartner?.get({ id: partnerId }, false)
+
+                const partnerEmail: string = partnerInfo?.email
+
+                // STEP: 03
+                const repoTemplates: IResComm | undefined = IRC.instance.getResource('Templates')
+
+                const templates: TTemplate = await repoTemplates?.get(
+                    { query: { query: JSON.stringify({ tag: TEMPLATE_TAGS.SYSTEM }) } },
+                    false
+                )
+
+                const messageBody: string = templates?.msgBody
+
+                //STEP: 03 prepare data for send mail
+                sendAnnotatedEmail(messageBody, agencyId, true, {}, partnerEmail)
+
+                /**
+                 * SEND MESSAGE TO USER
+                 */
+                sendThreadMessage(
+                    {
+                        partnerAccountId: data?.partnerAccountId,
+                        jobId: data?.jobId,
+                        templateTag: TEMPLATE_TAGS.SYSTEM
+                    },
+                    Model
+                )
+
+                return partnerAccountJob
+            } else {
+                throw new Error('Recommendation date has been expired!')
+            }
         } else {
-            throw new Error('Recommendation date has been expired!')
+            throw new Error('Partner already assigned')
         }
     } catch (error) {
         await transaction.rollback()
