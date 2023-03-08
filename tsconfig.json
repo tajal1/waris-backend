@@ -5,7 +5,7 @@
         "allowJs": true,
         "outDir": "dist",
         "forceConsistentCasingInFileNames": false,
-        "noEmit": true,
+        "noEmit": false,
         "noImplicitAny": true,
         "skipLibCheck": true,
         "strictNullChecks": true,
