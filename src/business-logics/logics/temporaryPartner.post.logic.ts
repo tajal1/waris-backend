@@ -3,7 +3,6 @@ import { Logic, Method, Registerer } from 'lib-logic-injection-interface'
 import { PROJ_CONFIG } from '../../config/project.config'
 import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { TTemporaryPartner } from '../stubs/temporarypartner.type'
-import TokensService from '../../private-modules/tokens/tokens'
 import TokenService from '../../private-modules/tokens/tokens'
 const logic: Logic<any> = async (req: any, Model: any) => {
     const data: (TTemporaryPartner & { agencyId?: number }) | undefined = { ...req.body, ...req.params }
@@ -22,7 +21,9 @@ const logic: Logic<any> = async (req: any, Model: any) => {
         const repoPartner = IRC.instance.getResource('Partners')
         const partner: any = await repoPartner?.get({ query: { query: JSON.stringify({ email: data.email }) } }, true)
         if (partner.count) {
-            const annotationData = {}
+            const annotationData = {
+                registrationLink: 'partner already registered'
+            }
             await sendAnnotatedEmail(
                 PROJ_CONFIG.TAG_ALREADY_REGISTERED_PARTNER_TEMPLATE,
                 data.agencyId,
