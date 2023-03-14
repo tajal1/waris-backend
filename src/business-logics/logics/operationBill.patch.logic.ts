@@ -25,7 +25,7 @@ const updateOperationBill: Logic<any> = async (req: any, Model: any) => {
         }
 
         let operationBill
-        if (isDraft || reviewStatus === REVIEW_STATUS.NEGOTIATION) {
+        if (isDraft || reviewStatus === REVIEW_STATUS.DEFAULT || reviewStatus === REVIEW_STATUS.NEGOTIATION) {
             operationBill = await Model.updateModel(resOperationBill, data)
         } else {
             throwError(ERROR_CONSTANTS.NOT_EDITABLE.MESSAGE, ERROR_CONSTANTS.NOT_EDITABLE.CODE)
