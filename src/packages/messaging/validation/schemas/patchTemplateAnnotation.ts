@@ -5,12 +5,7 @@ export const patchTemplateAnnotationValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                templeteId: Yup.number()
-                    .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path }
-                    })
-                    .nullable(),
-                anotationId: Yup.number()
+                annotationId: Yup.number()
                     .typeError((object: any) => {
                         return { ...validatorConstant.NUMBER, attribute: object.path }
                     })

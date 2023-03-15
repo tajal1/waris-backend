@@ -1,5 +1,5 @@
 export type TTemplateAnnotation = {
     id: number
-    templeteId: number
-    anotationId: number
+    templateId: number
+    annotationId: number
 }

@@ -2,8 +2,8 @@
 import { Model, DataTypes, Transaction } from 'sequelize'
 
 const Attributes = {
-    templeteId: DataTypes.INTEGER,
-    anotationId: DataTypes.INTEGER
+    templateId: DataTypes.INTEGER,
+    annotationId: DataTypes.INTEGER
 }
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -31,15 +31,15 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {}
-            if (data.templeteId) model.templeteId = +data.templeteId
-            if (data.anotationId) model.anotationId = +data.anotationId
+            if (data.templateId) model.templateId = +data.templateId
+            if (data.annotationId) model.annotationId = +data.annotationId
 
             return TemplateAnnotation.create(model, { transaction })
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
-            if (data.templeteId) model.templeteId = +data.templeteId
-            if (data.anotationId) model.anotationId = +data.anotationId
+            if (data.templateId) model.templateId = +data.templateId
+            if (data.annotationId) model.annotationId = +data.annotationId
 
             return model.save({ transaction })
         }
