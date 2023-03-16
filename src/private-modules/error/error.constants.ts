@@ -6,5 +6,9 @@ export const ERROR_CONSTANTS = Object.freeze({
     NOT_EDITABLE: {
         MESSAGE: 'Entry is not editable.',
         CODE: '1424'
+    },
+    FILE_ERROR: {
+        MESSAGE: 'File format is invalid',
+        CODE: '1424'
     }
 })
