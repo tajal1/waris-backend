@@ -5,6 +5,8 @@ import { TThreadUser } from '../stubs/threaduser.type'
 import { TThread } from '../stubs/thread.type'
 import { TMessageRecipientGroup } from '../stubs/messagerecipientgroup.type'
 import { TAgentAccountAgency } from '../stubs/agentaccountagency.type'
+import { API_METHODS, USER_GROUP } from '../../config/constant'
+import { isJSON } from '../../private-modules/isJSON'
 
 const logic: Logic<any> = async (req: any, dbThread: any) => {
     const data: { [key: string]: any } = { ...req.params, ...req.body }
@@ -15,9 +17,22 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
         const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers')
         const rAgentAccountAgency: IResComm | undefined = IRC.instance.getResource('AgentAccountAgencies')
 
-        //STEP 02: if messageRecipientGroupId not exist, create Thread then return;
+        // create Thread and add owner as threadUser
+        const thread: TThread = await dbThread.createModel(data, transaction)
+        let threadUser: TThreadUser = await rThreadUser?.transact(
+            API_METHODS.POST,
+            {
+                userId: data.ownerId,
+                threadId: thread?.id,
+                group: data.group
+                // actions: data.actions,  // TODO: where do I get actions?
+            },
+            transaction
+        )
+
+        //STEP 02: if messageRecipientGroupId not exist, return Thread;
         if (!data.messageRecipientGroupId && data.group && data.agencyId) {
-            const thread: TThread = await dbThread.createModel(data)
+            await transaction.commit()
             return thread
         }
 
@@ -25,7 +40,12 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
         const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
             query: { query: JSON.stringify({ id: data.messageRecipientGroupId }) }
         })
-        const receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
+        // if (!messageRecipientGroup) throw new Error('messageRecipientGroupId dose not exist in MessageRecipientGroup')
+        if (!isJSON(messageRecipientGroup.receiverAgentAccountAgencyIds))
+            throw new Error(
+                'messageRecipientGroup.receiverAgentAccountAgencyIds is not in JSON format in MessageRecipientGroup'
+            )
+        let receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
 
         //STEP 03.01. validate all agentAccountAgencyIds in receiverAgentAccountAgencyIds JSON. Reject if fails.
         const agentAccountAgency: TAgentAccountAgency | any = await rAgentAccountAgency?.get(
@@ -34,21 +54,23 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
         )
 
         if (agentAccountAgency.count != receiverAgentAccountAgencyIds.length)
-            await Promise.reject({ msg: 'agentAccountAgency dose not exist' })
-
-        // Create thread with messageRecipientGroup
-        let thread: TThread = await dbThread.createModel(data, transaction)
+            throw new Error('messageRecipientGroup.receiverAgentAccountAgencyIds dose not exist in AgentAccountAgency')
 
         //STEP 03.02: add one request in transaction for every receiverAgentAccountAgencyId in receiverAgentAccountAgencyIds JSON
-        const threadUsers = []
+        const threadUsers = [threadUser]
+        // if owner already in receiverAgentAccountAgencyId remove from ids
+        if (data?.group == USER_GROUP.AGENT && receiverAgentAccountAgencyIds.includes(data.ownerId)) {
+            let removeId: number = receiverAgentAccountAgencyIds.indexOf(data.ownerId)
+            receiverAgentAccountAgencyIds.splice(removeId, 1)
+        }
+
         for (let i = 0; i < receiverAgentAccountAgencyIds.length; i++) {
-            const threadUser: TThreadUser = await rThreadUser?.transact(
-                'POST',
+            threadUser = await rThreadUser?.transact(
+                API_METHODS.POST,
                 {
                     userId: receiverAgentAccountAgencyIds[i],
                     threadId: thread?.id,
-                    // group: messageRecipientGroup.accessGroups,  // TODO: where do I get a group?
-                    agencyId: messageRecipientGroup.agencyId
+                    group: USER_GROUP.AGENT // TODO: where do I get a group?x
                     // actions: data.actions,  // TODO: where do I get actions?
                 },
                 transaction
