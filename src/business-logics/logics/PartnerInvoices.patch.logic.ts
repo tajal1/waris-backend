@@ -18,7 +18,6 @@ const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
         if (!partnerInvoice) {
             throwError('partnerInvoice not found', '404')
         }
-
         if (data.logicState == 'fix') {
             if (partnerInvoice && partnerInvoice.reviewStatus == 'ok') {
                 return Promise.reject({ message: 'this invoice is already approved' })
@@ -57,14 +56,15 @@ const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
                 withTemplate: PROJ_CONFIG.TAG_PARTNER_INVOICE,
                 annotationData: {
                     invoiceInfo: `invoice no : ${updatePartnerInvoice.id}`,
-                    billInfos: `${data.billinfos.join(',')}`
-                    //billInfos: `${operationBillIds.join(',')}`
+                    //billInfos: `${data.billinfos.join(',')}`
+                    billInfos: `${operationBillIds.join(',')}`
                 },
                 forAgency: data.agencyId,
                 group: data.group,
                 isAnnotations: data.isAnnotations,
                 ownerId: data.ownerId,
                 threadUsers: data.threadUsers,
+                customMessageBody: data.customMessageBody ?? 'custom invoice message body',
                 transaction
             })
 
