@@ -4,6 +4,7 @@ import { PROJ_CONFIG } from '../../config/project.config'
 import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { TTemporaryPartner } from '../stubs/temporarypartner.type'
 import TokenService from '../../private-modules/tokens/tokens'
+import { TPartner } from '../stubs/partner.type'
 const logic: Logic<any> = async (req: any, Model: any) => {
     const data: (TTemporaryPartner & { agencyId?: number }) | undefined = { ...req.body, ...req.params }
     const tokenService = new TokenService()
@@ -19,10 +20,10 @@ const logic: Logic<any> = async (req: any, Model: any) => {
 
         // If email exists in `Partners ` table, send `already-registered?` template `email` to the registering email address.
         const repoPartner = IRC.instance.getResource('Partners')
-        const partner: any = await repoPartner?.get({ query: { query: JSON.stringify({ email: data.email }) } }, true)
-        if (partner.count) {
+        const partner: TPartner = await repoPartner?.get({ query: { query: JSON.stringify({ email: data.email }) } })
+        if (partner) {
             const annotationData = {
-                registrationLink: 'partner already registered'
+                email: data.email
             }
             await sendAnnotatedEmail(
                 PROJ_CONFIG.TAG_ALREADY_REGISTERED_PARTNER_TEMPLATE,
@@ -31,12 +32,13 @@ const logic: Logic<any> = async (req: any, Model: any) => {
                 annotationData,
                 data?.email
             )
-            return { existing: true, type: 'partner', partner }
+            return { isExist: true, model: 'Partner' }
         } else {
             // if partner not exist then send `registration-page-link` mail to partner using MessageTemplate.
             const token = await tokenService.getJWTToken({ email: data.email })
             const annotationData = {
-                registrationLink: req.headers.redirection_url + `?token=${token}&email=${data.email}`
+                registrationLink: req.headers?.redirection_url + `?token=${token}&email=${data.email}`,
+                email: data.email
             }
             await sendAnnotatedEmail(
                 PROJ_CONFIG.TAG_REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE,
@@ -50,9 +52,9 @@ const logic: Logic<any> = async (req: any, Model: any) => {
             let temporaryPartner = await Model.getModel({ where: { email: data.email } })
             if (!temporaryPartner) {
                 temporaryPartner = await Model.createModel(data)
-                return { existing: false, temporaryPartner }
+                return temporaryPartner
             }
-            return { existing: true, temporaryPartner }
+            return { isExist: true, model: 'TemporaryPartner' }
         }
     } catch (error) {
         return Promise.reject(error)
