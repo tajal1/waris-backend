@@ -10,10 +10,11 @@
 export const replaceAnnotations = (fromAnnotatedText: string, withAnnotations: any, withData: any) => {
     let annotationReplacedText = fromAnnotatedText
     for (const annotation of withAnnotations) {
-        annotationReplacedText = annotationReplacedText?.replace(
+        annotationReplacedText = fromAnnotatedText?.replace(
             new RegExp(`${annotation.placeholder}`, 'g'),
             withData[annotation.variable]
         )
+        fromAnnotatedText = annotationReplacedText
     }
     return annotationReplacedText
 }
