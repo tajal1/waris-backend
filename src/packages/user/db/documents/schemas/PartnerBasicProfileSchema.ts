@@ -45,7 +45,6 @@ const PartnerBasicProfileSchema: Schema = new Schema(
         highestDegree: { type: Types.String, required: true },
         educations: [
             {
-                degree: { type: Types.String, required: true },
                 enrollmentYear: { type: Types.String, required: true },
                 passingYear: { type: Types.String, required: true },
                 school: { type: Types.String, required: true },
