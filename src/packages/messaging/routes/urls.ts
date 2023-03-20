@@ -71,12 +71,12 @@ export const threadMessageNotifications = {
     GET_THREADMESSAGENOTIFICATIONS: '/api/thread_messages/:threadMessageId/notifications'
 }
 export const templateAnnotations = {
-    GET_TEMPLATEANNOTATION: '/api/template_annotations/:id',
-    PUT_TEMPLATEANNOTATION: '/api/template_annotations/:id',
-    POST_TEMPLATEANNOTATION: '/api/template_annotations',
-    PATCH_TEMPLATEANNOTATION: '/api/template_annotations/:id',
-    DELETE_TEMPLATEANNOTATION: '/api/template_annotations/:id',
-    GET_TEMPLATEANNOTATIONS: '/api/template_annotations'
+    GET_TEMPLATEANNOTATION: '/api/templates/:templateId/annotations/:id',
+    PUT_TEMPLATEANNOTATION: '/api/templates/:templateId/annotations/:id',
+    POST_TEMPLATEANNOTATION: '/api/templates/:templateId/annotations',
+    PATCH_TEMPLATEANNOTATION: '/api/templates/:templateId/annotations/:id',
+    DELETE_TEMPLATEANNOTATION: '/api/templates/:templateId/annotations/:id',
+    GET_TEMPLATEANNOTATIONS: '/api/templates/:templateId/annotations'
 }
 export const templates = {
     GET_TEMPLATE: '/api/templates/:id',
