@@ -50,7 +50,7 @@ const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
                 transaction,
                 customMessageBody: data.customMessageBody
             })
-            await transaction.commit();
+            await transaction.commit()
             return { message: `invoice no ${updatePartnerInvoice.id}  sent successfully` }
         } else {
             if (partnerInvoice && partnerInvoice.reviewStatus == 'ok') {
@@ -63,7 +63,7 @@ const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
             if (partnerInvoice && (partnerInvoice.isDraft || partnerInvoice.reviewStatus == 'ng')) {
                 updatedPartnerInvoice = Model.updateModel(partnerInvoice, data, null)
             }
-            await transaction.commit();
+            await transaction.commit()
             return updatedPartnerInvoice
         }
     } catch (error) {

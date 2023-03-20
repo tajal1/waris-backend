@@ -23,7 +23,7 @@ const updateOperationBill: Logic<any> = async (req: any, Model: any) => {
             throwError(ERROR_CONSTANTS.NOT_EDITABLE.MESSAGE, ERROR_CONSTANTS.NOT_EDITABLE.CODE)
         }
 
-        if (reviewStatus !== null) {
+        if (reviewStatus !== null || data.reviewStatus !== null) {
             data.isDraft = false
         }
 

@@ -23,9 +23,7 @@ const createAgentAccountAgencyCounselingTimeSlot: Logic<any> = async (req: any, 
                             [Op.lt]: endTime?.toDate()
                         }
                     },
-                    literal(
-                        `DATE_ADD(startTime, INTERVAL minuteDuration MINUTE) > '${startTime?.toISOString()}'`
-                    ),
+                    literal(`DATE_ADD(startTime, INTERVAL minuteDuration MINUTE) > '${startTime?.toISOString()}'`),
                     {
                         agentAccountAgencyId: data?.agentAccountAgencyId
                     }
@@ -35,7 +33,7 @@ const createAgentAccountAgencyCounselingTimeSlot: Logic<any> = async (req: any, 
 
         if (isAvailableSlot) throw new Error('This Slot already booked')
 
-        return await Model.createModel({...data, timeDuration})
+        return await Model.createModel({ ...data, timeDuration })
     } catch (error) {
         return Promise.reject(error)
     }

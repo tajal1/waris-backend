@@ -12,7 +12,6 @@ import { TThreadUser } from '../stubs/threaduser.type'
 export interface annotatedMessageParams {
     agencyId: number | undefined
     templateTag: string
-    // isAnnotations: boolean
     annotationData: { [key: string]: any }
     ownerId: number
     group: string
@@ -21,7 +20,6 @@ export interface annotatedMessageParams {
     transaction: Transaction
 }
 export const sendAnnotatedMessage = async (data: annotatedMessageParams): Promise<boolean | Error> => {
-
     try {
         let messageBody, messageSubject
         if (!data.customMessageBody) {
