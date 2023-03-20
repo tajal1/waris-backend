@@ -12,11 +12,15 @@ import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { unlinkFileAsync } from '../../private-modules/upload/unlinkFileAsync'
 
 /**
- * check if uploaded file format is correct
- * Upload File to AWS S3 Bucket
- * Get partner's counselor id
- * Save file URL and other resume information to PartnerAccountResume
- * Send message/email to ineterested parties(counselor) and mailto Waris. check doc for details
+ * Get & set the absolute file path from folder
+ * Check file extensions if .doc or .pdf
+ * Upload file to AWS S3 Bucket
+ * Get the agencyId and counselorAccountId
+ * Create partnerAccountResume
+ * SendMail to the system entry mail
+ * SendMessage to the counselor(if any)
+ * If upload process success and notification(message,mail) failed client still will receive success message with notificationSend failed.
+ * If any of the above process failed or all the process successfully completed unlink file from the folder
  */
 
 const resumeFileExt = [RESUME_FILE_TYPE.PDF, RESUME_FILE_TYPE.DOCS]
@@ -59,6 +63,28 @@ const uploadResume: Logic<any> = async (req: any, Model: any) => {
         const partnerAccountResume: TPartnerAccountResume = await Model.createModel({ ...resumeData })
 
         // STEP:04 SendMessage and mail to interested parties [mailTo - waris_entry_mail, messageTo - counselor (if any)]
+        const isNotificationSent = await sendNotifications({ partnerAccountAgencyId, counselorAgentAccountAgencyId })
+
+        await unlinkFileAsync(file.path)
+        return {
+            fileURL: partnerAccountResume.fileURL,
+            fileUpload: true,
+            notificationSend: isNotificationSent
+        }
+    } catch (error) {
+        await unlinkFileAsync(file.path)
+        return Promise.reject(error)
+    }
+}
+
+async function sendNotifications({
+    partnerAccountAgencyId,
+    counselorAgentAccountAgencyId
+}: {
+    partnerAccountAgencyId: number
+    counselorAgentAccountAgencyId: number | null
+}) {
+    try {
         const annotationData = {}
         await sendAnnotatedEmail(
             PROJ_CONFIG.TAG_RESUME_UPLOAD_TEMPLATE,
@@ -70,15 +96,9 @@ const uploadResume: Logic<any> = async (req: any, Model: any) => {
         if (counselorAgentAccountAgencyId) {
             // sendMessage()
         }
-
-        await unlinkFileAsync(file.path)
-        return {
-            fileURL: partnerAccountResume.fileURL
-        }
+        return true
     } catch (error) {
-        console.log('called in errror')
-        await unlinkFileAsync(file.path)
-        return Promise.reject(error)
+        return false
     }
 }
 
