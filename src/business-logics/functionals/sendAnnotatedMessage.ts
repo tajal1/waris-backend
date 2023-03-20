@@ -8,40 +8,30 @@ import { TAnnotation } from '../stubs/annotation.type'
 import { Transaction } from 'sequelize'
 import { replaceAnnotations } from '../../private-modules/replaceAnnotations'
 import { TThreadUser } from '../stubs/threaduser.type'
-/**
- *
- * @param withTemplate name of template
- * @param forAgency
- * @param isAnnotations does the email require replacing annotations
- * @param annotationData data to replace annotations, client should know the set of annotations
- * @param toEmail
- * @param fromEmail??
- * @returns true when successful, Error when fails
- */
 
 export interface annotatedMessageParams {
-    withTemplate: string
-    forAgency: number | undefined
-    isAnnotations: boolean
+    agencyId: number | undefined
+    templateTag: string
+    // isAnnotations: boolean
     annotationData: { [key: string]: any }
-    group: string
     ownerId: number
+    group: string
     threadUsers: { id: number; group: string }[]
     customMessageBody?: string | null
     transaction: Transaction
 }
-export const sendAnnotatedMessage = async (messageParams: annotatedMessageParams): Promise<boolean | Error> => {
+export const sendAnnotatedMessage = async (data: annotatedMessageParams): Promise<boolean | Error> => {
+
     try {
-        // const messageBody: string = templates?.msgBody
         let messageBody, messageSubject
-        if (messageParams.isAnnotations) {
+        if (!data.customMessageBody) {
             const repoTemplates = IRC.instance.getResource('Templates')
             type TTemplateWithAnnotations = TTemplate & {
                 templateAnnotations: [TTemplateAnnotation & { annotation: TAnnotation }]
             }
             const template: TTemplateWithAnnotations = await repoTemplates?.get({
                 query: {
-                    query: JSON.stringify({ tag: messageParams.withTemplate, agencyId: messageParams.forAgency }),
+                    query: JSON.stringify({ tag: data.templateTag, agencyId: data.agencyId }),
                     include: JSON.stringify({
                         model: 'TemplateAnnotation',
                         as: 'templateAnnotations',
@@ -49,17 +39,18 @@ export const sendAnnotatedMessage = async (messageParams: annotatedMessageParams
                     })
                 }
             })
+            if (!template) throw new Error('Related email template not exist.')
 
             const annotations: any = []
             for (const templateAnnotation of template?.templateAnnotations) {
                 annotations.push(templateAnnotation.annotation)
             }
 
-            messageBody = replaceAnnotations(template.msgBody, annotations, messageParams.annotationData)
-            messageSubject = replaceAnnotations(template.msgTitle, annotations, messageParams.annotationData)
+            messageBody = replaceAnnotations(template.msgBody, annotations, data.annotationData)
+            messageSubject = replaceAnnotations(template.msgTitle, annotations, data.annotationData)
             messageBody = `${messageSubject}\n ${messageBody}`
         } else {
-            messageBody = messageParams.customMessageBody
+            messageBody = data.customMessageBody
         }
 
         // STEP: 03
@@ -68,28 +59,31 @@ export const sendAnnotatedMessage = async (messageParams: annotatedMessageParams
         const thread: TThread = await resThreads?.transact(
             API_METHODS.POST,
             {
-                agencyId: messageParams.forAgency,
-                ownerId: messageParams.ownerId,
-                group: messageParams.group
+                agencyId: data.agencyId,
+                ownerId: data.ownerId,
+                group: data.group
             },
-            messageParams.transaction
+            data.transaction
         )
+        if (!thread) throw new Error('thread not create successfully.')
+
         const threadId = thread?.id
 
         const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers')
         const threadUsers: any = []
-        for (let i = 0; i < messageParams.threadUsers.length; i++) {
+        for (let i = 0; i < data.threadUsers.length; i++) {
             const threadUser: TThreadUser = await rThreadUser?.transact(
                 API_METHODS.POST,
                 {
-                    userId: messageParams.threadUsers[i].id,
+                    userId: data.threadUsers[i].id,
                     threadId: thread?.id,
-                    group: messageParams.threadUsers[i].group,
-                    agencyId: messageParams.forAgency
+                    group: data.threadUsers[i].group,
+                    agencyId: data.agencyId
                     // actions: data.actions,  // TODO: where do I get actions?
                 },
-                messageParams.transaction
+                data.transaction
             )
+            if (!threadUser) throw new Error('threadUser not create successfully.')
             threadUsers.push(threadUser)
         }
 
@@ -100,16 +94,15 @@ export const sendAnnotatedMessage = async (messageParams: annotatedMessageParams
             API_METHODS.POST,
             {
                 threadId,
-                senderId: messageParams?.ownerId,
-                senderGroup: messageParams.group,
+                senderId: data?.ownerId,
+                senderGroup: data.group,
                 message: messageBody
             },
-            messageParams.transaction
+            data.transaction
         )
-        messageParams.transaction?.commit()
         return false
     } catch (error) {
-        messageParams.transaction?.rollback()
+        data.transaction?.rollback()
         return Promise.reject(error)
     }
 }
