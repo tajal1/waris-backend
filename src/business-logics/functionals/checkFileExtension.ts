@@ -1,6 +1,5 @@
-export function checkFileExtension(file: any, ext: string[], key = 'mimetype'): boolean {
-    const array = file[key].split('/')
-    const fileExt = array[array.length - 1]
+export function checkFileExtension(file: any, ext: string[], key: 'path' | 'mimetype' = 'mimetype'): boolean {
+    const fileExt = key === 'mimetype' ? file[key].split('/').pop() : file[key].split('.').pop()
     if (!ext.includes(fileExt)) return false
     return true
 }
