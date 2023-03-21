@@ -16,32 +16,41 @@ type ThreadUserType = {
     id: number
     group: USER_GROUP
 }
+
 interface IAddUsersToThread {
     threadUsers: Array<ThreadUserType>
     transaction: Transaction
     threadId: number
 }
-const checkIfAllAgentsExists = async (receiverAgentAccountAgencyIds: []) => {
+
+const checkIfAllAgentsExists = async (receiverAgentAccountAgencyIds: Array<number>) => {
     const agentAccountAgency: TAgentAccountAgency | any = await rAgentAccountAgency?.get(
         { query: { query: JSON.stringify({ id: receiverAgentAccountAgencyIds }) } },
         true
     )
     return agentAccountAgency.count == receiverAgentAccountAgencyIds.length
 }
-const getReceiverIds = async (messageRecipientGroupId: number, owner: { id: number; group: USER_GROUP }) => {
+
+const getReceiverIds = async (messageRecipientGroupId: number, owner: ThreadUserType) => {
     const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
         query: { query: JSON.stringify({ id: messageRecipientGroupId }) }
     })
     if (!isJSON(messageRecipientGroup.receiverAgentAccountAgencyIds)) throw new Error('Invalid format')
-    let receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
+    let receiverAgentAccountAgencyIds: Array<number> = JSON.parse(
+        <string>messageRecipientGroup.receiverAgentAccountAgencyIds
+    )
     const allReceiversExists = await checkIfAllAgentsExists(receiverAgentAccountAgencyIds)
     if (!allReceiversExists) {
         throw new Error('receiver ids not valid')
     }
-    receiverAgentAccountAgencyIds = receiverAgentAccountAgencyIds.map((d: any) => ({ id: d, group: USER_GROUP.AGENT }))
-    const uniqueReceiverIds = getUniqueArray([...receiverAgentAccountAgencyIds, owner])
+    const receiverIds: Array<ThreadUserType> = receiverAgentAccountAgencyIds.map((d: any) => ({
+        id: d,
+        group: USER_GROUP.AGENT
+    }))
+    const uniqueReceiverIds: Array<ThreadUserType> = getUniqueArray([...receiverIds, owner])
     return uniqueReceiverIds
 }
+
 const addUsersToThread = async ({ threadUsers, transaction, threadId }: IAddUsersToThread) => {
     const receivers: any[] = []
     await Promise.all(
@@ -60,6 +69,7 @@ const addUsersToThread = async ({ threadUsers, transaction, threadId }: IAddUser
     )
     return receivers
 }
+
 const logic: Logic<any> = async (req: any, Thread: any) => {
     const data: { [key: string]: any } = { ...req.params, ...req.body }
     const transaction: Transaction = await Thread.sequelize.transaction()
@@ -84,7 +94,7 @@ const logic: Logic<any> = async (req: any, Thread: any) => {
         return { ...JSON.parse(JSON.stringify(thread)), threadUsers }
     } catch (error: any) {
         await transaction.rollback()
-        return Promise.reject(error)
+        return error
     }
 }
 
