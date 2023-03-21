@@ -6,11 +6,20 @@ import { Logic, Method, Registerer } from 'lib-logic-injection-interface'
 import { Transaction } from 'sequelize'
 import { getUserIdFromTokenPayload } from '../functionals/getUserIdFromTokenPayload'
 import { API_METHODS, JOB_APPROACH_TYPE, TEMPLATE_TAGS, USER_GROUP } from '../../config/constant'
-import { sendThreadMessage } from '../functionals/sendThreadMessage'
-import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { TPartner } from '../stubs/partner.type'
-import { TTemplate } from '../stubs/template.type'
 import { TPartnerAccount } from '../stubs/partneraccount.type'
+import {sendAnnotatedMessage} from "../functionals/sendAnnotatedMessage";
+import {PROJ_CONFIG} from "../../config/project.config";
+import {TPartnerAccountAgency} from "../stubs/partneraccountagency.type";
+
+
+
+const sendJobMessage=(data:any)=>{
+
+}
+
+
+
 
 const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params }
@@ -22,6 +31,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
     // STEP: 01 - Get jobs data for agencyId, agentClientId
     const resJobs: IResComm | undefined = IRC.instance.getResource('Jobs')
     const job: any = await resJobs?.get({ params: { _id: data?.jobId } }, false)
+    if (!job) throw new Error('job not exist.')
 
     const { agencyId, agencyClientId, authorAgentAccountAgencyId } = job
 
@@ -35,7 +45,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
             JSON.stringify({ where: { jobId: data?.jobId } }),
             false
         )
-
+        if (!jobSalesAgent) throw new Error('jobSalesAgent not exist.')
         const salesAgentAccountAgencyId = jobSalesAgent?.id
 
         // STEP: 02 -Job Progress creation
@@ -121,6 +131,7 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                     approach: data?.approach
                 }
             })
+            if (!partnerAccountJob) throw new Error('partnerAccountJob not exist.')
 
             if (partnerAccountJob !== null) {
                 if (isRecommended && checkDateIsExpired(partnerAccountJob?.expiry)) return true
@@ -153,40 +164,61 @@ const createPartnerAccountJob: Logic<any> = async (req: any, Model: any) => {
                     { query: { query: JSON.stringify({ id: data?.partnerAccountId }) } },
                     false
                 )
+                if (!partnerAccount) throw new Error('partnerAccount not exist.')
 
                 const partnerId: number = partnerAccount?.partnerId
 
                 //STEP: 02
                 const respartner: IResComm | undefined = IRC.instance.getResource('Partners')
                 const partnerInfo: TPartner = await respartner?.get({ id: partnerId }, false)
+                if (!partnerInfo) throw new Error('partnerInfo not exist.')
 
                 const partnerEmail: string = partnerInfo?.email
 
-                // STEP: 03
-                const repoTemplates: IResComm | undefined = IRC.instance.getResource('Templates')
-
-                const templates: TTemplate = await repoTemplates?.get(
-                    { query: { query: JSON.stringify({ tag: TEMPLATE_TAGS.SYSTEM }) } },
-                    false
-                )
-
-                const messageBody: string = templates?.msgBody
-
                 //STEP: 03 prepare data for send mail
-                sendAnnotatedEmail(messageBody, agencyId, true, {}, partnerEmail)
-
                 /**
                  * SEND MESSAGE TO USER
                  */
-                sendThreadMessage(
-                    {
-                        partnerAccountId: data?.partnerAccountId,
-                        jobId: data?.jobId,
-                        templateTag: TEMPLATE_TAGS.SYSTEM
-                    },
-                    Model
-                )
+                // await sendThreadMessage(
+                //     {
+                //         partnerAccountId: data?.partnerAccountId,
+                //         jobId: data?.jobId,
+                //         templateTag: TEMPLATE_TAGS.SYSTEM
+                //     },
+                //     Model
+                // )
 
+                let threadUsers: { id: number | undefined; group: USER_GROUP }[]=[];
+                if(data.threadUsers) threadUsers.push(...data.threadUsers)
+
+                const repoPartnerAccountAgencies: IResComm | undefined = IRC.instance.getResource('PartnerAccountAgencies')
+                const partnerAccountAgency: TPartnerAccountAgency = await repoPartnerAccountAgencies?.get(
+                    { query: { query: JSON.stringify({ id: data?.partnerAccountId }) } },
+                    false
+                )
+                if (!partnerAccountAgency) throw new Error('partnerAccountAgency not exist.')
+                threadUsers.push({id:partnerAccountAgency.counselorAgentAccountAgencyId, group:USER_GROUP.AGENT})
+
+                const repoJobSalesAgents: IResComm | undefined = IRC.instance.getResource('JobSalesAgents')
+                const jobSalesAgent: TJobSalesAgent = await repoJobSalesAgents?.get(
+                    { query: { query: JSON.stringify({ id: data?.jobId }) } },
+                    false
+                )
+                if (!jobSalesAgent) throw new Error('jobSalesAgent not exist.')
+                threadUsers.push({id:jobSalesAgent.agentAccountAgencyId, group:USER_GROUP.AGENT})
+
+                if (agencyId && data.partnerAccountId && data.threadUsers) {
+                    await sendAnnotatedMessage({
+                        templateTag: PROJ_CONFIG.TAG_PARTNER_INVOICE,
+                        annotationData: {},
+                        agencyId,
+                        group: USER_GROUP.PARTNER,
+                        ownerId: data.partnerAccountId,
+                        threadUsers: data.threadUsers,
+                        transaction,
+                        customMessageBody: data.customMessageBody
+                    })
+                }
                 return partnerAccountJob
             } else {
                 throw new Error('Recommendation date has been expired!')
