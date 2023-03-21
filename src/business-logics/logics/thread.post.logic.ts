@@ -7,67 +7,81 @@ import { TMessageRecipientGroup } from '../stubs/messagerecipientgroup.type'
 import { TAgentAccountAgency } from '../stubs/agentaccountagency.type'
 import { API_METHODS, USER_GROUP } from '../../config/constant'
 import { isJSON } from '../../private-modules/isJSON'
+import { getUniqueArray } from '../../private-modules/arrayUtills'
 
+const rAgentAccountAgency: IResComm | undefined = IRC.instance.getResource('AgentAccountAgencies')
+const rMessageRecipientGroup: IResComm | undefined = IRC.instance.getResource('MessageRecipientGroups')
+const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers')
+type ThreadUserType = {
+    id: number
+    group: USER_GROUP
+}
+interface IAddUsersToThread {
+    threadUsers: Array<ThreadUserType>
+    transaction: Transaction
+    threadId: number
+}
+const checkIfAllAgentsExists = async (receiverAgentAccountAgencyIds: []) => {
+    const agentAccountAgency: TAgentAccountAgency | any = await rAgentAccountAgency?.get(
+        { query: { query: JSON.stringify({ id: receiverAgentAccountAgencyIds }) } },
+        true
+    )
+    return agentAccountAgency.count == receiverAgentAccountAgencyIds.length
+}
+const getReceiverIds = async (messageRecipientGroupId: number, owner: { id: number; group: USER_GROUP }) => {
+    const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
+        query: { query: JSON.stringify({ id: messageRecipientGroupId }) }
+    })
+    if (!isJSON(messageRecipientGroup.receiverAgentAccountAgencyIds)) throw new Error('Invalid format')
+    let receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
+    const allReceiversExists = await checkIfAllAgentsExists(receiverAgentAccountAgencyIds)
+    if (!allReceiversExists) {
+        throw new Error('receiver ids not valid')
+    }
+    receiverAgentAccountAgencyIds = receiverAgentAccountAgencyIds.map((d: any) => ({ id: d, group: USER_GROUP.AGENT }))
+    const uniqueReceiverIds = getUniqueArray([...receiverAgentAccountAgencyIds, owner])
+    return uniqueReceiverIds
+}
+const addUsersToThread = async ({ threadUsers, transaction, threadId }: IAddUsersToThread) => {
+    const receivers: any[] = []
+    await Promise.all(
+        threadUsers.map(async (threadUser: ThreadUserType) => {
+            const user: TThreadUser = await rThreadUser?.transact(
+                API_METHODS.POST,
+                {
+                    userId: threadUser.id,
+                    threadId,
+                    group: threadUser.group
+                },
+                transaction
+            )
+            receivers.push(user)
+        })
+    )
+    return receivers
+}
 const logic: Logic<any> = async (req: any, Thread: any) => {
     const data: { [key: string]: any } = { ...req.params, ...req.body }
     const transaction: Transaction = await Thread.sequelize.transaction()
     try {
-        const rMessageRecipientGroup: IResComm | undefined = IRC.instance.getResource('MessageRecipientGroups')
-        const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers')
-        const rAgentAccountAgency: IResComm | undefined = IRC.instance.getResource('AgentAccountAgencies')
         const thread: TThread = await Thread.createModel(data, transaction)
         const doNotProceed = !data.messageRecipientGroupId && data.group && data.agencyId
-
-        const getReceiverIds = async () => {
-            const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
-                query: { query: JSON.stringify({ id: data.messageRecipientGroupId }) }
+        if (doNotProceed) {
+            const ownerAsThreadUser = await addUsersToThread({
+                threadUsers: [{ id: data.ownerId, group: data.group }],
+                transaction,
+                threadId: thread.id
             })
-            if (!isJSON(messageRecipientGroup.receiverAgentAccountAgencyIds)) throw new Error('Invalid fomat')
-            let receiverAgentAccountAgencyIds = JSON.parse(<string>messageRecipientGroup.receiverAgentAccountAgencyIds)
-            const ownerId = data.ownerId
-            return [...receiverAgentAccountAgencyIds, ownerId]
-        }
-        
-        const checkIfAllAgentsExists = async () => {
-            const receiverAgentAccountAgencyIds = await getReceiverIds()
-            const agentAccountAgency: TAgentAccountAgency | any = await rAgentAccountAgency?.get(
-                { query: { query: JSON.stringify({ id: receiverAgentAccountAgencyIds }) } },
-                true
-            )
-            return agentAccountAgency.count != receiverAgentAccountAgencyIds.length
-        }
-        
-
-        const addUsersToThread = async ({ receiverIds }: { receiverIds: Array<any> }) => {
-            const receivers: any[] = []
-            await Promise.all(
-                receiverIds.map(async (agentAccountAgencyId: number) => {
-                    const user = await rThreadUser?.transact(
-                        API_METHODS.POST,
-                        {
-                            userId: agentAccountAgencyId,
-                            threadId: thread?.id,
-                            group: USER_GROUP.AGENT
-                        },
-                        transaction
-                    )
-                    receivers.push(user)
-                })
-            )
-            return receivers
-        }
-
-        const allReceiversExists = await checkIfAllAgentsExists()
-        if (doNotProceed || !allReceiversExists) {
             await transaction.commit()
-            return thread
+            return { ...JSON.parse(JSON.stringify(thread)), threadUsers: ownerAsThreadUser }
         }
-
-        const threadMemberIds = await getReceiverIds()
-        const threadUsers = await addUsersToThread({ receiverIds: threadMemberIds })
-
+        const threadMemberIds = await getReceiverIds(data.messageRecipientGroupId, {
+            id: data.ownerId,
+            group: data.group
+        })
+        const threadUsers = await addUsersToThread({ threadUsers: threadMemberIds, transaction, threadId: thread.id })
         await transaction.commit()
-        return { ...JSON.parse(JSON.stringify(thread)), threadUsers}
+        return { ...JSON.parse(JSON.stringify(thread)), threadUsers }
     } catch (error: any) {
         await transaction.rollback()
         return Promise.reject(error)
