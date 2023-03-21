@@ -64,26 +64,24 @@ export const sendAnnotatedMessage = async (data: annotatedMessageParams): Promis
             data.transaction
         )
         if (!thread) throw new Error('thread not create successfully.')
-
         const threadId = thread?.id
-
         const rThreadUser: IResComm | undefined = IRC.instance.getResource('ThreadUsers')
         const threadUsers: any = []
-        for (let i = 0; i < data.threadUsers.length; i++) {
-            const threadUser: TThreadUser = await rThreadUser?.transact(
+
+        // Process all task in parallel
+        await Promise.all(data.threadUsers.map(async (user: {[k:string]:any}) => {
+            let threadUser:TThreadUser = await rThreadUser?.transact(
                 API_METHODS.POST,
                 {
-                    userId: data.threadUsers[i].id,
+                    userId: user.id,
                     threadId: thread?.id,
-                    group: data.threadUsers[i].group,
-                    agencyId: data.agencyId
+                    group: user.group,
                     // actions: data.actions,  // TODO: where do I get actions?
                 },
                 data.transaction
             )
-            if (!threadUser) throw new Error('threadUser not create successfully.')
             threadUsers.push(threadUser)
-        }
+        }));
 
         // STEP: 04
         const resMessageThreads: IResComm | undefined = IRC.instance.getResource('ThreadMessages')

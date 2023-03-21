@@ -64,11 +64,12 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
             receiverAgentAccountAgencyIds.splice(removeId, 1)
         }
 
-        for (let i = 0; i < receiverAgentAccountAgencyIds.length; i++) {
+        // Process all task in parallel
+        await Promise.all(receiverAgentAccountAgencyIds.map(async (agentAccountAgencyId: number) => {
             threadUser = await rThreadUser?.transact(
                 API_METHODS.POST,
                 {
-                    userId: receiverAgentAccountAgencyIds[i],
+                    userId: agentAccountAgencyId,
                     threadId: thread?.id,
                     group: USER_GROUP.AGENT // TODO: where do I get a group?x
                     // actions: data.actions,  // TODO: where do I get actions?
@@ -76,7 +77,7 @@ const logic: Logic<any> = async (req: any, dbThread: any) => {
                 transaction
             )
             threadUsers.push(threadUser)
-        }
+        }));
 
         //STEP 04: Commit transaction.
         await transaction.commit()
