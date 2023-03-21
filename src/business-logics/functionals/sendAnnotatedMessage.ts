@@ -69,19 +69,21 @@ export const sendAnnotatedMessage = async (data: annotatedMessageParams): Promis
         const threadUsers: any = []
 
         // Process all task in parallel
-        await Promise.all(data.threadUsers.map(async (user: {[k:string]:any}) => {
-            let threadUser:TThreadUser = await rThreadUser?.transact(
-                API_METHODS.POST,
-                {
-                    userId: user.id,
-                    threadId: thread?.id,
-                    group: user.group,
-                    // actions: data.actions,  // TODO: where do I get actions?
-                },
-                data.transaction
-            )
-            threadUsers.push(threadUser)
-        }));
+        await Promise.all(
+            data.threadUsers.map(async (user: { [k: string]: any }) => {
+                let threadUser: TThreadUser = await rThreadUser?.transact(
+                    API_METHODS.POST,
+                    {
+                        userId: user.id,
+                        threadId: thread?.id,
+                        group: user.group
+                        // actions: data.actions,  // TODO: where do I get actions?
+                    },
+                    data.transaction
+                )
+                threadUsers.push(threadUser)
+            })
+        )
 
         // STEP: 04
         const resMessageThreads: IResComm | undefined = IRC.instance.getResource('ThreadMessages')
