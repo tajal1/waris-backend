@@ -1,6 +1,5 @@
 import { IRC } from 'lib-irc'
 import { Logic, Method, Registerer } from 'lib-logic-injection-interface'
-import { RESUME_FILE_TYPE } from '../../config/constant'
 import { throwError } from '../../private-modules/error/customErrorThrow.service'
 import { ERROR_CONSTANTS } from '../../private-modules/error/error.constants'
 import { cloudStorage } from '../../private-modules/upload/cloudStorage'
@@ -23,14 +22,12 @@ import { unlinkFileAsync } from '../../private-modules/upload/unlinkFileAsync'
  * If any of the above process failed or all the process successfully completed unlink file from the folder
  */
 
-const resumeFileExt = [RESUME_FILE_TYPE.PDF, RESUME_FILE_TYPE.DOCS]
-
 const uploadResume: Logic<any> = async (req: any, Model: any) => {
     const data = req?.body
     const file = req.files[0]
     file.path = getAbsolutePath(file.path)
 
-    if (!checkFileExtension(file, resumeFileExt)) {
+    if (!checkFileExtension(file, PROJ_CONFIG.FILE.RESUME_EXT)) {
         await unlinkFileAsync(file.path)
         throwError(ERROR_CONSTANTS.FILE_ERROR.MESSAGE, ERROR_CONSTANTS.FILE_ERROR.CODE)
     }
@@ -53,7 +50,7 @@ const uploadResume: Logic<any> = async (req: any, Model: any) => {
         const resumeData = {
             partnerAccountId: data.partnerAccountId,
             fileName: file.filename,
-            tags: [PROJ_CONFIG.DEFAULT_EMAIL_RECEIPIENT, counselorAgentAccountAgencyId],
+            tags: [process.env.WARIS_ENTRY_EMAIL, counselorAgentAccountAgencyId],
             type: data.type,
             uploadDate: new Date().toISOString(),
             fileURL: URL
@@ -87,11 +84,11 @@ async function sendNotifications({
     try {
         const annotationData = {}
         await sendAnnotatedEmail(
-            PROJ_CONFIG.TAG_RESUME_UPLOAD_TEMPLATE,
+            PROJ_CONFIG.TEMPLATE.TAG.RESUME_UPLOAD_TEMPLATE,
             partnerAccountAgencyId,
             true,
             annotationData,
-            PROJ_CONFIG.DEFAULT_ENTRY_MAIL
+            process.env.MAIL_ENTRY_EMAIL ?? ''
         )
         if (counselorAgentAccountAgencyId) {
             // sendMessage()

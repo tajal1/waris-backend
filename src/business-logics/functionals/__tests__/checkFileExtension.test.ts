@@ -1,7 +1,7 @@
 import { checkFileExtension } from '../checkFileExtension'
 import { PROJ_CONFIG } from '../../../config/project.config'
 
-const allowedExtensions = PROJ_CONFIG.FILE_EXTENSIONS
+const allowedExtensions = PROJ_CONFIG.FILE.EXTENSIONS
 
 describe('checkFileExtension', () => {
     test('returns true when the file extension matches one of the allowed extensions using "mimetype" key', () => {

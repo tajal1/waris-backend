@@ -47,18 +47,18 @@ export const sendAnnotatedEmail = async (
         // await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
 
         await sendMail(
-            PROJ_CONFIG.DEFAULT_EMAIL_BODY + ' \n' + annotationData?.registrationLink,
+            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_BODY + ' \n' + annotationData?.registrationLink,
             toEmail,
             fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
-            PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
+            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_SUBJECT
         )
         return false
     } catch (error) {
         await sendMail(
-            PROJ_CONFIG.DEFAULT_EMAIL_BODY,
+            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_BODY,
             toEmail,
             fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
-            PROJ_CONFIG.DEFAULT_EMAIL_SUBJECT
+            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_SUBJECT
         )
         return Promise.reject(error)
     }

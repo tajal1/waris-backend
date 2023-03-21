@@ -33,15 +33,17 @@ export enum FILE_TYPE {
     PNG = 'png',
     JPEG = 'jpeg',
     PDF = 'pdf',
-    DOCS = 'docs'
+    DOCS = 'docs',
+    DOC = 'doc'
 }
 
 export enum RESUME_FILE_TYPE {
     PDF = 'pdf',
-    DOCS = 'docs'
+    DOCS = 'docs',
+    DOC = 'doc'
 }
 
 export enum RESUME_TYPE {
     RESUME = 'resume',
-    CV = 'CV'
+    CV = 'cv'
 }
