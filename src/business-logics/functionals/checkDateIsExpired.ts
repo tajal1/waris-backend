@@ -4,7 +4,7 @@ export const checkDateIsExpired = (date: string): boolean => {
     /**
      * Here we've checked only expire date based on currentDateMidNight date
      * TODO - If need to check expire date based on time, need create new function
-     * TODO - New function only checked by milisecond to milisecond.
+     * TODO - New function only checked by millisecond to millisecond.
      */
     const formatDate = dayjs(date).format('YYYY-MM-DD')
 
