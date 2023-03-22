@@ -25939,11 +25939,7 @@
             "TemplateAnnotations": {
                 "type": "object",
                 "properties": {
-                    "templeteId": {
-                        "type": "integer",
-                        "description": "typeError:number,required:required,"
-                    },
-                    "anotationId": {
+                    "annotationId": {
                         "type": "integer",
                         "description": "typeError:number,required:required,"
                     }
@@ -26511,10 +26507,7 @@
                     "educations": {
                         "type": "object",
                         "properties": {
-                            "degree": {
-                                "type": "string",
-                                "description": "Reuired"
-                            },
+                            
                             "enrollmentYear": {
                                 "type": "string",
                                 "description": "Reuired"
@@ -26798,13 +26791,17 @@
             "Annotations": {
                 "type": "object",
                 "properties": {
-                    "placeHolder": {
+                    "placeholder": {
                         "type": "string",
                         "description": "typeError:string,required:required,"
                     },
                     "variable": {
                         "type": "string",
                         "description": "typeError:string,required:required,"
+                    },
+                    "partnerAccountAgencyId": {
+                        "type": "integer",
+                        "description": "typeError:number,required:required,"
                     }
                 }
             }

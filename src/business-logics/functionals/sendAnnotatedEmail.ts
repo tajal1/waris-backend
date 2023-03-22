@@ -1,6 +1,9 @@
 import { IRC } from 'lib-irc'
-import { PROJ_CONFIG } from '../../config/project.config'
 import { sendEmail as sendMail } from './../../private-modules/email/email.service'
+import { replaceAnnotations } from '../../private-modules/utils/string.util'
+import { TTemplateAnnotation } from '../stubs/templateannotation.type'
+import { TAnnotation } from '../stubs/annotation.type'
+import { TTemplate } from '../stubs/template.type'
 
 /**
  *
@@ -9,7 +12,7 @@ import { sendEmail as sendMail } from './../../private-modules/email/email.servi
  * @param isAnnotations does the email require replacing annotations
  * @param annotationData data to replace annotations, client should know the set of annotations
  * @param toEmail
- * @param fromEmail?
+ * @param fromEmail??
  * @returns true when successful, Error when fails
  */
 export const sendAnnotatedEmail = async (
@@ -17,49 +20,42 @@ export const sendAnnotatedEmail = async (
     forAgency: number | undefined,
     isAnnotations: boolean,
     annotationData: { [key: string]: any },
-    toEmail: string,
+    toEmail: any,
     fromEmail?: string
 ): Promise<boolean | Error> => {
     try {
         const repoTemplates = IRC.instance.getResource('Templates')
-        // type TTemplateWithAnnotations = {
-        //     TMessageTemplate,
-        //     templateAnnotations: [TTemplateAnnotation, annotations: TAnnotation],
-        // }
-        // TODO: declare type
-        // FIXME: as there is not templates as of now, we have commented lines 32 to 48. and have sent a simple email.
-        // const template: any = repoTemplates?.get({
-        //     where: JSON.stringify({ tag: withTemplate, agencyId: forAgency }),
-        //     include: JSON.stringify({
-        //         model: 'TemplateAnnotation',
-        //         as: 'templateAnnotations',
-        //         include: { model: 'Annotation', as: 'annotation' }
-        //     })
-        // });
-        // const annotations = [];
-        // for (const templateAnnotation of template.templateAnnotations) {
-        //     annotations.push(templateAnnotation.annotation);
-        // }
-        //
-        // // taking help from a non-functional module
-        // const emailBody = replaceAnnotations(template.msgBody, annotations, annotationData);
-        // const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData);
-        // await sendMail(emailBody, toEmail, fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string), emailSubject);
+        type TTemplateWithAnnotations = TTemplate & {
+            templateAnnotations: [TTemplateAnnotation & { annotation: TAnnotation }]
+        }
+        const template: TTemplateWithAnnotations = await repoTemplates?.get({
+            query: {
+                query: JSON.stringify({ tag: withTemplate, agencyId: forAgency }),
+                include: JSON.stringify({
+                    model: 'TemplateAnnotation',
+                    as: 'templateAnnotations',
+                    include: { model: 'Annotation', as: 'annotation' }
+                })
+            }
+        })
+        if (!template) throw new Error('Related email template not exist.')
 
+        const annotations = []
+        for (const templateAnnotation of template.templateAnnotations) {
+            annotations.push(templateAnnotation.annotation)
+        }
+
+        // taking help from a non-functional module
+        const emailBody = replaceAnnotations(template.msgBody, annotations, annotationData)
+        const emailSubject = replaceAnnotations(template.msgTitle, annotations, annotationData)
         await sendMail(
-            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_BODY + ' \n' + annotationData?.registrationLink,
+            emailBody,
             toEmail,
             fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
-            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_SUBJECT
+            emailSubject
         )
         return false
     } catch (error) {
-        await sendMail(
-            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_BODY,
-            toEmail,
-            fromEmail ? fromEmail : (process.env.MAIL_SENDER_EMAIL as string),
-            PROJ_CONFIG.MAIL.DEFAULT_EMAIL_SUBJECT
-        )
         return Promise.reject(error)
     }
 }

@@ -1,5 +1,6 @@
 export type TAnnotation = {
     id: number
-    placeHolder: string
+    placeholder: string
     variable: string
+    partnerAccountAgencyId: number
 }

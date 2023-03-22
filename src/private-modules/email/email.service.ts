@@ -34,7 +34,7 @@ export class EmailService {
 
 export const sendEmail = async (
     message: string,
-    to: string,
+    to: string | [],
     from?: string,
     subject?: string
 ): Promise<string | boolean | undefined> => {

@@ -16,13 +16,11 @@ const partnerProfileRegistration: Logic<any> = async (req: any, Model: any) => {
     const t: Transaction = await Model.sequelize.transaction()
     //const t: Transaction = Sequelize.transaction();
     try {
-
         ///step:01 find with email partner already exist or not
         const registerdpartner: TPartner = await Model.getModel({ where: { email: req.body.email } }, t)
 
         if (registerdpartner != null && registerdpartner.email == req.body.email) {
             return await Promise.reject({ message: 'this email already exist' })
-
         }
 
         ///step:02 find temporary partner exist or not

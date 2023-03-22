@@ -9,10 +9,10 @@ const deletePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
         const partnerInvoice: TPartnerInvoice = await Model.getModelById(partnerInvoiceId)
 
         // STEP 02
-        if (partnerInvoice?.reviewStatus === null) {
+        if (partnerInvoice?.isDraft) {
             return await Model.deleteModel({ id: partnerInvoiceId })
         } else {
-            throw new Error('This partner invoice is not deletable')
+            throw new Error('This partner invoice is not deletable when isDraft is true')
         }
     } catch (error) {
         return Promise.reject(error)

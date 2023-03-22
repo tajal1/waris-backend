@@ -2,8 +2,9 @@
 import { Model, DataTypes, Transaction } from 'sequelize'
 
 const Attributes = {
-    placeHolder: DataTypes.STRING,
-    variable: DataTypes.STRING
+    placeholder: DataTypes.STRING,
+    variable: DataTypes.STRING,
+    partnerAccountAgencyId: DataTypes.INTEGER
 }
 
 module.exports = (sequelize: any, DataTypes: any) => {
@@ -30,15 +31,17 @@ module.exports = (sequelize: any, DataTypes: any) => {
 
         public static createModel(data: any, transaction?: Transaction) {
             const model: any = {}
-            if (data.placeHolder) model.placeHolder = data.placeHolder
+            if (data.placeholder) model.placeholder = data.placeholder
             if (data.variable) model.variable = data.variable
+            if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId
 
             return Annotation.create(model, { transaction })
         }
 
         public static updateModel(model: any, data: any, transaction?: Transaction) {
-            if (data.placeHolder) model.placeHolder = data.placeHolder
+            if (data.placeholder) model.placeholder = data.placeholder
             if (data.variable) model.variable = data.variable
+            if (data.partnerAccountAgencyId) model.partnerAccountAgencyId = +data.partnerAccountAgencyId
 
             return model.save({ transaction })
         }
