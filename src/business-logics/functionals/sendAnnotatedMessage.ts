@@ -1,7 +1,7 @@
 /* eslint-disable */
 import { IRC, IResComm } from 'lib-irc'
 import { TTemplate } from '../stubs/template.type'
-import { API_METHODS } from '../../config/constant'
+import { API_METHODS, USER_GROUP } from '../../config/constant'
 import { TThread } from '../stubs/thread.type'
 import { TTemplateAnnotation } from '../stubs/templateannotation.type'
 import { TAnnotation } from '../stubs/annotation.type'
@@ -15,11 +15,11 @@ export interface annotatedMessageParams {
     annotationData: { [key: string]: any }
     ownerId: number
     group: string
-    threadUsers: { id: number; group: string }[]
+    threadUsers: { id: number | undefined; group: USER_GROUP }[]
     customMessageBody?: string | null
     transaction: Transaction
 }
-export const sendAnnotatedMessage = async (data: annotatedMessageParams): Promise<boolean | Error> => {
+export const sendAnnotatedMessage = async (data: annotatedMessageParams) => {
     try {
         let messageBody, messageSubject
         if (!data.customMessageBody) {
@@ -100,7 +100,7 @@ export const sendAnnotatedMessage = async (data: annotatedMessageParams): Promis
         )
         return false
     } catch (error) {
-        data.transaction?.rollback()
-        return Promise.reject(error)
+        console.log(error);
+        return Promise.reject(error);
     }
 }

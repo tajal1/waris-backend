@@ -52,7 +52,6 @@ export const sendThreadMessage = async (data: any, Model: any) => {
         )
         await transaction.commit()
     } catch (error) {
-        await transaction.rollback()
         return Promise.reject(error)
     }
 }
