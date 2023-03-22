@@ -4,11 +4,11 @@ import { throwError } from '../../private-modules/error/customErrorThrow.service
 import { ERROR_CONSTANTS } from '../../private-modules/error/error.constants'
 import { cloudStorage } from '../../private-modules/upload/cloudStorage'
 import { checkFileExtension } from '../functionals/checkFileExtension'
-import { getAbsolutePath } from '../functionals/getAbsolutePath'
 import { TPartnerAccountResume } from '../stubs/partneraccountresume.type'
 import { PROJ_CONFIG } from '../../config/project.config'
 import { sendAnnotatedEmail } from '../functionals/sendAnnotatedEmail'
 import { unlinkFileAsync } from '../../private-modules/upload/unlinkFileAsync'
+import { getAbsolutePathFromFile } from '../functionals/getAbsolutePathFromFile'
 
 /**
  * Get & set the absolute file path from folder
@@ -25,7 +25,7 @@ import { unlinkFileAsync } from '../../private-modules/upload/unlinkFileAsync'
 const uploadResume: Logic<any> = async (req: any, Model: any) => {
     const data = req?.body
     const file = req.files[0]
-    file.path = getAbsolutePath(file.path)
+    file.path = getAbsolutePathFromFile(file)
 
     if (!checkFileExtension(file, PROJ_CONFIG.FILE.RESUME_EXT)) {
         await unlinkFileAsync(file.path)

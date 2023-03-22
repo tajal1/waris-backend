@@ -11,5 +11,5 @@ var storage = multer.diskStorage({
 })
 export const uploadFile = multer({
     storage: storage,
-    limits: { fileSize: PROJ_CONFIG.MAX_FILE_UPLOAD_SIZE * 1000000 }
+    limits: { fileSize: PROJ_CONFIG.FILE.MAX_FILE_UPLOAD_SIZE * 1000000 }
 })
