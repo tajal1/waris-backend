@@ -1,6 +1,6 @@
 import { IRC } from 'lib-irc'
 import { sendEmail as sendMail } from './../../private-modules/email/email.service'
-import { replaceAnnotations } from '../../private-modules/replaceAnnotations'
+import { replaceAnnotations } from '../../private-modules/utils/string.util'
 import { TTemplateAnnotation } from '../stubs/templateannotation.type'
 import { TAnnotation } from '../stubs/annotation.type'
 import { TTemplate } from '../stubs/template.type'

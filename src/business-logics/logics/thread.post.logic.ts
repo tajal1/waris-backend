@@ -6,8 +6,8 @@ import { TThread } from '../stubs/thread.type'
 import { TMessageRecipientGroup } from '../stubs/messagerecipientgroup.type'
 import { TAgentAccountAgency } from '../stubs/agentaccountagency.type'
 import { API_METHODS, USER_GROUP } from '../../config/constant'
-import { isJSON } from '../../private-modules/isJSON'
-import { getUniqueArray } from '../../private-modules/arrayUtills'
+import { isJsonString } from '../../private-modules/utils/json.util'
+import { getUniqueArray } from '../../private-modules/utils/array.util'
 
 const rAgentAccountAgency: IResComm | undefined = IRC.instance.getResource('AgentAccountAgencies')
 const rMessageRecipientGroup: IResComm | undefined = IRC.instance.getResource('MessageRecipientGroups')
@@ -35,7 +35,7 @@ const getReceiverIds = async (messageRecipientGroupId: number, owner: ThreadUser
     const messageRecipientGroup: TMessageRecipientGroup = await rMessageRecipientGroup?.get({
         query: { query: JSON.stringify({ id: messageRecipientGroupId }) }
     })
-    if (!isJSON(messageRecipientGroup.receiverAgentAccountAgencyIds)) throw new Error('Invalid format')
+    if (!isJsonString(messageRecipientGroup.receiverAgentAccountAgencyIds)) throw new Error('Invalid format')
 
     const receiverAgentAccountAgencyIds: Array<number> = JSON.parse(
         <string>messageRecipientGroup.receiverAgentAccountAgencyIds
@@ -48,7 +48,6 @@ const getReceiverIds = async (messageRecipientGroupId: number, owner: ThreadUser
         id: d,
         group: USER_GROUP.AGENT
     }))
-    
     const uniqueReceiverIds: Array<ThreadUserType> = getUniqueArray([...receiverIds, owner])
     return uniqueReceiverIds
 }
@@ -95,7 +94,6 @@ const logic: Logic<any> = async (req: any, Thread: any) => {
 
         await transaction.commit()
         return { ...JSON.parse(JSON.stringify(thread)), threadUsers }
-    
     } catch (error: any) {
         await transaction.rollback()
         return error

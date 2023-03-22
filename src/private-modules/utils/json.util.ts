@@ -1,4 +1,4 @@
-export const isJSON = (str: string | undefined) => {
+export const isJsonString = (str: string | undefined) => {
     try {
         return JSON.parse(<string>str) && !!str
     } catch (e) {
