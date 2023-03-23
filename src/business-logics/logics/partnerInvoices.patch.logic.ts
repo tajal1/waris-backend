@@ -38,7 +38,7 @@ const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
                 })
             }
             await sendAnnotatedMessage({
-                templateTag: PROJ_CONFIG.TAG_PARTNER_INVOICE,
+                templateTag: PROJ_CONFIG.TEMPLATE.TAG.PARTNER_INVOICE,
                 annotationData: {
                     invoiceInfo: `invoice no : ${updatePartnerInvoice.id}`,
                     billInfos: `${operationBillIds.join(',')}`

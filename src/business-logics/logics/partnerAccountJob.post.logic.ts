@@ -39,7 +39,7 @@ const sendJobMessage = async (
 
         if (agencyId && data.partnerAccountId) {
             await sendAnnotatedMessage({
-                templateTag: PROJ_CONFIG.TAG_PARTNER_INVOICE,
+                templateTag: PROJ_CONFIG.TEMPLATE.TAG.PARTNER_INVOICE,
                 annotationData: {},
                 agencyId,
                 group: USER_GROUP.PARTNER,

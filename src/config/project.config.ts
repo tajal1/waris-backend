@@ -6,7 +6,8 @@ export const PROJ_CONFIG = deepFreeze({
             ALREADY_REGISTERED_PARTNER_TEMPLATE: 'already-registered',
             RESUME_UPLOAD_TEMPLATE: 'resume-upload-notification',
             REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE: 'registration-page-link',
-            OPERATION_BILL_UPDATE: 'operation-bill-update'
+            OPERATION_BILL_UPDATE: 'operation-bill-update',
+            PARTNER_INVOICE: 'partner-invoice'
         }
     },
     LINK: {

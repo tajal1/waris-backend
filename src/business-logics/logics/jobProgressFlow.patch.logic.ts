@@ -15,7 +15,7 @@ export const logic: Logic<any> = async (req: any, Model: any) => {
         // STEP: 01 - Get the agencyJobActionSettingId from jobProgressFlow for update
         const jobProgressFlow: TJobProgressFlow = await Model.getModel({ where: req?.params })
         const agencyJobActionSettingId = jobProgressFlow?.agencyJobActionSettingId
-        const authorAccountAgencyId = jobProgressFlow?.authorAccountAgencyId
+        const authorAccountAgencyId = jobProgressFlow?.authorAgentAccountAgencyId
 
         // STEP: 02 - Transaction: Update JobProgressFlow
         if (getUserIdFromTokenPayload(req?.headers?.token) && agencyJobActionSettingId) {
