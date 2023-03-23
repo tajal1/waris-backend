@@ -26,7 +26,7 @@ const logic: Logic<any> = async (req: any, Model: any) => {
                 email: data.email
             }
             await sendAnnotatedEmail(
-                PROJ_CONFIG.TAG_ALREADY_REGISTERED_PARTNER_TEMPLATE,
+                PROJ_CONFIG.TEMPLATE.TAG.ALREADY_REGISTERED_PARTNER_TEMPLATE,
                 data.agencyId,
                 true,
                 annotationData,
@@ -41,7 +41,7 @@ const logic: Logic<any> = async (req: any, Model: any) => {
                 email: data.email
             }
             await sendAnnotatedEmail(
-                PROJ_CONFIG.TAG_REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE,
+                PROJ_CONFIG.TEMPLATE.TAG.REGISTRATION_PAGE_LINK_PARTNER_TEMPLATE,
                 data.agencyId,
                 true,
                 annotationData,

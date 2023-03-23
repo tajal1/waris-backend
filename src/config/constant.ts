@@ -27,3 +27,23 @@ export enum REVIEW_STATUSES {
     'NEGOTIATING' = 'ng',
     'UNCONFIRMED' = 'unconfirmed'
 }
+
+export enum FILE_TYPE {
+    JPG = 'jpg',
+    PNG = 'png',
+    JPEG = 'jpeg',
+    PDF = 'pdf',
+    DOCS = 'docs',
+    DOC = 'doc'
+}
+
+export enum RESUME_FILE_TYPE {
+    PDF = 'pdf',
+    DOCS = 'docs',
+    DOC = 'doc'
+}
+
+export enum RESUME_TYPE {
+    RESUME = 'resume',
+    CV = 'cv'
+}

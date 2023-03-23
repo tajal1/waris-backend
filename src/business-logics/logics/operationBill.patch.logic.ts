@@ -36,7 +36,7 @@ const updateOperationBill: Logic<any> = async (req: any, Model: any) => {
 
         if (data.agencyId && data.group && data.ownerId && data.threadUsers) {
             await sendAnnotatedMessage({
-                templateTag: PROJ_CONFIG.TAG_OPERATION_BILL_UPDATE,
+                templateTag: PROJ_CONFIG.TEMPLATE.TAG.OPERATION_BILL_UPDATE,
                 annotationData: {
                     operationBillId: `operationBill no : ${operationBill.id}`,
                     operationBill: operationBill
