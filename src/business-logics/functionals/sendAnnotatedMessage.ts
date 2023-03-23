@@ -100,7 +100,7 @@ export const sendAnnotatedMessage = async (data: annotatedMessageParams) => {
         )
         return false
     } catch (error) {
-        console.log(error);
-        return Promise.reject(error);
+        console.log(error)
+        return Promise.reject(error)
     }
 }
