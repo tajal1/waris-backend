@@ -8,16 +8,19 @@ import { sendAnnotatedMessage } from '../functionals/sendAnnotatedMessage'
 import { PROJ_CONFIG } from '../../config/project.config'
 import { IRC } from 'lib-irc'
 
-const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
+const logic: Logic<any> = async (req: any, Model: any) => {
     const data = { ...req?.body, ...req?.params }
     const transaction: Transaction = await Model.sequelize.transaction()
 
     try {
+        const canSendMessage = data.agencyId && data.group && data.ownerId && data.threadUsers
         const partnerInvoice: TPartnerInvoice | null = await Model.getModelById(data.id)
+
         if (!partnerInvoice) {
             throwError('partnerInvoice not found', '404')
         }
-        if (data.agencyId && data.group && data.ownerId && data.threadUsers) {
+
+        if (canSendMessage) {
             let updatePartnerInvoiceBody = {
                 isDraft: false,
                 reviewStatus: 'unconfirmed'
@@ -54,23 +57,29 @@ const updatePartnerInvoice: Logic<any> = async (req: any, Model: any) => {
             return { message: `invoice no ${updatePartnerInvoice.id}  sent successfully` }
         } else {
             if (partnerInvoice && partnerInvoice.reviewStatus == 'ok') {
-                return Promise.reject({ message: 'this invoice is already approved' })
+                throw new Error('this invoice is already approved')
             }
             if (data?.reviewStatus != null) {
                 data.isDraft = false
             }
-            let updatedPartnerInvoice
+            let updatedPartnerInvoice: any = {}
+
             if (partnerInvoice && (partnerInvoice.isDraft || partnerInvoice.reviewStatus == 'ng')) {
-                updatedPartnerInvoice = Model.updateModel(partnerInvoice, data, null)
+                console.log('helllowww accessing')
+                updatedPartnerInvoice = await Model.updateModel(partnerInvoice, data, null)
+            } else {
+                partnerInvoice?.reviewStatus == 'ok'
+                    ? (updatedPartnerInvoice['message'] = `can't update this invoice is already approved`)
+                    : (updatedPartnerInvoice['message'] = `can't update this invoice is unconfirmed`)
             }
-            await transaction.commit()
+            // await transaction.commit()
             return updatedPartnerInvoice
         }
     } catch (error) {
         console.log(error)
         await transaction.rollback()
-        return Promise.reject(error)
+        return error
     }
 }
 
-Registerer.instance.register('PartnerInvoice', Method.patch, updatePartnerInvoice)
+Registerer.instance.register('PartnerInvoice', Method.patch, logic)

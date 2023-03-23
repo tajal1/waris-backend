@@ -1,7 +1,7 @@
 /* eslint-disable */
 import { IRC, IResComm } from 'lib-irc'
 import { TTemplate } from '../stubs/template.type'
-import { API_METHODS, USER_GROUP } from '../../config/constant'
+import { API_METHODS } from '../../config/constant'
 import { TThread } from '../stubs/thread.type'
 import { TTemplateAnnotation } from '../stubs/templateannotation.type'
 import { TAnnotation } from '../stubs/annotation.type'

@@ -96,7 +96,7 @@ const logic: Logic<any> = async (req: any, Thread: any) => {
         return { ...JSON.parse(JSON.stringify(thread)), threadUsers }
     } catch (error: any) {
         await transaction.rollback()
-        return Promise.reject(error)
+        return error
     }
 }
 
