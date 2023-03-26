@@ -34,7 +34,7 @@
         "eslint": "^8.22.0",
         "express": "^4.17.3",
         "jsonwebtoken": "^9.0.0",
-        "lib-cloud-store": "file:../lib-cloud-store",
+        "lib-cloud-store": "github:grootsinc/lib-cloud-store",
         "lib-form-validator": "github:grootsinc/lib-form-validator",
         "lib-irc": "github:grootsinc/lib-irc",
         "lib-logic-injection-interface": "github:grootsinc/lib-logic-injection-interface",
