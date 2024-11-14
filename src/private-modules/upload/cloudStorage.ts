@@ -17,7 +17,8 @@ const sdkInstance: libCloudStore.AWSServiceWrapper = new libCloudStore.AWSServic
 
 const cloudStorage: libCloudStore.AWSCloudStorage = new libCloudStore.AWSStorageService().cloudStorageWith(
     sdkInstance,
-    ruleSet
+    // (Tajal) remove this params temporary for run this project.
+    // ruleSet
 )
 
 export { cloudStorage }
