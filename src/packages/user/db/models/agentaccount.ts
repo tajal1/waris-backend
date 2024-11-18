@@ -73,14 +73,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
         }
     }
     AgentAccount.init(Attributes, {
-        defaultScope: {
-            attributes: {
-                exclude: ['password']
-            }
-        },
-        scopes: {
-            withPassword: {}
-        },
         sequelize,
         modelName: 'AgentAccount'
     })

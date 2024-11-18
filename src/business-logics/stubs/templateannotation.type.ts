@@ -1,5 +1,5 @@
 export type TTemplateAnnotation = {
     id: number
-    templateId: number
-    annotationId: number
+    placeholder: string
+    variable: string
 }

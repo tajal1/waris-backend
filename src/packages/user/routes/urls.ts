@@ -328,3 +328,19 @@ export const permissionGroupResources = {
     DELETE_PERMISSIONGROUPRESOURCE: '/api/permission_groups/:permissionGroupId/resources/:id',
     GET_PERMISSIONGROUPRESOURCES: '/api/permission_groups/:permissionGroupId/resources'
 }
+export const permissionTables = {
+    GET_PERMISSIONTABLE: '/api/permission_tables/:id',
+    PUT_PERMISSIONTABLE: '/api/permission_tables/:id',
+    POST_PERMISSIONTABLE: '/api/permission_tables',
+    PATCH_PERMISSIONTABLE: '/api/permission_tables/:id',
+    DELETE_PERMISSIONTABLE: '/api/permission_tables/:id',
+    GET_PERMISSIONTABLES: '/api/permission_tables'
+}
+export const permissionGroupTables = {
+    GET_PERMISSIONGROUPTABLE: '/api/permission_groups/:permissionGroupId/tables/:id',
+    PUT_PERMISSIONGROUPTABLE: '/api/permission_groups/:permissionGroupId/tables/:id',
+    POST_PERMISSIONGROUPTABLE: '/api/permission_groups/:permissionGroupId/tables',
+    PATCH_PERMISSIONGROUPTABLE: '/api/permission_groups/:permissionGroupId/tables/:id',
+    DELETE_PERMISSIONGROUPTABLE: '/api/permission_groups/:permissionGroupId/tables/:id',
+    GET_PERMISSIONGROUPTABLES: '/api/permission_groups/:permissionGroupId/tables'
+}

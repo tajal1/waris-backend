@@ -5,7 +5,7 @@ const Attributes = {
     roleId: DataTypes.INTEGER,
     resourceType: DataTypes.ENUM('api', 'model', 'file', 'page'),
     resource: DataTypes.STRING,
-    action: DataTypes.ENUM('r--', '-w-', '--x', 'rw-', '-wx', 'r-x', 'rwx'),
+    action: DataTypes.ENUM('read-write', 'read', 'write'),
     attributes: DataTypes.JSON
 }
 

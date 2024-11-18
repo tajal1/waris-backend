@@ -45,7 +45,8 @@ export default class TemplateAnnotations implements IResComm {
         const query = await messagingQueryParser.parse(req)
         query.where = { ...query.where, ...req.params }
         let res: any = await Invoker.instance.invoke('TemplateAnnotation', Method.get, query, db.TemplateAnnotation)
-        if (!res) res = await db.TemplateAnnotation.getModel(query)
+        if (!res)
+            res = await db.TemplateAnnotation.getModelById(req?.params?.id, 'include' in query ? query.include : null)
         return res
     }
 

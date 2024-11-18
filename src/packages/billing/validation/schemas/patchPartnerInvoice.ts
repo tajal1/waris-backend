@@ -31,7 +31,7 @@ export const patchPartnerInvoiceValidator = {
                     })
                     .nullable(),
                 reviewStatus: Yup.mixed<string>()
-                    .oneOf(Object.values(['ok', 'ng', 'unconfirmed']), (object: any) => {
+                    .oneOf(Object.values(['ok', 'fix', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path }
                     })
                     .typeError((object: any) => {

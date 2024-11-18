@@ -75,14 +75,6 @@ module.exports = (sequelize: any, DataTypes: any) => {
         }
     }
     PartnerAccount.init(Attributes, {
-        defaultScope: {
-            attributes: {
-                exclude: ['password']
-            }
-        },
-        scopes: {
-            withPassword: {}
-        },
         sequelize,
         modelName: 'PartnerAccount'
     })

@@ -5,5 +5,5 @@ export type TPartnerAccountJob = {
     jobId: string
     jobProgressId?: number
     approach: string
-    expiry?: string
+    expiry: string
 }

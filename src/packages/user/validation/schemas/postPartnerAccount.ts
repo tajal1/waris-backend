@@ -12,7 +12,7 @@ export const postPartnerAccountValidator = {
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path }
                     })
-                    .max(120, (object: any) => {
+                    .max(20, (object: any) => {
                         const minMax = 'MAX characters should be 20'
                         return { minMax, attribute: object.path }
                     }),

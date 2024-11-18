@@ -41,11 +41,14 @@ export const postPartnerInvoiceValidator = {
                         return { ...validatorConstant.REQUIRED, attribute: object.path }
                     }),
                 reviewStatus: Yup.mixed<string>()
-                    .oneOf(Object.values(['ok', 'ng', 'unconfirmed']), (object: any) => {
+                    .oneOf(Object.values(['ok', 'fix', 'unconfirmed']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path }
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path }
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
                     }),
                 issuanceDate: Yup.string().typeError((object: any) => {
                     return { ...validatorConstant.DATE, attribute: object.path }

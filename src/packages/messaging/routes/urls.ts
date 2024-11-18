@@ -102,3 +102,19 @@ export const annotations = {
     DELETE_ANNOTATION: '/api/annotations/:id',
     GET_ANNOTATIONS: '/api/annotations'
 }
+export const messageTemplates = {
+    GET_MESSAGETEMPLATE: '/api/message_templates/:id',
+    PUT_MESSAGETEMPLATE: '/api/message_templates/:id',
+    POST_MESSAGETEMPLATE: '/api/message_templates',
+    PATCH_MESSAGETEMPLATE: '/api/message_templates/:id',
+    DELETE_MESSAGETEMPLATE: '/api/message_templates/:id',
+    GET_MESSAGETEMPLATES: '/api/message_templates'
+}
+export const messageTemplateAccessRoles = {
+    GET_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    PUT_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    POST_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles',
+    PATCH_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    DELETE_MESSAGETEMPLATEACCESSROLE: '/api/message_templates/:messageTemplateId/access_roles/:id',
+    GET_MESSAGETEMPLATEACCESSROLES: '/api/message_templates/:messageTemplateId/access_roles'
+}

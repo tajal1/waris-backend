@@ -29,7 +29,7 @@ export const putRolePermissionValidator = {
                     })
                     .nullable(),
                 action: Yup.mixed<string>()
-                    .oneOf(Object.values(['r--', '-w-', '--x', 'rw-', '-wx', 'r-x', 'rwx']), (object: any) => {
+                    .oneOf(Object.values(['read-write', 'read', 'write']), (object: any) => {
                         return { ...validatorConstant.EMPTY_VALUE, attribute: object.path }
                     })
                     .typeError((object: any) => {

@@ -74,6 +74,10 @@ import resourcesRouter from './api/resources'
 import resourcesValidationRouter from '../validation/routes/resources'
 import permissionGroupResourcesRouter from './api/permissionGroupResources'
 import permissionGroupResourcesValidationRouter from '../validation/routes/permissionGroupResources'
+import permissionTablesRouter from './api/permissionTables'
+import permissionTablesValidationRouter from '../validation/routes/permissionTables'
+import permissionGroupTablesRouter from './api/permissionGroupTables'
+import permissionGroupTablesValidationRouter from '../validation/routes/permissionGroupTables'
 // add new route
 
 // temporarily public
@@ -156,4 +160,8 @@ nodeServer.use(resourcesValidationRouter)
 nodeServer.use(resourcesRouter)
 nodeServer.use(permissionGroupResourcesValidationRouter)
 nodeServer.use(permissionGroupResourcesRouter)
+nodeServer.use(permissionTablesValidationRouter)
+nodeServer.use(permissionTablesRouter)
+nodeServer.use(permissionGroupTablesValidationRouter)
+nodeServer.use(permissionGroupTablesRouter)
 // use new route

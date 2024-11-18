@@ -27,6 +27,10 @@ import templateAccessRolesRouter from './api/templateAccessRoles'
 import templateAccessRolesValidationRouter from '../validation/routes/templateAccessRoles'
 import annotationsRouter from './api/annotations'
 import annotationsValidationRouter from '../validation/routes/annotations'
+import messageTemplatesRouter from './api/messageTemplates'
+import messageTemplatesValidationRouter from '../validation/routes/messageTemplates'
+import messageTemplateAccessRolesRouter from './api/messageTemplateAccessRoles'
+import messageTemplateAccessRolesValidationRouter from '../validation/routes/messageTemplateAccessRoles'
 // add new route
 
 nodeServer.use(messageRecipientGroupsValidationRouter)
@@ -55,4 +59,8 @@ nodeServer.use(templateAccessRolesValidationRouter)
 nodeServer.use(templateAccessRolesRouter)
 nodeServer.use(annotationsValidationRouter)
 nodeServer.use(annotationsRouter)
+nodeServer.use(messageTemplatesValidationRouter)
+nodeServer.use(messageTemplatesRouter)
+nodeServer.use(messageTemplateAccessRolesValidationRouter)
+nodeServer.use(messageTemplateAccessRolesRouter)
 // use new route

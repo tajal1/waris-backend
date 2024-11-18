@@ -5,9 +5,16 @@ export const postTemplateAnnotationValidator = {
     schema: {
         body: {
             yupSchema: Yup.object().shape({
-                annotationId: Yup.number()
+                placeholder: Yup.string()
                     .typeError((object: any) => {
-                        return { ...validatorConstant.NUMBER, attribute: object.path }
+                        return { ...validatorConstant.STRING, attribute: object.path }
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
+                    }),
+                variable: Yup.string()
+                    .typeError((object: any) => {
+                        return { ...validatorConstant.STRING, attribute: object.path }
                     })
                     .required((object: any) => {
                         return { ...validatorConstant.REQUIRED, attribute: object.path }

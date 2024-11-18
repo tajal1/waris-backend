@@ -162,6 +162,9 @@ export const postQuotationValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path }
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
                     }),
                 isArchived: Yup.boolean()
                     .typeError((object: any) => {

@@ -111,6 +111,9 @@ export const postPurchaseOrderValidator = {
                     })
                     .typeError((object: any) => {
                         return { ...validatorConstant.MIXED, attribute: object.path }
+                    })
+                    .required((object: any) => {
+                        return { ...validatorConstant.REQUIRED, attribute: object.path }
                     }),
                 isIssued: Yup.boolean()
                     .typeError((object: any) => {
